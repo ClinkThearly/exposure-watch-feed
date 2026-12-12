@@ -1,7 +1,7 @@
 {
  "schema": "ew-saas-vendors/v1-draft",
  "generated_at": "2026-12-11",
- "count": 303,
+ "count": 312,
  "sources": [
   {
    "id": "schema",
@@ -144,7 +144,8 @@
     "env_prefixes": [
      "OKTA_",
      "NEXT_PUBLIC_OKTA_",
-     "AUTH_OKTA_"
+     "AUTH_OKTA_",
+     "SOCIAL_AUTH_OKTA_"
     ],
     "env_prefixes_basis": "memory",
     "sdk_packages_check": {
@@ -161,7 +162,18 @@
     },
     "env_tokens": [
      "OKTA"
-    ]
+    ],
+    "oauth_packages": {
+     "npm": [
+      "passport-okta-oauth",
+      "passport-okta-oauth20",
+      "passport-okta-oauth2"
+     ],
+     "rubygems": [
+      "omniauth-okta"
+     ]
+    },
+    "oauth_packages_basis": "memory"
    },
    "credential_types": [
     {
@@ -316,7 +328,10 @@
      "AZURE_AD_",
      "ENTRA_",
      "AUTH_MICROSOFT_ENTRA_",
-     "MICROSOFT_"
+     "MICROSOFT_",
+     "SOCIAL_AUTH_AZUREAD_",
+     "SOCIAL_AUTH_MICROSOFT_GRAPH_",
+     "AUTH_AZURE_AD_"
     ],
     "env_prefixes_basis": "memory",
     "sdk_packages_check": {
@@ -338,7 +353,31 @@
      "nuget:Azure.Identity": "unchecked",
      "nuget:Microsoft.Graph": "unchecked",
      "nuget:Microsoft.AspNetCore.Authentication.OpenIdConnect": "unchecked"
-    }
+    },
+    "oauth_packages": {
+     "npm": [
+      "passport-microsoft",
+      "passport-azure-ad",
+      "passport-azure-ad-oauth2",
+      "passport-azure-activedirectory",
+      "@azure/msal-node",
+      "@azure/msal-browser"
+     ],
+     "rubygems": [
+      "omniauth-microsoft_graph",
+      "omniauth-azure-activedirectory-v2",
+      "omniauth-microsoft-office365",
+      "omniauth-entra-id"
+     ],
+     "pypi": [
+      "msal"
+     ],
+     "composer": [
+      "socialiteproviders/microsoft",
+      "socialiteproviders/azure"
+     ]
+    },
+    "oauth_packages_basis": "memory"
    },
    "credential_types": [
     {
@@ -452,11 +491,24 @@
      "npm": [
       "@microsoft/microsoft-graph-client",
       "@microsoft/teams-js",
-      "@microsoft/*",
       "@pnp/*",
       "botbuilder",
       "@microsoft/teamsfx",
-      "@microsoft/microsoft-graph-types"
+      "@microsoft/microsoft-graph-types",
+      "@microsoft/microsoft-graph-client",
+      "@microsoft/microsoft-graph-types",
+      "@microsoft/teams-js",
+      "@microsoft/teams-ai",
+      "@microsoft/teamsfx",
+      "@microsoft/teamsfx-react",
+      "@microsoft/mgt",
+      "@microsoft/mgt-element",
+      "@microsoft/mgt-components",
+      "@microsoft/mgt-react",
+      "@microsoft/office-js",
+      "@microsoft/sp-core-library",
+      "@microsoft/sp-webpart-base",
+      "@microsoft/microsoft-graph-toolkit"
      ],
      "pypi": [
       "msgraph-sdk",
@@ -530,7 +582,8 @@
      "nuget:Microsoft.Graph.Core": "unchecked",
      "nuget:Microsoft.Bot.Builder": "unchecked",
      "nuget:Microsoft.SharePointOnline.CSOM": "unchecked",
-     "nuget:PnP.Core": "unchecked"
+     "nuget:PnP.Core": "unchecked",
+     "npm:@pnp/*": "registry_owner_unconfirmed"
     }
    },
    "credential_types": [
@@ -681,7 +734,8 @@
      "GOOGLE_",
      "GMAIL_",
      "AUTH_GOOGLE_",
-     "NEXT_PUBLIC_GOOGLE_"
+     "NEXT_PUBLIC_GOOGLE_",
+     "SOCIAL_AUTH_GOOGLE_"
     ],
     "env_prefixes_basis": "memory",
     "sdk_packages_check": {
@@ -702,8 +756,29 @@
      "rubygems:google-apis-gmail_v1": "unchecked",
      "rubygems:google-apis-drive_v3": "unchecked",
      "rubygems:google-apis-admin_directory_v1": "unchecked",
-     "rubygems:googleauth": "unchecked"
-    }
+     "rubygems:googleauth": "unchecked",
+     "npm:@googleapis/*": "registry_owner_unconfirmed",
+     "go:google.golang.org/api/*": "registry_owner_unconfirmed",
+     "maven:com.google.apis:google-api-services-*": "registry_owner_unconfirmed",
+     "nuget:google.apis.*": "registry_owner_unconfirmed"
+    },
+    "oauth_packages": {
+     "npm": [
+      "passport-google-oauth",
+      "passport-google-oauth20",
+      "passport-google-oauth2",
+      "passport-google-id-token",
+      "@react-oauth/google",
+      "google-auth-library"
+     ],
+     "rubygems": [
+      "omniauth-google-oauth2"
+     ],
+     "composer": [
+      "league/oauth2-google"
+     ]
+    },
+    "oauth_packages_basis": "memory"
    },
    "credential_types": [
     {
@@ -1059,7 +1134,8 @@
      "AUTH_AUTH0_",
      "NEXT_PUBLIC_AUTH0_",
      "REACT_APP_AUTH0_",
-     "VITE_AUTH0_"
+     "VITE_AUTH0_",
+     "SOCIAL_AUTH_AUTH0_"
     ],
     "env_prefixes_basis": "memory",
     "sdk_packages_check": {
@@ -1079,7 +1155,17 @@
     },
     "env_tokens": [
      "AUTH0"
-    ]
+    ],
+    "oauth_packages": {
+     "npm": [
+      "passport-auth0",
+      "@auth0/nextjs-auth0"
+     ],
+     "rubygems": [
+      "omniauth-auth0"
+     ]
+    },
+    "oauth_packages_basis": "memory"
    },
    "credential_types": [
     {
@@ -1745,7 +1831,10 @@
       "@salesforce/core",
       "@salesforce/*",
       "@salesforce/cli",
-      "sfdx-cli"
+      "sfdx-cli",
+      "@salesforce/source-deploy-retrieve",
+      "@salesforce/sf-plugins-core",
+      "@salesforce/apex-node"
      ],
      "pypi": [
       "simple-salesforce",
@@ -1803,7 +1892,8 @@
      "pypi:django-salesforce": "registry_linked",
      "rubygems:restforce": "unchecked",
      "nuget:NetCoreForce.Client": "unchecked",
-     "nuget:DeveloperForce.Force": "unchecked"
+     "nuget:DeveloperForce.Force": "unchecked",
+     "npm:@salesforce/*": "registry_owner_unconfirmed"
     }
    },
    "credential_types": [
@@ -3135,7 +3225,8 @@
     "env_vars_basis": "memory",
     "env_prefixes": [
      "SLACK_",
-     "AUTH_SLACK_"
+     "AUTH_SLACK_",
+     "SOCIAL_AUTH_SLACK_"
     ],
     "env_prefixes_basis": "memory",
     "sdk_packages_check": {
@@ -3153,7 +3244,18 @@
      "rubygems:slack-ruby-client": "unchecked",
      "rubygems:slack-notifier": "unchecked",
      "nuget:SlackNet": "unchecked"
-    }
+    },
+    "oauth_packages": {
+     "npm": [
+      "passport-slack",
+      "passport-slack-oauth2",
+      "@slack/oauth"
+     ],
+     "rubygems": [
+      "omniauth-slack"
+     ]
+    },
+    "oauth_packages_basis": "memory"
    },
    "credential_types": [
     {
@@ -3621,7 +3723,8 @@
      "GITHUB_",
      "GH_",
      "AUTH_GITHUB_",
-     "NEXT_PUBLIC_GITHUB_"
+     "NEXT_PUBLIC_GITHUB_",
+     "SOCIAL_AUTH_GITHUB_"
     ],
     "env_prefixes_basis": "memory",
     "sdk_packages_check": {
@@ -3639,8 +3742,24 @@
      "rubygems:github_api": "unchecked",
      "nuget:Octokit": "unchecked",
      "crates:octocrab": "registry_linked",
-     "crates:github-rs": "registry_linked"
-    }
+     "crates:github-rs": "registry_linked",
+     "npm:@github/*": "registry_owner_unconfirmed"
+    },
+    "oauth_packages": {
+     "npm": [
+      "passport-github",
+      "passport-github2",
+      "@octokit/auth-oauth-app"
+     ],
+     "rubygems": [
+      "omniauth-github"
+     ],
+     "composer": [
+      "socialiteproviders/github",
+      "league/oauth2-github"
+     ]
+    },
+    "oauth_packages_basis": "memory"
    },
    "credential_types": [
     {
@@ -3805,7 +3924,9 @@
     "env_vars_basis": "memory",
     "env_prefixes": [
      "GITLAB_",
-     "GITLAB_CI_"
+     "GITLAB_CI_",
+     "SOCIAL_AUTH_GITLAB_",
+     "AUTH_GITLAB_"
     ],
     "env_prefixes_basis": "memory",
     "sdk_packages_check": {
@@ -3816,7 +3937,17 @@
      "rubygems:gitlab": "unchecked",
      "nuget:GitLabApiClient": "unchecked",
      "nuget:NGitLab": "unchecked"
-    }
+    },
+    "oauth_packages": {
+     "npm": [
+      "passport-gitlab2",
+      "passport-gitlab"
+     ],
+     "rubygems": [
+      "omniauth-gitlab"
+     ]
+    },
+    "oauth_packages_basis": "memory"
    },
    "credential_types": [
     {
@@ -6123,7 +6254,8 @@
     "env_prefixes_basis": "memory",
     "sdk_packages_check": {
      "pypi:netsuite": "registry_linked",
-     "rubygems:netsuite": "unchecked"
+     "rubygems:netsuite": "unchecked",
+     "npm:@netsuite/*": "registry_owner_unconfirmed"
     }
    },
    "credential_types": [
@@ -7084,27 +7216,15 @@
     },
     "sdk_packages_basis": "memory",
     "env_vars": [
-     "MONGODB_URI",
-     "MONGO_URL",
-     "MONGODB_URL",
-     "MONGO_URI",
      "MONGODB_ATLAS_PUBLIC_KEY",
      "MONGODB_ATLAS_PRIVATE_KEY",
      "MONGODB_ATLAS_PROJECT_ID",
      "MONGODB_ATLAS_ORG_ID",
      "MONGO_INITDB_ROOT_USERNAME",
      "MONGO_INITDB_ROOT_PASSWORD",
-     "MONGODB_PASSWORD",
-     "MONGODB_USERNAME",
-     "MONGODB_DB_NAME",
-     "MONGODB_CONNECTION_STRING",
      "ATLAS_PUBLIC_KEY",
      "ATLAS_PRIVATE_KEY",
      "MDB_MCP_CONNECTION_STRING",
-     "MONGODB_DATABASE",
-     "MONGO_PASSWORD",
-     "MONGODB_CLIENT_ID",
-     "MONGODB_CLIENT_SECRET",
      "MONGODB_REALM_APP_ID"
     ],
     "env_vars_basis": "memory",
@@ -7708,7 +7828,8 @@
     "env_prefixes": [
      "TABLEAU_"
     ],
-    "env_prefixes_basis": "memory"
+    "env_prefixes_basis": "memory",
+    "sdk_packages_check": {}
    },
    "credential_types": [
     {
@@ -9099,18 +9220,12 @@
      "AWS_ACCOUNT_ID",
      "AWS_BEARER_TOKEN_BEDROCK",
      "AWS_ENDPOINT_URL",
-     "AWS_S3_BUCKET",
-     "S3_BUCKET",
-     "S3_ACCESS_KEY",
-     "S3_SECRET_KEY",
-     "S3_ENDPOINT",
-     "S3_REGION"
+     "AWS_S3_BUCKET"
     ],
     "env_vars_basis": "docs+memory",
     "env_prefixes": [
      "AWS_",
      "AMAZON_",
-     "S3_",
      "NEXT_PUBLIC_AWS_",
      "COGNITO_",
      "SES_",
@@ -9155,7 +9270,8 @@
      "pypi:redshift-connector": "registry_exists:200",
      "pypi:sqlalchemy-redshift": "registry_exists:200",
      "pypi:aws-advanced-python-wrapper": "registry_exists:200",
-     "nuget:aws.messaging": "unverified"
+     "nuget:aws.messaging": "unverified",
+     "nuget:amazon.*": "registry_owner_unconfirmed"
     },
     "env_tokens": [
      "AWS"
@@ -9414,7 +9530,18 @@
      "pypi:pandas-gbq": "unverified",
      "pypi:sqlalchemy-bigquery": "unverified",
      "pypi:db-dtypes": "unverified",
-     "nuget:google.cloud.bigquery.v2": "unverified"
+     "nuget:google.cloud.bigquery.v2": "unverified",
+     "npm:@google-analytics/*": "registry_owner_unconfirmed",
+     "go:google.golang.org/api/*": "registry_owner_unconfirmed",
+     "go:google.golang.org/api/": "registry_owner_unconfirmed",
+     "rubygems:google-apis-*": "registry_owner_unconfirmed",
+     "maven:com.google.api:*": "registry_owner_unconfirmed",
+     "maven:com.google.apis:*": "registry_owner_unconfirmed",
+     "maven:com.google.auth:*": "registry_owner_unconfirmed",
+     "maven:com.google.api-client:*": "registry_owner_unconfirmed",
+     "nuget:google.apis.*": "registry_owner_unconfirmed",
+     "nuget:google.api.gax*": "registry_owner_unconfirmed",
+     "crates:google-apis-*": "registry_owner_unconfirmed"
     },
     "env_tokens": [
      "GCP"
@@ -9477,8 +9604,8 @@
     {
      "kind": "subprocessors_page",
      "url": "https://cloud.google.com/terms/subprocessors",
-     "verified": true,
-     "checked_at": "2026-12-12T04:48:17Z",
+     "verified": false,
+     "checked_at": "2026-12-12T05:05:20Z",
      "origin": "draft-cycle-16",
      "note": "subprocessor_list",
      "verified_by": "channel-report"
@@ -9653,7 +9780,13 @@
      "crates:azure_storage_blobs": "registry_linked",
      "nuget:microsoft.data.sqlclient": "unverified",
      "pypi:azure-kusto-data": "unverified",
-     "pypi:azure-kusto-ingest": "unverified"
+     "pypi:azure-kusto-ingest": "unverified",
+     "npm:azure-*": "registry_owner_unconfirmed",
+     "pypi:azure-*": "registry_owner_unconfirmed",
+     "rubygems:azure-*": "registry_owner_unconfirmed",
+     "maven:com.microsoft.sqlserver:*": "registry_owner_unconfirmed",
+     "nuget:microsoft.applicationinsights.*": "registry_owner_unconfirmed",
+     "nuget:microsoft.sqlserver.*": "registry_owner_unconfirmed"
     }
    },
    "credential_types": [],
@@ -10363,7 +10496,8 @@
     "env_prefixes": [
      "HEROKU_"
     ],
-    "env_prefixes_basis": "memory"
+    "env_prefixes_basis": "memory",
+    "sdk_packages_check": {}
    },
    "credential_types": [
     {
@@ -10607,7 +10741,8 @@
     ],
     "env_prefixes_basis": "memory",
     "sdk_packages_check": {
-     "go:github.com/hashicorp/terraform-plugin-sdk/": "registry_owner_unconfirmed"
+     "go:github.com/hashicorp/terraform-plugin-sdk/": "registry_owner_unconfirmed",
+     "npm:@hashicorp/*": "registry_owner_unconfirmed"
     }
    },
    "credential_types": [
@@ -12095,8 +12230,7 @@
     },
     "sdk_packages_basis": "registry",
     "env_vars": [
-     "LITELLM_MASTER_KEY",
-     "DATABASE_URL"
+     "LITELLM_MASTER_KEY"
     ],
     "env_vars_basis": "vendor_doc (draft cycle-16)",
     "env_prefixes": null,
@@ -13107,7 +13241,8 @@
      "TWINE_PASSWORD",
      "UV_PUBLISH_TOKEN",
      "PYPI_TOKEN",
-     "PYPI_API_TOKEN"
+     "PYPI_API_TOKEN",
+     "TEST_PYPI_API_TOKEN"
     ],
     "env_vars_basis": "recalled_from_vendor_docs_not_fetched",
     "env_prefixes": [
@@ -13264,7 +13399,8 @@
     "env_prefixes": [
      "WIZ_"
     ],
-    "env_prefixes_basis": "memory"
+    "env_prefixes_basis": "memory",
+    "sdk_packages_check": {}
    },
    "credential_types": [
     {
@@ -13518,7 +13654,8 @@
     "env_vars": null,
     "env_vars_basis": null,
     "env_prefixes": null,
-    "env_prefixes_basis": null
+    "env_prefixes_basis": null,
+    "sdk_packages_check": {}
    },
    "credential_types": [
     {
@@ -13931,13 +14068,13 @@
     "sdk_packages": null,
     "sdk_packages_basis": null,
     "env_vars": [
-     "AUTH_SECRET",
      "NEXTAUTH_SECRET",
-     "AUTH_<PROVIDER>_ID / AUTH_<PROVIDER>_SECRET"
+     "AUTH_TRUST_HOST",
+     "NEXTAUTH_URL"
     ],
     "env_vars_basis": "vendor_doc (draft cycle-16)",
     "env_prefixes": [
-     "AUTH_"
+     "NEXTAUTH_"
     ],
     "env_prefixes_basis": "derived_from_env_vars"
    },
@@ -14615,7 +14752,8 @@
      "pypi:pyrebase4": "registry_linked",
      "pypi:firebase-functions": "registry_linked",
      "rubygems:firebase": "unchecked",
-     "nuget:FirebaseAdmin": "unchecked"
+     "nuget:FirebaseAdmin": "unchecked",
+     "npm:@react-native-firebase/*": "registry_owner_unconfirmed"
     }
    },
    "credential_types": [
@@ -14863,13 +15001,7 @@
      ]
     },
     "sdk_packages_basis": "memory",
-    "env_vars": [
-     "REDIS_URL",
-     "REDIS_HOST",
-     "REDIS_PORT",
-     "REDIS_PASSWORD",
-     "REDIS_TLS_URL"
-    ],
+    "env_vars": null,
     "env_vars_basis": "memory",
     "env_prefixes": [
      "REDIS_"
@@ -14889,9 +15021,7 @@
     {
      "slug": "redis-cloud-api-credential",
      "kind": "api_token",
-     "env_vars": [
-      "REDIS_PASSWORD"
-     ],
+     "env_vars": null,
      "token_prefix": null,
      "rotate_url": null
     }
@@ -15029,10 +15159,6 @@
     },
     "sdk_packages_basis": "memory",
     "env_vars": [
-     "CLICKHOUSE_URL",
-     "CLICKHOUSE_HOST",
-     "CLICKHOUSE_PASSWORD",
-     "CLICKHOUSE_USER",
      "CLICKHOUSE_CLOUD_KEY_ID",
      "CLICKHOUSE_CLOUD_KEY_SECRET"
     ],
@@ -15060,7 +15186,6 @@
      "slug": "clickhouse-cloud-api-credential",
      "kind": "api_token",
      "env_vars": [
-      "CLICKHOUSE_PASSWORD",
       "CLICKHOUSE_CLOUD_KEY_ID",
       "CLICKHOUSE_CLOUD_KEY_SECRET"
      ],
@@ -15125,8 +15250,6 @@
     "env_vars": [
      "CONFLUENT_CLOUD_API_KEY",
      "CONFLUENT_CLOUD_API_SECRET",
-     "KAFKA_API_KEY",
-     "KAFKA_API_SECRET",
      "KAFKA_BOOTSTRAP_SERVERS",
      "SCHEMA_REGISTRY_URL"
     ],
@@ -15147,9 +15270,7 @@
      "kind": "api_token",
      "env_vars": [
       "CONFLUENT_CLOUD_API_KEY",
-      "CONFLUENT_CLOUD_API_SECRET",
-      "KAFKA_API_KEY",
-      "KAFKA_API_SECRET"
+      "CONFLUENT_CLOUD_API_SECRET"
      ],
      "token_prefix": null,
      "rotate_url": null
@@ -15229,8 +15350,6 @@
     "sdk_packages_basis": "memory",
     "env_vars": [
      "ELASTIC_CLOUD_ID",
-     "ELASTICSEARCH_URL",
-     "ELASTICSEARCH_API_KEY",
      "ELASTIC_API_KEY",
      "ELASTIC_APM_SECRET_TOKEN",
      "ELASTIC_PASSWORD"
@@ -15257,7 +15376,6 @@
      "slug": "elastic-cloud-api-credential",
      "kind": "api_token",
      "env_vars": [
-      "ELASTICSEARCH_API_KEY",
       "ELASTIC_API_KEY",
       "ELASTIC_APM_SECRET_TOKEN",
       "ELASTIC_PASSWORD"
@@ -17946,8 +18064,7 @@
     ],
     "env_vars_basis": "memory",
     "env_prefixes": [
-     "TRANSIFEX_",
-     "TX_"
+     "TRANSIFEX_"
     ],
     "env_prefixes_basis": "memory",
     "sdk_packages_check": {
@@ -24692,8 +24809,7 @@
     ],
     "env_vars_basis": "memory",
     "env_prefixes": [
-     "TAILSCALE_",
-     "TS_"
+     "TAILSCALE_"
     ],
     "env_prefixes_basis": "memory",
     "sdk_packages_check": {
@@ -25318,7 +25434,11 @@
      "npm:oci-sdk": "registry_exists:200",
      "nuget:oracle.manageddataaccess": "unverified",
      "nuget:oracle.manageddataaccess.core": "unverified",
-     "rubygems:oci": "unverified"
+     "rubygems:oci": "unverified",
+     "maven:com.oracle.database.jdbc:*": "registry_owner_unconfirmed",
+     "maven:com.oracle.database.security:*": "registry_owner_unconfirmed",
+     "maven:com.oracle.database.nls:*": "registry_owner_unconfirmed",
+     "maven:com.oracle.database.xml:*": "registry_owner_unconfirmed"
     }
    },
    "credential_types": [
@@ -25947,6 +26067,796 @@
    ],
    "channels": [],
    "notes": "added by coverage loop batch H 2026-12-11; sdk/env/prefix names recalled from memory, not fetched; status channel is a candidate unless verified=true"
+  },
+  {
+   "slug": "crates-io",
+   "name": "crates.io",
+   "aliases": [
+    "crates.io registry",
+    "Cargo registry"
+   ],
+   "domains": [
+    "crates.io",
+    "static.crates.io",
+    "index.crates.io"
+   ],
+   "parent": "Rust Foundation / Rust project",
+   "acquisitions": null,
+   "kind": "devtool",
+   "products": [
+    {
+     "slug": "crates-io",
+     "name": "crates.io"
+    }
+   ],
+   "signals": {
+    "sdk_packages": null,
+    "sdk_packages_basis": "memory",
+    "env_vars": [
+     "CARGO_REGISTRY_TOKEN",
+     "CARGO_REGISTRIES_CRATES_IO_TOKEN"
+    ],
+    "env_vars_basis": "memory",
+    "env_prefixes": [
+     "CARGO_REGISTRY_",
+     "CARGO_REGISTRIES_"
+    ],
+    "env_prefixes_basis": "memory"
+   },
+   "credential_types": [
+    {
+     "slug": "crates-io-api-token",
+     "kind": "api_token",
+     "env_vars": [
+      "CARGO_REGISTRY_TOKEN"
+     ],
+     "token_prefix": "cio",
+     "rotate_url": null
+    }
+   ],
+   "channels": [
+    {
+     "kind": "html",
+     "url": "https://status.crates.io/",
+     "verified": false,
+     "checked_at": "2026-12-12",
+     "origin": "websearch-result",
+     "note": "status page (search result: status.crates.io/incidents/...)"
+    },
+    {
+     "kind": "html",
+     "url": "https://blog.rust-lang.org/",
+     "verified": false,
+     "checked_at": "2026-12-12",
+     "origin": "websearch-result",
+     "note": "Rust blog: crates.io security incident posts (search result: blog.rust-lang.org/2025/04/11/crates-io-security-session-cookies/)"
+    }
+   ],
+   "notes": "added by coverage loop batch J 2026-12-12; sdk/env/prefix names recalled from memory, not fetched; channels are WebSearch result URLs, verified:false"
+  },
+  {
+   "slug": "rubygems",
+   "name": "RubyGems",
+   "aliases": [
+    "rubygems.org"
+   ],
+   "domains": [
+    "rubygems.org",
+    "index.rubygems.org",
+    "api.rubygems.org"
+   ],
+   "parent": "Ruby Central",
+   "acquisitions": null,
+   "kind": "devtool",
+   "products": [
+    {
+     "slug": "rubygems",
+     "name": "RubyGems"
+    }
+   ],
+   "signals": {
+    "sdk_packages": null,
+    "sdk_packages_basis": "memory",
+    "env_vars": [
+     "RUBYGEMS_API_KEY",
+     "GEM_HOST_API_KEY",
+     "RUBYGEMS_AUTH_TOKEN"
+    ],
+    "env_vars_basis": "memory",
+    "env_prefixes": [
+     "RUBYGEMS_"
+    ],
+    "env_prefixes_basis": "memory"
+   },
+   "credential_types": [
+    {
+     "slug": "rubygems-api-key",
+     "kind": "api_key",
+     "env_vars": [
+      "RUBYGEMS_API_KEY",
+      "GEM_HOST_API_KEY"
+     ],
+     "token_prefix": "rubygems_",
+     "rotate_url": "https://rubygems.org/profile/api_keys"
+    }
+   ],
+   "channels": [
+    {
+     "kind": "html",
+     "url": "https://status.rubygems.org/",
+     "verified": false,
+     "checked_at": "2026-12-12",
+     "origin": "websearch-result",
+     "note": "status page (search result)"
+    },
+    {
+     "kind": "html",
+     "url": "https://blog.rubygems.org/",
+     "verified": false,
+     "checked_at": "2026-12-12",
+     "origin": "websearch-result",
+     "note": "RubyGems blog, security response posts (search result: blog.rubygems.org/2025/08/25/rubygems-security-response.html)"
+    }
+   ],
+   "notes": "added by coverage loop batch J 2026-12-12; sdk/env/prefix names recalled from memory, not fetched; channels are WebSearch result URLs, verified:false"
+  },
+  {
+   "slug": "nuget",
+   "name": "NuGet",
+   "aliases": [
+    "nuget.org"
+   ],
+   "domains": [
+    "nuget.org",
+    "api.nuget.org",
+    "www.nuget.org"
+   ],
+   "parent": "Microsoft",
+   "acquisitions": null,
+   "kind": "devtool",
+   "products": [
+    {
+     "slug": "nuget",
+     "name": "NuGet Gallery"
+    }
+   ],
+   "signals": {
+    "sdk_packages": null,
+    "sdk_packages_basis": "memory",
+    "env_vars": [
+     "NUGET_API_KEY",
+     "NUGET_KEY",
+     "NUGET_AUTH_TOKEN"
+    ],
+    "env_vars_basis": "memory",
+    "env_prefixes": [
+     "NUGET_"
+    ],
+    "env_prefixes_basis": "memory"
+   },
+   "credential_types": [
+    {
+     "slug": "nuget-api-key",
+     "kind": "api_key",
+     "env_vars": [
+      "NUGET_API_KEY"
+     ],
+     "token_prefix": "oy2",
+     "rotate_url": null
+    }
+   ],
+   "channels": [
+    {
+     "kind": "html",
+     "url": "https://status.nuget.org/",
+     "verified": false,
+     "checked_at": "2026-12-12",
+     "origin": "websearch-result",
+     "note": "status page (search result)"
+    },
+    {
+     "kind": "html",
+     "url": "https://devblogs.microsoft.com/nuget/",
+     "verified": false,
+     "checked_at": "2026-12-12",
+     "origin": "websearch-result",
+     "note": "NuGet blog (search result: devblogs.microsoft.com/nuget/)"
+    }
+   ],
+   "notes": "added by coverage loop batch J 2026-12-12; sdk/env/prefix names recalled from memory, not fetched; channels are WebSearch result URLs, verified:false"
+  },
+  {
+   "slug": "apple-developer",
+   "name": "Apple Developer",
+   "aliases": [
+    "Apple Developer Program",
+    "Sign in with Apple",
+    "App Store Connect",
+    "Apple notarization"
+   ],
+   "domains": [
+    "developer.apple.com",
+    "appleid.apple.com",
+    "appstoreconnect.apple.com",
+    "idmsa.apple.com"
+   ],
+   "parent": "Apple",
+   "acquisitions": null,
+   "kind": "devtool",
+   "products": [
+    {
+     "slug": "apple-developer",
+     "name": "Apple Developer services"
+    }
+   ],
+   "signals": {
+    "sdk_packages": {
+     "npm": [
+      "passport-apple",
+      "apple-signin-auth",
+      "apple-signin-api",
+      "@apple/app-store-server-library"
+     ],
+     "rubygems": [
+      "omniauth-apple",
+      "fastlane"
+     ],
+     "pypi": [
+      "apple-app-store-server-library"
+     ]
+    },
+    "sdk_packages_basis": "memory",
+    "env_vars": [
+     "APPLE_ID",
+     "APPLE_TEAM_ID",
+     "APPLE_APP_SPECIFIC_PASSWORD",
+     "APPLE_CERTIFICATE",
+     "APPLE_CERTIFICATE_PASSWORD",
+     "APPLE_SIGNING_IDENTITY",
+     "APPLE_API_KEY",
+     "APPLE_API_KEY_ID",
+     "APPLE_API_ISSUER",
+     "APPLE_NOTARIZATION_PASSWORD",
+     "NOTARIZATION_USERNAME",
+     "NOTARIZATION_PASSWORD",
+     "NOTARIZATION_TEAM_ID",
+     "MACOS_CERTIFICATE",
+     "MACOS_CERTIFICATE_PASSWORD",
+     "MATCH_PASSWORD",
+     "FASTLANE_APPLE_APPLICATION_SPECIFIC_PASSWORD",
+     "AUTH_APPLE_ID",
+     "AUTH_APPLE_SECRET"
+    ],
+    "env_vars_basis": "memory",
+    "env_prefixes": [
+     "APPLE_",
+     "NOTARIZATION_",
+     "NOTARYTOOL_",
+     "APP_STORE_CONNECT_",
+     "AUTH_APPLE_",
+     "SOCIAL_AUTH_APPLE_"
+    ],
+    "env_prefixes_basis": "memory",
+    "oauth_packages": {
+     "npm": [
+      "passport-apple",
+      "apple-signin-auth"
+     ],
+     "rubygems": [
+      "omniauth-apple"
+     ]
+    },
+    "oauth_packages_basis": "memory"
+   },
+   "credential_types": [
+    {
+     "slug": "apple-signing-certificate",
+     "kind": "signing_key",
+     "env_vars": [
+      "APPLE_CERTIFICATE",
+      "MACOS_CERTIFICATE"
+     ],
+     "token_prefix": null,
+     "rotate_url": "https://developer.apple.com/account/resources/certificates/list"
+    },
+    {
+     "slug": "apple-app-store-connect-key",
+     "kind": "api_key",
+     "env_vars": [
+      "APPLE_API_KEY",
+      "APPLE_API_KEY_ID"
+     ],
+     "token_prefix": null,
+     "rotate_url": "https://appstoreconnect.apple.com/access/integrations/api"
+    },
+    {
+     "slug": "apple-oauth-client",
+     "kind": "oauth_client",
+     "env_vars": [
+      "AUTH_APPLE_ID",
+      "AUTH_APPLE_SECRET"
+     ],
+     "token_prefix": null,
+     "rotate_url": null
+    }
+   ],
+   "channels": [
+    {
+     "kind": "html",
+     "url": "https://developer.apple.com/system-status/",
+     "verified": false,
+     "checked_at": "2026-12-12",
+     "origin": "websearch-result",
+     "note": "Apple Developer system status (search-confirmed Apple domain; page not fetched)"
+    },
+    {
+     "kind": "html",
+     "url": "https://support.apple.com/en-us/100100",
+     "verified": false,
+     "checked_at": "2026-12-12",
+     "origin": "websearch-result",
+     "note": "Apple security releases (search result: support.apple.com/kb/HT1222)"
+    }
+   ],
+   "notes": "added by coverage loop batch J 2026-12-12; sdk/env/prefix names recalled from memory, not fetched; channels are WebSearch result URLs, verified:false"
+  },
+  {
+   "slug": "google-play",
+   "name": "Google Play Console",
+   "aliases": [
+    "Google Play",
+    "Google Play Developer API",
+    "Play Console"
+   ],
+   "domains": [
+    "play.google.com",
+    "androidpublisher.googleapis.com"
+   ],
+   "parent": "Alphabet Inc.",
+   "acquisitions": null,
+   "kind": "devtool",
+   "products": [
+    {
+     "slug": "google-play-console",
+     "name": "Google Play Console"
+    }
+   ],
+   "signals": {
+    "sdk_packages": {
+     "npm": [
+      "google-play-scraper",
+      "@googleapis/androidpublisher"
+     ],
+     "rubygems": [
+      "supply",
+      "fastlane-plugin-google_play"
+     ],
+     "pypi": [
+      "google-play-scraper"
+     ]
+    },
+    "sdk_packages_basis": "memory",
+    "env_vars": [
+     "GOOGLE_PLAY_JSON_KEY",
+     "GOOGLE_PLAY_SERVICE_ACCOUNT_JSON",
+     "GOOGLE_PLAY_KEY_FILE",
+     "GOOGLE_PLAY_SERVICE_ACCOUNT_JSON_PLAIN_TEXT",
+     "PLAY_STORE_UPLOAD_KEY",
+     "PLAY_STORE_CONFIG_JSON",
+     "ANDROID_KEYSTORE_BASE64",
+     "ANDROID_KEYSTORE_PASSWORD",
+     "ANDROID_KEY_ALIAS",
+     "ANDROID_KEY_PASSWORD",
+     "SUPPLY_JSON_KEY"
+    ],
+    "env_vars_basis": "memory",
+    "env_prefixes": [
+     "GOOGLE_PLAY_",
+     "PLAY_STORE_",
+     "SUPPLY_"
+    ],
+    "env_prefixes_basis": "memory"
+   },
+   "credential_types": [
+    {
+     "slug": "google-play-service-account",
+     "kind": "service_account_key",
+     "env_vars": [
+      "GOOGLE_PLAY_JSON_KEY",
+      "GOOGLE_PLAY_SERVICE_ACCOUNT_JSON"
+     ],
+     "token_prefix": null,
+     "rotate_url": "https://play.google.com/console/developers/api-access"
+    },
+    {
+     "slug": "android-upload-keystore",
+     "kind": "signing_key",
+     "env_vars": [
+      "ANDROID_KEYSTORE_BASE64",
+      "ANDROID_KEYSTORE_PASSWORD"
+     ],
+     "token_prefix": null,
+     "rotate_url": null
+    }
+   ],
+   "channels": [
+    {
+     "kind": "html",
+     "url": "https://status.play.google.com/",
+     "verified": false,
+     "checked_at": "2026-12-12",
+     "origin": "websearch-result",
+     "note": "Google Play Status Dashboard (search result)"
+    },
+    {
+     "kind": "html",
+     "url": "https://source.android.com/docs/security/bulletin",
+     "verified": false,
+     "checked_at": "2026-12-12",
+     "origin": "websearch-result",
+     "note": "Android security bulletins (candidate)"
+    }
+   ],
+   "notes": "added by coverage loop batch J 2026-12-12; sdk/env/prefix names recalled from memory, not fetched; channels are WebSearch result URLs, verified:false"
+  },
+  {
+   "slug": "expo",
+   "name": "Expo",
+   "aliases": [
+    "Expo Application Services",
+    "EAS",
+    "Expo Go"
+   ],
+   "domains": [
+    "expo.dev",
+    "expo.io",
+    "exp.host",
+    "eas.expo.dev"
+   ],
+   "parent": null,
+   "acquisitions": null,
+   "kind": "devtool",
+   "products": [
+    {
+     "slug": "expo",
+     "name": "Expo"
+    },
+    {
+     "slug": "eas",
+     "name": "Expo Application Services"
+    }
+   ],
+   "signals": {
+    "sdk_packages": {
+     "npm": [
+      "expo",
+      "eas-cli",
+      "@expo/*",
+      "expo-updates",
+      "expo-router"
+     ]
+    },
+    "sdk_packages_basis": "memory",
+    "env_vars": [
+     "EXPO_TOKEN",
+     "EXPO_APPLE_PASSWORD",
+     "EXPO_ASC_API_KEY_PATH",
+     "EXPO_ANDROID_KEYSTORE_PASSWORD"
+    ],
+    "env_vars_basis": "memory",
+    "env_prefixes": [
+     "EXPO_"
+    ],
+    "env_prefixes_basis": "memory"
+   },
+   "credential_types": [
+    {
+     "slug": "expo-access-token",
+     "kind": "api_token",
+     "env_vars": [
+      "EXPO_TOKEN"
+     ],
+     "token_prefix": null,
+     "rotate_url": "https://expo.dev/settings/access-tokens"
+    }
+   ],
+   "channels": [
+    {
+     "kind": "html",
+     "url": "https://status.expo.dev/",
+     "verified": false,
+     "checked_at": "2026-12-12",
+     "origin": "websearch-result",
+     "note": "Expo status page (search result: status.expo.dev/incidents/...)"
+    },
+    {
+     "kind": "html",
+     "url": "https://expo.dev/changelog",
+     "verified": false,
+     "checked_at": "2026-12-12",
+     "origin": "websearch-result",
+     "note": "Expo changelog (candidate)"
+    }
+   ],
+   "notes": "added by coverage loop batch J 2026-12-12; sdk/env/prefix names recalled from memory, not fetched; channels are WebSearch result URLs, verified:false"
+  },
+  {
+   "slug": "tauri",
+   "name": "Tauri",
+   "aliases": [
+    "Tauri updater",
+    "tauri-apps"
+   ],
+   "domains": [
+    "tauri.app",
+    "v2.tauri.app",
+    "github.com/tauri-apps"
+   ],
+   "parent": "Tauri Programme (Commons Conservancy)",
+   "acquisitions": null,
+   "kind": "devtool",
+   "products": [
+    {
+     "slug": "tauri",
+     "name": "Tauri"
+    }
+   ],
+   "signals": {
+    "sdk_packages": {
+     "npm": [
+      "@tauri-apps/api",
+      "@tauri-apps/cli",
+      "@tauri-apps/plugin-updater",
+      "@tauri-apps/plugin-shell"
+     ],
+     "crates": [
+      "tauri",
+      "tauri-build",
+      "tauri-cli",
+      "tauri-plugin-updater"
+     ]
+    },
+    "sdk_packages_basis": "memory",
+    "env_vars": [
+     "TAURI_SIGNING_PRIVATE_KEY",
+     "TAURI_SIGNING_PRIVATE_KEY_PASSWORD",
+     "TAURI_PRIVATE_KEY",
+     "TAURI_KEY_PASSWORD"
+    ],
+    "env_vars_basis": "memory",
+    "env_prefixes": [
+     "TAURI_"
+    ],
+    "env_prefixes_basis": "memory"
+   },
+   "credential_types": [
+    {
+     "slug": "tauri-updater-signing-key",
+     "kind": "signing_key",
+     "env_vars": [
+      "TAURI_SIGNING_PRIVATE_KEY",
+      "TAURI_PRIVATE_KEY"
+     ],
+     "token_prefix": null,
+     "rotate_url": null
+    }
+   ],
+   "channels": [
+    {
+     "kind": "html",
+     "url": "https://github.com/tauri-apps/tauri/security/advisories",
+     "verified": false,
+     "checked_at": "2026-12-12",
+     "origin": "websearch-result",
+     "note": "Tauri GitHub security advisories (search result: github.com/tauri-apps/tauri/security/advisories/GHSA-2rcp-jvr4-r259)"
+    },
+    {
+     "kind": "html",
+     "url": "https://v2.tauri.app/blog/",
+     "verified": false,
+     "checked_at": "2026-12-12",
+     "origin": "websearch-result",
+     "note": "Tauri blog (candidate)"
+    }
+   ],
+   "notes": "added by coverage loop batch J 2026-12-12; sdk/env/prefix names recalled from memory, not fetched; channels are WebSearch result URLs, verified:false"
+  },
+  {
+   "slug": "discord",
+   "name": "Discord",
+   "aliases": [
+    "Discord API",
+    "Discord bot",
+    "Sign in with Discord",
+    "Discord webhook"
+   ],
+   "domains": [
+    "discord.com",
+    "discordapp.com",
+    "discord.gg",
+    "discordapp.net"
+   ],
+   "parent": null,
+   "acquisitions": null,
+   "kind": "comms",
+   "products": [
+    {
+     "slug": "discord",
+     "name": "Discord"
+    }
+   ],
+   "signals": {
+    "sdk_packages": {
+     "npm": [
+      "discord.js",
+      "discord-api-types",
+      "@discordjs/*",
+      "eris",
+      "passport-discord",
+      "@discord/embedded-app-sdk"
+     ],
+     "pypi": [
+      "discord.py",
+      "py-cord",
+      "nextcord",
+      "disnake",
+      "discord-webhook"
+     ],
+     "rubygems": [
+      "discordrb",
+      "omniauth-discord"
+     ],
+     "go": [
+      "github.com/bwmarrie/discordgo"
+     ],
+     "crates": [
+      "serenity",
+      "twilight-http"
+     ]
+    },
+    "sdk_packages_basis": "memory",
+    "env_vars": [
+     "DISCORD_TOKEN",
+     "DISCORD_BOT_TOKEN",
+     "DISCORD_CLIENT_ID",
+     "DISCORD_CLIENT_SECRET",
+     "DISCORD_PUBLIC_KEY",
+     "DISCORD_APPLICATION_ID",
+     "DISCORD_WEBHOOK_URL",
+     "DISCORD_GUILD_ID",
+     "AUTH_DISCORD_ID",
+     "AUTH_DISCORD_SECRET"
+    ],
+    "env_vars_basis": "memory",
+    "env_prefixes": [
+     "DISCORD_",
+     "AUTH_DISCORD_",
+     "SOCIAL_AUTH_DISCORD_",
+     "NEXT_PUBLIC_DISCORD_"
+    ],
+    "env_prefixes_basis": "memory",
+    "oauth_packages": {
+     "npm": [
+      "passport-discord",
+      "discord-oauth2"
+     ],
+     "rubygems": [
+      "omniauth-discord"
+     ]
+    },
+    "oauth_packages_basis": "memory"
+   },
+   "credential_types": [
+    {
+     "slug": "discord-bot-token",
+     "kind": "bot_token",
+     "env_vars": [
+      "DISCORD_TOKEN",
+      "DISCORD_BOT_TOKEN"
+     ],
+     "token_prefix": null,
+     "rotate_url": "https://discord.com/developers/applications"
+    },
+    {
+     "slug": "discord-webhook-url",
+     "kind": "webhook_url",
+     "env_vars": [
+      "DISCORD_WEBHOOK_URL"
+     ],
+     "token_prefix": null,
+     "rotate_url": null
+    }
+   ],
+   "channels": [
+    {
+     "kind": "html",
+     "url": "https://discordstatus.com/",
+     "verified": false,
+     "checked_at": "2026-12-12",
+     "origin": "websearch-result",
+     "note": "Discord status (search-confirmed Discord domain; page not fetched)"
+    },
+    {
+     "kind": "html",
+     "url": "https://discord.com/press-releases/update-on-security-incident-involving-third-party-customer-service",
+     "verified": false,
+     "checked_at": "2026-12-12",
+     "origin": "websearch-result",
+     "note": "Discord security incident press release (search result)"
+    }
+   ],
+   "notes": "added by coverage loop batch J 2026-12-12; sdk/env/prefix names recalled from memory, not fetched; channels are WebSearch result URLs, verified:false"
+  },
+  {
+   "slug": "electron-builder",
+   "name": "electron-builder",
+   "aliases": [
+    "Electron code signing",
+    "electron-userland"
+   ],
+   "domains": [
+    "electron.build",
+    "github.com/electron-userland"
+   ],
+   "parent": null,
+   "acquisitions": null,
+   "kind": "devtool",
+   "products": [
+    {
+     "slug": "electron-builder",
+     "name": "electron-builder"
+    }
+   ],
+   "signals": {
+    "sdk_packages": {
+     "npm": [
+      "electron-builder",
+      "electron-updater",
+      "app-builder-lib",
+      "@electron/notarize",
+      "@electron/osx-sign"
+     ]
+    },
+    "sdk_packages_basis": "memory",
+    "env_vars": [
+     "CSC_LINK",
+     "CSC_KEY_PASSWORD",
+     "CSC_NAME",
+     "WIN_CSC_LINK",
+     "WIN_CSC_KEY_PASSWORD",
+     "CSC_INSTALLER_LINK",
+     "CSC_INSTALLER_KEY_PASSWORD"
+    ],
+    "env_vars_basis": "memory",
+    "env_prefixes": [
+     "CSC_",
+     "WIN_CSC_"
+    ],
+    "env_prefixes_basis": "memory"
+   },
+   "credential_types": [
+    {
+     "slug": "code-signing-certificate",
+     "kind": "signing_key",
+     "env_vars": [
+      "CSC_LINK",
+      "WIN_CSC_LINK"
+     ],
+     "token_prefix": null,
+     "rotate_url": null
+    }
+   ],
+   "channels": [
+    {
+     "kind": "html",
+     "url": "https://github.com/electron-userland/electron-builder/security/advisories",
+     "verified": false,
+     "checked_at": "2026-12-12",
+     "origin": "websearch-result",
+     "note": "electron-builder GitHub security advisories (candidate)"
+    }
+   ],
+   "notes": "added by coverage loop batch J 2026-12-12; sdk/env/prefix names recalled from memory, not fetched; channels are WebSearch result URLs, verified:false"
   }
  ]
 }

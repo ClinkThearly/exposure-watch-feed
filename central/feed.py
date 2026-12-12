@@ -2757,7 +2757,13 @@ def verify_channels(data_dir, out_path, *, state_dir=None, now=None, opener=None
             if left < 1.0:
                 row["error"] = "deadline"
                 return row
-            req = urllib.request.Request(url, method=method, headers={"User-Agent": ua, "Accept": "*/*"})
+            if method == "HEAD" and job.get("github"):
+                continue                         # the GitHub API: one authenticated GET, no HEAD
+            headers = {"User-Agent": ua, "Accept": "*/*"}
+            token = env.get("GITHUB_TOKEN") or env.get("GH_TOKEN")
+            if job.get("github") and token and not re.search(r"\s", token):
+                headers["Authorization"] = f"Bearer {token}"   # sent only to api.github.com
+            req = urllib.request.Request(url, method=method, headers=headers)
             try:
                 status, headers, body = (opener or default_opener)(req, min(10.0, left), 2 << 20)
             except FetchError as err:
@@ -2798,10 +2804,16 @@ def verify_channels(data_dir, out_path, *, state_dir=None, now=None, opener=None
             return row
         return row
 
+    for job in jobs:
+        job["github"] = (urllib.parse.urlsplit(job["url"]).hostname or "").lower() == "api.github.com"
     rows = []
+    others = [j for j in jobs if not j["github"]]
+    github = [j for j in jobs if j["github"]]
     with concurrent.futures.ThreadPoolExecutor(max_workers=max(1, int(concurrency))) as pool:
-        for row in pool.map(probe, jobs):
-            rows.append(row)
+        later = pool.map(probe, others)
+        for job in github:                       # one at a time: GitHub's secondary rate limit punishes concurrency
+            rows.append(probe(job))
+        rows.extend(later)
     rows.sort(key=lambda r: (r["group"], r["vendor"], r["kind"], r["url"]))
     report = {"schema": 1, "generated_at": iso(now), "channels": rows,
               "summary": {"channels": len(rows), "ok": sum(r["ok"] for r in rows),

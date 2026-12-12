@@ -202,11 +202,12 @@
      "kind": "ghsa_repo",
      "url": "https://api.github.com/repos/apache/cassandra/security-advisories",
      "auth": "none",
-     "verified": false,
-     "checked_at": "2026-12-11",
+     "verified": true,
+     "checked_at": "2026-12-12T05:05:20Z",
      "repo_checked": "git ls-remote HEAD ok 2026-12-11",
      "product": "cassandra",
-     "notes": "GitHub repository advisories for the project's repo. Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it."
+     "notes": "GitHub repository advisories for the project's repo. Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it.",
+     "verified_by": "channel-report"
     }
    ]
   },
@@ -317,11 +318,12 @@
      "kind": "ghsa_repo",
      "url": "https://api.github.com/repos/influxdata/influxdb/security-advisories",
      "auth": "none",
-     "verified": false,
-     "checked_at": "2026-12-11",
+     "verified": true,
+     "checked_at": "2026-12-12T05:05:20Z",
      "repo_checked": "git ls-remote HEAD ok 2026-12-11",
      "product": "influxdb",
-     "notes": "GitHub repository advisories for the project's repo. Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it."
+     "notes": "GitHub repository advisories for the project's repo. Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it.",
+     "verified_by": "channel-report"
     }
    ]
   },
@@ -539,11 +541,12 @@
      "kind": "ghsa_repo",
      "url": "https://api.github.com/repos/chroma-core/chroma/security-advisories",
      "auth": "none",
-     "verified": false,
-     "checked_at": "2026-12-11",
+     "verified": true,
+     "checked_at": "2026-12-12T05:05:20Z",
      "repo_checked": "git ls-remote HEAD ok 2026-12-11",
      "product": "chroma",
-     "notes": "GitHub repository advisories for the project's repo. Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it."
+     "notes": "GitHub repository advisories for the project's repo. Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it.",
+     "verified_by": "channel-report"
     }
    ]
   },
@@ -576,11 +579,12 @@
      "kind": "ghsa_repo",
      "url": "https://api.github.com/repos/apache/couchdb/security-advisories",
      "auth": "none",
-     "verified": false,
-     "checked_at": "2026-12-11",
+     "verified": true,
+     "checked_at": "2026-12-12T05:05:20Z",
      "repo_checked": "git ls-remote HEAD ok 2026-12-11",
      "product": "couchdb",
-     "notes": "GitHub repository advisories for the project's repo. Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it."
+     "notes": "GitHub repository advisories for the project's repo. Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it.",
+     "verified_by": "channel-report"
     }
    ]
   },
@@ -642,11 +646,12 @@
      "kind": "ghsa_repo",
      "url": "https://api.github.com/repos/arangodb/arangodb/security-advisories",
      "auth": "none",
-     "verified": false,
-     "checked_at": "2026-12-11",
+     "verified": true,
+     "checked_at": "2026-12-12T05:05:20Z",
      "repo_checked": "git ls-remote HEAD ok 2026-12-11",
      "product": "arangodb",
-     "notes": "GitHub repository advisories for the project's repo. Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it."
+     "notes": "GitHub repository advisories for the project's repo. Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it.",
+     "verified_by": "channel-report"
     }
    ]
   },
@@ -818,11 +823,12 @@
      "kind": "ghsa_repo",
      "url": "https://api.github.com/repos/vrana/adminer/security-advisories",
      "auth": "none",
-     "verified": false,
-     "checked_at": "2026-12-11",
+     "verified": true,
+     "checked_at": "2026-12-12T05:05:20Z",
      "repo_checked": "git ls-remote HEAD ok 2026-12-11",
      "product": "adminer",
-     "notes": "GitHub repository advisories for the project's repo. Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it."
+     "notes": "GitHub repository advisories for the project's repo. Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it.",
+     "verified_by": "channel-report"
     }
    ]
   },
@@ -1038,11 +1044,12 @@
      "kind": "ghsa_repo",
      "url": "https://api.github.com/repos/apache/druid/security-advisories",
      "auth": "none",
-     "verified": false,
-     "checked_at": "2026-12-11",
+     "verified": true,
+     "checked_at": "2026-12-12T05:05:20Z",
      "repo_checked": "git ls-remote HEAD ok 2026-12-11",
      "product": "druid",
-     "notes": "GitHub repository advisories for the project's repo. Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it."
+     "notes": "GitHub repository advisories for the project's repo. Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it.",
+     "verified_by": "channel-report"
     }
    ]
   },
@@ -1239,11 +1246,12 @@
      "kind": "rss",
      "url": "https://discuss.elastic.co/c/announcements/security-announcements/31.rss",
      "auth": "none",
-     "verified": false,
-     "checked_at": null,
+     "verified": true,
+     "checked_at": "2026-12-12T05:05:20Z",
      "origin": "recalled-candidate",
      "product": "elasticsearch",
-     "notes": "Vendor security RSS recalled, not fetched in this run; verify-channels decides."
+     "notes": "Vendor security RSS recalled, not fetched in this run; verify-channels decides.",
+     "verified_by": "channel-report"
     }
    ]
   },
@@ -1697,11 +1705,12 @@
      "kind": "ghsa_repo",
      "url": "https://api.github.com/repos/apache/activemq-artemis/security-advisories",
      "auth": "none",
-     "verified": false,
-     "checked_at": "2026-12-11",
+     "verified": true,
+     "checked_at": "2026-12-12T05:05:20Z",
      "repo_checked": "git ls-remote HEAD ok 2026-12-11",
      "product": "activemq-artemis",
-     "notes": "GitHub repository advisories for the project's repo. Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it."
+     "notes": "GitHub repository advisories for the project's repo. Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it.",
+     "verified_by": "channel-report"
     }
    ]
   },
@@ -1956,11 +1965,12 @@
      "kind": "ghsa_repo",
      "url": "https://api.github.com/repos/ceph/ceph/security-advisories",
      "auth": "none",
-     "verified": false,
-     "checked_at": "2026-12-11",
+     "verified": true,
+     "checked_at": "2026-12-12T05:05:20Z",
      "repo_checked": "git ls-remote HEAD ok 2026-12-11",
      "product": "ceph",
-     "notes": "GitHub repository advisories for the project's repo. Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it."
+     "notes": "GitHub repository advisories for the project's repo. Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it.",
+     "verified_by": "channel-report"
     }
    ]
   },
@@ -2032,11 +2042,12 @@
      "kind": "ghsa_repo",
      "url": "https://api.github.com/repos/caddyserver/caddy/security-advisories",
      "auth": "none",
-     "verified": false,
-     "checked_at": "2026-12-11",
+     "verified": true,
+     "checked_at": "2026-12-12T05:05:20Z",
      "repo_checked": "git ls-remote HEAD ok 2026-12-11",
      "product": "caddy",
-     "notes": "GitHub repository advisories for the project's repo. Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it."
+     "notes": "GitHub repository advisories for the project's repo. Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it.",
+     "verified_by": "channel-report"
     }
    ]
   },
@@ -2067,11 +2078,12 @@
      "kind": "ghsa_repo",
      "url": "https://api.github.com/repos/haproxy/haproxy/security-advisories",
      "auth": "none",
-     "verified": false,
-     "checked_at": "2026-12-11",
+     "verified": true,
+     "checked_at": "2026-12-12T05:05:20Z",
      "repo_checked": "git ls-remote HEAD ok 2026-12-11",
      "product": "haproxy",
-     "notes": "GitHub repository advisories for the project's repo. Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it."
+     "notes": "GitHub repository advisories for the project's repo. Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it.",
+     "verified_by": "channel-report"
     }
    ]
   },
@@ -2102,11 +2114,12 @@
      "kind": "ghsa_repo",
      "url": "https://api.github.com/repos/envoyproxy/envoy/security-advisories",
      "auth": "none",
-     "verified": false,
-     "checked_at": "2026-12-11",
+     "verified": true,
+     "checked_at": "2026-12-12T05:05:20Z",
      "repo_checked": "git ls-remote HEAD ok 2026-12-11",
      "product": "envoy",
-     "notes": "GitHub repository advisories for the project's repo. Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it."
+     "notes": "GitHub repository advisories for the project's repo. Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it.",
+     "verified_by": "channel-report"
     }
    ]
   },
@@ -2177,11 +2190,12 @@
      "kind": "ghsa_repo",
      "url": "https://api.github.com/repos/apache/httpd/security-advisories",
      "auth": "none",
-     "verified": false,
-     "checked_at": "2026-12-11",
+     "verified": true,
+     "checked_at": "2026-12-12T05:05:20Z",
      "repo_checked": "git ls-remote HEAD ok 2026-12-11",
      "product": "apache-httpd",
-     "notes": "GitHub repository advisories for the project's repo. Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it."
+     "notes": "GitHub repository advisories for the project's repo. Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it.",
+     "verified_by": "channel-report"
     }
    ]
   },
@@ -2359,11 +2373,12 @@
      "kind": "ghsa_repo",
      "url": "https://api.github.com/repos/apache/apisix/security-advisories",
      "auth": "none",
-     "verified": false,
-     "checked_at": "2026-12-11",
+     "verified": true,
+     "checked_at": "2026-12-12T05:05:20Z",
      "repo_checked": "git ls-remote HEAD ok 2026-12-11",
      "product": "apisix",
-     "notes": "GitHub repository advisories for the project's repo. Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it."
+     "notes": "GitHub repository advisories for the project's repo. Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it.",
+     "verified_by": "channel-report"
     }
    ]
   },
@@ -2505,11 +2520,12 @@
      "kind": "ghsa_repo",
      "url": "https://api.github.com/repos/cloudflare/cloudflared/security-advisories",
      "auth": "none",
-     "verified": false,
-     "checked_at": "2026-12-11",
+     "verified": true,
+     "checked_at": "2026-12-12T05:05:20Z",
      "repo_checked": "git ls-remote HEAD ok 2026-12-11",
      "product": "cloudflared",
-     "notes": "GitHub repository advisories for the project's repo. Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it."
+     "notes": "GitHub repository advisories for the project's repo. Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it.",
+     "verified_by": "channel-report"
     }
    ]
   },
@@ -2699,11 +2715,12 @@
      "kind": "ghsa_repo",
      "url": "https://api.github.com/repos/prometheus/alertmanager/security-advisories",
      "auth": "none",
-     "verified": false,
-     "checked_at": "2026-12-11",
+     "verified": true,
+     "checked_at": "2026-12-12T05:05:20Z",
      "repo_checked": "git ls-remote HEAD ok 2026-12-11",
      "product": "alertmanager",
-     "notes": "GitHub repository advisories for the project's repo. Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it."
+     "notes": "GitHub repository advisories for the project's repo. Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it.",
+     "verified_by": "channel-report"
     }
    ]
   },
@@ -3348,11 +3365,12 @@
      "kind": "ghsa_repo",
      "url": "https://api.github.com/repos/google/cadvisor/security-advisories",
      "auth": "none",
-     "verified": false,
-     "checked_at": "2026-12-11",
+     "verified": true,
+     "checked_at": "2026-12-12T05:05:20Z",
      "repo_checked": "git ls-remote HEAD ok 2026-12-11",
      "product": "cadvisor",
-     "notes": "GitHub repository advisories for the project's repo. Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it."
+     "notes": "GitHub repository advisories for the project's repo. Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it.",
+     "verified_by": "channel-report"
     }
    ]
   },
@@ -3398,11 +3416,12 @@
      "kind": "rss",
      "url": "https://www.jenkins.io/security/advisories/rss.xml",
      "auth": "none",
-     "verified": false,
-     "checked_at": null,
+     "verified": true,
+     "checked_at": "2026-12-12T05:05:20Z",
      "origin": "recalled-candidate",
      "product": "jenkins",
-     "notes": "Vendor security RSS recalled, not fetched in this run; verify-channels decides."
+     "notes": "Vendor security RSS recalled, not fetched in this run; verify-channels decides.",
+     "verified_by": "channel-report"
     }
    ]
   },
@@ -3447,11 +3466,12 @@
      "kind": "rss",
      "url": "https://about.gitlab.com/security-releases.xml",
      "auth": "none",
-     "verified": false,
-     "checked_at": null,
+     "verified": true,
+     "checked_at": "2026-12-12T05:05:20Z",
      "origin": "recalled-candidate",
      "product": "gitlab-ce",
-     "notes": "Vendor security RSS recalled, not fetched in this run; verify-channels decides."
+     "notes": "Vendor security RSS recalled, not fetched in this run; verify-channels decides.",
+     "verified_by": "channel-report"
     }
    ]
   },
@@ -3724,11 +3744,12 @@
      "kind": "ghsa_repo",
      "url": "https://api.github.com/repos/argoproj/argo-cd/security-advisories",
      "auth": "none",
-     "verified": false,
-     "checked_at": "2026-12-11",
+     "verified": true,
+     "checked_at": "2026-12-12T05:05:20Z",
      "repo_checked": "git ls-remote HEAD ok 2026-12-11",
      "product": "argo-cd",
-     "notes": "GitHub repository advisories for the project's repo. Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it."
+     "notes": "GitHub repository advisories for the project's repo. Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it.",
+     "verified_by": "channel-report"
     }
    ]
   },
@@ -3800,11 +3821,12 @@
      "kind": "ghsa_repo",
      "url": "https://api.github.com/repos/actions/runner/security-advisories",
      "auth": "none",
-     "verified": false,
-     "checked_at": "2026-12-11",
+     "verified": true,
+     "checked_at": "2026-12-12T05:05:20Z",
      "repo_checked": "git ls-remote HEAD ok 2026-12-11",
      "product": "actions-runner",
-     "notes": "GitHub repository advisories for the project's repo. Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it."
+     "notes": "GitHub repository advisories for the project's repo. Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it.",
+     "verified_by": "channel-report"
     }
    ]
   },
@@ -3838,11 +3860,12 @@
      "kind": "ghsa_repo",
      "url": "https://api.github.com/repos/distribution/distribution/security-advisories",
      "auth": "none",
-     "verified": false,
-     "checked_at": "2026-12-11",
+     "verified": true,
+     "checked_at": "2026-12-12T05:05:20Z",
      "repo_checked": "git ls-remote HEAD ok 2026-12-11",
      "product": "distribution",
-     "notes": "GitHub repository advisories for the project's repo. Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it."
+     "notes": "GitHub repository advisories for the project's repo. Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it.",
+     "verified_by": "channel-report"
     }
    ]
   },
@@ -4010,11 +4033,12 @@
      "kind": "ghsa_repo",
      "url": "https://api.github.com/repos/backstage/backstage/security-advisories",
      "auth": "none",
-     "verified": false,
-     "checked_at": "2026-12-11",
+     "verified": true,
+     "checked_at": "2026-12-12T05:05:20Z",
      "repo_checked": "git ls-remote HEAD ok 2026-12-11",
      "product": "backstage",
-     "notes": "GitHub repository advisories for the project's repo. Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it."
+     "notes": "GitHub repository advisories for the project's repo. Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it.",
+     "verified_by": "channel-report"
     }
    ]
   },
@@ -4279,11 +4303,12 @@
      "kind": "ghsa_repo",
      "url": "https://api.github.com/repos/goauthentik/authentik/security-advisories",
      "auth": "none",
-     "verified": false,
-     "checked_at": "2026-12-11",
+     "verified": true,
+     "checked_at": "2026-12-12T05:05:20Z",
      "repo_checked": "git ls-remote HEAD ok 2026-12-11",
      "product": "authentik",
-     "notes": "GitHub repository advisories for the project's repo. Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it."
+     "notes": "GitHub repository advisories for the project's repo. Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it.",
+     "verified_by": "channel-report"
     }
    ]
   },
@@ -4317,11 +4342,12 @@
      "kind": "ghsa_repo",
      "url": "https://api.github.com/repos/authelia/authelia/security-advisories",
      "auth": "none",
-     "verified": false,
-     "checked_at": "2026-12-11",
+     "verified": true,
+     "checked_at": "2026-12-12T05:05:20Z",
      "repo_checked": "git ls-remote HEAD ok 2026-12-11",
      "product": "authelia",
-     "notes": "GitHub repository advisories for the project's repo. Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it."
+     "notes": "GitHub repository advisories for the project's repo. Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it.",
+     "verified_by": "channel-report"
     }
    ]
   },
@@ -4612,11 +4638,12 @@
      "kind": "ghsa_repo",
      "url": "https://api.github.com/repos/bitwarden/server/security-advisories",
      "auth": "none",
-     "verified": false,
-     "checked_at": "2026-12-11",
+     "verified": true,
+     "checked_at": "2026-12-12T05:05:20Z",
      "repo_checked": "git ls-remote HEAD ok 2026-12-11",
      "product": "bitwarden-server",
-     "notes": "GitHub repository advisories for the project's repo. Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it."
+     "notes": "GitHub repository advisories for the project's repo. Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it.",
+     "verified_by": "channel-report"
     }
    ]
   },
@@ -4730,11 +4757,12 @@
      "kind": "ghsa_repo",
      "url": "https://api.github.com/repos/apache/airflow/security-advisories",
      "auth": "none",
-     "verified": false,
-     "checked_at": "2026-12-11",
+     "verified": true,
+     "checked_at": "2026-12-12T05:05:20Z",
      "repo_checked": "git ls-remote HEAD ok 2026-12-11",
      "product": "airflow",
-     "notes": "GitHub repository advisories for the project's repo. Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it."
+     "notes": "GitHub repository advisories for the project's repo. Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it.",
+     "verified_by": "channel-report"
     }
    ]
   },
@@ -5392,11 +5420,12 @@
      "kind": "ghsa_repo",
      "url": "https://api.github.com/repos/airbytehq/airbyte/security-advisories",
      "auth": "none",
-     "verified": false,
-     "checked_at": "2026-12-11",
+     "verified": true,
+     "checked_at": "2026-12-12T05:05:20Z",
      "repo_checked": "git ls-remote HEAD ok 2026-12-11",
      "product": "airbyte",
-     "notes": "GitHub repository advisories for the project's repo. Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it."
+     "notes": "GitHub repository advisories for the project's repo. Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it.",
+     "verified_by": "channel-report"
     }
    ]
   },
@@ -5562,11 +5591,12 @@
      "kind": "ghsa_repo",
      "url": "https://api.github.com/repos/appsmithorg/appsmith/security-advisories",
      "auth": "none",
-     "verified": false,
-     "checked_at": "2026-12-11",
+     "verified": true,
+     "checked_at": "2026-12-12T05:05:20Z",
      "repo_checked": "git ls-remote HEAD ok 2026-12-11",
      "product": "appsmith",
-     "notes": "GitHub repository advisories for the project's repo. Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it."
+     "notes": "GitHub repository advisories for the project's repo. Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it.",
+     "verified_by": "channel-report"
     }
    ]
   },
@@ -5595,11 +5625,12 @@
      "kind": "ghsa_repo",
      "url": "https://api.github.com/repos/Budibase/budibase/security-advisories",
      "auth": "none",
-     "verified": false,
-     "checked_at": "2026-12-11",
+     "verified": true,
+     "checked_at": "2026-12-12T05:05:20Z",
      "repo_checked": "git ls-remote HEAD ok 2026-12-11",
      "product": "budibase",
-     "notes": "GitHub repository advisories for the project's repo. Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it."
+     "notes": "GitHub repository advisories for the project's repo. Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it.",
+     "verified_by": "channel-report"
     }
    ]
   },
@@ -5628,11 +5659,12 @@
      "kind": "ghsa_repo",
      "url": "https://api.github.com/repos/Mintplex-Labs/anything-llm/security-advisories",
      "auth": "none",
-     "verified": false,
-     "checked_at": "2026-12-11",
+     "verified": true,
+     "checked_at": "2026-12-12T05:05:20Z",
      "repo_checked": "git ls-remote HEAD ok 2026-12-11",
      "product": "anythingllm",
-     "notes": "GitHub repository advisories for the project's repo. Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it."
+     "notes": "GitHub repository advisories for the project's repo. Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it.",
+     "verified_by": "channel-report"
     }
    ]
   },
@@ -5743,11 +5775,12 @@
      "kind": "rss",
      "url": "https://wordpress.org/news/category/security/feed/",
      "auth": "none",
-     "verified": false,
-     "checked_at": null,
+     "verified": true,
+     "checked_at": "2026-12-12T05:05:20Z",
      "origin": "recalled-candidate",
      "product": "wordpress",
-     "notes": "Vendor security RSS recalled, not fetched in this run; verify-channels decides."
+     "notes": "Vendor security RSS recalled, not fetched in this run; verify-channels decides.",
+     "verified_by": "channel-report"
     }
    ]
   },
@@ -6006,11 +6039,12 @@
      "kind": "ghsa_repo",
      "url": "https://api.github.com/repos/discourse/discourse/security-advisories",
      "auth": "none",
-     "verified": false,
-     "checked_at": "2026-12-11",
+     "verified": true,
+     "checked_at": "2026-12-12T05:05:20Z",
      "repo_checked": "git ls-remote HEAD ok 2026-12-11",
      "product": "discourse",
-     "notes": "GitHub repository advisories for the project's repo. Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it."
+     "notes": "GitHub repository advisories for the project's repo. Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it.",
+     "verified_by": "channel-report"
     }
    ]
   },
@@ -6043,21 +6077,23 @@
      "kind": "ghsa_repo",
      "url": "https://api.github.com/repos/drupal/drupal/security-advisories",
      "auth": "none",
-     "verified": false,
-     "checked_at": "2026-12-11",
+     "verified": true,
+     "checked_at": "2026-12-12T05:05:20Z",
      "repo_checked": "git ls-remote HEAD ok 2026-12-11",
      "product": "drupal",
-     "notes": "GitHub repository advisories for the project's repo. Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it."
+     "notes": "GitHub repository advisories for the project's repo. Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it.",
+     "verified_by": "channel-report"
     },
     {
      "kind": "rss",
      "url": "https://www.drupal.org/security/rss.xml",
      "auth": "none",
-     "verified": false,
-     "checked_at": null,
+     "verified": true,
+     "checked_at": "2026-12-12T05:05:20Z",
      "origin": "recalled-candidate",
      "product": "drupal",
-     "notes": "Vendor security RSS recalled, not fetched in this run; verify-channels decides."
+     "notes": "Vendor security RSS recalled, not fetched in this run; verify-channels decides.",
+     "verified_by": "channel-report"
     }
    ]
   },
@@ -6100,11 +6136,12 @@
      "kind": "rss",
      "url": "https://developer.joomla.org/security-centre.feed?type=rss",
      "auth": "none",
-     "verified": false,
-     "checked_at": null,
+     "verified": true,
+     "checked_at": "2026-12-12T05:05:20Z",
      "origin": "recalled-candidate",
      "product": "joomla",
-     "notes": "Vendor security RSS recalled, not fetched in this run; verify-channels decides."
+     "notes": "Vendor security RSS recalled, not fetched in this run; verify-channels decides.",
+     "verified_by": "channel-report"
     }
    ]
   },
@@ -6487,11 +6524,12 @@
      "kind": "ghsa_repo",
      "url": "https://api.github.com/repos/BookStackApp/BookStack/security-advisories",
      "auth": "none",
-     "verified": false,
-     "checked_at": "2026-12-11",
+     "verified": true,
+     "checked_at": "2026-12-12T05:05:20Z",
      "repo_checked": "git ls-remote HEAD ok 2026-12-11",
      "product": "bookstack",
-     "notes": "GitHub repository advisories for the project's repo. Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it."
+     "notes": "GitHub repository advisories for the project's repo. Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it.",
+     "verified_by": "channel-report"
     }
    ]
   },
@@ -6760,11 +6798,12 @@
      "kind": "ghsa_repo",
      "url": "https://api.github.com/repos/AdguardTeam/AdGuardHome/security-advisories",
      "auth": "none",
-     "verified": false,
-     "checked_at": "2026-12-11",
+     "verified": true,
+     "checked_at": "2026-12-12T05:05:20Z",
      "repo_checked": "git ls-remote HEAD ok 2026-12-11",
      "product": "adguardhome",
-     "notes": "GitHub repository advisories for the project's repo. Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it."
+     "notes": "GitHub repository advisories for the project's repo. Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it.",
+     "verified_by": "channel-report"
     }
    ]
   },
@@ -6894,11 +6933,12 @@
      "kind": "ghsa_repo",
      "url": "https://api.github.com/repos/frappe/erpnext/security-advisories",
      "auth": "none",
-     "verified": false,
-     "checked_at": "2026-12-11",
+     "verified": true,
+     "checked_at": "2026-12-12T05:05:20Z",
      "repo_checked": "git ls-remote HEAD ok 2026-12-11",
      "product": "erpnext",
-     "notes": "GitHub repository advisories for the project's repo. Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it."
+     "notes": "GitHub repository advisories for the project's repo. Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it.",
+     "verified_by": "channel-report"
     }
    ]
   },
@@ -6962,11 +7002,12 @@
      "kind": "ghsa_repo",
      "url": "https://api.github.com/repos/calcom/cal.com/security-advisories",
      "auth": "none",
-     "verified": false,
-     "checked_at": "2026-12-11",
+     "verified": true,
+     "checked_at": "2026-12-12T05:05:20Z",
      "repo_checked": "git ls-remote HEAD ok 2026-12-11",
      "product": "calcom",
-     "notes": "GitHub repository advisories for the project's repo. Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it."
+     "notes": "GitHub repository advisories for the project's repo. Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it.",
+     "verified_by": "channel-report"
     }
    ]
   },
@@ -6995,11 +7036,12 @@
      "kind": "ghsa_repo",
      "url": "https://api.github.com/repos/chatwoot/chatwoot/security-advisories",
      "auth": "none",
-     "verified": false,
-     "checked_at": "2026-12-11",
+     "verified": true,
+     "checked_at": "2026-12-12T05:05:20Z",
      "repo_checked": "git ls-remote HEAD ok 2026-12-11",
      "product": "chatwoot",
-     "notes": "GitHub repository advisories for the project's repo. Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it."
+     "notes": "GitHub repository advisories for the project's repo. Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it.",
+     "verified_by": "channel-report"
     }
    ]
   },
@@ -7100,11 +7142,12 @@
      "kind": "ghsa_repo",
      "url": "https://api.github.com/repos/appwrite/appwrite/security-advisories",
      "auth": "none",
-     "verified": false,
-     "checked_at": "2026-12-11",
+     "verified": true,
+     "checked_at": "2026-12-12T05:05:20Z",
      "repo_checked": "git ls-remote HEAD ok 2026-12-11",
      "product": "appwrite",
-     "notes": "GitHub repository advisories for the project's repo. Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it."
+     "notes": "GitHub repository advisories for the project's repo. Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it.",
+     "verified_by": "channel-report"
     }
    ]
   },
@@ -7234,11 +7277,12 @@
      "kind": "ghsa_repo",
      "url": "https://api.github.com/repos/dovecot/core/security-advisories",
      "auth": "none",
-     "verified": false,
-     "checked_at": "2026-12-11",
+     "verified": true,
+     "checked_at": "2026-12-12T05:05:20Z",
      "repo_checked": "git ls-remote HEAD ok 2026-12-11",
      "product": "dovecot",
-     "notes": "GitHub repository advisories for the project's repo. Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it."
+     "notes": "GitHub repository advisories for the project's repo. Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it.",
+     "verified_by": "channel-report"
     }
    ]
   },
@@ -7370,11 +7414,12 @@
      "kind": "ghsa_repo",
      "url": "https://api.github.com/repos/falcosecurity/falco/security-advisories",
      "auth": "none",
-     "verified": false,
-     "checked_at": "2026-12-11",
+     "verified": true,
+     "checked_at": "2026-12-12T05:05:20Z",
      "repo_checked": "git ls-remote HEAD ok 2026-12-11",
      "product": "falco",
-     "notes": "GitHub repository advisories for the project's repo. Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it."
+     "notes": "GitHub repository advisories for the project's repo. Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it.",
+     "verified_by": "channel-report"
     }
    ]
   },
@@ -7403,11 +7448,12 @@
      "kind": "ghsa_repo",
      "url": "https://api.github.com/repos/Cisco-Talos/clamav/security-advisories",
      "auth": "none",
-     "verified": false,
-     "checked_at": "2026-12-11",
+     "verified": true,
+     "checked_at": "2026-12-12T05:05:20Z",
      "repo_checked": "git ls-remote HEAD ok 2026-12-11",
      "product": "clamav",
-     "notes": "GitHub repository advisories for the project's repo. Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it."
+     "notes": "GitHub repository advisories for the project's repo. Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it.",
+     "verified_by": "channel-report"
     }
    ]
   },
@@ -7508,11 +7554,12 @@
      "kind": "ghsa_repo",
      "url": "https://api.github.com/repos/cert-manager/cert-manager/security-advisories",
      "auth": "none",
-     "verified": false,
-     "checked_at": "2026-12-11",
+     "verified": true,
+     "checked_at": "2026-12-12T05:05:20Z",
      "repo_checked": "git ls-remote HEAD ok 2026-12-11",
      "product": "cert-manager",
-     "notes": "GitHub repository advisories for the project's repo. Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it."
+     "notes": "GitHub repository advisories for the project's repo. Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it.",
+     "verified_by": "channel-report"
     }
    ]
   },
@@ -7619,11 +7666,12 @@
      "kind": "ghsa_repo",
      "url": "https://api.github.com/repos/projectcalico/calico/security-advisories",
      "auth": "none",
-     "verified": false,
-     "checked_at": "2026-12-11",
+     "verified": true,
+     "checked_at": "2026-12-12T05:05:20Z",
      "repo_checked": "git ls-remote HEAD ok 2026-12-11",
      "product": "calico",
-     "notes": "GitHub repository advisories for the project's repo. Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it."
+     "notes": "GitHub repository advisories for the project's repo. Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it.",
+     "verified_by": "channel-report"
     }
    ]
   },
@@ -7965,11 +8013,12 @@
      "kind": "ghsa_repo",
      "url": "https://api.github.com/repos/oven-sh/bun/security-advisories",
      "auth": "none",
-     "verified": false,
-     "checked_at": "2026-12-11",
+     "verified": true,
+     "checked_at": "2026-12-12T05:05:20Z",
      "repo_checked": "git ls-remote HEAD ok 2026-12-11",
      "product": "bun",
-     "notes": "GitHub repository advisories for the project's repo. Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it."
+     "notes": "GitHub repository advisories for the project's repo. Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it.",
+     "verified_by": "channel-report"
     }
    ]
   },
@@ -7998,11 +8047,12 @@
      "kind": "ghsa_repo",
      "url": "https://api.github.com/repos/denoland/deno/security-advisories",
      "auth": "none",
-     "verified": false,
-     "checked_at": "2026-12-11",
+     "verified": true,
+     "checked_at": "2026-12-12T05:05:20Z",
      "repo_checked": "git ls-remote HEAD ok 2026-12-11",
      "product": "deno",
-     "notes": "GitHub repository advisories for the project's repo. Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it."
+     "notes": "GitHub repository advisories for the project's repo. Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it.",
+     "verified_by": "channel-report"
     }
    ]
   },
@@ -8114,11 +8164,12 @@
      "kind": "ghsa_repo",
      "url": "https://api.github.com/repos/grafana/alloy/security-advisories",
      "auth": "none",
-     "verified": false,
-     "checked_at": "2026-12-11",
+     "verified": true,
+     "checked_at": "2026-12-12T05:05:20Z",
      "repo_checked": "git ls-remote HEAD ok 2026-12-11",
      "product": "alloy",
-     "notes": "GitHub repository advisories for the project's repo. Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it."
+     "notes": "GitHub repository advisories for the project's repo. Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it.",
+     "verified_by": "channel-report"
     }
    ]
   },
@@ -8385,11 +8436,12 @@
      "kind": "ghsa_repo",
      "url": "https://api.github.com/repos/grafana/beyla/security-advisories",
      "auth": "none",
-     "verified": false,
-     "checked_at": "2026-12-11",
+     "verified": true,
+     "checked_at": "2026-12-12T05:05:20Z",
      "repo_checked": "git ls-remote HEAD ok 2026-12-11",
      "product": "beyla",
-     "notes": "GitHub repository advisories for the project's repo. Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it."
+     "notes": "GitHub repository advisories for the project's repo. Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it.",
+     "verified_by": "channel-report"
     }
    ]
   },
@@ -8634,11 +8686,12 @@
      "kind": "ghsa_repo",
      "url": "https://api.github.com/repos/prometheus/blackbox_exporter/security-advisories",
      "auth": "none",
-     "verified": false,
-     "checked_at": "2026-12-11",
+     "verified": true,
+     "checked_at": "2026-12-12T05:05:20Z",
      "repo_checked": "git ls-remote HEAD ok 2026-12-11",
      "product": "blackbox-exporter",
-     "notes": "GitHub repository advisories for the project's repo. Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it."
+     "notes": "GitHub repository advisories for the project's repo. Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it.",
+     "verified_by": "channel-report"
     }
    ]
   },
@@ -9164,11 +9217,12 @@
      "kind": "ghsa_repo",
      "url": "https://api.github.com/repos/cortexproject/cortex/security-advisories",
      "auth": "none",
-     "verified": false,
-     "checked_at": "2026-12-11",
+     "verified": true,
+     "checked_at": "2026-12-12T05:05:20Z",
      "repo_checked": "git ls-remote HEAD ok 2026-12-11",
      "product": "cortex",
-     "notes": "GitHub repository advisories for the project's repo. Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it."
+     "notes": "GitHub repository advisories for the project's repo. Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it.",
+     "verified_by": "channel-report"
     }
    ]
   },
@@ -9411,11 +9465,12 @@
      "kind": "ghsa_repo",
      "url": "https://api.github.com/repos/elastic/beats/security-advisories",
      "auth": "none",
-     "verified": false,
-     "checked_at": "2026-12-11",
+     "verified": true,
+     "checked_at": "2026-12-12T05:05:20Z",
      "repo_checked": "git ls-remote HEAD ok 2026-12-11",
      "product": "elastic-beats",
-     "notes": "GitHub repository advisories for the project's repo. Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it."
+     "notes": "GitHub repository advisories for the project's repo. Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it.",
+     "verified_by": "channel-report"
     }
    ]
   },
@@ -9446,11 +9501,12 @@
      "kind": "ghsa_repo",
      "url": "https://api.github.com/repos/elastic/apm-server/security-advisories",
      "auth": "none",
-     "verified": false,
-     "checked_at": "2026-12-11",
+     "verified": true,
+     "checked_at": "2026-12-12T05:05:20Z",
      "repo_checked": "git ls-remote HEAD ok 2026-12-11",
      "product": "apm-server",
-     "notes": "GitHub repository advisories for the project's repo. Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it."
+     "notes": "GitHub repository advisories for the project's repo. Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it.",
+     "verified_by": "channel-report"
     }
    ]
   },
@@ -9484,11 +9540,12 @@
      "kind": "ghsa_repo",
      "url": "https://api.github.com/repos/elastic/elastic-agent/security-advisories",
      "auth": "none",
-     "verified": false,
-     "checked_at": "2026-12-11",
+     "verified": true,
+     "checked_at": "2026-12-12T05:05:20Z",
      "repo_checked": "git ls-remote HEAD ok 2026-12-11",
      "product": "elastic-agent",
-     "notes": "GitHub repository advisories for the project's repo. Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it."
+     "notes": "GitHub repository advisories for the project's repo. Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it.",
+     "verified_by": "channel-report"
     }
    ]
   },
@@ -9569,11 +9626,12 @@
      "kind": "ghsa_repo",
      "url": "https://api.github.com/repos/DataDog/datadog-agent/security-advisories",
      "auth": "none",
-     "verified": false,
-     "checked_at": "2026-12-11",
+     "verified": true,
+     "checked_at": "2026-12-12T05:05:20Z",
      "repo_checked": "git ls-remote HEAD ok 2026-12-11",
      "product": "datadog-agent",
-     "notes": "GitHub repository advisories for the project's repo. Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it."
+     "notes": "GitHub repository advisories for the project's repo. Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it.",
+     "verified_by": "channel-report"
     }
    ]
   },
@@ -9953,11 +10011,12 @@
      "kind": "ghsa_repo",
      "url": "https://api.github.com/repos/influxdata/chronograf/security-advisories",
      "auth": "none",
-     "verified": false,
-     "checked_at": "2026-12-11",
+     "verified": true,
+     "checked_at": "2026-12-12T05:05:20Z",
      "repo_checked": "git ls-remote HEAD ok 2026-12-11",
      "product": "chronograf",
-     "notes": "GitHub repository advisories for the project's repo. Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it."
+     "notes": "GitHub repository advisories for the project's repo. Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it.",
+     "verified_by": "channel-report"
     }
    ]
   },
@@ -10293,11 +10352,12 @@
      "kind": "ghsa_repo",
      "url": "https://api.github.com/repos/debezium/debezium/security-advisories",
      "auth": "none",
-     "verified": false,
-     "checked_at": "2026-12-11",
+     "verified": true,
+     "checked_at": "2026-12-12T05:05:20Z",
      "repo_checked": "git ls-remote HEAD ok 2026-12-11",
      "product": "debezium",
-     "notes": "GitHub repository advisories for the project's repo. Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it."
+     "notes": "GitHub repository advisories for the project's repo. Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it.",
+     "verified_by": "channel-report"
     }
    ]
   },
@@ -10412,11 +10472,12 @@
      "kind": "ghsa_repo",
      "url": "https://api.github.com/repos/cloudnative-pg/cloudnative-pg/security-advisories",
      "auth": "none",
-     "verified": false,
-     "checked_at": "2026-12-11",
+     "verified": true,
+     "checked_at": "2026-12-12T05:05:20Z",
      "repo_checked": "git ls-remote HEAD ok 2026-12-11",
      "product": "cloudnative-pg",
-     "notes": "GitHub repository advisories for the project's repo. Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it."
+     "notes": "GitHub repository advisories for the project's repo. Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it.",
+     "verified_by": "channel-report"
     }
    ]
   },
@@ -10746,11 +10807,12 @@
      "kind": "ghsa_repo",
      "url": "https://api.github.com/repos/apache/flink/security-advisories",
      "auth": "none",
-     "verified": false,
-     "checked_at": "2026-12-11",
+     "verified": true,
+     "checked_at": "2026-12-12T05:05:20Z",
      "repo_checked": "git ls-remote HEAD ok 2026-12-11",
      "product": "apache-flink",
-     "notes": "GitHub repository advisories for the project's repo. Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it."
+     "notes": "GitHub repository advisories for the project's repo. Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it.",
+     "verified_by": "channel-report"
     }
    ]
   },
@@ -10787,11 +10849,12 @@
      "kind": "ghsa_repo",
      "url": "https://api.github.com/repos/apache/spark/security-advisories",
      "auth": "none",
-     "verified": false,
-     "checked_at": "2026-12-11",
+     "verified": true,
+     "checked_at": "2026-12-12T05:05:20Z",
      "repo_checked": "git ls-remote HEAD ok 2026-12-11",
      "product": "apache-spark",
-     "notes": "GitHub repository advisories for the project's repo. Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it."
+     "notes": "GitHub repository advisories for the project's repo. Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it.",
+     "verified_by": "channel-report"
     }
    ]
   },
@@ -10822,11 +10885,12 @@
      "kind": "ghsa_repo",
      "url": "https://api.github.com/repos/apache/nifi/security-advisories",
      "auth": "none",
-     "verified": false,
-     "checked_at": "2026-12-11",
+     "verified": true,
+     "checked_at": "2026-12-12T05:05:20Z",
      "repo_checked": "git ls-remote HEAD ok 2026-12-11",
      "product": "apache-nifi",
-     "notes": "GitHub repository advisories for the project's repo. Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it."
+     "notes": "GitHub repository advisories for the project's repo. Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it.",
+     "verified_by": "channel-report"
     }
    ]
   },
@@ -10858,11 +10922,12 @@
      "kind": "ghsa_repo",
      "url": "https://api.github.com/repos/apache/hadoop/security-advisories",
      "auth": "none",
-     "verified": false,
-     "checked_at": "2026-12-11",
+     "verified": true,
+     "checked_at": "2026-12-12T05:05:20Z",
      "repo_checked": "git ls-remote HEAD ok 2026-12-11",
      "product": "apache-hadoop",
-     "notes": "GitHub repository advisories for the project's repo. Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it."
+     "notes": "GitHub repository advisories for the project's repo. Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it.",
+     "verified_by": "channel-report"
     }
    ]
   },
@@ -10896,11 +10961,12 @@
      "kind": "ghsa_repo",
      "url": "https://api.github.com/repos/apache/hive/security-advisories",
      "auth": "none",
-     "verified": false,
-     "checked_at": "2026-12-11",
+     "verified": true,
+     "checked_at": "2026-12-12T05:05:20Z",
      "repo_checked": "git ls-remote HEAD ok 2026-12-11",
      "product": "hive",
-     "notes": "GitHub repository advisories for the project's repo. Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it."
+     "notes": "GitHub repository advisories for the project's repo. Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it.",
+     "verified_by": "channel-report"
     }
    ]
   },
@@ -11272,11 +11338,12 @@
      "kind": "ghsa_repo",
      "url": "https://api.github.com/repos/mirror/busybox/security-advisories",
      "auth": "none",
-     "verified": false,
-     "checked_at": "2026-12-11",
+     "verified": true,
+     "checked_at": "2026-12-12T05:05:20Z",
      "repo_checked": "git ls-remote HEAD ok 2026-12-11",
      "product": "busybox",
-     "notes": "GitHub repository advisories for the project's repo. Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it."
+     "notes": "GitHub repository advisories for the project's repo. Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it.",
+     "verified_by": "channel-report"
     }
    ]
   },
@@ -11364,11 +11431,12 @@
      "kind": "ghsa_repo",
      "url": "https://api.github.com/repos/wolfi-dev/os/security-advisories",
      "auth": "none",
-     "verified": false,
-     "checked_at": "2026-12-11",
+     "verified": true,
+     "checked_at": "2026-12-12T05:05:20Z",
      "repo_checked": "git ls-remote HEAD ok 2026-12-11",
      "product": "chainguard-images",
-     "notes": "GitHub repository advisories for the project's repo. Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it."
+     "notes": "GitHub repository advisories for the project's repo. Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it.",
+     "verified_by": "channel-report"
     }
    ]
   },
@@ -11483,11 +11551,12 @@
      "kind": "ghsa_repo",
      "url": "https://api.github.com/repos/moby/buildkit/security-advisories",
      "auth": "none",
-     "verified": false,
-     "checked_at": "2026-12-11",
+     "verified": true,
+     "checked_at": "2026-12-12T05:05:20Z",
      "repo_checked": "git ls-remote HEAD ok 2026-12-11",
      "product": "buildkit",
-     "notes": "GitHub repository advisories for the project's repo. Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it."
+     "notes": "GitHub repository advisories for the project's repo. Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it.",
+     "verified_by": "channel-report"
     }
    ]
   },
@@ -11704,11 +11773,12 @@
      "kind": "ghsa_repo",
      "url": "https://api.github.com/repos/argoproj/argo-workflows/security-advisories",
      "auth": "none",
-     "verified": false,
-     "checked_at": "2026-12-11",
+     "verified": true,
+     "checked_at": "2026-12-12T05:05:20Z",
      "repo_checked": "git ls-remote HEAD ok 2026-12-11",
      "product": "argo-workflows",
-     "notes": "GitHub repository advisories for the project's repo. Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it."
+     "notes": "GitHub repository advisories for the project's repo. Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it.",
+     "verified_by": "channel-report"
     }
    ]
   },
@@ -11742,11 +11812,12 @@
      "kind": "ghsa_repo",
      "url": "https://api.github.com/repos/argoproj/argo-rollouts/security-advisories",
      "auth": "none",
-     "verified": false,
-     "checked_at": "2026-12-11",
+     "verified": true,
+     "checked_at": "2026-12-12T05:05:20Z",
      "repo_checked": "git ls-remote HEAD ok 2026-12-11",
      "product": "argo-rollouts",
-     "notes": "GitHub repository advisories for the project's repo. Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it."
+     "notes": "GitHub repository advisories for the project's repo. Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it.",
+     "verified_by": "channel-report"
     }
    ]
   },
@@ -11858,11 +11929,12 @@
      "kind": "ghsa_repo",
      "url": "https://api.github.com/repos/kubernetes-csi/external-provisioner/security-advisories",
      "auth": "none",
-     "verified": false,
-     "checked_at": "2026-12-11",
+     "verified": true,
+     "checked_at": "2026-12-12T05:05:20Z",
      "repo_checked": "git ls-remote HEAD ok 2026-12-11",
      "product": "csi-driver",
-     "notes": "GitHub repository advisories for the project's repo. Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it."
+     "notes": "GitHub repository advisories for the project's repo. Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it.",
+     "verified_by": "channel-report"
     }
    ]
   },
@@ -12164,11 +12236,12 @@
      "kind": "ghsa_repo",
      "url": "https://api.github.com/repos/Azure/Azurite/security-advisories",
      "auth": "none",
-     "verified": false,
-     "checked_at": "2026-12-11",
+     "verified": true,
+     "checked_at": "2026-12-12T05:05:20Z",
      "repo_checked": "git ls-remote HEAD ok 2026-12-11",
      "product": "azurite",
-     "notes": "GitHub repository advisories for the project's repo. Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it."
+     "notes": "GitHub repository advisories for the project's repo. Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it.",
+     "verified_by": "channel-report"
     }
    ]
   },
@@ -12374,11 +12447,12 @@
      "kind": "ghsa_repo",
      "url": "https://api.github.com/repos/DependencyTrack/dependency-track/security-advisories",
      "auth": "none",
-     "verified": false,
-     "checked_at": "2026-12-11",
+     "verified": true,
+     "checked_at": "2026-12-12T05:05:20Z",
      "repo_checked": "git ls-remote HEAD ok 2026-12-11",
      "product": "dependency-track",
-     "notes": "GitHub repository advisories for the project's repo. Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it."
+     "notes": "GitHub repository advisories for the project's repo. Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it.",
+     "verified_by": "channel-report"
     }
    ]
   },
@@ -12407,11 +12481,12 @@
      "kind": "ghsa_repo",
      "url": "https://api.github.com/repos/hashicorp/boundary/security-advisories",
      "auth": "none",
-     "verified": false,
-     "checked_at": "2026-12-11",
+     "verified": true,
+     "checked_at": "2026-12-12T05:05:20Z",
      "repo_checked": "git ls-remote HEAD ok 2026-12-11",
      "product": "boundary",
-     "notes": "GitHub repository advisories for the project's repo. Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it."
+     "notes": "GitHub repository advisories for the project's repo. Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it.",
+     "verified_by": "channel-report"
     }
    ]
   },
@@ -12477,11 +12552,12 @@
      "kind": "ghsa_repo",
      "url": "https://api.github.com/repos/hashicorp/consul-k8s/security-advisories",
      "auth": "none",
-     "verified": false,
-     "checked_at": "2026-12-11",
+     "verified": true,
+     "checked_at": "2026-12-12T05:05:20Z",
      "repo_checked": "git ls-remote HEAD ok 2026-12-11",
      "product": "consul-k8s",
-     "notes": "GitHub repository advisories for the project's repo. Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it."
+     "notes": "GitHub repository advisories for the project's repo. Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it.",
+     "verified_by": "channel-report"
     }
    ]
   },
@@ -12979,11 +13055,12 @@
      "kind": "ghsa_repo",
      "url": "https://api.github.com/repos/borgmatic-collective/borgmatic/security-advisories",
      "auth": "none",
-     "verified": false,
-     "checked_at": "2026-12-11",
+     "verified": true,
+     "checked_at": "2026-12-12T05:05:20Z",
      "repo_checked": "git ls-remote HEAD ok 2026-12-11",
      "product": "borgmatic",
-     "notes": "GitHub repository advisories for the project's repo. Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it."
+     "notes": "GitHub repository advisories for the project's repo. Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it.",
+     "verified_by": "channel-report"
     }
    ]
   },
@@ -13037,11 +13114,12 @@
      "kind": "ghsa_repo",
      "url": "https://api.github.com/repos/bazelbuild/bazel/security-advisories",
      "auth": "none",
-     "verified": false,
-     "checked_at": "2026-12-11",
+     "verified": true,
+     "checked_at": "2026-12-12T05:05:20Z",
      "repo_checked": "git ls-remote HEAD ok 2026-12-11",
      "product": "bazel",
-     "notes": "GitHub repository advisories for the project's repo. Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it."
+     "notes": "GitHub repository advisories for the project's repo. Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it.",
+     "verified_by": "channel-report"
     }
    ]
   }

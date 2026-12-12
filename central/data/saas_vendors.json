@@ -1,7 +1,7 @@
 {
  "schema": "ew-saas-vendors/v1-draft",
  "generated_at": "2026-12-11",
- "count": 312,
+ "count": 326,
  "sources": [
   {
    "id": "schema",
@@ -3614,7 +3614,10 @@
     "GitHub Actions",
     "GitHub Copilot",
     "GitHub Enterprise Cloud",
-    "GitHub Packages"
+    "GitHub Packages",
+    "Dependabot",
+    "GitHub Dependabot",
+    "GitHub Code Scanning"
    ],
    "domains": [
     "github.com",
@@ -9476,6 +9479,15 @@
       "google-cloud-*",
       "gcp_auth",
       "google-apis-*"
+     ],
+     "cocoapods": [
+      "GoogleSignIn",
+      "GoogleMaps",
+      "GoogleUtilities"
+     ],
+     "swift": [
+      "GoogleSignIn-iOS",
+      "GoogleSignIn-iOS/*"
      ]
     },
     "sdk_packages_basis": "memory",
@@ -9620,7 +9632,10 @@
     "Azure",
     "Azure OpenAI",
     "Azure DevOps",
-    "Azure Active Directory"
+    "Azure Active Directory",
+    "Microsoft Authentication Library",
+    "MSAL",
+    "Microsoft Identity Platform"
    ],
    "domains": [
     "azure.com",
@@ -9698,7 +9713,10 @@
       "com.microsoft.sqlserver:*",
       "com.microsoft.azure:*",
       "com.microsoft.azure.functions:*",
-      "com.microsoft.azure.kusto:*"
+      "com.microsoft.azure.kusto:*",
+      "com.microsoft.identity.client:*",
+      "com.microsoft.identity:*",
+      "com.microsoft.appcenter:*"
      ],
      "nuget": [
       "Azure.*",
@@ -9708,7 +9726,9 @@
       "Microsoft.WindowsAzure.*",
       "Microsoft.ApplicationInsights.*",
       "Microsoft.Data.SqlClient",
-      "Microsoft.SqlServer.*"
+      "Microsoft.SqlServer.*",
+      "Microsoft.Identity.Client",
+      "Microsoft.Identity.Client.*"
      ],
      "composer": [
       "microsoft/azure-storage-blob",
@@ -9719,6 +9739,16 @@
       "azure_identity",
       "azure_storage",
       "azure_storage_blobs"
+     ],
+     "cocoapods": [
+      "MSAL",
+      "MSAL/*",
+      "AppCenter",
+      "AppCenter/*"
+     ],
+     "swift": [
+      "microsoft-authentication-library-for-objc",
+      "AppCenter"
      ]
     },
     "sdk_packages_basis": "memory",
@@ -14677,7 +14707,12 @@
   {
    "slug": "firebase",
    "name": "Firebase",
-   "aliases": [],
+   "aliases": [
+    "Firebase Cloud Messaging",
+    "FCM",
+    "Google Play services",
+    "Firebase Auth"
+   ],
    "domains": [
     "firebase.google.com",
     "firebaseio.com",
@@ -14719,6 +14754,26 @@
      ],
      "nuget": [
       "FirebaseAdmin"
+     ],
+     "maven": [
+      "com.google.firebase:*",
+      "com.google.android.gms:*",
+      "com.google.gms:google-services",
+      "com.google.gms.google-services:*"
+     ],
+     "cocoapods": [
+      "Firebase",
+      "Firebase/*",
+      "FirebaseCore",
+      "FirebaseMessaging",
+      "FirebaseAuth",
+      "FirebaseAnalytics",
+      "FirebaseFirestore",
+      "FirebaseCrashlytics"
+     ],
+     "swift": [
+      "firebase-ios-sdk",
+      "firebase-ios-sdk/*"
      ]
     },
     "sdk_packages_basis": "memory",
@@ -18032,7 +18087,10 @@
   {
    "slug": "transifex",
    "name": "Transifex",
-   "aliases": [],
+   "aliases": [
+    "Transifex",
+    "Transifex Native"
+   ],
    "domains": [
     "transifex.com"
    ],
@@ -23806,7 +23864,10 @@
   {
    "slug": "codecov",
    "name": "Codecov",
-   "aliases": [],
+   "aliases": [
+    "Codecov",
+    "Sentry Codecov"
+   ],
    "domains": [
     "codecov.io"
    ],
@@ -26874,6 +26935,1323 @@
     }
    ],
    "notes": "added by coverage loop batch J 2026-12-12; sdk/env/prefix names recalled from memory, not fetched; channels are WebSearch result URLs, verified:false"
+  },
+  {
+   "slug": "bandwidth",
+   "name": "Bandwidth",
+   "aliases": [
+    "Bandwidth.com",
+    "Bandwidth Voice API",
+    "Bandwidth Messaging"
+   ],
+   "domains": [
+    "bandwidth.com",
+    "dev.bandwidth.com"
+   ],
+   "parent": null,
+   "acquisitions": [],
+   "kind": "comms",
+   "products": [
+    {
+     "slug": "bandwidth-messaging",
+     "name": "Messaging"
+    },
+    {
+     "slug": "bandwidth-voice",
+     "name": "Voice"
+    }
+   ],
+   "signals": {
+    "sdk_packages": {
+     "npm": [
+      "@bandwidth/messaging",
+      "@bandwidth/voice",
+      "@bandwidth/numbers",
+      "@bandwidth/sdk"
+     ],
+     "pypi": [
+      "bandwidth-sdk"
+     ],
+     "maven": [
+      "com.bandwidth.sdk:*"
+     ],
+     "nuget": [
+      "Bandwidth.Sdk"
+     ],
+     "rubygems": [
+      "bandwidth-sdk"
+     ]
+    },
+    "sdk_packages_basis": "fetched_registry_2026-12-12_where_checked",
+    "env_vars": [
+     "BANDWIDTH_ACCOUNT_ID",
+     "BANDWIDTH_USERNAME",
+     "BANDWIDTH_PASSWORD",
+     "BANDWIDTH_CLIENT_ID",
+     "BANDWIDTH_CLIENT_SECRET"
+    ],
+    "env_vars_basis": "recalled_from_vendor_docs_not_fetched",
+    "env_prefixes": [
+     "BANDWIDTH_"
+    ],
+    "env_prefixes_basis": "derived_from_env_vars",
+    "sdk_packages_check": {
+     "npm:@bandwidth/messaging": "registry_linked",
+     "pypi:bandwidth-sdk": "registry_linked"
+    }
+   },
+   "credential_types": [
+    {
+     "slug": "bandwidth-client-secret",
+     "kind": "api_key",
+     "env_vars": [
+      "BANDWIDTH_CLIENT_SECRET"
+     ],
+     "token_prefix": null,
+     "rotate_url": null
+    }
+   ],
+   "channels": [
+    {
+     "kind": "html",
+     "url": "https://status.bandwidth.com/",
+     "verified": false,
+     "origin": "recalled-candidate",
+     "note": "vendor status or security page recalled, not fetched (host blocked in this session); verify-channels probes it weekly"
+    },
+    {
+     "kind": "html",
+     "url": "https://www.bandwidth.com/security/",
+     "verified": false,
+     "origin": "recalled-candidate",
+     "note": "vendor status or security page recalled, not fetched (host blocked in this session); verify-channels probes it weekly"
+    }
+   ],
+   "notes": "batch K 2026-12-12: provider SDK vendor of notification/messaging stacks; npm/pypi names fetched from the registries (repository field read); other ecosystems recalled, unchecked."
+  },
+  {
+   "slug": "infobip",
+   "name": "Infobip",
+   "aliases": [
+    "Infobip API",
+    "Infobip CPaaS"
+   ],
+   "domains": [
+    "infobip.com",
+    "api.infobip.com"
+   ],
+   "parent": null,
+   "acquisitions": [],
+   "kind": "comms",
+   "products": [
+    {
+     "slug": "infobip-messaging",
+     "name": "Messaging"
+    }
+   ],
+   "signals": {
+    "sdk_packages": {
+     "npm": [
+      "@infobip-api/sdk",
+      "infobip-api-client"
+     ],
+     "pypi": [
+      "infobip-api-python-sdk",
+      "infobip-api-python-client"
+     ],
+     "maven": [
+      "com.infobip:*"
+     ],
+     "nuget": [
+      "Infobip.Api.Client"
+     ]
+    },
+    "sdk_packages_basis": "fetched_registry_2026-12-12_where_checked",
+    "env_vars": [
+     "INFOBIP_API_KEY",
+     "INFOBIP_BASE_URL"
+    ],
+    "env_vars_basis": "recalled_from_vendor_docs_not_fetched",
+    "env_prefixes": [
+     "INFOBIP_"
+    ],
+    "env_prefixes_basis": "derived_from_env_vars",
+    "sdk_packages_check": {
+     "npm:@infobip-api/sdk": "registry_linked",
+     "pypi:infobip-api-python-sdk": "registry_linked"
+    }
+   },
+   "credential_types": [
+    {
+     "slug": "infobip-api-key",
+     "kind": "api_key",
+     "env_vars": [
+      "INFOBIP_API_KEY"
+     ],
+     "token_prefix": null,
+     "rotate_url": null
+    }
+   ],
+   "channels": [
+    {
+     "kind": "html",
+     "url": "https://status.infobip.com/",
+     "verified": false,
+     "origin": "recalled-candidate",
+     "note": "vendor status or security page recalled, not fetched (host blocked in this session); verify-channels probes it weekly"
+    },
+    {
+     "kind": "html",
+     "url": "https://www.infobip.com/security",
+     "verified": false,
+     "origin": "recalled-candidate",
+     "note": "vendor status or security page recalled, not fetched (host blocked in this session); verify-channels probes it weekly"
+    }
+   ],
+   "notes": "batch K 2026-12-12: provider SDK vendor of notification/messaging stacks; npm/pypi names fetched from the registries (repository field read); other ecosystems recalled, unchecked."
+  },
+  {
+   "slug": "ringcentral",
+   "name": "RingCentral",
+   "aliases": [
+    "RingCentral API",
+    "RingCentral MVP"
+   ],
+   "domains": [
+    "ringcentral.com",
+    "platform.ringcentral.com"
+   ],
+   "parent": null,
+   "acquisitions": [],
+   "kind": "comms",
+   "products": [
+    {
+     "slug": "ringcentral-platform",
+     "name": "Platform API"
+    }
+   ],
+   "signals": {
+    "sdk_packages": {
+     "npm": [
+      "@ringcentral/sdk",
+      "@ringcentral/subscriptions",
+      "ringcentral"
+     ],
+     "pypi": [
+      "ringcentral"
+     ],
+     "maven": [
+      "com.ringcentral:*"
+     ],
+     "nuget": [
+      "RingCentral.Net"
+     ],
+     "rubygems": [
+      "ringcentral-sdk"
+     ],
+     "composer": [
+      "ringcentral/ringcentral-php"
+     ]
+    },
+    "sdk_packages_basis": "fetched_registry_2026-12-12_where_checked",
+    "env_vars": [
+     "RINGCENTRAL_CLIENT_ID",
+     "RINGCENTRAL_CLIENT_SECRET",
+     "RINGCENTRAL_JWT",
+     "RINGCENTRAL_SERVER_URL"
+    ],
+    "env_vars_basis": "recalled_from_vendor_docs_not_fetched",
+    "env_prefixes": [
+     "RINGCENTRAL_"
+    ],
+    "env_prefixes_basis": "derived_from_env_vars",
+    "sdk_packages_check": {
+     "npm:@ringcentral/sdk": "registry_linked",
+     "pypi:ringcentral": "registry_linked"
+    }
+   },
+   "credential_types": [
+    {
+     "slug": "ringcentral-client-secret",
+     "kind": "api_key",
+     "env_vars": [
+      "RINGCENTRAL_CLIENT_SECRET"
+     ],
+     "token_prefix": null,
+     "rotate_url": null
+    },
+    {
+     "slug": "ringcentral-jwt",
+     "kind": "api_key",
+     "env_vars": [
+      "RINGCENTRAL_JWT"
+     ],
+     "token_prefix": null,
+     "rotate_url": null
+    }
+   ],
+   "channels": [
+    {
+     "kind": "html",
+     "url": "https://status.ringcentral.com/",
+     "verified": false,
+     "origin": "recalled-candidate",
+     "note": "vendor status or security page recalled, not fetched (host blocked in this session); verify-channels probes it weekly"
+    },
+    {
+     "kind": "html",
+     "url": "https://www.ringcentral.com/trust-center.html",
+     "verified": false,
+     "origin": "recalled-candidate",
+     "note": "vendor status or security page recalled, not fetched (host blocked in this session); verify-channels probes it weekly"
+    }
+   ],
+   "notes": "batch K 2026-12-12: provider SDK vendor of notification/messaging stacks; npm/pypi names fetched from the registries (repository field read); other ecosystems recalled, unchecked."
+  },
+  {
+   "slug": "plivo",
+   "name": "Plivo",
+   "aliases": [
+    "Plivo Voice",
+    "Plivo SMS"
+   ],
+   "domains": [
+    "plivo.com"
+   ],
+   "parent": null,
+   "acquisitions": [],
+   "kind": "comms",
+   "products": [
+    {
+     "slug": "plivo-sms",
+     "name": "SMS API"
+    },
+    {
+     "slug": "plivo-voice",
+     "name": "Voice API"
+    }
+   ],
+   "signals": {
+    "sdk_packages": {
+     "npm": [
+      "plivo",
+      "plivo-node"
+     ],
+     "pypi": [
+      "plivo"
+     ],
+     "maven": [
+      "com.plivo:plivo-java"
+     ],
+     "rubygems": [
+      "plivo"
+     ],
+     "composer": [
+      "plivo/plivo-php"
+     ],
+     "nuget": [
+      "Plivo"
+     ],
+     "go": [
+      "github.com/plivo/plivo-go",
+      "github.com/plivo/plivo-go/*"
+     ]
+    },
+    "sdk_packages_basis": "fetched_registry_2026-12-12_where_checked",
+    "env_vars": [
+     "PLIVO_AUTH_ID",
+     "PLIVO_AUTH_TOKEN"
+    ],
+    "env_vars_basis": "recalled_from_vendor_docs_not_fetched",
+    "env_prefixes": [
+     "PLIVO_"
+    ],
+    "env_prefixes_basis": "derived_from_env_vars",
+    "sdk_packages_check": {
+     "npm:plivo": "registry_linked",
+     "pypi:plivo": "registry_linked"
+    }
+   },
+   "credential_types": [
+    {
+     "slug": "plivo-auth-token",
+     "kind": "api_key",
+     "env_vars": [
+      "PLIVO_AUTH_TOKEN"
+     ],
+     "token_prefix": null,
+     "rotate_url": null
+    }
+   ],
+   "channels": [
+    {
+     "kind": "html",
+     "url": "https://status.plivo.com/",
+     "verified": false,
+     "origin": "recalled-candidate",
+     "note": "vendor status or security page recalled, not fetched (host blocked in this session); verify-channels probes it weekly"
+    },
+    {
+     "kind": "html",
+     "url": "https://www.plivo.com/security/",
+     "verified": false,
+     "origin": "recalled-candidate",
+     "note": "vendor status or security page recalled, not fetched (host blocked in this session); verify-channels probes it weekly"
+    }
+   ],
+   "notes": "batch K 2026-12-12: provider SDK vendor of notification/messaging stacks; npm/pypi names fetched from the registries (repository field read); other ecosystems recalled, unchecked."
+  },
+  {
+   "slug": "telnyx",
+   "name": "Telnyx",
+   "aliases": [
+    "Telnyx API",
+    "Telnyx Messaging"
+   ],
+   "domains": [
+    "telnyx.com",
+    "portal.telnyx.com"
+   ],
+   "parent": null,
+   "acquisitions": [],
+   "kind": "comms",
+   "products": [
+    {
+     "slug": "telnyx-messaging",
+     "name": "Messaging"
+    },
+    {
+     "slug": "telnyx-voice",
+     "name": "Voice"
+    }
+   ],
+   "signals": {
+    "sdk_packages": {
+     "npm": [
+      "telnyx",
+      "@telnyx/*"
+     ],
+     "pypi": [
+      "telnyx"
+     ],
+     "maven": [
+      "com.telnyx.sdk:*"
+     ],
+     "rubygems": [
+      "telnyx"
+     ],
+     "composer": [
+      "telnyx/telnyx-php"
+     ],
+     "nuget": [
+      "Telnyx.net"
+     ],
+     "go": [
+      "github.com/team-telnyx/telnyx-go",
+      "github.com/team-telnyx/telnyx-go/*"
+     ]
+    },
+    "sdk_packages_basis": "fetched_registry_2026-12-12_where_checked",
+    "env_vars": [
+     "TELNYX_API_KEY",
+     "TELNYX_PUBLIC_KEY"
+    ],
+    "env_vars_basis": "recalled_from_vendor_docs_not_fetched",
+    "env_prefixes": [
+     "TELNYX_"
+    ],
+    "env_prefixes_basis": "derived_from_env_vars",
+    "sdk_packages_check": {
+     "npm:telnyx": "registry_linked",
+     "pypi:telnyx": "registry_linked"
+    }
+   },
+   "credential_types": [
+    {
+     "slug": "telnyx-api-key",
+     "kind": "api_key",
+     "env_vars": [
+      "TELNYX_API_KEY"
+     ],
+     "token_prefix": null,
+     "rotate_url": null
+    }
+   ],
+   "channels": [
+    {
+     "kind": "html",
+     "url": "https://status.telnyx.com/",
+     "verified": false,
+     "origin": "recalled-candidate",
+     "note": "vendor status or security page recalled, not fetched (host blocked in this session); verify-channels probes it weekly"
+    },
+    {
+     "kind": "html",
+     "url": "https://telnyx.com/security",
+     "verified": false,
+     "origin": "recalled-candidate",
+     "note": "vendor status or security page recalled, not fetched (host blocked in this session); verify-channels probes it weekly"
+    }
+   ],
+   "notes": "batch K 2026-12-12: provider SDK vendor of notification/messaging stacks; npm/pypi names fetched from the registries (repository field read); other ecosystems recalled, unchecked."
+  },
+  {
+   "slug": "braze",
+   "name": "Braze",
+   "aliases": [
+    "Braze SDK",
+    "Appboy",
+    "Braze Canvas"
+   ],
+   "domains": [
+    "braze.com",
+    "braze.eu",
+    "iad-01.braze.com",
+    "appboy.com"
+   ],
+   "parent": null,
+   "acquisitions": [],
+   "kind": "marketing",
+   "products": [
+    {
+     "slug": "braze-engagement",
+     "name": "Customer engagement"
+    }
+   ],
+   "signals": {
+    "sdk_packages": {
+     "npm": [
+      "@braze/web-sdk",
+      "@braze/react-native-sdk",
+      "@braze/cordova-plugin",
+      "@braze/expo-plugin",
+      "appboy-web-sdk",
+      "@braze/*"
+     ],
+     "maven": [
+      "com.braze:*",
+      "com.appboy:*"
+     ],
+     "cocoapods": [
+      "BrazeKit",
+      "BrazeUI",
+      "BrazeLocation",
+      "Appboy-iOS-SDK",
+      "BrazeKit/*"
+     ],
+     "swift": [
+      "braze-swift-sdk"
+     ],
+     "pypi": [
+      "braze-client"
+     ]
+    },
+    "sdk_packages_basis": "fetched_registry_2026-12-12_where_checked",
+    "env_vars": [
+     "BRAZE_API_KEY",
+     "BRAZE_REST_ENDPOINT",
+     "BRAZE_SDK_ENDPOINT",
+     "BRAZE_SDK_API_KEY"
+    ],
+    "env_vars_basis": "recalled_from_vendor_docs_not_fetched",
+    "env_prefixes": [
+     "BRAZE_"
+    ],
+    "env_prefixes_basis": "derived_from_env_vars",
+    "sdk_packages_check": {
+     "npm:@braze/web-sdk": "registry_linked",
+     "npm:@braze/react-native-sdk": "registry_linked",
+     "pypi:braze-client": "registry_owner_unconfirmed"
+    }
+   },
+   "credential_types": [
+    {
+     "slug": "braze-api-key",
+     "kind": "api_key",
+     "env_vars": [
+      "BRAZE_API_KEY"
+     ],
+     "token_prefix": null,
+     "rotate_url": null
+    }
+   ],
+   "channels": [
+    {
+     "kind": "html",
+     "url": "https://status.braze.com/",
+     "verified": false,
+     "origin": "recalled-candidate",
+     "note": "vendor status or security page recalled, not fetched (host blocked in this session); verify-channels probes it weekly"
+    },
+    {
+     "kind": "html",
+     "url": "https://www.braze.com/company/trust",
+     "verified": false,
+     "origin": "recalled-candidate",
+     "note": "vendor status or security page recalled, not fetched (host blocked in this session); verify-channels probes it weekly"
+    }
+   ],
+   "notes": "batch K 2026-12-12: provider SDK vendor of notification/messaging stacks; npm/pypi names fetched from the registries (repository field read); other ecosystems recalled, unchecked."
+  },
+  {
+   "slug": "mailtrap",
+   "name": "Mailtrap",
+   "aliases": [
+    "Mailtrap Email API",
+    "Mailtrap Email Testing"
+   ],
+   "domains": [
+    "mailtrap.io"
+   ],
+   "parent": null,
+   "acquisitions": [],
+   "kind": "email",
+   "products": [
+    {
+     "slug": "mailtrap-sending",
+     "name": "Email Sending"
+    },
+    {
+     "slug": "mailtrap-testing",
+     "name": "Email Testing"
+    }
+   ],
+   "signals": {
+    "sdk_packages": {
+     "npm": [
+      "mailtrap"
+     ],
+     "pypi": [
+      "mailtrap"
+     ],
+     "rubygems": [
+      "mailtrap"
+     ],
+     "composer": [
+      "railsware/mailtrap-php"
+     ],
+     "nuget": [
+      "Mailtrap"
+     ],
+     "go": [
+      "github.com/mailtrap/mailtrap-go"
+     ]
+    },
+    "sdk_packages_basis": "fetched_registry_2026-12-12_where_checked",
+    "env_vars": [
+     "MAILTRAP_API_TOKEN",
+     "MAILTRAP_TOKEN",
+     "MAILTRAP_API_KEY"
+    ],
+    "env_vars_basis": "recalled_from_vendor_docs_not_fetched",
+    "env_prefixes": [
+     "MAILTRAP_"
+    ],
+    "env_prefixes_basis": "derived_from_env_vars",
+    "sdk_packages_check": {
+     "npm:mailtrap": "registry_linked",
+     "pypi:mailtrap": "registry_linked"
+    }
+   },
+   "credential_types": [
+    {
+     "slug": "mailtrap-api-token",
+     "kind": "api_key",
+     "env_vars": [
+      "MAILTRAP_API_TOKEN"
+     ],
+     "token_prefix": null,
+     "rotate_url": null
+    }
+   ],
+   "channels": [
+    {
+     "kind": "html",
+     "url": "https://status.mailtrap.io/",
+     "verified": false,
+     "origin": "recalled-candidate",
+     "note": "vendor status or security page recalled, not fetched (host blocked in this session); verify-channels probes it weekly"
+    },
+    {
+     "kind": "html",
+     "url": "https://mailtrap.io/security/",
+     "verified": false,
+     "origin": "recalled-candidate",
+     "note": "vendor status or security page recalled, not fetched (host blocked in this session); verify-channels probes it weekly"
+    }
+   ],
+   "notes": "batch K 2026-12-12: provider SDK vendor of notification/messaging stacks; npm/pypi names fetched from the registries (repository field read); other ecosystems recalled, unchecked."
+  },
+  {
+   "slug": "mailjet",
+   "name": "Mailjet",
+   "aliases": [
+    "Mailjet Email API"
+   ],
+   "domains": [
+    "mailjet.com"
+   ],
+   "parent": null,
+   "acquisitions": [],
+   "kind": "email",
+   "products": [
+    {
+     "slug": "mailjet-email",
+     "name": "Email API"
+    }
+   ],
+   "signals": {
+    "sdk_packages": {
+     "npm": [
+      "node-mailjet",
+      "@mailjet/*"
+     ],
+     "pypi": [
+      "mailjet-rest"
+     ],
+     "rubygems": [
+      "mailjet"
+     ],
+     "composer": [
+      "mailjet/mailjet-apiv3-php"
+     ],
+     "nuget": [
+      "Mailjet.Api"
+     ],
+     "maven": [
+      "com.mailjet:mailjet-client"
+     ],
+     "go": [
+      "github.com/mailjet/mailjet-apiv3-go",
+      "github.com/mailjet/mailjet-apiv3-go/*"
+     ]
+    },
+    "sdk_packages_basis": "fetched_registry_2026-12-12_where_checked",
+    "env_vars": [
+     "MAILJET_API_KEY",
+     "MAILJET_API_SECRET",
+     "MAILJET_SECRET_KEY",
+     "MJ_APIKEY_PUBLIC",
+     "MJ_APIKEY_PRIVATE"
+    ],
+    "env_vars_basis": "recalled_from_vendor_docs_not_fetched",
+    "env_prefixes": [
+     "MAILJET_",
+     "MJ_APIKEY_"
+    ],
+    "env_prefixes_basis": "derived_from_env_vars",
+    "sdk_packages_check": {
+     "npm:node-mailjet": "registry_linked",
+     "pypi:mailjet-rest": "registry_linked"
+    }
+   },
+   "credential_types": [
+    {
+     "slug": "mailjet-api-secret",
+     "kind": "api_key",
+     "env_vars": [
+      "MAILJET_API_SECRET"
+     ],
+     "token_prefix": null,
+     "rotate_url": null
+    }
+   ],
+   "channels": [
+    {
+     "kind": "html",
+     "url": "https://status.mailjet.com/",
+     "verified": false,
+     "origin": "recalled-candidate",
+     "note": "vendor status or security page recalled, not fetched (host blocked in this session); verify-channels probes it weekly"
+    },
+    {
+     "kind": "html",
+     "url": "https://www.mailjet.com/security/",
+     "verified": false,
+     "origin": "recalled-candidate",
+     "note": "vendor status or security page recalled, not fetched (host blocked in this session); verify-channels probes it weekly"
+    }
+   ],
+   "notes": "batch K 2026-12-12: provider SDK vendor of notification/messaging stacks; npm/pypi names fetched from the registries (repository field read); other ecosystems recalled, unchecked."
+  },
+  {
+   "slug": "svix",
+   "name": "Svix",
+   "aliases": [
+    "Svix Webhooks"
+   ],
+   "domains": [
+    "svix.com",
+    "api.svix.com"
+   ],
+   "parent": null,
+   "acquisitions": [],
+   "kind": "saas",
+   "products": [
+    {
+     "slug": "svix-webhooks",
+     "name": "Webhooks sending"
+    }
+   ],
+   "signals": {
+    "sdk_packages": {
+     "npm": [
+      "svix",
+      "svix-*"
+     ],
+     "pypi": [
+      "svix"
+     ],
+     "rubygems": [
+      "svix"
+     ],
+     "maven": [
+      "com.svix:svix"
+     ],
+     "nuget": [
+      "Svix"
+     ],
+     "composer": [
+      "svix/svix"
+     ],
+     "go": [
+      "github.com/svix/svix-webhooks",
+      "github.com/svix/svix-webhooks/*"
+     ]
+    },
+    "sdk_packages_basis": "fetched_registry_2026-12-12_where_checked",
+    "env_vars": [
+     "SVIX_API_KEY",
+     "SVIX_AUTH_TOKEN",
+     "SVIX_WEBHOOK_SECRET"
+    ],
+    "env_vars_basis": "recalled_from_vendor_docs_not_fetched",
+    "env_prefixes": [
+     "SVIX_"
+    ],
+    "env_prefixes_basis": "derived_from_env_vars",
+    "sdk_packages_check": {
+     "npm:svix": "registry_linked",
+     "pypi:svix": "registry_linked"
+    }
+   },
+   "credential_types": [
+    {
+     "slug": "svix-api-key",
+     "kind": "api_key",
+     "env_vars": [
+      "SVIX_API_KEY"
+     ],
+     "token_prefix": null,
+     "rotate_url": null
+    },
+    {
+     "slug": "svix-webhook-secret",
+     "kind": "api_key",
+     "env_vars": [
+      "SVIX_WEBHOOK_SECRET"
+     ],
+     "token_prefix": null,
+     "rotate_url": null
+    }
+   ],
+   "channels": [
+    {
+     "kind": "html",
+     "url": "https://status.svix.com/",
+     "verified": false,
+     "origin": "recalled-candidate",
+     "note": "vendor status or security page recalled, not fetched (host blocked in this session); verify-channels probes it weekly"
+    },
+    {
+     "kind": "html",
+     "url": "https://www.svix.com/security/",
+     "verified": false,
+     "origin": "recalled-candidate",
+     "note": "vendor status or security page recalled, not fetched (host blocked in this session); verify-channels probes it weekly"
+    }
+   ],
+   "notes": "batch K 2026-12-12: provider SDK vendor of notification/messaging stacks; npm/pypi names fetched from the registries (repository field read); other ecosystems recalled, unchecked."
+  },
+  {
+   "slug": "apple-push",
+   "name": "Apple Push Notification service",
+   "aliases": [
+    "APNs",
+    "Apple Push Notifications",
+    "Apple Push"
+   ],
+   "domains": [
+    "push.apple.com",
+    "api.push.apple.com",
+    "api.sandbox.push.apple.com"
+   ],
+   "parent": "apple-developer",
+   "acquisitions": [],
+   "kind": "platform",
+   "products": [
+    {
+     "slug": "apns",
+     "name": "APNs provider API"
+    }
+   ],
+   "signals": {
+    "sdk_packages": {
+     "npm": [
+      "@parse/node-apn",
+      "apn",
+      "apns2",
+      "node-apn"
+     ],
+     "pypi": [
+      "aioapns",
+      "apns2",
+      "pyapns2",
+      "PyAPNs2"
+     ],
+     "maven": [
+      "com.eatthepath:pushy",
+      "com.turo:pushy"
+     ],
+     "rubygems": [
+      "apnotic",
+      "apns2"
+     ],
+     "go": [
+      "github.com/sideshow/apns2",
+      "github.com/sideshow/apns2/*"
+     ],
+     "nuget": [
+      "dotAPNS"
+     ]
+    },
+    "sdk_packages_basis": "fetched_registry_2026-12-12_where_checked",
+    "env_vars": [
+     "APNS_KEY_ID",
+     "APNS_TEAM_ID",
+     "APNS_AUTH_KEY",
+     "APNS_KEY_PATH",
+     "APNS_TOPIC",
+     "APNS_BUNDLE_ID"
+    ],
+    "env_vars_basis": "recalled_from_vendor_docs_not_fetched",
+    "env_prefixes": [
+     "APNS_"
+    ],
+    "env_prefixes_basis": "derived_from_env_vars",
+    "sdk_packages_check": {
+     "npm:@parse/node-apn": "registry_owner_unconfirmed",
+     "npm:apn": "registry_owner_unconfirmed",
+     "pypi:aioapns": "registry_owner_unconfirmed"
+    }
+   },
+   "credential_types": [
+    {
+     "slug": "apple-push-auth-key",
+     "kind": "api_key",
+     "env_vars": [
+      "APNS_AUTH_KEY"
+     ],
+     "token_prefix": null,
+     "rotate_url": null
+    }
+   ],
+   "channels": [
+    {
+     "kind": "html",
+     "url": "https://developer.apple.com/system-status/",
+     "verified": false,
+     "origin": "recalled-candidate",
+     "note": "vendor status or security page recalled, not fetched (host blocked in this session); verify-channels probes it weekly"
+    },
+    {
+     "kind": "html",
+     "url": "https://support.apple.com/en-us/100100",
+     "verified": false,
+     "origin": "recalled-candidate",
+     "note": "vendor status or security page recalled, not fetched (host blocked in this session); verify-channels probes it weekly"
+    }
+   ],
+   "notes": "batch K 2026-12-12: provider SDK vendor of notification/messaging stacks; npm/pypi names fetched from the registries (repository field read); other ecosystems recalled, unchecked."
+  },
+  {
+   "slug": "telegram-bot",
+   "name": "Telegram Bot API",
+   "aliases": [
+    "Telegram",
+    "Telegram Bot",
+    "Bot API"
+   ],
+   "domains": [
+    "telegram.org",
+    "core.telegram.org",
+    "api.telegram.org",
+    "t.me"
+   ],
+   "parent": null,
+   "acquisitions": [],
+   "kind": "platform",
+   "products": [
+    {
+     "slug": "telegram-bot-api",
+     "name": "Bot API"
+    }
+   ],
+   "signals": {
+    "sdk_packages": {
+     "npm": [
+      "node-telegram-bot-api",
+      "telegraf",
+      "grammy",
+      "@grammyjs/*",
+      "telegram",
+      "@telegraf/*"
+     ],
+     "pypi": [
+      "python-telegram-bot",
+      "aiogram",
+      "pyTelegramBotAPI",
+      "telethon",
+      "pyrogram"
+     ],
+     "go": [
+      "github.com/go-telegram-bot-api/telegram-bot-api",
+      "github.com/go-telegram-bot-api/telegram-bot-api/*",
+      "gopkg.in/telebot.v3"
+     ],
+     "rubygems": [
+      "telegram-bot-ruby"
+     ],
+     "composer": [
+      "irazasyed/telegram-bot-sdk",
+      "telegram-bot/api"
+     ]
+    },
+    "sdk_packages_basis": "fetched_registry_2026-12-12_where_checked",
+    "env_vars": [
+     "TELEGRAM_BOT_TOKEN",
+     "TELEGRAM_TOKEN",
+     "TELEGRAM_API_ID",
+     "TELEGRAM_API_HASH"
+    ],
+    "env_vars_basis": "recalled_from_vendor_docs_not_fetched",
+    "env_prefixes": [
+     "TELEGRAM_"
+    ],
+    "env_prefixes_basis": "derived_from_env_vars",
+    "sdk_packages_check": {
+     "npm:telegraf": "registry_owner_unconfirmed",
+     "npm:grammy": "registry_owner_unconfirmed",
+     "npm:node-telegram-bot-api": "registry_owner_unconfirmed",
+     "pypi:python-telegram-bot": "registry_owner_unconfirmed",
+     "pypi:aiogram": "registry_owner_unconfirmed"
+    }
+   },
+   "credential_types": [
+    {
+     "slug": "telegram-bot-bot-token",
+     "kind": "api_key",
+     "env_vars": [
+      "TELEGRAM_BOT_TOKEN"
+     ],
+     "token_prefix": null,
+     "rotate_url": null
+    }
+   ],
+   "channels": [
+    {
+     "kind": "html",
+     "url": "https://core.telegram.org/bots/api-changelog",
+     "verified": false,
+     "origin": "recalled-candidate",
+     "note": "vendor status or security page recalled, not fetched (host blocked in this session); verify-channels probes it weekly"
+    },
+    {
+     "kind": "html",
+     "url": "https://telegram.org/blog",
+     "verified": false,
+     "origin": "recalled-candidate",
+     "note": "vendor status or security page recalled, not fetched (host blocked in this session); verify-channels probes it weekly"
+    }
+   ],
+   "notes": "batch K 2026-12-12: provider SDK vendor of notification/messaging stacks; npm/pypi names fetched from the registries (repository field read); other ecosystems recalled, unchecked."
+  },
+  {
+   "slug": "whatsapp-business",
+   "name": "WhatsApp Business Platform",
+   "aliases": [
+    "WhatsApp Business",
+    "WhatsApp Cloud API",
+    "Meta WhatsApp",
+    "WhatsApp Business API"
+   ],
+   "domains": [
+    "whatsapp.com",
+    "business.whatsapp.com",
+    "graph.facebook.com",
+    "developers.facebook.com"
+   ],
+   "parent": "meta",
+   "acquisitions": [],
+   "kind": "platform",
+   "products": [
+    {
+     "slug": "whatsapp-cloud-api",
+     "name": "Cloud API"
+    }
+   ],
+   "signals": {
+    "sdk_packages": {
+     "npm": [
+      "@great-detail/whatsapp",
+      "whatsapp-web.js",
+      "@whiskeysockets/baileys",
+      "whatsapp-cloud-api",
+      "@kapso/whatsapp-cloud-api"
+     ],
+     "pypi": [
+      "pywa",
+      "heyoo",
+      "whatsapp-api-client-python"
+     ],
+     "go": [
+      "github.com/piusalfred/whatsapp"
+     ],
+     "composer": [
+      "netflie/whatsapp-cloud-api"
+     ]
+    },
+    "sdk_packages_basis": "fetched_registry_2026-12-12_where_checked",
+    "env_vars": [
+     "WHATSAPP_TOKEN",
+     "WHATSAPP_ACCESS_TOKEN",
+     "WHATSAPP_PHONE_NUMBER_ID",
+     "WHATSAPP_BUSINESS_ACCOUNT_ID",
+     "WHATSAPP_VERIFY_TOKEN",
+     "WHATSAPP_APP_SECRET"
+    ],
+    "env_vars_basis": "recalled_from_vendor_docs_not_fetched",
+    "env_prefixes": [
+     "WHATSAPP_"
+    ],
+    "env_prefixes_basis": "derived_from_env_vars",
+    "sdk_packages_check": {
+     "npm:@great-detail/whatsapp": "registry_owner_unconfirmed",
+     "pypi:pywa": "registry_owner_unconfirmed"
+    }
+   },
+   "credential_types": [
+    {
+     "slug": "whatsapp-business-access-token",
+     "kind": "api_key",
+     "env_vars": [
+      "WHATSAPP_ACCESS_TOKEN"
+     ],
+     "token_prefix": null,
+     "rotate_url": null
+    },
+    {
+     "slug": "whatsapp-business-app-secret",
+     "kind": "api_key",
+     "env_vars": [
+      "WHATSAPP_APP_SECRET"
+     ],
+     "token_prefix": null,
+     "rotate_url": null
+    }
+   ],
+   "channels": [
+    {
+     "kind": "html",
+     "url": "https://metastatus.com/",
+     "verified": false,
+     "origin": "recalled-candidate",
+     "note": "vendor status or security page recalled, not fetched (host blocked in this session); verify-channels probes it weekly"
+    },
+    {
+     "kind": "html",
+     "url": "https://developers.facebook.com/docs/whatsapp/overview",
+     "verified": false,
+     "origin": "recalled-candidate",
+     "note": "vendor status or security page recalled, not fetched (host blocked in this session); verify-channels probes it weekly"
+    }
+   ],
+   "notes": "batch K 2026-12-12: provider SDK vendor of notification/messaging stacks; npm/pypi names fetched from the registries (repository field read); other ecosystems recalled, unchecked."
+  },
+  {
+   "slug": "sonarcloud",
+   "name": "SonarCloud",
+   "aliases": [
+    "SonarQube Cloud",
+    "SonarSource",
+    "Sonar"
+   ],
+   "domains": [
+    "sonarcloud.io",
+    "sonarqube.org",
+    "sonarsource.com",
+    "sonarqube.cloud"
+   ],
+   "parent": null,
+   "acquisitions": [],
+   "kind": "devtools",
+   "products": [
+    {
+     "slug": "sonarcloud-analysis",
+     "name": "Code analysis"
+    }
+   ],
+   "signals": {
+    "sdk_packages": {
+     "npm": [
+      "sonarqube-scanner",
+      "@sonar/scan",
+      "sonar-scanner"
+     ],
+     "pypi": [
+      "pysonar-scanner",
+      "pysonar"
+     ],
+     "maven": [
+      "org.sonarsource.scanner.maven:*",
+      "org.sonarsource.scanner.gradle:*",
+      "org.sonarsource.scanner.cli:*"
+     ],
+     "nuget": [
+      "dotnet-sonarscanner"
+     ]
+    },
+    "sdk_packages_basis": "fetched_registry_2026-12-12_where_checked",
+    "env_vars": [
+     "SONAR_TOKEN",
+     "SONAR_HOST_URL",
+     "SONAR_LOGIN",
+     "SONAR_PASSWORD",
+     "SONAR_ORGANIZATION"
+    ],
+    "env_vars_basis": "recalled_from_vendor_docs_not_fetched",
+    "env_prefixes": [
+     "SONAR_"
+    ],
+    "env_prefixes_basis": "derived_from_env_vars",
+    "sdk_packages_check": {
+     "npm:sonarqube-scanner": "registry_linked",
+     "npm:@sonar/scan": "registry_linked",
+     "pypi:pysonar-scanner": "registry_linked"
+    }
+   },
+   "credential_types": [
+    {
+     "slug": "sonarcloud-token",
+     "kind": "api_key",
+     "env_vars": [
+      "SONAR_TOKEN"
+     ],
+     "token_prefix": null,
+     "rotate_url": null
+    }
+   ],
+   "channels": [
+    {
+     "kind": "html",
+     "url": "https://status.sonarsource.com/",
+     "verified": false,
+     "origin": "recalled-candidate",
+     "note": "vendor status or security page recalled, not fetched (host blocked in this session); verify-channels probes it weekly"
+    },
+    {
+     "kind": "html",
+     "url": "https://www.sonarsource.com/trust/",
+     "verified": false,
+     "origin": "recalled-candidate",
+     "note": "vendor status or security page recalled, not fetched (host blocked in this session); verify-channels probes it weekly"
+    }
+   ],
+   "notes": "batch K 2026-12-12: provider SDK vendor of notification/messaging stacks; npm/pypi names fetched from the registries (repository field read); other ecosystems recalled, unchecked."
+  },
+  {
+   "slug": "mend-renovate",
+   "name": "Mend Renovate",
+   "aliases": [
+    "Renovate",
+    "Renovate Bot",
+    "Mend",
+    "WhiteSource",
+    "WhiteSource Renovate",
+    "Mend.io"
+   ],
+   "domains": [
+    "mend.io",
+    "renovatebot.com",
+    "docs.renovatebot.com",
+    "whitesourcesoftware.com"
+   ],
+   "parent": null,
+   "acquisitions": [],
+   "kind": "devtools",
+   "products": [
+    {
+     "slug": "renovate",
+     "name": "Renovate dependency updates"
+    }
+   ],
+   "signals": {
+    "sdk_packages": {
+     "npm": [
+      "renovate",
+      "@renovatebot/*",
+      "renovate-config-*"
+     ],
+     "pypi": [
+      "mend-renovate"
+     ]
+    },
+    "sdk_packages_basis": "fetched_registry_2026-12-12_where_checked",
+    "env_vars": [
+     "RENOVATE_TOKEN",
+     "RENOVATE_GITHUB_COM_TOKEN",
+     "RENOVATE_PLATFORM",
+     "RENOVATE_ENDPOINT",
+     "MEND_RNV_LICENSE_KEY"
+    ],
+    "env_vars_basis": "recalled_from_vendor_docs_not_fetched",
+    "env_prefixes": [
+     "RENOVATE_",
+     "MEND_RNV_"
+    ],
+    "env_prefixes_basis": "derived_from_env_vars",
+    "sdk_packages_check": {
+     "npm:renovate": "registry_linked"
+    }
+   },
+   "credential_types": [
+    {
+     "slug": "mend-renovate-token",
+     "kind": "api_key",
+     "env_vars": [
+      "RENOVATE_TOKEN"
+     ],
+     "token_prefix": null,
+     "rotate_url": null
+    }
+   ],
+   "channels": [
+    {
+     "kind": "html",
+     "url": "https://status.mend.io/",
+     "verified": false,
+     "origin": "recalled-candidate",
+     "note": "vendor status or security page recalled, not fetched (host blocked in this session); verify-channels probes it weekly"
+    },
+    {
+     "kind": "html",
+     "url": "https://www.mend.io/trust-center/",
+     "verified": false,
+     "origin": "recalled-candidate",
+     "note": "vendor status or security page recalled, not fetched (host blocked in this session); verify-channels probes it weekly"
+    }
+   ],
+   "notes": "batch K 2026-12-12: provider SDK vendor of notification/messaging stacks; npm/pypi names fetched from the registries (repository field read); other ecosystems recalled, unchecked."
   }
  ]
 }

@@ -330,6 +330,16 @@
      "product": "influxdb",
      "notes": "GitHub repository advisories for the project's repo. Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it.",
      "verified_by": "channel-report"
+    },
+    {
+     "kind": "ghsa_repo",
+     "url": "https://api.github.com/repos/influxdata/security-advisories/security-advisories",
+     "auth": "none",
+     "verified": false,
+     "checked_at": "2026-12-12T00:00:00Z",
+     "repo_checked": "git ls-remote HEAD ok 2026-12-12",
+     "product": "influxdb",
+     "notes": "GitHub repository advisories for the project's repo. Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it."
     }
    ]
   },
@@ -1632,6 +1642,16 @@
      "product": "nats",
      "notes": "GitHub repository advisories for the project's repo. Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it.",
      "verified_by": "channel-report"
+    },
+    {
+     "kind": "ghsa_repo",
+     "url": "https://api.github.com/repos/nats-io/advisories/security-advisories",
+     "auth": "none",
+     "verified": false,
+     "checked_at": "2026-12-12T00:00:00Z",
+     "repo_checked": "git ls-remote HEAD ok 2026-12-12",
+     "product": "nats",
+     "notes": "GitHub repository advisories for the project's repo. Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it."
     }
    ]
   },
@@ -3059,6 +3079,16 @@
      "product": "sentry-self-hosted",
      "notes": "GitHub repository advisories for the project's repo. Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it.",
      "verified_by": "channel-report"
+    },
+    {
+     "kind": "ghsa_repo",
+     "url": "https://api.github.com/repos/getsentry/security-advisories/security-advisories",
+     "auth": "none",
+     "verified": false,
+     "checked_at": "2026-12-12T00:00:00Z",
+     "repo_checked": "git ls-remote HEAD ok 2026-12-12",
+     "product": "sentry-self-hosted",
+     "notes": "Advisories published in a separate repository. Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it."
     }
    ]
   },
@@ -6059,6 +6089,16 @@
      "product": "nextcloud",
      "notes": "GitHub repository advisories for the project's repo. Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it.",
      "verified_by": "channel-report"
+    },
+    {
+     "kind": "ghsa_repo",
+     "url": "https://api.github.com/repos/nextcloud/security-advisories/security-advisories",
+     "auth": "none",
+     "verified": false,
+     "checked_at": "2026-12-12T00:00:00Z",
+     "repo_checked": "git ls-remote HEAD ok 2026-12-12",
+     "product": "nextcloud",
+     "notes": "GitHub repository advisories for the project's repo. Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it."
     }
    ]
   },
@@ -6636,6 +6676,16 @@
      "product": "jitsi-meet",
      "notes": "GitHub repository advisories for the project's repo. Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it.",
      "verified_by": "channel-report"
+    },
+    {
+     "kind": "ghsa_repo",
+     "url": "https://api.github.com/repos/jitsi/security-advisories/security-advisories",
+     "auth": "none",
+     "verified": false,
+     "checked_at": "2026-12-12T00:00:00Z",
+     "repo_checked": "git ls-remote HEAD ok 2026-12-12",
+     "product": "jitsi-meet",
+     "notes": "GitHub repository advisories for the project's repo. Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it."
     }
    ]
   },
@@ -7227,6 +7277,16 @@
      "product": "mautic",
      "notes": "GitHub repository advisories for the project's repo. Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it.",
      "verified_by": "channel-report"
+    },
+    {
+     "kind": "ghsa_repo",
+     "url": "https://api.github.com/repos/mautic/security-advisories/security-advisories",
+     "auth": "none",
+     "verified": false,
+     "checked_at": "2026-12-12T00:00:00Z",
+     "repo_checked": "git ls-remote HEAD ok 2026-12-12",
+     "product": "mautic",
+     "notes": "GitHub repository advisories for the project's repo. Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it."
     }
    ]
   },
@@ -13390,6 +13450,507 @@
      "verified_by": "channel-report"
     }
    ]
+  },
+  {
+   "slug": "collabora-online",
+   "name": "Collabora Online",
+   "aliases": [
+    "Collabora CODE",
+    "CODE",
+    "Collabora Office Online",
+    "coolwsd"
+   ],
+   "kind": "software",
+   "products": [
+    {
+     "slug": "collabora-online",
+     "name": "Collabora Online",
+     "aliases": [
+      "Collabora CODE",
+      "CODE",
+      "Collabora Office Online",
+      "coolwsd"
+     ],
+     "images": [
+      "collabora/code",
+      "collabora/collaboraonline"
+     ],
+     "github_repo": "CollaboraOnline/online"
+    }
+   ],
+   "images": [
+    "collabora/code",
+    "collabora/collaboraonline"
+   ],
+   "github_repo": "CollaboraOnline/online",
+   "channels": [
+    {
+     "kind": "ghsa_repo",
+     "url": "https://api.github.com/repos/CollaboraOnline/online/security-advisories",
+     "auth": "none",
+     "verified": false,
+     "checked_at": "2026-12-12T00:00:00Z",
+     "repo_checked": "git ls-remote HEAD ok 2026-12-12",
+     "product": "collabora-online",
+     "notes": "GitHub repository advisories for the project's repo. Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it."
+    },
+    {
+     "kind": "html",
+     "url": "https://www.collaboraonline.com/security/",
+     "auth": "none",
+     "verified": false,
+     "origin": "recalled-candidate",
+     "product": "collabora-online",
+     "notes": "vendor security page recalled, not fetched; verify-channels probes it weekly"
+    }
+   ]
+  },
+  {
+   "slug": "onlyoffice-documentserver",
+   "name": "ONLYOFFICE Docs",
+   "aliases": [
+    "OnlyOffice",
+    "ONLYOFFICE Document Server",
+    "OnlyOffice DocumentServer",
+    "onlyoffice-ds"
+   ],
+   "kind": "software",
+   "products": [
+    {
+     "slug": "onlyoffice-documentserver",
+     "name": "ONLYOFFICE Docs",
+     "aliases": [
+      "OnlyOffice",
+      "ONLYOFFICE Document Server",
+      "OnlyOffice DocumentServer",
+      "onlyoffice-ds"
+     ],
+     "images": [
+      "onlyoffice/documentserver",
+      "onlyoffice/documentserver-ee",
+      "onlyoffice/documentserver-de"
+     ],
+     "github_repo": "ONLYOFFICE/DocumentServer"
+    }
+   ],
+   "images": [
+    "onlyoffice/documentserver",
+    "onlyoffice/documentserver-ee",
+    "onlyoffice/documentserver-de"
+   ],
+   "github_repo": "ONLYOFFICE/DocumentServer",
+   "channels": [
+    {
+     "kind": "ghsa_repo",
+     "url": "https://api.github.com/repos/ONLYOFFICE/DocumentServer/security-advisories",
+     "auth": "none",
+     "verified": false,
+     "checked_at": "2026-12-12T00:00:00Z",
+     "repo_checked": "git ls-remote HEAD ok 2026-12-12",
+     "product": "onlyoffice-documentserver",
+     "notes": "GitHub repository advisories for the project's repo. Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it."
+    }
+   ]
+  },
+  {
+   "slug": "coturn",
+   "name": "coturn",
+   "aliases": [
+    "coturn TURN server",
+    "turnserver"
+   ],
+   "kind": "software",
+   "products": [
+    {
+     "slug": "coturn",
+     "name": "coturn",
+     "aliases": [
+      "coturn TURN server",
+      "turnserver"
+     ],
+     "images": [
+      "coturn/coturn",
+      "instrumentisto/coturn"
+     ],
+     "github_repo": "coturn/coturn"
+    }
+   ],
+   "images": [
+    "coturn/coturn",
+    "instrumentisto/coturn"
+   ],
+   "github_repo": "coturn/coturn",
+   "channels": [
+    {
+     "kind": "ghsa_repo",
+     "url": "https://api.github.com/repos/coturn/coturn/security-advisories",
+     "auth": "none",
+     "verified": false,
+     "checked_at": "2026-12-12T00:00:00Z",
+     "repo_checked": "git ls-remote HEAD ok 2026-12-12",
+     "product": "coturn",
+     "notes": "GitHub repository advisories for the project's repo. Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it."
+    }
+   ]
+  },
+  {
+   "slug": "eturnal",
+   "name": "eturnal",
+   "aliases": [
+    "eturnal STUN/TURN"
+   ],
+   "kind": "software",
+   "products": [
+    {
+     "slug": "eturnal",
+     "name": "eturnal",
+     "aliases": [
+      "eturnal STUN/TURN"
+     ],
+     "images": [
+      "processone/eturnal"
+     ],
+     "github_repo": "processone/eturnal"
+    }
+   ],
+   "images": [
+    "processone/eturnal"
+   ],
+   "github_repo": "processone/eturnal",
+   "channels": [
+    {
+     "kind": "ghsa_repo",
+     "url": "https://api.github.com/repos/processone/eturnal/security-advisories",
+     "auth": "none",
+     "verified": false,
+     "checked_at": "2026-12-12T00:00:00Z",
+     "repo_checked": "git ls-remote HEAD ok 2026-12-12",
+     "product": "eturnal",
+     "notes": "GitHub repository advisories for the project's repo. Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it."
+    }
+   ]
+  },
+  {
+   "slug": "jicofo",
+   "name": "Jicofo",
+   "aliases": [
+    "Jitsi Conference Focus"
+   ],
+   "kind": "software",
+   "products": [
+    {
+     "slug": "jicofo",
+     "name": "Jicofo",
+     "aliases": [
+      "Jitsi Conference Focus"
+     ],
+     "images": [
+      "jitsi/jicofo"
+     ],
+     "github_repo": "jitsi/jicofo"
+    }
+   ],
+   "images": [
+    "jitsi/jicofo"
+   ],
+   "github_repo": "jitsi/jicofo",
+   "channels": [
+    {
+     "kind": "ghsa_repo",
+     "url": "https://api.github.com/repos/jitsi/jicofo/security-advisories",
+     "auth": "none",
+     "verified": false,
+     "checked_at": "2026-12-12T00:00:00Z",
+     "repo_checked": "git ls-remote HEAD ok 2026-12-12",
+     "product": "jicofo",
+     "notes": "GitHub repository advisories for the project's repo. Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it."
+    },
+    {
+     "kind": "html",
+     "url": "https://jitsi.org/security/",
+     "auth": "none",
+     "verified": false,
+     "origin": "recalled-candidate",
+     "product": "jicofo",
+     "notes": "vendor security page recalled, not fetched; verify-channels probes it weekly"
+    }
+   ]
+  },
+  {
+   "slug": "jitsi-videobridge",
+   "name": "Jitsi Videobridge",
+   "aliases": [
+    "JVB"
+   ],
+   "kind": "software",
+   "products": [
+    {
+     "slug": "jitsi-videobridge",
+     "name": "Jitsi Videobridge",
+     "aliases": [
+      "JVB"
+     ],
+     "images": [
+      "jitsi/jvb"
+     ],
+     "github_repo": "jitsi/jitsi-videobridge"
+    }
+   ],
+   "images": [
+    "jitsi/jvb"
+   ],
+   "github_repo": "jitsi/jitsi-videobridge",
+   "channels": [
+    {
+     "kind": "ghsa_repo",
+     "url": "https://api.github.com/repos/jitsi/jitsi-videobridge/security-advisories",
+     "auth": "none",
+     "verified": false,
+     "checked_at": "2026-12-12T00:00:00Z",
+     "repo_checked": "git ls-remote HEAD ok 2026-12-12",
+     "product": "jitsi-videobridge",
+     "notes": "GitHub repository advisories for the project's repo. Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it."
+    },
+    {
+     "kind": "html",
+     "url": "https://jitsi.org/security/",
+     "auth": "none",
+     "verified": false,
+     "origin": "recalled-candidate",
+     "product": "jitsi-videobridge",
+     "notes": "vendor security page recalled, not fetched; verify-channels probes it weekly"
+    }
+   ]
+  },
+  {
+   "slug": "element-web",
+   "name": "Element Web",
+   "aliases": [
+    "Element",
+    "Riot Web"
+   ],
+   "kind": "software",
+   "products": [
+    {
+     "slug": "element-web",
+     "name": "Element Web",
+     "aliases": [
+      "Element",
+      "Riot Web"
+     ],
+     "images": [
+      "vectorim/element-web",
+      "ghcr.io/element-hq/element-web"
+     ],
+     "github_repo": "element-hq/element-web"
+    }
+   ],
+   "images": [
+    "vectorim/element-web",
+    "ghcr.io/element-hq/element-web"
+   ],
+   "github_repo": "element-hq/element-web",
+   "channels": [
+    {
+     "kind": "ghsa_repo",
+     "url": "https://api.github.com/repos/element-hq/element-web/security-advisories",
+     "auth": "none",
+     "verified": false,
+     "checked_at": "2026-12-12T00:00:00Z",
+     "repo_checked": "git ls-remote HEAD ok 2026-12-12",
+     "product": "element-web",
+     "notes": "GitHub repository advisories for the project's repo. Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it."
+    }
+   ]
+  },
+  {
+   "slug": "livekit",
+   "name": "LiveKit",
+   "aliases": [
+    "LiveKit Server",
+    "livekit-server"
+   ],
+   "kind": "software",
+   "products": [
+    {
+     "slug": "livekit",
+     "name": "LiveKit",
+     "aliases": [
+      "LiveKit Server",
+      "livekit-server"
+     ],
+     "images": [
+      "livekit/livekit-server"
+     ],
+     "github_repo": "livekit/livekit"
+    }
+   ],
+   "images": [
+    "livekit/livekit-server"
+   ],
+   "github_repo": "livekit/livekit",
+   "channels": [
+    {
+     "kind": "ghsa_repo",
+     "url": "https://api.github.com/repos/livekit/livekit/security-advisories",
+     "auth": "none",
+     "verified": false,
+     "checked_at": "2026-12-12T00:00:00Z",
+     "repo_checked": "git ls-remote HEAD ok 2026-12-12",
+     "product": "livekit",
+     "notes": "GitHub repository advisories for the project's repo. Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it."
+    }
+   ]
+  },
+  {
+   "slug": "nextcloud-spreed-signaling",
+   "name": "Nextcloud Talk signaling server",
+   "aliases": [
+    "spreed-signaling",
+    "Talk High Performance Backend",
+    "HPB",
+    "Nextcloud Talk HPB"
+   ],
+   "kind": "software",
+   "products": [
+    {
+     "slug": "nextcloud-spreed-signaling",
+     "name": "Nextcloud Talk signaling server",
+     "aliases": [
+      "spreed-signaling",
+      "Talk High Performance Backend",
+      "HPB",
+      "Nextcloud Talk HPB"
+     ],
+     "images": [
+      "strukturag/nextcloud-spreed-signaling",
+      "ghcr.io/strukturag/nextcloud-spreed-signaling"
+     ],
+     "github_repo": "strukturag/nextcloud-spreed-signaling"
+    }
+   ],
+   "images": [
+    "strukturag/nextcloud-spreed-signaling",
+    "ghcr.io/strukturag/nextcloud-spreed-signaling"
+   ],
+   "github_repo": "strukturag/nextcloud-spreed-signaling",
+   "channels": [
+    {
+     "kind": "ghsa_repo",
+     "url": "https://api.github.com/repos/strukturag/nextcloud-spreed-signaling/security-advisories",
+     "auth": "none",
+     "verified": false,
+     "checked_at": "2026-12-12T00:00:00Z",
+     "repo_checked": "git ls-remote HEAD ok 2026-12-12",
+     "product": "nextcloud-spreed-signaling",
+     "notes": "GitHub repository advisories for the project's repo. Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it."
+    }
+   ]
+  },
+  {
+   "slug": "keycloak-operator",
+   "name": "Keycloak Operator",
+   "aliases": [
+    "keycloak-operator"
+   ],
+   "kind": "software",
+   "products": [
+    {
+     "slug": "keycloak-operator",
+     "name": "Keycloak Operator",
+     "aliases": [
+      "keycloak-operator"
+     ],
+     "images": [
+      "quay.io/keycloak/keycloak-operator"
+     ],
+     "github_repo": "keycloak/keycloak-operator"
+    }
+   ],
+   "images": [
+    "quay.io/keycloak/keycloak-operator"
+   ],
+   "github_repo": "keycloak/keycloak-operator",
+   "channels": [
+    {
+     "kind": "ghsa_repo",
+     "url": "https://api.github.com/repos/keycloak/keycloak-operator/security-advisories",
+     "auth": "none",
+     "verified": false,
+     "checked_at": "2026-12-12T00:00:00Z",
+     "repo_checked": "git ls-remote HEAD ok 2026-12-12",
+     "product": "keycloak-operator",
+     "notes": "GitHub repository advisories for the project's repo. Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it."
+    }
+   ]
+  },
+  {
+   "slug": "dendrite",
+   "name": "Dendrite",
+   "aliases": [
+    "Matrix Dendrite"
+   ],
+   "kind": "software",
+   "products": [
+    {
+     "slug": "dendrite",
+     "name": "Dendrite",
+     "aliases": [
+      "Matrix Dendrite"
+     ],
+     "images": [
+      "matrixdotorg/dendrite-monolith",
+      "matrixdotorg/dendrite-polylith",
+      "ghcr.io/element-hq/dendrite-monolith"
+     ],
+     "github_repo": "element-hq/dendrite"
+    }
+   ],
+   "images": [
+    "matrixdotorg/dendrite-monolith",
+    "matrixdotorg/dendrite-polylith",
+    "ghcr.io/element-hq/dendrite-monolith"
+   ],
+   "github_repo": "element-hq/dendrite",
+   "channels": [
+    {
+     "kind": "ghsa_repo",
+     "url": "https://api.github.com/repos/element-hq/dendrite/security-advisories",
+     "auth": "none",
+     "verified": false,
+     "checked_at": "2026-12-12T00:00:00Z",
+     "repo_checked": "git ls-remote HEAD ok 2026-12-12",
+     "product": "dendrite",
+     "notes": "GitHub repository advisories for the project's repo. Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it."
+    }
+   ]
+  },
+  {
+   "slug": "gitea-act-runner",
+   "name": "Gitea act_runner",
+   "aliases": [
+    "act_runner",
+    "Gitea Actions runner"
+   ],
+   "kind": "software",
+   "products": [
+    {
+     "slug": "gitea-act-runner",
+     "name": "Gitea act_runner",
+     "aliases": [
+      "act_runner",
+      "Gitea Actions runner"
+     ],
+     "images": [
+      "gitea/act_runner"
+     ]
+    }
+   ],
+   "images": [
+    "gitea/act_runner"
+   ],
+   "channels": [],
+   "notes": "hosted on gitea.com, not GitHub: no repository channel; advisories come through the gitea entry"
   }
  ]
 }

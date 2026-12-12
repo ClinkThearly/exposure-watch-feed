@@ -59,7 +59,11 @@ VULNCHECK_HOST = "api.vulncheck.com"
 VULNCHECK_URL = f"https://{VULNCHECK_HOST}/v3/index/vulncheck-kev"
 GHSA_URL = "https://api.github.com/advisories"
 OSV_BASE = "https://osv-vulnerabilities.storage.googleapis.com"
-MALWARE_ECOSYSTEMS = ("npm", "PyPI", "crates.io", "Go", "RubyGems", "NuGet", "Maven")
+# Every OSV package ecosystem that can carry MAL- records (OSV's own spelling; "GitHub Actions" has its own GHSA source). A bucket OSV
+# does not publish answers 404 and is recorded as having no candidates, not as an error, so listing one here costs nothing.
+CORE_MALWARE_ECOSYSTEMS = ("npm", "PyPI", "crates.io", "Go", "RubyGems", "NuGet", "Maven")   # a 404 for these is an error
+MALWARE_ECOSYSTEMS = ("npm", "PyPI", "crates.io", "Go", "RubyGems", "NuGet", "Maven", "Packagist", "Pub", "SwiftURL", "Hex",
+                      "CRAN", "Hackage", "ConanCenter", "Julia")
 
 LIMITS = {
     "kev_bytes": 32 << 20, "kev_items": 6000,
@@ -91,7 +95,7 @@ SLUG = re.compile(r"^[a-z0-9](?:[a-z0-9-]{0,62}[a-z0-9])?$")
 REF = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._:/-]{1,79}$")
 PURL = re.compile(r"^pkg:[a-z][a-z0-9.+-]{0,30}/[A-Za-z0-9%._~/+@-]{1,300}$")
 VERSION = re.compile(r"^[A-Za-z0-9][A-Za-z0-9.+_~:-]{0,63}$")
-METHOD = re.compile(r"^(structured|rules|llm:[A-Za-z0-9._-]{1,64}:[A-Za-z0-9._-]{1,32})$")
+METHOD = re.compile(r"^(structured|rules(?::corroborated)?|llm:[A-Za-z0-9._-]{1,64}:[A-Za-z0-9._-]{1,32})$")
 ISO = re.compile(r"^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}")
 ID_SHAPES = re.compile(
     r"\b(CVE-\d{4}-\d{4,7}|GHSA(?:-[23456789cfghjmpqrvwx]{4}){3}|MAL-\d{4}-\d{1,8}|cisco-sa-[a-z0-9-]{3,60}"
@@ -112,7 +116,7 @@ CONTAINER_TYPES = ("docker", "oci")
 MCP_ID = "ghsa-mcp"
 OSV_TYPES = {"npm": "npm", "PyPI": "pypi", "crates.io": "cargo", "Go": "golang", "RubyGems": "gem", "NuGet": "nuget",
              "Maven": "maven", "Packagist": "composer", "Hex": "hex", "Pub": "pub", "SwiftURL": "swift",
-             "GitHub Actions": "githubactions"}
+             "GitHub Actions": "githubactions", "CRAN": "cran", "Hackage": "hackage", "ConanCenter": "conan", "Julia": "julia"}
 SEVERITY_WORDS = {"critical": "critical", "high": "high", "important": "high", "medium": "medium",
                   "moderate": "medium", "low": "low", "none": "low", "informational": "low"}
 USER_SPECIFIC_KEY = re.compile(r"(watched|observed|repo_count|_repos?$|^repos?$|inventory|private_)", re.I)
@@ -542,6 +546,31 @@ class _Redirects(urllib.request.HTTPRedirectHandler):
 
 
 _OPENER = urllib.request.build_opener(_Redirects())
+REDIRECT_HOPS = 2
+
+
+def follow_same_host(opener, request, timeout, limit, hops=REDIRECT_HOPS):
+    """One request through `opener`, following HTTP 301/308 (a renamed repository) to the SAME host only, at most `hops` times,
+    keeping the request's headers (the GitHub token goes nowhere else). Returns (status, headers, body); headers["X-EW-Final-URL"]
+    names the last URL when a redirect was followed. A redirect to another host, to plain http or without a Location is not followed."""
+    status, headers, body = opener(request, timeout, limit)
+    first = request.full_url
+    for _ in range(hops):
+        if status not in (301, 308):
+            break
+        lower = {str(k).lower(): str(v) for k, v in (headers or {}).items()}
+        target = urllib.parse.urljoin(request.full_url, lower.get("location", ""))
+        here, there = urllib.parse.urlsplit(request.full_url), urllib.parse.urlsplit(target)
+        if not lower.get("location") or not safe_url(target) or (there.hostname or "").lower() != (here.hostname or "").lower():
+            break
+        if not there.query and here.query:
+            target += "?" + here.query
+        request = urllib.request.Request(target, headers=dict(request.header_items()), method=request.get_method())
+        status, headers, body = opener(request, timeout, limit)
+    headers = dict(headers or {})
+    if request.full_url != first and status in (200, 206, 304):
+        headers["X-EW-Final-URL"] = request.full_url
+    return status, headers, body
 
 
 def default_opener(request, timeout, limit):
@@ -573,7 +602,7 @@ class Fetcher:
     def remaining(self):
         return self.deadline_at - self.clock()
 
-    def get(self, url, *, limit, timeout=SOURCE_TIMEOUT_S, headers=None, conditional=True, accept="*/*"):
+    def get(self, url, *, limit, timeout=SOURCE_TIMEOUT_S, headers=None, conditional=True, accept="*/*", follow=0):
         if not safe_url(url):
             raise FetchError("insecure_url")
         if self.remaining() < 1.0:
@@ -590,7 +619,7 @@ class Fetcher:
         wait = max(0.5, min(float(timeout), self.remaining()))
         self.requests += 1
         try:
-            status, rheaders, body = self.opener(request, wait, limit)
+            status, rheaders, body = follow_same_host(self.opener, request, wait, limit, follow) if follow else self.opener(request, wait, limit)
         except FetchError:
             raise
         except (TimeoutError, OSError, urllib.error.URLError) as err:
@@ -599,7 +628,7 @@ class Fetcher:
             raise FetchError("timeout" if "timed out" in str(err).lower() or isinstance(err, TimeoutError) else "network") from None
         rheaders = {str(k).lower(): str(v) for k, v in (rheaders or {}).items()}
         if status == 304:
-            return Response(304, rheaders, None, url)
+            return Response(304, rheaders, None, rheaders.get("x-ew-final-url") or url)
         if status not in (200, 206):
             raise FetchError(f"http_{int(status)}" if isinstance(status, int) else "http")
         body = body or b""
@@ -622,7 +651,7 @@ class Fetcher:
                     v[key] = value
             if v:
                 self.staged[url] = v
-        return Response(status, rheaders, body, url)
+        return Response(status, rheaders, body, rheaders.get("x-ew-final-url") or url)
 
     def unstage(self, url):
         self.staged.pop(url, None)
@@ -1407,8 +1436,13 @@ def src_osv_malicious(ctx, sst, ecosystem):
     first = True
     while True:
         end = offset + LIMITS["osv_chunk"] - 1
-        r = ctx.get(csv_url, limit=LIMITS["osv_csv_max"], conditional=first, accept="text/csv",
-                    headers={"Range": f"bytes={offset}-{end}"})
+        try:
+            r = ctx.get(csv_url, limit=LIMITS["osv_csv_max"], conditional=first, accept="text/csv",
+                        headers={"Range": f"bytes={offset}-{end}"})
+        except FetchError as err:
+            if err.code == "http_404" and first and ecosystem not in CORE_MALWARE_ECOSYSTEMS:
+                return {"status": "no_candidates"}   # OSV publishes no list for this ecosystem (yet)
+            raise
         if r.status == 304:
             return {"status": "not_modified"}
         body = r.body
@@ -1921,9 +1955,10 @@ def ghsa_repo_advisories(ctx, sst, vslug, kind, ch, url):
     if "?" not in url:
         url += "?per_page=30&sort=published&direction=desc&state=published"
     r = ctx.get(url, limit=LIMITS["json_bytes"], accept="application/vnd.github+json",
-                headers=ctx.github_headers(url))
+                headers=ctx.github_headers(url), follow=REDIRECT_HOPS)   # a renamed repository answers 301: followed on api.github.com only
+    moved = {"redirect": r.url} if r.url != url else {}   # the repository's new home, in the run's source status
     if r.status == 304:
-        return {"status": "not_modified"}
+        return {"status": "not_modified", **moved}
     rows = load_json(r.body)
     if not isinstance(rows, list):
         raise FetchError("bad_shape")
@@ -1965,7 +2000,7 @@ def ghsa_repo_advisories(ctx, sst, vslug, kind, ch, url):
             if valid(st):
                 items += 1
                 changed += ctx.put(st)
-    return {"status": "ok", "items": items, "changed": changed}
+    return {"status": "ok", "items": items, "changed": changed, **moved}
 
 
 def jsonfeed_advisories(ctx, sst, vslug, kind, ch, url):
@@ -2291,6 +2326,89 @@ def saas_items(ctx, sst, vslug, ch, url):
     return {"status": "ok", "items": kept, "seen": len(out)}
 
 
+
+# ---- corroboration: a pending vendor statement the vendor itself, or a second independent source, backs -------------------
+INCIDENT_WORDS = re.compile(
+    r"\b(breach(?:ed|es)?|unauthori[sz]ed (?:access|party|actor|user|activity)|compromis(?:e|ed|ing)|security incident|"
+    r"exposed (?:customer )?(?:credentials?|tokens?|api keys?|secrets?)|(?:credentials?|tokens?|api keys?|secrets?) (?:were |was |have been )?"
+    r"(?:exposed|leaked|stolen)|rotate (?:your |all |any |the )?(?:api |access |secret |auth |personal )?(?:keys?|tokens?|credentials?|secrets?|passwords?))\b", re.I)
+PROMO_LEAD = re.compile(r"^\W*(introducing|announcing|new\b|launch(?:ing|es|ed)?|now (?:available|live)|how to|webinar|guide|best practices|why |learn |"
+                        r"join us|product update|what.s new|release notes|case study|checklist|ebook|whitepaper)", re.I)
+CORROBORATION_HOURS = 72
+CORROBORATED_KINDS = ("saas_incident", "vendor_advisory")
+
+
+def _incident_text(text):
+    text = clean(text, 1000)
+    return bool(INCIDENT_WORDS.search(text)) and not PROMO_LEAD.search(text)
+
+
+def _host(url):
+    return (urllib.parse.urlsplit(url).hostname or "").lower()
+
+
+def _on_domain(host, domains):
+    return any(host == d or host.endswith("." + d) for d in domains)
+
+
+def corroborate(ctx):
+    """Promote pending saas_incident / vendor_advisory statements about a catalogue vendor V to normal, with method
+    `rules:corroborated`, in two cases and no other: (a) a source on one of V's own domains whose quote carries an incident
+    word (the vendor speaking about itself); (b) a statement from another host (a second channel of V) or a research/news item that
+    names V by catalogue name or alias, each with an incident word, first seen within 72 hours of this one; the corroborating
+    sources are added to `sources`. A social source never promotes and never corroborates; a quote that opens like a promotion
+    (introducing, announcing, how to, webinar) never counts. Judged on the statements as they stood before this pass, so
+    one promotion never corroborates another."""
+    allst = ctx.ledger.all()
+    snapshot = sorted(allst.values(), key=lambda st: st["id"])
+    done = 0
+
+    def moment(st):
+        return parse_time(st.get("first_seen_at") or ctx.stamp) or ctx.now
+
+    def quotes(st, tiers=None):
+        return [e for e in st["sources"] if e["tier"] != "social" and (tiers is None or e["tier"] in tiers)]
+
+    for st in snapshot:
+        if st["status"] != "pending" or st["kind"] not in CORROBORATED_KINDS or st["subject"].get("type") != "vendor":
+            continue
+        v = ctx.cat.vendors.get(st["subject"]["vendor"])
+        if not v:
+            continue
+        mine = [e for e in quotes(st) if _incident_text(e["quote"])]
+        if not mine:
+            continue   # nothing non-social that says an incident, whoever else says it
+        own = [e for e in mine if _on_domain(_host(e["url"]), v["domains"])]
+        extra = []
+        if not own:
+            hosts = {_host(e["url"]) for e in st["sources"]}
+            for other in snapshot:
+                if other["id"] == st["id"] or other["status"] in ("withdrawn", "deprecated"):
+                    continue
+                if abs((moment(other) - moment(st)).total_seconds()) > CORROBORATION_HOURS * 3600:
+                    continue
+                same = other["kind"] in CORROBORATED_KINDS and other["subject"].get("vendor") == st["subject"]["vendor"]
+                for e in quotes(other, None if same else ("research", "news")):
+                    named = same or any(re.search(r"(?<![a-z0-9])" + re.escape(n) + r"(?![a-z0-9])", norm_name(e["quote"])) for n in v["names"] if len(n) >= 4)
+                    if named and _incident_text(e["quote"]) and _host(e["url"]) not in hosts:
+                        extra.append(e)
+                        break
+        if not own and not extra:
+            continue
+        sources = list(st["sources"])
+        for e in sorted({e["url"]: e for e in extra}.values(), key=lambda e: e["url"])[:3]:
+            if e["url"] not in {x["url"] for x in sources}:
+                sources.append(e)
+        new = {k: val for k, val in st.items() if k != "reason"}
+        new.update(status="normal", method="rules:corroborated", sources=sources[:6])
+        before = ctx.ledger.current.get(st["id"])
+        if before is not None and core(before) == core(new):
+            ctx.ledger.changes.pop(st["id"], None)   # unchanged since the last run: no new line
+            continue
+        done += ctx.put(new)
+    return {"status": "ok", "items": done}
+
+
 # ---- optional LLM stage --------------------------------------------------------------------------------------------
 LLM_PROMPT = "central-1"
 LLM_SYSTEM = (
@@ -2603,7 +2721,7 @@ def run(out_dir, state_dir, now=None, *, data_dir=None, opener=None, llm_opener=
         if status in ("ok", "not_modified", "partial", "no_candidates"):
             sst["last_ok_at"] = ctx.stamp
         entry = {"status": status, "last_ok_at": sst.get("last_ok_at")}
-        for k in ("items", "changed", "error"):
+        for k in ("items", "changed", "error", "redirect"):
             if res.get(k) is not None:
                 entry[k] = res[k]
         sources[sid] = entry
@@ -2639,6 +2757,11 @@ def run(out_dir, state_dir, now=None, *, data_dir=None, opener=None, llm_opener=
         for st, _ in ctx.unstructured:           # the rules statements still go out
             ctx.put(st)
     record("llm-stage", res, sst)
+    try:
+        corroborated = corroborate(ctx)
+    except Exception as err:                     # a failed pass leaves every statement as its source stated it
+        corroborated = {"status": "error", "error": type(err).__name__}
+    record("corroboration", corroborated, state["sources"].setdefault("corroboration", {}))
     if catalogue.errors:
         sources["catalogue"] = {"status": "error", "last_ok_at": None, "error": "unreadable:" + ",".join(catalogue.errors)[:200]}
     if ledger.bad_lines:
@@ -2765,7 +2888,9 @@ def verify_channels(data_dir, out_path, *, state_dir=None, now=None, opener=None
                 headers["Authorization"] = f"Bearer {token}"   # sent only to api.github.com
             req = urllib.request.Request(url, method=method, headers=headers)
             try:
-                status, headers, body = (opener or default_opener)(req, min(10.0, left), 2 << 20)
+                call = opener or default_opener
+                status, headers, body = (follow_same_host(call, req, min(10.0, left), 2 << 20) if job.get("github") and method == "GET"
+                                         else call(req, min(10.0, left), 2 << 20))
             except FetchError as err:
                 row["error"] = err.code
                 return row
@@ -2778,6 +2903,9 @@ def verify_channels(data_dir, out_path, *, state_dir=None, now=None, opener=None
             final = headers.get("x-ew-final-url")
             if final and final != url:
                 row["redirect"] = final if safe_url(final) else "non-https"
+            elif status in (301, 308) and headers.get("location"):   # a renamed repository the run could not follow: say where it went
+                moved = urllib.parse.urljoin(url, headers["location"])
+                row["redirect"] = moved if safe_url(moved) else "non-https"
             if method == "HEAD":
                 row["head_status"] = status
                 continue

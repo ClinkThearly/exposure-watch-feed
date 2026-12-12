@@ -75,7 +75,7 @@ LIMITS = {
     "json_bytes": 8 << 20, "cve5_items": 300,
     "csaf_doc_bytes": 4 << 20, "csaf_docs_per_vendor": 10, "csaf_docs_per_run": 60, "csaf_first_days": 14,
     "csaf_index_bytes": 4 << 20, "osv_list_items": 100,
-    "ghsa_pages": 5, "ghsa_first_days": 30,
+    "ghsa_pages": 5, "ghsa_first_days": 30, "actions_first_days": 4000,
     "osv_chunk": 256 << 10, "osv_csv_max": 4 << 20, "osv_records_per_run": 400, "osv_record_bytes": 1 << 20,
     "osv_first_days": 7,
     "vulncheck_pages": 3,
@@ -2511,12 +2511,39 @@ def src_osv_malicious(ctx, sst, ecosystem):
 
 # ---- sources: vendor channels (edge / enterprise / SaaS) ------------------------------------------------------
 # ---- sources: GitHub Actions compromises, extension takedowns -------------------------------------------------------
+# What a reviewed Actions advisory reports as having happened to the Action. A write-up of an ordinary flaw uses the same words
+# ("could exfiltrate secrets", "run their malicious code", "rotate any compromised credentials"), and a compromise class opens an
+# issue in every repository inside the range, so only a statement of the event counts, and only in a sentence that is not about
+# what an attacker could do (ACTIONS_MODAL). Measured on GitHub's reviewed Actions advisories, 2024 to 2026 (see CHANGELOG 0.21.6).
+ACTIONS_MODAL = re.compile(r"\b(?:could|can|may|might|would|should|allow\w*|enabl\w*|lets?|letting|potential\w*|possibl[ey]|if"
+                           r"|in theory|theoretical\w*|ab(?:le|ility) to|lead\w* to|result\w* in)\b", re.I)
 ACTIONS_COMPROMISE = re.compile(
-    r"compromis\w*|malicious (?:code|commits?|versions?|releases?|payloads?)|backdoor\w*|supply[- ]chain (?:attack|compromise)"
-    r"|embedded malicious|exfiltrat\w*|secrets? (?:were |was )?(?:leak|dump|expos|steal|stolen)\w*"
-    r"|(?:tags?|versions?|refs?) (?:were |was |had been )?(?:re-?pointed|re-?tagged|overwritten|force[- ]pushed|moved to)"
+    r"\b(?:was|were|been|got)(?: \w+)? compromised"
+    r"|compromised (?:actions?|versions?|tags?|releases?|commits?|repositor(?:y|ies)|maintainers?|accounts?)"
+    r"|supply[- ]chain (?:attack|compromise|incident)"
+    r"|malicious (?:commits?|versions?|releases?|tags?|payloads?)"
+    r"|malicious code (?:was |were |had been |has been )?(?:added|injected|inserted|introduced|pushed|published|embedded|included)"
+    r"|(?:added|injected|inserted|introduced|pushed|published|embedded|embeds|contained|included|shipped) (?:\w+ ){0,2}malicious (?:\w+ ){0,2}code"
+    r"|backdoor\w*"
+    r"|secrets? (?:were|was|have been|had been) (?:leak|dump|expos|steal|stolen|exfiltrat)\w*"
+    r"|(?:tags?|versions?|refs?) (?:were |was |had been |has been )?(?:re-?pointed|re-?tagged|overwritten|force[- ]pushed|moved to|poisoned)"
+    r"|(?:modified|moved|re-?pointed|replaced?|poisoned|overwrote|force[- ]pushed) (?:\S+ ){0,4}tags?\b"
+    r"|(?:modified|changed|pushed|published) by (?:a |an |the )?(?:threat actors?|attackers?)"
     r"|unauthori[sz]ed (?:commits?|push\w*|code|changes?)", re.I)
-ACTIONS_MALWARE = re.compile(r"malicious|malware|backdoor\w*|embedded malicious|exfiltrat\w*", re.I)
+ACTIONS_MALWARE = re.compile(r"malicious|malware|backdoor\w*", re.I)    # read only once a compromise is stated
+ACTIONS_RULE = 2    # raise when the rule changes: the next run reads every advisory again, and what it no longer keeps is withdrawn
+
+
+def actions_class(summary, description):
+    """"malware" or "exploited" when the advisory states that the Action was compromised, None for a flaw someone could use.
+    Read one sentence at a time (lines first: headings and list items are their own sentences)."""
+    lines = [clean(summary)] + [clean(x) for x in str(description or "")[:4000].splitlines()]
+    facts = [s for line in lines for s in re.split(r"(?<=[.!?;:])\s+", line) if s and not ACTIONS_MODAL.search(s)]
+    if not any(ACTIONS_COMPROMISE.search(s) for s in facts):
+        return None
+    return "malware" if any(ACTIONS_MALWARE.search(s) for s in facts) else "exploited"
+
+
 EXT_DENY = {"js", "json", "ts", "py", "md", "exe", "dll", "txt", "yml", "yaml", "sh", "html", "css", "vsix", "zip", "com", "net", "org", "io"}
 EXT_STORES = (
     (re.compile(r"marketplace\.visualstudio\.com/items\?itemName=([A-Za-z0-9][\w-]{0,60}\.[A-Za-z0-9][\w-]{0,60})", re.I), "vscode"),
@@ -2554,13 +2581,28 @@ def withdraw_by_ref(ctx, kinds, source, ghsa, url, tier, reason):
     return n
 
 
+def withdraw_unread(ctx, ghsa, url):
+    """A reviewed Actions advisory that is not read as a compromise (its text changed, or the rule did): withdraw the
+    statements only that advisory supported. One that another source also reports stays."""
+    n = 0
+    for sid, old in sorted(ctx.ledger.all().items()):
+        if (old["kind"] in ("malware", "vendor_advisory") and ghsa in old["refs"] and old["status"] not in ("withdrawn", "deprecated")
+                and str(old["subject"].get("purl") or "").startswith("pkg:githubactions/")
+                and all(s.get("url") == url for s in old.get("sources") or [])):
+            n += ctx.ledger.withdraw(sid, ACTIONS_ID, "not read as a compromise of the Action", ctx.stamp, url, "authoritative")
+    return n
+
+
 def src_ghsa_actions(ctx, sst):
-    """GitHub-reviewed advisories in the GitHub Actions ecosystem that describe a compromise (a malicious commit or
-    release, a re-pointed tag, leaked secrets). One statement per (advisory, action): malware when the text says
-    malicious code, else vendor_advisory with exploited=true. The purl is pkg:githubactions/<owner>/<repo>; the
-    affected refs are the advisory's version range (tags)."""
+    """GitHub-reviewed advisories in the GitHub Actions ecosystem that state a compromise of the Action (a malicious commit
+    or release, a re-pointed tag, leaked secrets): see actions_class. One statement per (advisory, action): malware when
+    the text says malicious code, else vendor_advisory with exploited=true. The purl is pkg:githubactions/<owner>/<repo>;
+    the affected refs are the advisory's version range (tags). The first run, and the first after a rule change, reads
+    every advisory: there are few, and a compromised tag someone still pins is the backlog this source exists for."""
     idx = _malware_index(ctx.ledger)
-    cursor = sst.get("cursor") or iso(ctx.now - timedelta(days=LIMITS["ghsa_first_days"]))
+    if sst.get("rule") != ACTIONS_RULE and sst.get("reread") != ACTIONS_RULE:
+        sst["reread"], sst["cursor"] = ACTIONS_RULE, None
+    cursor = sst.get("cursor") or iso(ctx.now - timedelta(days=LIMITS["actions_first_days"]))
     params = {"ecosystem": "actions", "type": "reviewed", "per_page": "100", "sort": "updated", "direction": "asc",
               "updated": f">={cursor}"}
     url = GHSA_URL + "?" + urllib.parse.urlencode(params)
@@ -2591,10 +2633,11 @@ def src_ghsa_actions(ctx, sst):
                 changed += withdraw_by_ref(ctx, ("malware", "vendor_advisory"), ACTIONS_ID, ghsa, html_url, "authoritative",
                                            "withdrawn by GitHub")
                 continue
-            about = clean(adv.get("summary")) + " " + clean(adv.get("description"), 2000)
-            if not ACTIONS_COMPROMISE.search(about):
+            happened = actions_class(adv.get("summary"), adv.get("description"))
+            if happened is None:
+                changed += withdraw_unread(ctx, ghsa, html_url)
                 continue
-            is_malware = bool(ACTIONS_MALWARE.search(about))
+            is_malware = happened == "malware"
             text = item_text(adv)
             groups = {}
             for vul in (adv.get("vulnerabilities") or [])[:50]:
@@ -2627,6 +2670,8 @@ def src_ghsa_actions(ctx, sst):
         url = nxt if nxt and urllib.parse.urlsplit(nxt).hostname == "api.github.com" else None
     if url:
         status = "partial"
+    else:
+        sst["rule"] = ACTIONS_RULE
     sst["cursor"] = newest
     return {"status": status, "items": items, "changed": changed}
 

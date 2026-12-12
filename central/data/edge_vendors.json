@@ -452,9 +452,7 @@
     {
      "slug": "ivanti-epm",
      "name": "Ivanti Endpoint Manager (EPM)",
-     "aliases": [
-      "Ivanti Endpoint Manager Cloud Service Appliance (EPM CSA)"
-     ],
+     "aliases": [],
      "product_kind": "self-hosted-software"
     },
     {
@@ -524,9 +522,7 @@
      "slug": "citrix-storefront",
      "name": "Citrix StoreFront / Virtual Apps and Desktops",
      "aliases": [
-      "Citrix Session Recording",
-      "Citrix StoreFront Server",
-      "Citrix Workspace Application and Receiver for Windows"
+      "Citrix StoreFront Server"
      ],
      "product_kind": "self-hosted-software"
     },
@@ -4037,8 +4033,7 @@
      "slug": "acronis-cyber-protect",
      "name": "Acronis Cyber Protect / Cyber Infrastructure",
      "aliases": [
-      "Acronis Backup",
-      "Acronis Cyber Infrastructure (ACI)"
+      "Acronis Backup"
      ],
      "product_kind": "self-hosted-software"
     }
@@ -4240,8 +4235,7 @@
      "name": "Mitel MiCollab / MiVoice",
      "aliases": [
       "Mitel MiCollab",
-      "Mitel MiCollab, MiVoice Business Express",
-      "Mitel MiVoice Connect"
+      "Mitel MiCollab, MiVoice Business Express"
      ],
      "product_kind": "self-hosted-software"
     }
@@ -4822,7 +4816,6 @@
      "slug": "trend-micro-apex",
      "name": "Trend Micro Apex One / OfficeScan / Apex Central (on-prem)",
      "aliases": [
-      "Trend Micro Apex Central",
       "Trend Micro Apex One",
       "Trend Micro Apex One and Apex One as a Service",
       "Trend Micro Apex One and OfficeScan",
@@ -5188,7 +5181,6 @@
      "slug": "versa-director",
      "name": "Versa Director / Concerto",
      "aliases": [
-      "Versa Concerto",
       "Versa Director"
      ],
      "product_kind": "self-hosted-software"
@@ -8668,6 +8660,126 @@
  ],
  "kev_names": [
   {
+   "vendor": "Apache",
+   "product": "Struts 1",
+   "to": null,
+   "basis": "research: the 1.x line has its own artifacts, not struts2-core (adversarial review, 2026-12-12)"
+  },
+  {
+   "vendor": "Ping Identity",
+   "product": "PingIDM",
+   "to": null,
+   "basis": "research: identity management (ex-ForgeRock), not the PingID service (adversarial review, 2026-12-12)"
+  },
+  {
+   "vendor": "Cisco",
+   "product": "IOS XR",
+   "to": null,
+   "basis": "research: a different operating system from IOS XE (adversarial review, 2026-12-12)"
+  },
+  {
+   "vendor": "Cisco",
+   "product": "IOS Software",
+   "to": null,
+   "basis": "research: classic IOS, not IOS XE (adversarial review, 2026-12-12)"
+  },
+  {
+   "vendor": "Cisco",
+   "product": "IOS",
+   "to": null,
+   "basis": "research: classic IOS, not IOS XE (adversarial review, 2026-12-12)"
+  },
+  {
+   "vendor": "Ivanti",
+   "product": "Endpoint Manager Cloud Service Appliance (EPM CSA)",
+   "to": {
+    "vendor": "ivanti",
+    "product": "ivanti-csa"
+   },
+   "basis": "research: the KEV row names the Cloud Services Appliance, which has its own entry (read 2026-12-12)"
+  },
+  {
+   "vendor": "Adobe",
+   "product": "Acrobat",
+   "to": {
+    "vendor": "adobe",
+    "product": "acrobat-reader"
+   },
+   "basis": "research: the KEV row names this product or a part of it (read 2026-12-12)"
+  },
+  {
+   "vendor": "Adobe",
+   "product": "Acrobat and Reader",
+   "to": {
+    "vendor": "adobe",
+    "product": "acrobat-reader"
+   },
+   "basis": "research: the KEV row names this product or a part of it (read 2026-12-12)"
+  },
+  {
+   "vendor": "Adobe",
+   "product": "Acrobat and Reader, Flash Player",
+   "to": {
+    "vendor": "adobe",
+    "product": "acrobat-reader"
+   },
+   "basis": "research: the KEV row names this product or a part of it (read 2026-12-12)"
+  },
+  {
+   "vendor": "Adobe",
+   "product": "Reader and Acrobat",
+   "to": {
+    "vendor": "adobe",
+    "product": "acrobat-reader"
+   },
+   "basis": "research: the KEV row names this product or a part of it (read 2026-12-12)"
+  },
+  {
+   "vendor": "Jenkins",
+   "product": "Jenkins Command Line Interface (CLI)",
+   "to": {
+    "vendor": "jenkins",
+    "product": "jenkins"
+   },
+   "basis": "research: the KEV row names this product or a part of it (read 2026-12-12)"
+  },
+  {
+   "vendor": "Jenkins",
+   "product": "Jenkins Stapler Web Framework",
+   "to": {
+    "vendor": "jenkins",
+    "product": "jenkins"
+   },
+   "basis": "research: the KEV row names this product or a part of it (read 2026-12-12)"
+  },
+  {
+   "vendor": "Jenkins",
+   "product": "Jenkins User Interface (UI)",
+   "to": {
+    "vendor": "jenkins",
+    "product": "jenkins"
+   },
+   "basis": "research: the KEV row names this product or a part of it (read 2026-12-12)"
+  },
+  {
+   "vendor": "Sophos",
+   "product": "XG Firewall",
+   "to": {
+    "vendor": "sophos",
+    "product": "sophos-firewall"
+   },
+   "basis": "research: the KEV row names this product or a part of it (read 2026-12-12)"
+  },
+  {
+   "vendor": "Cisco",
+   "product": "IOS, XR, and XE Software",
+   "to": {
+    "vendor": "cisco",
+    "product": "ios-xe"
+   },
+   "basis": "research: the KEV row names this product or a part of it (read 2026-12-12)"
+  },
+  {
    "vendor": "Grafana Labs",
    "product": "Grafana",
    "to": {
@@ -9070,10 +9182,8 @@
   {
    "vendor": "Acronis",
    "product": "Cyber Infrastructure (ACI)",
-   "to": {
-    "vendor": "acronis-cyber-protect",
-    "product": "acronis-cyber-protect"
-   }
+   "to": null,
+   "basis": "research: a separate product, not Cyber Protect (adversarial review, 2026-12-12)"
   },
   {
    "vendor": "TYPO3",
@@ -9126,10 +9236,8 @@
   {
    "vendor": "Mitel",
    "product": "MiVoice Connect",
-   "to": {
-    "vendor": "mitel-micollab",
-    "product": "mitel-micollab"
-   }
+   "to": null,
+   "basis": "research: a separate product, not MiCollab (adversarial review, 2026-12-12)"
   },
   {
    "vendor": "Mitel",
@@ -9366,10 +9474,8 @@
   {
    "vendor": "Trend Micro",
    "product": "Apex Central",
-   "to": {
-    "vendor": "trend-micro-apex",
-    "product": "trend-micro-apex"
-   }
+   "to": null,
+   "basis": "research: the management console, not Apex One (adversarial review, 2026-12-12)"
   },
   {
    "vendor": "Trend Micro",
@@ -9526,10 +9632,8 @@
   {
    "vendor": "Versa",
    "product": "Concerto",
-   "to": {
-    "vendor": "versa-director",
-    "product": "versa-director"
-   }
+   "to": null,
+   "basis": "research: a separate product, not Versa Director (adversarial review, 2026-12-12)"
   },
   {
    "vendor": "Versa",
@@ -9662,10 +9766,8 @@
   {
    "vendor": "Citrix",
    "product": "Session Recording",
-   "to": {
-    "vendor": "citrix",
-    "product": "citrix-storefront"
-   }
+   "to": null,
+   "basis": "research: a separate Citrix product, not StoreFront (adversarial review, 2026-12-12)"
   },
   {
    "vendor": "Citrix",
@@ -9678,10 +9780,8 @@
   {
    "vendor": "Citrix",
    "product": "Workspace Application and Receiver for Windows",
-   "to": {
-    "vendor": "citrix",
-    "product": "citrix-storefront"
-   }
+   "to": null,
+   "basis": "research: the desktop client, not StoreFront (adversarial review, 2026-12-12)"
   },
   {
    "vendor": "SysAid",
@@ -11094,18 +11194,14 @@
   {
    "vendor": "Jenkins",
    "product": "Matrix Project Plugin",
-   "to": {
-    "vendor": "jenkins",
-    "product": "jenkins"
-   }
+   "to": null,
+   "basis": "research: a plugin with its own versions, not Jenkins core (adversarial review, 2026-12-12)"
   },
   {
    "vendor": "Jenkins",
    "product": "Script Security Plugin",
-   "to": {
-    "vendor": "jenkins",
-    "product": "jenkins"
-   }
+   "to": null,
+   "basis": "research: a plugin with its own versions, not Jenkins core (adversarial review, 2026-12-12)"
   },
   {
    "vendor": "Pi-hole",

@@ -887,6 +887,14 @@ _GENERIC_TOKENS = frozenset("server client mobile devices multiple products soft
                             "library tool tools".split())
 
 
+def _same_spelling(a, b):
+    """True when two names are the same letters and digits, written with other spacing, punctuation or a plural: "share point" and
+    "sharepoint", "exchange servers" and "exchange server". One letter more or less is how vendors name sibling products (PingID and
+    PingIDM, IOS XE and IOS XR), so that is not a spelling."""
+    ca, cb = (re.sub(r"[^a-z0-9]", "", str(x).lower()) for x in (a, b))
+    return bool(ca) and (ca == cb or len(ca) > 4 and len(cb) > 4 and (ca + "s" == cb or cb + "s" == ca))
+
+
 def _generic_name(name):
     """True for a product name or alias that is one generic word ("Server"): too loose to match on."""
     t = norm_name(name).split()
@@ -909,6 +917,7 @@ class Catalogue:
                 except (OSError, ValueError, RecursionError):
                     self.errors.append(path.name)
         self.groups, self.kev_names = {}, {}   # vendor slug -> {file stem}; (vendor, product) KEV spelling -> (vendor, product)
+        self.kev_none = set()                  # KEV spellings a `kev_names` row with `"to": null` says name no catalogue product
         for stem in sorted(self.files):
             for entry in _entries(self.files[stem]):
                 self._add_vendor(entry)
@@ -916,6 +925,9 @@ class Catalogue:
                     self.groups.setdefault(_slug_of(entry), set()).add(stem)
             data = self.files[stem]
             for row in (data.get("kev_names") if isinstance(data, dict) and isinstance(data.get("kev_names"), list) else [])[:2000]:
+                if isinstance(row, dict) and "to" in row and row["to"] is None and norm_name(row.get("vendor")) and norm_name(row.get("product")):
+                    self.kev_none.add((norm_name(row.get("vendor")), norm_name(row.get("product"))))   # a sibling the rules would hand to a wrong product
+                    continue
                 if isinstance(row, dict) and isinstance(row.get("to"), dict):
                     key = (norm_name(row.get("vendor")), norm_name(row.get("product") or "*") if row.get("product") != "*" else "*")
                     to = (slugify(row["to"].get("vendor")), slugify(row["to"].get("product")))
@@ -1092,13 +1104,14 @@ class Catalogue:
                 if t in prod["names"] and not _generic_name(t) or slugify(t) in (prod["slug"], f"{vslug}-{prod['slug']}") or f"{vslug}-{slugify(t)}" == prod["slug"]:
                     return prod["slug"]
         for t in tries:                              # "SharePoint" for "SharePoint Server": one product whose name starts with it
-            lead = {prod["slug"] for prod in prods for n in prod["names"] if len(t) >= 4 and n.startswith(t + " ")}
+            lead = {prod["slug"] for prod in prods for n in prod["names"] if len(t) >= 4 and n.startswith(t + " ")
+                    and all(w in _GENERIC_TOKENS for w in n[len(t) + 1:].split())}   # ... and nothing but generic words follow (not IOS -> IOS XE)
             if len(lead) == 1:
                 return next(iter(lead))
         if fuzzy:
             scored = sorted(((difflib.SequenceMatcher(None, t, n).ratio(), prod["slug"]) for t in tries
-                             for prod in v["products"].values() for n in prod["names"] if len(n) >= 4), reverse=True)
-            best = [x for x in scored if x[0] >= KEV_FUZZY]
+                             for prod in v["products"].values() for n in prod["names"] if len(n) >= 4 and not _generic_name(n) and _same_spelling(t, n)), reverse=True)
+            best = [x for x in scored if x[0] >= KEV_FUZZY]   # scored: (ratio, slug); only same-spelling pairs were scored
             if best and len({b[1] for b in best}) == 1 and not any(x[0] >= KEV_FUZZY - 0.07 and x[1] != best[0][1] for x in scored):
                 return best[0][1]
         return None
@@ -1163,11 +1176,14 @@ class Catalogue:
         entry of the same name. `strict` (CVE records, where thousands of plug-ins and add-ons carry a catalogue vendor's name): only a
         product the catalogue names resolves; no close spelling, no "the vendor's only or own-named product" fallback."""
         vk, pk = norm_name(vendor_name), norm_name(product_name)
+        if (vk, pk) in getattr(self, "kev_none", ()):
+            return None                               # the catalogue says this spelling is not one of its products (IOS XR is not IOS XE)
         hit = self.kev_names.get((vk, pk)) or self.kev_names.get((vk, "*"))
         if hit:
             return hit
         onprem = bool(_ONPREM.search(" " + pk + " "))
-        parts = [x for x in re.split(r"\s+and\s+|\s*[,/;]\s*", str(product_name or ""), flags=re.I) if norm_name(x)]
+        parts = [re.sub(r"^and\s+", "", x.strip(), flags=re.I) for x in re.split(r"\s+and\s+|\s*[,/;]\s*", str(product_name or ""), flags=re.I)]
+        parts = [x for x in parts if norm_name(x)]   # "IOS, IOS XR, and IOS XE": the last part is "IOS XE", not "and IOS XE"
         if len(parts) > 1 and not re.search(r"\bce\s*/\s*ee\b", str(product_name or ""), re.I):
             for part in parts:                    # "NetScaler ADC and NetScaler Gateway": the first part the catalogue knows
                 found = self._resolve_one(vendor_name, part, onprem, strict)
@@ -1192,7 +1208,8 @@ class Catalogue:
                     continue                              # under a known vendor only another vendor's own name leads (F5 "NGINX")
                 rest = " ".join(words[size:])
                 prod = self._product_named(other, pk) or (self._product_named(other, rest) if rest else None)
-                if not prod and self.vendors[other]["products"] and not strict:
+                if not prod and self.vendors[other]["products"] and not strict and all(w in _GENERIC_TOKENS for w in rest.split()):
+                    # nothing but generic words after the vendor's name ("Zimbra Collaboration" would be a product; "Jenkins Git Plugin" is not Jenkins)
                     own = [p for p in self.vendors[other]["products"] if p == other]
                     prod = own[0] if own else (next(iter(self.vendors[other]["products"])) if len(self.vendors[other]["products"]) == 1 else None)
                 if prod:
@@ -1860,6 +1877,18 @@ def _cna_is_vendor(cat, cna_names, vslug, how):
     return False
 
 
+def _cna_named(cna_names, named):
+    """True when the CNA is the vendor its own record names: CNA "GRAFANA" and vendor "Grafana", "apache" and "Apache Software
+    Foundation" (one name is the leading words of the other). A CNA cannot choose its short name, so this is the vendor speaking."""
+    for name in cna_names:
+        a = norm_name(str(name).replace("_", " ")).split()
+        for vendor in named:
+            b = vendor.split()
+            if a and b and (a == b[:len(a)] or b == a[:len(b)]):
+                return True
+    return False
+
+
 def _cve_exploited_by_adp(rec):
     """True when the CISA ADP container's SSVC decision points say Exploitation: active."""
     for adp in ((rec.get("containers") or {}).get("adp") or [])[:10]:
@@ -1914,7 +1943,7 @@ def cve_statements(ctx, rec, cve, covered):
            for key in ("cvssV4_0", "cvssV3_1", "cvssV3_0") if isinstance(m.get(key), dict)]
     groups, unresolved, left = {}, [], 0
 
-    def take(entries):
+    def take(entries, origin):
         nonlocal left
         for aff in entries[:50]:
             if not isinstance(aff, dict):
@@ -1930,16 +1959,17 @@ def cve_statements(ctx, rec, cve, covered):
             subject = ctx.cat.subject_for(vslug, pslug)
             ranges, versions = cve5_versions(aff)
             g = groups.setdefault(subject_key(subject), {"subject": subject, "vendor": vslug, "ranges": [], "versions": [], "how": how,
-                                                         "name_only": True})
+                                                         "name_only": True, "origin": origin})
             g["name_only"] = g["name_only"] and how == "name-only"
+            g.setdefault("named", set()).add(norm_name(clean(aff.get("vendor"), 120)))
             g["ranges"] += ranges
             g["versions"] += versions
 
-    take(cna.get("affected") if isinstance(cna.get("affected"), list) else [])
+    take(cna.get("affected") if isinstance(cna.get("affected"), list) else [], "cna")
     if not groups:                       # the CNA named nothing the catalogue knows: CISA's ADP often adds CPE-ful affected rows
         for adp in (containers.get("adp") or [])[:10]:
             if isinstance(adp, dict) and isinstance(adp.get("affected"), list):
-                take(adp["affected"])
+                take(adp["affected"], "cisa-adp" if (adp.get("providerMetadata") or {}).get("shortName") == "CISA-ADP" else "adp")
     out = []
     for key in sorted(groups):
         g = groups[key]
@@ -1947,20 +1977,31 @@ def cve_statements(ctx, rec, cve, covered):
         if _cve_covered(ctx.cat, covered, cve, subject):
             continue                     # OSV / GHSA / the vendor's own channel already state it, with their ranges
         structured = bool(subject.get("ranges") or subject.get("versions"))
-        own = _cna_is_vendor(ctx.cat, cna_names, g["vendor"], g["how"])
-        status = "normal" if (structured or own) and not g["name_only"] else "pending"
-        reason = "record names the product without a vendor" if g["name_only"] else "third-party CNA record without structured versions"
+        own = g["origin"] == "cna" and (_cna_is_vendor(ctx.cat, cna_names, g["vendor"], g["how"]) or _cna_named(cna_names, g["named"] - {""}))
+        # Who says so decides. The vendor's own CNA is believed. Any other CNA only names the product: its record is normal when it
+        # has versions AND identifies the product by something that resolves (its repository, its package) or the row is CISA's own
+        # (ADP); a product reached by its name or a CPE the CNA wrote is a claim to corroborate, whatever versions it lists.
+        identified = g["how"] in ("repo", "package") or g["origin"] == "cisa-adp"
+        status = "normal" if own or structured and identified else "pending"   # a product named without a vendor is never `identified`
+        reason = "record names the product without a vendor" if g["name_only"] else "third-party CNA record without structured versions" \
+            if not structured else "third-party CNA record that names the product; not confirmed by its vendor"
         out.append(statement(source=CVE_ID, kind=ctx.cat.kind_of(g["vendor"]), subject=subject, refs=[cve], primary=cve,
                              exploited=None, severity=worst(sev), status=status,
                              reason=None if status == "normal" else reason,
-                             method="structured", sources=[src(url, "vendor" if own else "authoritative", ctx.stamp, quote, text)]))
+                             method="structured", sources=[src(url, "vendor" if own else "authoritative" if g["origin"] == "cisa-adp" else "research",
+                                                               ctx.stamp, quote, text)]))
     if _cve_exploited_by_adp(rec):
         for key in sorted(groups):
             g = groups[key]
             if g["name_only"]:
                 continue                 # a product named without a vendor is never stated as normal
+            # CISA's ADP says exploited; whether it is THIS product rests on who named it: the vendor's CNA or CISA's own row is
+            # believed, a third-party CNA's naming is not (an exploited product match opens an issue whatever the version)
+            sure = g["origin"] == "cisa-adp" or g["origin"] == "cna" and (_cna_is_vendor(ctx.cat, cna_names, g["vendor"], g["how"])
+                                                                         or _cna_named(cna_names, g["named"] - {""}))
             st = statement(source="cisa-kev", kind="exploited", subject=dict(g["subject"], ranges=None, versions=None), refs=[cve],
-                           exploited=True, severity="unknown", status="normal", method="structured",
+                           exploited=True, severity="unknown", status="normal" if sure else "pending", method="structured",
+                           reason=None if sure else "exploitation reported by CISA's ADP; the product is named by a third-party CNA record only",
                            sources=[src(url, "authoritative", ctx.stamp, clean(desc) or quote, item_text(rec))])
             old = ctx.ledger.get(st["id"])   # the KEV statement's own id: when KEV lists the CVE, KEV's statement stands
             if old and any(e["url"] == KEV_URL for e in old["sources"]):

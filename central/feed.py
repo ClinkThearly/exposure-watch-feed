@@ -1417,29 +1417,50 @@ def parse_vers(value):
     return ranges, exact
 
 
+_RANGE_CLAUSE = re.compile(r"(>=|>|<=|<|=)\s*v?([0-9][^\s,|]*)")
+_X_RANGE = re.compile(r"v?(\d+(?:\.\d+){0,2})\.(?:[xX]|\*)")
+
+
 def parse_ghsa_range(text):
-    """GitHub's vulnerable_version_range ("= 1.2.3", ">= 1.0, < 1.2", "<= 2.0", ">= 0") into (ranges, versions);
-    (None, None) for anything else (the subject then has no version constraint)."""
+    """A vulnerable_version_range as GitHub and maintainers write it, into (ranges, versions): "= 1.2.3" or a bare version,
+    ">= 1.0, < 1.2", ">=15.0.0 <15.5.9" (bounds separated by a space), "< 14.2.25 || >= 15.0.0 < 15.2.3" (alternatives),
+    ">= 1.0, < 1.2, >= 2.0, < 2.3" (several ranges in one list) and "15.x" / "1.2.*" (a whole line). (None, None) for anything
+    else: the caller then publishes no version constraint, which a collector reads as versions unknown."""
     text = str(text or "").strip()
-    if not text:
+    if not text or len(text) > 400:
         return None, None
-    m = re.fullmatch(r"=\s*(\S+)", text)
-    if m and VERSION.match(m.group(1)):
-        return None, [m.group(1)]
-    rng = {}
-    for part in [p.strip() for p in text.split(",")]:
-        m = re.fullmatch(r"(>=|>|<=|<)\s*(\S+)", part)
-        if not m or not VERSION.match(m.group(2)):
+    ranges, versions = [], []
+    for alt in re.split(r"\s*\|\|\s*", text):
+        alt = alt.strip()
+        line = _X_RANGE.fullmatch(alt)
+        if line:
+            nums = line.group(1).split(".")
+            top = nums[:-1] + [str(int(nums[-1]) + 1)]
+            ranges.append({"introduced": ".".join(nums + ["0"]), "fixed": ".".join(top + ["0"])})
+            continue
+        if re.fullmatch(r"v?[0-9][^\s,|<>=]*", alt) and VERSION.match(alt.lstrip("v")):
+            versions.append(alt.lstrip("v"))
+            continue
+        clauses = _RANGE_CLAUSE.findall(alt)
+        if not clauses or re.sub(r"[\s,]+", "", _RANGE_CLAUSE.sub("", alt)):
             return None, None
-        op, ver = m.groups()
-        if op in (">=", ">"):
-            rng["introduced"] = ver
-        elif op == "<":
-            rng["fixed"] = ver
-        else:
-            rng["last_affected"] = ver
-    rng.setdefault("introduced", "0")
-    return [rng], None
+        rng = {}
+        for op, ver in clauses:
+            if not VERSION.match(ver):
+                return None, None
+            if op == "=":
+                versions.append(ver)
+                continue
+            key = "introduced" if op in (">=", ">") else "fixed" if op == "<" else "last_affected"
+            if key in rng or "fixed" in rng or "last_affected" in rng:   # a bound after an upper bound: the next range of the list
+                rng.setdefault("introduced", "0")
+                ranges.append(rng)
+                rng = {}
+            rng[key] = ver
+        if rng:
+            rng.setdefault("introduced", "0")
+            ranges.append(rng)
+    return (ranges or None), (versions or None)
 
 
 def osv_ranges(affected):
@@ -3560,14 +3581,39 @@ def csaf_advisories(ctx, sst, vslug, kind, ch, url):
     return {"status": "ok", "items": n, "changed": changed}
 
 
+_STRONG_TERM = STRONG.pattern
+# A strong word that does not report an incident. DENIED: the sentence says there was none ("not a security incident", "no evidence
+# of unauthorized access", "has not been breached", "the threshold was never breached"); the negation must govern the word directly
+# (a negated verb at most four words before it, "no <strong word>", or "no evidence / indication / sign ... <strong word>" inside one
+# clause), so "no malicious activity after the unauthorized access" still keeps "unauthorized access". BENIGN: the word names something
+# else (HTTP 401 Unauthorized, a memory leak, a breached threshold or SLA, the name of a security incident response team or policy).
+DENIED = re.compile(
+    r"\b(?:not|never|no longer|isn['\u2019]t|wasn['\u2019]t|weren['\u2019]t|hasn['\u2019]t|haven['\u2019]t|hadn['\u2019]t|didn['\u2019]t|doesn['\u2019]t|don['\u2019]t|cannot|can['\u2019]t)"
+    r"(?:\s+[\w'\u2019-]+){0,4}?\s+(?:(?:a|an|the|any|been|being|due to|caused by|result of|related to)\s+){0,3}" + _STRONG_TERM
+    + r"|\b(?:no|zero|without(?: any)?)\s+(?:(?:known|confirmed|further|additional|actual)\s+)?" + _STRONG_TERM
+    + r"|\bno (?:evidence|indications?|signs?|reason to believe|proof)\b[^.;!?]{0,80}?" + _STRONG_TERM
+    + r"|\b(?:did|do|does|have|has|had) not (?:find|found|see|seen|identif(?:y|ied)|detect(?:ed)?|observe[d]?)\b[^.;!?]{0,80}?" + _STRONG_TERM, re.I)
+BENIGN = re.compile(
+    r"\b(?:http\s*)?40[13]\s*:?\s*\(?unauthori[sz]ed\)?|\bunauthori[sz]ed\s*\(?(?:http\s*)?40[13]\)?|\b(?:status|error|response)s?\s+(?:code\s+)?unauthori[sz]ed\b"
+    r"|\b(?:memory|resource|connection|handle|file[- ]descriptor|fd|goroutine|thread|socket|heap|disk|storage)\s+leak(?:ed|s|age)?\b"
+    r"|\b(?:thresholds?|limits?|quotas?|slas?|slos?|budgets?)\b[^.;!?]{0,40}?\bbreach\w*|\bbreach\w*\s+(?:of|the)\s+(?:the\s+)?(?:thresholds?|limits?|quotas?|slas?|slos?)\b"
+    r"|\b(?:product |computer )?security incident response (?:team|policy|plan|process|procedure)s?\b|\bPSIRT\b|\bCSIRT\b", re.I)
+
+
 def security_relevance(text):
     """Rules for a SaaS channel item: (keep, strong). A strong term (breach, unauthorized access, compromise, leak,
     malicious, ...) keeps it; a weak term alone (credential, token, OAuth, password) keeps it only when the text does
-    not read as an outage or a functional problem; nothing else is kept. Plain outages never are."""
-    strong = bool(STRONG.search(text))
-    if strong:
+    not read as an outage or a functional problem; nothing else is kept. Plain outages never are. A strong term the text
+    denies or uses for something else (DENIED, BENIGN) does not count, and a text that denies a security incident and reports
+    nothing else strong is not kept at all: the vendor saying "this was not a security incident" is not an incident."""
+    text = str(text or "")
+    rest = BENIGN.sub(" ", text)
+    rest, denials = DENIED.subn(" ", rest)
+    if STRONG.search(rest):
         return True, True
-    if WEAK.search(text) and not OUTAGE.search(text):
+    if denials:
+        return False, False
+    if WEAK.search(rest) and not OUTAGE.search(text):
         return True, False
     return False, False
 
@@ -3614,8 +3660,9 @@ def saas_items(ctx, sst, vslug, ch, url):
                        refs=([primary] if primary.startswith("statuspage:") else []) + refs,
                        primary=primary, exploited=None, severity="unknown",
                        credential_types=ctx.cat.credential_types_in(vslug, text),
-                       status="normal" if official else "pending",
-                       reason=None if official else "not from the vendor itself; not confirmed",
+                       status="normal" if official and strong else "pending",   # credential wording alone is not yet an incident
+                       reason=None if official and strong else "not from the vendor itself; not confirmed" if not official
+                       else "credential wording only; not confirmed as a security incident",
                        method="rules", sources=[src(link, "vendor" if official else "news", ctx.stamp, quote, text)])
         if valid(st):
             ctx.unstructured.append((st, text))
@@ -3837,7 +3884,7 @@ BENIGN_INCIDENT = re.compile(r"\b(?:growth|life|productivity|seo|marketing) hack
 
 
 def _incident_text(text):
-    text = clean(text, 1000)
+    text = DENIED.sub(" ", BENIGN.sub(" ", clean(text, 1000)))   # a denied or borrowed incident word is not one
     if PROMO_LEAD.search(text) or FEATURE_STORY.search(text[:200]) and not STRONG.search(text):
         return False
     hits = [m.group(0) for m in INCIDENT_WORDS.finditer(text)]
@@ -3919,6 +3966,23 @@ def _promote(ctx, st, extra):
         ctx.ledger.changes.pop(st["id"], None)   # unchanged since the last run: no new line
         return 0
     return ctx.put(new)
+
+
+def recheck_rules(ctx):
+    """SaaS statements the rules made from a vendor's own channel in an earlier run, read again by the rules as they are now. The
+    stored quote is the text the rule matched. A statement the rules no longer keep (the text denies a security incident, or uses
+    the word for something else) is withdrawn; if its source still reports it and the full text does carry an incident, the next
+    read states it again. Statements that were corroborated or read by the LLM stage, and news items, are left alone."""
+    done = 0
+    for sid, st in sorted(ctx.ledger.all().items()):
+        if st["kind"] != "saas_incident" or st.get("method") != "rules" or st["status"] not in ("normal", "pending") or not st["sources"]:
+            continue
+        first = st["sources"][0]
+        if first.get("tier") != "vendor" or not first.get("quote") or security_relevance(first["quote"])[0]:
+            continue
+        done += bool(ctx.ledger.withdraw(sid, "saas:recheck", "the text denies a security incident or uses the word for something else",
+                                         ctx.stamp, first["url"], "vendor"))
+    return {"status": "ok", "items": done}
 
 
 def corroborate(ctx):
@@ -4460,6 +4524,11 @@ def run(out_dir, state_dir, now=None, *, data_dir=None, opener=None, llm_opener=
         for st, _ in ctx.unstructured:           # the rules statements still go out
             ctx.put(st)
     record("llm-stage", res, sst)
+    try:
+        rechecked = recheck_rules(ctx)
+    except Exception as err:                     # a failed pass withdraws nothing
+        rechecked = {"status": "error", "error": type(err).__name__}
+    record("rules-recheck", rechecked, state["sources"].setdefault("rules-recheck", {}))
     try:
         corroborated = corroborate(ctx)
     except Exception as err:                     # a failed pass leaves every statement as its source stated it

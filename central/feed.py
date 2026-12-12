@@ -65,7 +65,7 @@ LIMITS = {
     "feed_bytes": 4 << 20, "feed_items": 50,
     "json_bytes": 8 << 20, "cve5_items": 300,
     "csaf_doc_bytes": 4 << 20, "csaf_docs_per_vendor": 10, "csaf_docs_per_run": 60, "csaf_first_days": 14,
-    "csaf_index_bytes": 4 << 20,
+    "csaf_index_bytes": 4 << 20, "osv_list_items": 100,
     "ghsa_pages": 5, "ghsa_first_days": 30,
     "osv_chunk": 256 << 10, "osv_csv_max": 4 << 20, "osv_records_per_run": 400, "osv_record_bytes": 1 << 20,
     "osv_first_days": 7,
@@ -104,7 +104,9 @@ EXPLOITED = re.compile(r"\b(exploited in the wild|actively exploited|known to be
                        r"(?:observed|detected|reported)|is aware of (?:active )?exploitation)\b", re.I)
 GHSA_TYPES = {"npm": "npm", "pip": "pypi", "rubygems": "gem", "nuget": "nuget", "maven": "maven",
               "composer": "composer", "go": "golang", "rust": "cargo", "erlang": "hex", "pub": "pub",
-              "swift": "swift", "actions": "githubactions"}
+              "swift": "swift", "actions": "githubactions", "docker": "docker", "oci": "oci"}
+CONTAINER_TYPES = ("docker", "oci")
+MCP_ID = "ghsa-mcp"
 OSV_TYPES = {"npm": "npm", "PyPI": "pypi", "crates.io": "cargo", "Go": "golang", "RubyGems": "gem", "NuGet": "nuget",
              "Maven": "maven", "Packagist": "composer", "Hex": "hex", "Pub": "pub", "SwiftURL": "swift",
              "GitHub Actions": "githubactions"}
@@ -112,12 +114,15 @@ SEVERITY_WORDS = {"critical": "critical", "high": "high", "important": "high", "
                   "moderate": "medium", "low": "low", "none": "low", "informational": "low"}
 USER_SPECIFIC_KEY = re.compile(r"(watched|observed|repo_count|_repos?$|^repos?$|inventory|private_)", re.I)
 USER_SPECIFIC_BASIS = re.compile(r"(watched|observed|collector snapshot|state repo|private repo)", re.I)
+PUBLIC_KEYS = {"github_repo"}        # an upstream project's own repository, never the user's
 UNPUBLISHED_KEYS = {"draft_import"}   # cycle-16 draft records, built partly from the user's own repositories
-PARSED_KINDS = {"rss", "atom", "csaf", "cve5", "statuspage"}
+PARSED_KINDS = {"rss", "atom", "csaf", "cve5", "statuspage", "jsonfeed", "ghsa_repo", "osv_list"}
 CHANNEL_KINDS = {"status_rss": "rss", "security_bulletin_rss": "rss", "bulletin_rss": "rss",
                  "status_statuspage_json": "statuspage", "statuspage_json": "statuspage", "atlassian": "statuspage",
                  "atlassian_statuspage": "statuspage", "status_page": "statuspage", "json_api": "cve5",
-                 "paloalto_json": "cve5", "cve5_json": "cve5", "cve_json": "cve5"}
+                 "paloalto_json": "cve5", "cve5_json": "cve5", "cve_json": "cve5",
+                 "json_feed": "jsonfeed", "ghsa_repository_advisories": "ghsa_repo", "ghsa_repo_advisories": "ghsa_repo",
+                 "osv_json": "osv_list", "osv_array": "osv_list"}
 REPORT_NAME = "channel_report.json"
 STALE_DAYS = 180
 
@@ -268,12 +273,54 @@ def train_of(version):
 def make_purl(ptype, name):
     if not isinstance(name, str) or not name or len(name) > 214 or re.search(r"\s", name):
         return None
+    if ptype in CONTAINER_TYPES:
+        parts = re.split(r"[@?#]", name, 1)[0].lower().split("/")
+        if len(parts) > 1 and ("." in parts[0] or ":" in parts[0] or parts[0] == "localhost"):
+            parts.pop(0)                  # the registry host: a subject names the repository, any registry
+        if parts and parts[-1]:
+            parts[-1] = parts[-1].split(":", 1)[0]
+        if len(parts) == 2 and parts[0] == "library":
+            parts.pop(0)
+        name = "/".join(parts)
+        if not name or "//" in name or name.startswith("/") or name.endswith("/"):
+            return None
     if ptype == "pypi":
         name = re.sub(r"[-_.]+", "-", name).lower()
     if ptype == "maven":
         name = name.replace(":", "/")
     purl = f"pkg:{ptype}/{urllib.parse.quote(name, safe='/')}"
     return purl if PURL.match(purl) else None
+
+
+def container_purl(pkg):
+    """pkg:docker/ or pkg:oci/ purl of an advisory package that names a container image (a purl field, or an ecosystem
+    of docker/oci), else None. Registry host, tag and digest are dropped: the subject is the repository."""
+    if not isinstance(pkg, dict):
+        return None
+    given = pkg.get("purl")
+    m = re.match(r"pkg:(docker|oci)/([^@?#]+)", given, re.I) if isinstance(given, str) else None
+    if m:
+        return make_purl(m.group(1).lower(), urllib.parse.unquote(m.group(2)))
+    eco = str(pkg.get("ecosystem") or "").lower()
+    return make_purl(eco, pkg.get("name")) if eco in CONTAINER_TYPES else None
+
+
+def image_key(ref):
+    """A container image reference as a lookup key: lower case, no scheme, tag or digest, Docker Hub's hosts and its
+    `library/` prefix removed. None when it is not a name."""
+    r = str(ref or "").strip().lower()
+    for pre in ("docker://", "https://", "http://"):
+        r = r[len(pre):] if r.startswith(pre) else r
+    r = r.split("@", 1)[0]
+    head, slash, last = r.rpartition("/")
+    r = head + slash + last.split(":", 1)[0]
+    for host in ("index.docker.io/", "registry-1.docker.io/", "registry.hub.docker.com/", "docker.io/"):
+        if r.startswith(host):
+            r = r[len(host):]
+            break
+    if r.startswith("library/") and r.count("/") == 1:
+        r = r[len("library/"):]
+    return r if re.fullmatch(r"[a-z0-9][a-z0-9._:/-]{0,200}", r) and not r.endswith("/") else None
 
 
 # ---- statements ----------------------------------------------------------------------------------------------
@@ -634,7 +681,8 @@ def _channel_list(entry):
         if isinstance(url, str):
             out.append({"type": kind, "raw_kind": raw, "url": url.strip(), "official": extra.get("official"),
                         "full_list": bool(extra.get("full_list")), "domain": extra.get("domain"),
-                        "verified": extra.get("verified") is True})
+                        "verified": extra.get("verified") is True,
+                        "product": extra.get("product") if isinstance(extra.get("product"), str) else None})
 
     for key in ("feeds", "channels", "psirt", "advisory_feeds"):
         value = entry.get(key)
@@ -678,6 +726,7 @@ class Catalogue:
     def __init__(self, data_dir):
         self.files, self.vendors, self.alias, self.edge, self.saas, self.errors = {}, {}, {}, [], [], []
         self.credential_types = {}
+        self.equiv, self.images, self.software = {}, {}, []
         data_dir = Path(data_dir) if data_dir else None
         if data_dir and data_dir.is_dir():
             for path in sorted(data_dir.glob("*.json")):
@@ -696,6 +745,7 @@ class Catalogue:
                     self._add_credential_type(ct)
         self.edge = [e for e in _entries(self.files.get("edge_vendors")) if _slug_of(e)]
         self.saas = [e for e in _entries(self.files.get("saas_vendors")) if _slug_of(e)]
+        self.software = [e for e in _entries(self.files.get("oss_software")) if _slug_of(e)]
 
     def _add_credential_type(self, ct, vendor=None):
         if isinstance(ct, str):
@@ -747,6 +797,15 @@ class Catalogue:
                     prod["names"].add(key)
             if isinstance(p.get("purl"), str) and PURL.match(p["purl"]):
                 prod["purl"] = p["purl"]
+            for alt in p.get("emitted_as") or []:        # another spelling of this product (the collector's)
+                av, ap = (alt.get("vendor"), alt.get("product")) if isinstance(alt, dict) else str(alt).partition("/")[::2]
+                av, ap = slugify(av), slugify(ap)
+                if SLUG.match(av) and SLUG.match(ap) and (av, ap) != (slug, pslug):
+                    self.equiv.setdefault((av, ap), (slug, pslug))
+            for img in _strings(p.get("images")):
+                key = image_key(img)
+                if key:
+                    self.images.setdefault(key, (slug, pslug))
         for ct in entry.get("credential_types") or []:
             s = self._add_credential_type(ct, slug)
             if s:
@@ -755,8 +814,26 @@ class Catalogue:
     def vendor_slug(self, name):
         return self.alias.get(norm_name(name)) or slugify(name)
 
+    def canonical_product(self, vendor, product):
+        """(vendor slug, product slug) of the catalogue entry a spelling stands for, e.g. the collector's
+        ("nodejs", "node") -> ("nodejs", "nodejs"); a spelling that is already canonical, or unknown, comes back as is."""
+        pair = (self.vendor_slug(vendor), slugify(product))
+        return self.equiv.get(pair, pair)
+
+    def product_for_image(self, ref):
+        """{"vendor", "product"} of the product a container image reference belongs to, or None. Exact repository
+        first; a mirror host in front (`registry.example.com/minio/minio`) is then ignored."""
+        key = image_key(ref)
+        hit = self.images.get(key) if key else None
+        if key and not hit and "/" in key and re.search(r"[.:]", key.split("/", 1)[0]):
+            hit = self.images.get(key.split("/", 1)[1])
+        return {"vendor": hit[0], "product": hit[1]} if hit else None
+
     def subject_for(self, vendor_name, product_name):
         vslug = self.vendor_slug(vendor_name)
+        pair = self.equiv.get((vslug, slugify(product_name)))
+        if pair:
+            vslug, product_name = pair[0], pair[1]
         v = self.vendors.get(vslug)
         key = norm_name(product_name)
         if v:
@@ -808,7 +885,7 @@ class Catalogue:
                     return None                  # a provenance-wrapped fact taken from the user's repositories
                 out = {}
                 for k, v in sorted(obj.items()):
-                    if not isinstance(k, str) or USER_SPECIFIC_KEY.search(k) or k in UNPUBLISHED_KEYS:
+                    if not isinstance(k, str) or (USER_SPECIFIC_KEY.search(k) and k not in PUBLIC_KEYS) or k in UNPUBLISHED_KEYS:
                         continue
                     if isinstance(v, str) and not k.endswith("_basis") and USER_SPECIFIC_BASIS.search(v):
                         out[k] = None            # free text that describes the user's repositories
@@ -973,6 +1050,14 @@ class Ctx:
 
     def get(self, url, **kw):
         return self.fetcher.get(url, **kw)
+
+    def github_headers(self, url):
+        """GitHub REST headers for `url`. A token (GITHUB_TOKEN or GH_TOKEN, optional) goes to api.github.com only."""
+        h = {"X-GitHub-Api-Version": "2022-11-28"}
+        token = str(self.env.get("GITHUB_TOKEN") or self.env.get("GH_TOKEN") or "").strip()
+        if token and (urllib.parse.urlsplit(url).hostname or "").lower() == "api.github.com" and not re.search(r"\s", token):
+            h["Authorization"] = f"Bearer {token}"
+        return h
 
     def put(self, st):
         return self.ledger.put(st, self.stamp)
@@ -1158,7 +1243,7 @@ def src_ghsa_malware(ctx, sst):
     status = "ok"
     while url and pages < LIMITS["ghsa_pages"]:
         r = ctx.get(url, limit=LIMITS["json_bytes"], accept="application/vnd.github+json",
-                    headers={"X-GitHub-Api-Version": "2022-11-28"})
+                    headers=ctx.github_headers(url))
         pages += 1
         if r.status == 304:
             return {"status": "not_modified"}
@@ -1183,7 +1268,7 @@ def src_ghsa_malware(ctx, sst):
                     if not isinstance(pkg, dict):
                         continue
                     ptype = GHSA_TYPES.get(str(pkg.get("ecosystem") or "").lower())
-                    purl = make_purl(ptype, pkg.get("name")) if ptype else None
+                    purl = container_purl(pkg) or (make_purl(ptype, pkg.get("name")) if ptype else None)
                     if not purl:
                         continue
                     ranges, versions = parse_ghsa_range(vul.get("vulnerable_version_range"))
@@ -1192,6 +1277,89 @@ def src_ghsa_malware(ctx, sst):
             upd = adv.get("updated_at")
             if isinstance(upd, str) and ISO.match(upd) and upd > newest:
                 newest = upd
+        nxt = _next_link(r.headers)
+        url = nxt if nxt and urllib.parse.urlsplit(nxt).hostname == "api.github.com" else None
+    if url:
+        status = "partial"
+    sst["cursor"] = newest
+    return {"status": status, "items": items, "changed": changed}
+
+
+MCP_TEXT = re.compile(r"\b(?:model context protocol|mcp[- ]servers?|mcp (?:tools?|clients?|sdk|proxy|gateway|inspector))\b", re.I)
+
+
+def mcp_package(name):
+    n = str(name or "").lower()
+    return "mcp" in n or "modelcontextprotocol" in n
+
+
+def src_ghsa_mcp(ctx, sst):
+    """GitHub-reviewed advisories whose affected package is an MCP server: the package name has `mcp` in it (normal when
+    the advisory gives a version range), or the advisory text calls it an MCP server while the name does not (pending).
+    One statement per (advisory, package); kind mcp_advisory, purl subject."""
+    cursor = sst.get("cursor") or iso(ctx.now - timedelta(days=LIMITS["ghsa_first_days"]))
+    params = {"type": "reviewed", "per_page": "100", "sort": "updated", "direction": "asc", "updated": f">={cursor}"}
+    url = GHSA_URL + "?" + urllib.parse.urlencode(params)
+    items = changed = pages = 0
+    newest = cursor
+    status = "ok"
+    while url and pages < LIMITS["ghsa_pages"]:
+        r = ctx.get(url, limit=LIMITS["json_bytes"], accept="application/vnd.github+json", headers=ctx.github_headers(url))
+        pages += 1
+        if r.status == 304:
+            return {"status": "not_modified"}
+        rows = load_json(r.body)
+        if not isinstance(rows, list):
+            raise FetchError("bad_shape")
+        for adv in rows:
+            if not isinstance(adv, dict):
+                continue
+            ghsa = clean(adv.get("ghsa_id"), 40)
+            upd = adv.get("updated_at")
+            if isinstance(upd, str) and ISO.match(upd) and upd > newest:
+                newest = upd
+            if not re.fullmatch(r"GHSA(-[a-z0-9]{4}){3}", ghsa):
+                continue
+            html_url = safe_url(adv.get("html_url")) or f"https://github.com/advisories/{ghsa}"
+            cve = clean(adv.get("cve_id"), 30).upper()
+            refs = [ghsa] + ([cve] if re.fullmatch(r"CVE-\d{4}-\d{4,7}", cve) else [])
+            if adv.get("withdrawn_at"):
+                for sid, old in sorted(ctx.ledger.all().items()):
+                    if old["kind"] == "mcp_advisory" and ghsa in old["refs"]:
+                        changed += ctx.ledger.withdraw(sid, MCP_ID, "withdrawn by GitHub", ctx.stamp, html_url, "authoritative")
+                continue
+            text = item_text(adv)
+            about_mcp = bool(MCP_TEXT.search(clean(adv.get("summary")) + " " + clean(adv.get("description"), 800)))
+            groups = {}
+            for vul in (adv.get("vulnerabilities") or [])[:50]:
+                pkg = vul.get("package") if isinstance(vul, dict) else None
+                if not isinstance(pkg, dict):
+                    continue
+                named = mcp_package(pkg.get("name"))
+                ptype = GHSA_TYPES.get(str(pkg.get("ecosystem") or "").lower())
+                purl = container_purl(pkg) or (make_purl(ptype, pkg.get("name")) if ptype else None)
+                if not purl or not (named or about_mcp):
+                    continue
+                ranges, versions = parse_ghsa_range(vul.get("vulnerable_version_range"))
+                g = groups.setdefault(purl, {"ranges": [], "versions": [], "named": False})
+                g["ranges"] += ranges or []
+                g["versions"] += versions or []
+                g["named"] = g["named"] or named
+            for purl in sorted(groups):
+                g = groups[purl]
+                structured = bool(g["ranges"] or g["versions"])
+                ok = g["named"] and structured
+                subject = _with_versions({"type": "purl", "purl": purl, "ranges": None, "versions": None}, g["ranges"], g["versions"])
+                st = statement(source=MCP_ID, kind="mcp_advisory", subject=subject, refs=refs, primary=ghsa,
+                               severity=severity_of(adv.get("severity")), exploited=None,
+                               status="normal" if ok else "pending",
+                               reason=None if ok else ("package name does not mention MCP; the advisory text does" if not g["named"]
+                                                       else "advisory without a version range"),
+                               method="structured",
+                               sources=[src(html_url, "authoritative", ctx.stamp, clean(adv.get("summary")), text)])
+                if valid(st):
+                    items += 1
+                    changed += ctx.put(st)
         nxt = _next_link(r.headers)
         url = nxt if nxt and urllib.parse.urlsplit(nxt).hostname == "api.github.com" else None
     if url:
@@ -1283,9 +1451,9 @@ def src_osv_malicious(ctx, sst, ecosystem):
             text = item_text(rec)
             for aff in (rec.get("affected") or [])[:50]:
                 pkg = aff.get("package") if isinstance(aff, dict) else None
-                if not isinstance(pkg, dict) or pkg.get("ecosystem") != ecosystem:
+                if not isinstance(pkg, dict):
                     continue
-                purl = make_purl(ptype, pkg.get("name"))
+                purl = container_purl(pkg) or (make_purl(ptype, pkg.get("name")) if pkg.get("ecosystem") == ecosystem else None)
                 if not purl:
                     continue
                 ranges, versions = osv_ranges(aff)
@@ -1406,6 +1574,163 @@ def cve5_advisories(ctx, sst, vslug, kind, ch, url):
         if g.get("guard"):
             out.update(status="partial", error="shrink_guard")
     return out
+
+
+def _vendor_subject(ctx, vslug, ch, text):
+    """The product a feed item is about: the channel's declared product (a per-project feed), else a product the
+    vendor's catalogue entry names in the text, else the vendor."""
+    if ch.get("product"):
+        return ctx.cat.subject_for(vslug, ch["product"])
+    prod = ctx.cat.product_in_text(vslug, text[:500])
+    if prod and prod.get("purl"):
+        return {"type": "purl", "purl": prod["purl"], "ranges": None, "versions": None}
+    if prod:
+        return {"type": "product", "vendor": vslug, "product": prod["slug"], "ranges": None, "versions": None}
+    return {"type": "vendor", "vendor": vslug}
+
+
+def _with_versions(subject, ranges, versions):
+    """The subject with structural ranges/versions; `train` only on product subjects (purl ranges have none)."""
+    s = dict(subject)
+    if s["type"] not in ("purl", "product"):
+        return s
+    ranges = [dict(r) for r in ranges or []]
+    for r in ranges:
+        if s["type"] == "purl":
+            r.pop("train", None)
+        elif "train" not in r:
+            t = train_of(r.get("introduced") if r.get("introduced") not in (None, "0") else r.get("fixed") or r.get("last_affected"))
+            if t:
+                r["train"] = t
+    s["ranges"] = _union(ranges, []) or None
+    s["versions"] = sorted(set(versions or [])) or None
+    return s
+
+
+def ghsa_repo_advisories(ctx, sst, vslug, kind, ch, url):
+    """Published repository security advisories of one project (GET /repos/{owner}/{repo}/security-advisories).
+    Vendor-authored: a statement is normal when the advisory gives a version range or a patched version, else pending."""
+    if "?" not in url:
+        url += "?per_page=30&sort=published&direction=desc&state=published"
+    r = ctx.get(url, limit=LIMITS["json_bytes"], accept="application/vnd.github+json",
+                headers=ctx.github_headers(url))
+    if r.status == 304:
+        return {"status": "not_modified"}
+    rows = load_json(r.body)
+    if not isinstance(rows, list):
+        raise FetchError("bad_shape")
+    items = changed = 0
+    for adv in rows[:LIMITS["feed_items"]]:
+        if not isinstance(adv, dict) or adv.get("withdrawn_at") or adv.get("state") not in (None, "published"):
+            continue
+        ghsa = clean(adv.get("ghsa_id"), 40)
+        if not re.fullmatch(r"GHSA(-[a-z0-9]{4}){3}", ghsa):
+            continue
+        html_url = safe_url(adv.get("html_url")) or url
+        cve = clean(adv.get("cve_id"), 30).upper()
+        refs = [ghsa] + ([cve] if re.fullmatch(r"CVE-\d{4}-\d{4,7}", cve) else [])
+        text = item_text(adv)
+        groups = {}
+        for vul in (adv.get("vulnerabilities") or [{}])[:50]:
+            vul = vul if isinstance(vul, dict) else {}
+            pkg = vul.get("package") if isinstance(vul.get("package"), dict) else {}
+            ptype = GHSA_TYPES.get(str(pkg.get("ecosystem") or "").lower())
+            purl = make_purl(ptype, pkg.get("name")) if ptype else None
+            if ch.get("product") or not purl:
+                subject = _vendor_subject(ctx, vslug, ch, clean(adv.get("summary")) + " " + clean(pkg.get("name")))
+            else:
+                subject = {"type": "purl", "purl": purl, "ranges": None, "versions": None}
+            ranges, versions = parse_ghsa_range(vul.get("vulnerable_version_range"))
+            g = groups.setdefault(subject_key(subject), {"subject": subject, "ranges": [], "versions": [], "fixed": False})
+            g["ranges"] += ranges or []
+            g["versions"] += versions or []
+            g["fixed"] = g["fixed"] or bool(clean(vul.get("patched_versions")))
+        for key in sorted(groups):
+            g = groups[key]
+            structured = bool(g["ranges"] or g["versions"] or g["fixed"])
+            st = statement(source=f"edge:{vslug}:ghsa_repo", kind=kind, subject=_with_versions(g["subject"], g["ranges"], g["versions"]),
+                           refs=refs, severity=severity_of(adv.get("severity")), exploited=None,
+                           status="normal" if structured else "pending",
+                           reason=None if structured else "repository advisory without a version range or patched version",
+                           method="structured",
+                           sources=[src(html_url, "vendor", ctx.stamp, clean(adv.get("summary")), text)])
+            if valid(st):
+                items += 1
+                changed += ctx.put(st)
+    return {"status": "ok", "items": items, "changed": changed}
+
+
+def jsonfeed_advisories(ctx, sst, vslug, kind, ch, url):
+    """A JSON Feed (jsonfeed.org) of advisories, e.g. a project's official CVE feed. These carry no structured
+    version ranges, so every statement stays pending until another source or the owner confirms."""
+    r = ctx.get(url, limit=LIMITS["json_bytes"], accept="application/feed+json, application/json")
+    if r.status == 304:
+        return {"status": "not_modified"}
+    data = load_json(r.body)
+    rows = data.get("items") if isinstance(data, dict) else None
+    if not isinstance(rows, list):
+        raise FetchError("bad_shape")
+    rows = [x for x in rows if isinstance(x, dict)]
+    rows.sort(key=lambda x: str(x.get("date_published") or x.get("date_modified") or ""), reverse=True)
+    items = changed = 0
+    for it in rows[:LIMITS["feed_items"]]:
+        title = clean(it.get("title") or it.get("summary"))
+        body = clean(it.get("content_text") or it.get("summary"))
+        text = clean(f"{title} {body}")
+        refs = refs_in(f"{it.get('id')} {title} {it.get('external_url')} {text}")
+        if not refs:
+            continue
+        link = safe_url(it.get("url")) or safe_url(it.get("external_url")) or url
+        subject = _vendor_subject(ctx, vslug, ch, text)
+        st = statement(source=f"edge:{vslug}:jsonfeed", kind=kind, subject=subject, refs=refs, primary=refs[0],
+                       exploited=True if EXPLOITED.search(text) else None, severity="unknown", status="pending",
+                       reason="feed item without a structured version range", method="structured",
+                       sources=[src(link, "vendor", ctx.stamp, title or make_quote(text), text)])
+        if valid(st):
+            items += 1
+            changed += ctx.put(st)
+    return {"status": "ok", "items": items, "changed": changed}
+
+
+def osv_list_advisories(ctx, sst, vslug, kind, ch, url):
+    """A project's own vulnerability index as a JSON array of OSV records (curl.se/docs/vuln.json). Vendor-authored:
+    normal when the record carries SEMVER/ECOSYSTEM ranges or exact versions, else pending."""
+    r = ctx.get(url, limit=LIMITS["json_bytes"], accept="application/json")
+    if r.status == 304:
+        return {"status": "not_modified"}
+    data = load_json(r.body)
+    if not isinstance(data, list):
+        raise FetchError("bad_shape")
+    rows = [x for x in data if isinstance(x, dict) and not x.get("withdrawn")]
+    rows.sort(key=lambda x: str(x.get("published") or x.get("modified") or ""), reverse=True)
+    items = changed = 0
+    for rec in rows[:LIMITS["osv_list_items"]]:
+        vid = clean(rec.get("id"), 60)
+        if not REF.match(vid):
+            continue
+        aliases = [clean(a, 60) for a in (rec.get("aliases") or [])[:10] if isinstance(a, str)]
+        cves = [a for a in aliases if re.fullmatch(r"CVE-\d{4}-\d{4,7}", a)]
+        refs = cves + [vid] + [a for a in aliases if a not in cves and REF.match(a)]
+        dbs = rec.get("database_specific") if isinstance(rec.get("database_specific"), dict) else {}
+        text = item_text({k: v for k, v in rec.items() if k not in ("affected", "credits")})
+        subject = _vendor_subject(ctx, vslug, ch, clean(rec.get("summary")) + " " + clean(dbs.get("package"), 80))
+        ranges, versions = [], []
+        for aff in (rec.get("affected") or [])[:20]:
+            if isinstance(aff, dict):
+                rg, vs = osv_ranges(aff)
+                ranges += rg or []
+                versions += vs or []
+        structured = bool(ranges or versions)
+        st = statement(source=f"edge:{vslug}:osv_list", kind=kind,
+                       subject=_with_versions(subject, ranges, [] if ranges else versions), refs=refs,
+                       severity=severity_of(dbs.get("severity")), exploited=None,
+                       status="normal" if structured else "pending",
+                       reason=None if structured else "record without version ranges", method="structured",
+                       sources=[src(safe_url(dbs.get("www")) or url, "vendor", ctx.stamp, clean(rec.get("summary")), text)])
+        if valid(st):
+            items += 1
+            changed += ctx.put(st)
+    return {"status": "ok", "items": items, "changed": changed}
 
 
 def csaf_parse(doc, vslug, ctx, kind, url):
@@ -1887,13 +2212,13 @@ def source_plan(catalogue, report=None):
     """Every source of a run, in a fixed order: (id, function, verified_by). Vendor channels of a kind the job has no
     parser for (html, trust portals, sub-processor pages) are not planned; they are only probed by verify-channels."""
     plan = [("cisa-kev", src_cisa_kev, None), ("vulncheck-kev", src_vulncheck_kev, None),
-            ("ghsa-malware", src_ghsa_malware, None)]
+            ("ghsa-malware", src_ghsa_malware, None), (MCP_ID, src_ghsa_mcp, None)]
     for eco in MALWARE_ECOSYSTEMS:
         plan.append((f"osv-malicious-{slugify(eco)}", lambda ctx, sst, eco=eco: src_osv_malicious(ctx, sst, eco), None))
-    for group, entries in (("edge", catalogue.edge), ("saas", catalogue.saas)):
+    for group, entries in (("edge", catalogue.edge), ("saas", catalogue.saas), ("software", catalogue.software)):
         for entry in sorted(entries, key=_slug_of):
             vslug = _slug_of(entry)
-            kind = _kind_of_edge(entry) if group == "edge" else None
+            kind = _kind_of_edge(entry) if group != "saas" else None
             for ch in _channel_list(entry):
                 if ch["type"] not in PARSED_KINDS or (group == "saas" and ch["type"] not in ("rss", "atom", "statuspage")):
                     continue
@@ -1902,7 +2227,7 @@ def source_plan(catalogue, report=None):
                 if skip:
                     fn = lambda ctx, sst, why=skip: {"status": why}
                 else:
-                    fn = lambda ctx, sst, v=vslug, k=kind, c=ch, e=(group == "edge"): vendor_channel(ctx, sst, v, k, c, edge=e)
+                    fn = lambda ctx, sst, v=vslug, k=kind, c=ch, e=(group != "saas"): vendor_channel(ctx, sst, v, k, c, edge=e)
                 plan.append((sid, fn, by))
     seen, out = {}, []
     for sid, fn, by in plan:
@@ -1920,6 +2245,12 @@ def vendor_channel(ctx, sst, vslug, kind, ch, edge):
             return rss_advisories(ctx, sst, vslug, kind, ch, url)
         if t == "cve5" and url:
             return cve5_advisories(ctx, sst, vslug, kind, ch, url)
+        if t == "ghsa_repo" and url:
+            return ghsa_repo_advisories(ctx, sst, vslug, kind, ch, url)
+        if t == "jsonfeed" and url:
+            return jsonfeed_advisories(ctx, sst, vslug, kind, ch, url)
+        if t == "osv_list" and url:
+            return osv_list_advisories(ctx, sst, vslug, kind, ch, url)
         if t == "csaf":
             return csaf_advisories(ctx, sst, vslug, kind, ch, url)
     else:
@@ -2050,6 +2381,17 @@ def probe_format(raw_kind, kind, body):
                 return True, parse_time((data.get("page") or {}).get("updated_at")), None
             ok = isinstance(data, dict) and isinstance(data.get("incidents"), list)
             return ok, None, None if ok else "not_statuspage"
+        if kind == "jsonfeed":
+            data = load_json(body)
+            ok = isinstance(data, dict) and isinstance(data.get("items"), list)
+            dates = [d for d in (_item_date(i.get("date_published") or i.get("date_modified")) for i in data["items"] if isinstance(i, dict))
+                     if d] if ok else []
+            return ok, (max(dates) if dates else None), None if ok else "not_jsonfeed"
+        if kind in ("ghsa_repo", "osv_list"):
+            data = load_json(body)
+            key = "ghsa_id" if kind == "ghsa_repo" else "id"
+            ok = isinstance(data, list) and all(isinstance(x, dict) and key in x for x in data[:5])
+            return ok, None, None if ok else "not_" + kind
         if kind == "csaf":
             data = load_json(body)
             ok = isinstance(data, dict) and isinstance(data.get("canonical_url"), str)

@@ -28,7 +28,11 @@
   "https://feeder.co/discover/33b3e675b6/psirt-global-sonicwall-com",
   "https://feeder.co/discover/e5b37f4b03/chromereleases-googleblog-com",
   "https://feeder.co/discover/f90820fe55/atlassian-com-trust-security-advisories",
-  "https://mysupport.zyxel.com/hc/en-us/articles/37023445035794-Zyxel-Vulnerability-Alerts-Patching-How-to-Monitor-Security-Advisories-and-Keep-Your-Devices-Protected"
+  "https://mysupport.zyxel.com/hc/en-us/articles/37023445035794-Zyxel-Vulnerability-Alerts-Patching-How-to-Monitor-Security-Advisories-and-Keep-Your-Devices-Protected",
+  "https://kubernetes.io/docs/reference/issues-security/official-cve-feed/index.json",
+  "https://curl.se/docs/vuln-7.54.0.json",
+  "https://docs.github.com/en/rest/security-advisories/repository-advisories",
+  "https://nodejs.org/en/blog/vulnerability"
  ],
  "blocked_fetches": [
   "https://support.citrix.com/feed/products/all/securitybulletins.rss",
@@ -1545,6 +1549,711 @@
      "verified": true,
      "checked_at": "2026-12-11",
      "notes": "RSS 2.0 'Splunk Security Announcements' (SVD-yyyy-nnnn). Verified via WebFetch (page fetched through a summarizing fetcher, not a raw HTTP client)."
+    }
+   ],
+   "csaf": null
+  },
+  {
+   "slug": "nodejs",
+   "name": "Node.js",
+   "aliases": [
+    "OpenJS Node.js",
+    "node"
+   ],
+   "kind": "software",
+   "products": [
+    {
+     "slug": "nodejs",
+     "name": "Node.js",
+     "aliases": [
+      "node.js",
+      "node js",
+      "NodeJS"
+     ],
+     "version_scheme": "semver; lines 20.x/22.x/24.x LTS",
+     "emitted_as": [
+      {
+       "vendor": "nodejs",
+       "product": "node"
+      }
+     ],
+     "images": [
+      "node",
+      "bitnami/node"
+     ]
+    }
+   ],
+   "channels": [
+    {
+     "kind": "rss",
+     "url": "https://nodejs.org/en/feed/vulnerability.xml",
+     "auth": "none",
+     "verified": false,
+     "checked_at": "2026-12-11",
+     "notes": "Link text on nodejs.org/en/blog/vulnerability (fetched) names this feed; the feed itself not fetched. Unverified."
+    },
+    {
+     "kind": "ghsa_repo",
+     "url": "https://api.github.com/repos/nodejs/node/security-advisories",
+     "auth": "none",
+     "verified": false,
+     "checked_at": "2026-12-11",
+     "notes": "GitHub REST repository advisories (list, public repos need no token; format per docs.github.com repository-advisories page, endpoint itself not fetched). Unverified.",
+     "product": "nodejs"
+    }
+   ],
+   "csaf": null
+  },
+  {
+   "slug": "python",
+   "name": "Python Software Foundation",
+   "aliases": [
+    "PSF",
+    "CPython"
+   ],
+   "kind": "software",
+   "products": [
+    {
+     "slug": "cpython",
+     "name": "CPython",
+     "aliases": [
+      "Python",
+      "python3"
+     ],
+     "version_scheme": "semver 3.x.y",
+     "emitted_as": [
+      {
+       "vendor": "python",
+       "product": "python"
+      }
+     ],
+     "images": [
+      "python",
+      "bitnami/python"
+     ]
+    }
+   ],
+   "channels": [
+    {
+     "kind": "html",
+     "url": "https://mail.python.org/archives/list/security-announce@python.org/",
+     "auth": "none",
+     "verified": false,
+     "checked_at": "2026-12-11",
+     "notes": "security-announce list archive; not fetched."
+    },
+    {
+     "kind": "ghsa_repo",
+     "url": "https://api.github.com/repos/python/cpython/security-advisories",
+     "auth": "none",
+     "verified": false,
+     "checked_at": "2026-12-11",
+     "notes": "GitHub REST repository advisories (list, public repos need no token; format per docs.github.com repository-advisories page, endpoint itself not fetched). Unverified.",
+     "product": "cpython"
+    }
+   ],
+   "csaf": null
+  },
+  {
+   "slug": "golang",
+   "name": "Go",
+   "aliases": [
+    "Golang",
+    "Go project"
+   ],
+   "kind": "software",
+   "products": [
+    {
+     "slug": "go",
+     "name": "Go toolchain and standard library",
+     "aliases": [
+      "Go",
+      "golang",
+      "stdlib"
+     ],
+     "version_scheme": "1.N.M",
+     "images": [
+      "golang",
+      "bitnami/golang"
+     ]
+    }
+   ],
+   "channels": [
+    {
+     "kind": "html",
+     "url": "https://groups.google.com/g/golang-announce",
+     "auth": "none",
+     "verified": false,
+     "checked_at": "2026-12-11",
+     "notes": "Security releases are announced on golang-announce; Google Groups page not fetched."
+    },
+    {
+     "kind": "html",
+     "url": "https://pkg.go.dev/vuln/",
+     "auth": "none",
+     "verified": false,
+     "checked_at": "2026-12-11",
+     "notes": "Go vulnerability database UI (data at vuln.go.dev, OSV per entry); not fetched."
+    }
+   ],
+   "csaf": null
+  },
+  {
+   "slug": "postgresql",
+   "name": "PostgreSQL",
+   "aliases": [
+    "Postgres",
+    "PostgreSQL Global Development Group",
+    "PGDG"
+   ],
+   "kind": "software",
+   "products": [
+    {
+     "slug": "postgresql",
+     "name": "PostgreSQL",
+     "aliases": [
+      "Postgres",
+      "pg"
+     ],
+     "version_scheme": "major.minor e.g. 17.2; majors 13-18",
+     "images": [
+      "postgres",
+      "bitnami/postgresql",
+      "postgis/postgis"
+     ]
+    }
+   ],
+   "channels": [
+    {
+     "kind": "html",
+     "url": "https://www.postgresql.org/support/security/",
+     "auth": "none",
+     "verified": false,
+     "checked_at": "2026-12-11",
+     "notes": "Security information page; search results list it and per-announcement pages under /about/newsarchive/security/. Feed URL not confirmed."
+    },
+    {
+     "kind": "html",
+     "url": "https://www.postgresql.org/support/security_archive/",
+     "auth": "none",
+     "verified": false,
+     "checked_at": "2026-12-11",
+     "notes": "Security archive page seen in search results; not fetched."
+    }
+   ],
+   "csaf": null
+  },
+  {
+   "slug": "redis",
+   "name": "Redis",
+   "aliases": [
+    "Redis Ltd",
+    "Redis Open Source"
+   ],
+   "kind": "software",
+   "products": [
+    {
+     "slug": "redis",
+     "name": "Redis",
+     "aliases": [
+      "Redis OSS",
+      "redis-server"
+     ],
+     "version_scheme": "major.minor.patch",
+     "images": [
+      "redis",
+      "bitnami/redis",
+      "redis/redis-stack",
+      "redis/redis-stack-server"
+     ]
+    }
+   ],
+   "channels": [
+    {
+     "kind": "ghsa_repo",
+     "url": "https://api.github.com/repos/redis/redis/security-advisories",
+     "auth": "none",
+     "verified": false,
+     "checked_at": "2026-12-11",
+     "notes": "GitHub REST repository advisories (list, public repos need no token; format per docs.github.com repository-advisories page, endpoint itself not fetched). Unverified.",
+     "product": "redis"
+    }
+   ],
+   "csaf": null
+  },
+  {
+   "slug": "valkey",
+   "name": "Valkey",
+   "aliases": [
+    "valkey-io"
+   ],
+   "kind": "software",
+   "products": [
+    {
+     "slug": "valkey",
+     "name": "Valkey",
+     "aliases": [
+      "valkey-server"
+     ],
+     "version_scheme": "major.minor.patch",
+     "images": [
+      "valkey/valkey",
+      "bitnami/valkey"
+     ]
+    }
+   ],
+   "channels": [
+    {
+     "kind": "ghsa_repo",
+     "url": "https://api.github.com/repos/valkey-io/valkey/security-advisories",
+     "auth": "none",
+     "verified": false,
+     "checked_at": "2026-12-11",
+     "notes": "GitHub REST repository advisories (list, public repos need no token; format per docs.github.com repository-advisories page, endpoint itself not fetched). Unverified.",
+     "product": "valkey"
+    }
+   ],
+   "csaf": null
+  },
+  {
+   "slug": "mariadb",
+   "name": "MariaDB",
+   "aliases": [
+    "MariaDB Foundation",
+    "MariaDB plc"
+   ],
+   "kind": "software",
+   "products": [
+    {
+     "slug": "mariadb-server",
+     "name": "MariaDB Server",
+     "aliases": [
+      "MariaDB",
+      "mariadbd"
+     ],
+     "version_scheme": "major.minor.patch e.g. 11.4.4",
+     "emitted_as": [
+      {
+       "vendor": "mariadb",
+       "product": "mariadb"
+      }
+     ],
+     "images": [
+      "mariadb",
+      "bitnami/mariadb"
+     ]
+    }
+   ],
+   "channels": [
+    {
+     "kind": "html",
+     "url": "https://mariadb.com/docs/server/security/cve",
+     "auth": "none",
+     "verified": false,
+     "checked_at": "2026-12-11",
+     "notes": "CVE list page seen in search results; not fetched. MySQL is covered by the Oracle CPU feed."
+    }
+   ],
+   "csaf": null
+  },
+  {
+   "slug": "nginx",
+   "name": "nginx",
+   "aliases": [
+    "F5 NGINX",
+    "NGINX Open Source"
+   ],
+   "kind": "software",
+   "products": [
+    {
+     "slug": "nginx",
+     "name": "nginx",
+     "aliases": [
+      "NGINX Open Source"
+     ],
+     "version_scheme": "stable/mainline e.g. 1.27.3",
+     "images": [
+      "nginx",
+      "nginxinc/nginx-unprivileged",
+      "bitnami/nginx"
+     ]
+    }
+   ],
+   "channels": [
+    {
+     "kind": "html",
+     "url": "https://nginx.org/en/security_advisories.html",
+     "auth": "none",
+     "verified": false,
+     "checked_at": "2026-12-11",
+     "notes": "Official advisories page, seen in search results; not fetched. Page lists vulnerable and fixed versions per advisory."
+    }
+   ],
+   "csaf": null
+  },
+  {
+   "slug": "openssl",
+   "name": "OpenSSL",
+   "aliases": [
+    "OpenSSL Foundation",
+    "OpenSSL Project"
+   ],
+   "kind": "software",
+   "products": [
+    {
+     "slug": "openssl",
+     "name": "OpenSSL",
+     "aliases": [
+      "libssl",
+      "libcrypto"
+     ],
+     "version_scheme": "3.x.y; 1.1.1 and 1.0.2 letter suffixes (1.1.1w)"
+    }
+   ],
+   "channels": [
+    {
+     "kind": "html",
+     "url": "https://openssl-library.org/news/vulnerabilities/",
+     "auth": "none",
+     "verified": false,
+     "checked_at": "2026-12-11",
+     "notes": "Vulnerability list with affected/fixed versions, seen in search results; not fetched."
+    },
+    {
+     "kind": "html",
+     "url": "https://openssl-library.org/news/secadv/",
+     "auth": "none",
+     "verified": false,
+     "checked_at": "2026-12-11",
+     "notes": "Security advisory list (txt), seen in search results; not fetched."
+    }
+   ],
+   "csaf": null
+  },
+  {
+   "slug": "curl",
+   "name": "curl",
+   "aliases": [
+    "libcurl",
+    "curl project"
+   ],
+   "kind": "software",
+   "products": [
+    {
+     "slug": "curl",
+     "name": "curl and libcurl",
+     "aliases": [
+      "libcurl"
+     ],
+     "version_scheme": "semver 8.x.y"
+    }
+   ],
+   "channels": [
+    {
+     "kind": "osv_list",
+     "url": "https://curl.se/docs/vuln.json",
+     "auth": "none",
+     "verified": false,
+     "checked_at": "2026-12-11",
+     "notes": "JSON array of OSV records (id, aliases, summary, affected[].ranges SEMVER events, versions, database_specific.severity/www). Format confirmed on the sibling file https://curl.se/docs/vuln-7.54.0.json (fetched 2026-12-11); vuln.json itself not fetched. Unverified.",
+     "product": "curl"
+    }
+   ],
+   "csaf": null
+  },
+  {
+   "slug": "libreoffice",
+   "name": "LibreOffice",
+   "aliases": [
+    "The Document Foundation",
+    "TDF"
+   ],
+   "kind": "software",
+   "products": [
+    {
+     "slug": "libreoffice",
+     "name": "LibreOffice",
+     "aliases": [
+      "LO"
+     ],
+     "version_scheme": "major.minor.patch.build e.g. 24.8.4.2"
+    }
+   ],
+   "channels": [
+    {
+     "kind": "html",
+     "url": "https://www.libreoffice.org/about-us/security/advisories/",
+     "auth": "none",
+     "verified": false,
+     "checked_at": "2026-12-11",
+     "notes": "Advisories index (libreoffice.org/advisories and /security/ appeared in search results); not fetched."
+    }
+   ],
+   "csaf": null
+  },
+  {
+   "slug": "docker",
+   "name": "Docker (Moby)",
+   "aliases": [
+    "Docker Engine",
+    "Moby",
+    "Docker Inc"
+   ],
+   "kind": "software",
+   "products": [
+    {
+     "slug": "docker-engine",
+     "name": "Docker Engine",
+     "aliases": [
+      "docker",
+      "dockerd",
+      "moby"
+     ],
+     "version_scheme": "YY.MM.patch e.g. 27.3.1",
+     "images": [
+      "docker",
+      "docker/dind"
+     ]
+    },
+    {
+     "slug": "buildkit",
+     "name": "BuildKit",
+     "aliases": [],
+     "version_scheme": "semver"
+    }
+   ],
+   "channels": [
+    {
+     "kind": "ghsa_repo",
+     "url": "https://api.github.com/repos/moby/moby/security-advisories",
+     "auth": "none",
+     "verified": false,
+     "checked_at": "2026-12-11",
+     "notes": "GitHub REST repository advisories (list, public repos need no token; format per docs.github.com repository-advisories page, endpoint itself not fetched). Unverified.",
+     "product": "docker-engine"
+    },
+    {
+     "kind": "ghsa_repo",
+     "url": "https://api.github.com/repos/moby/buildkit/security-advisories",
+     "auth": "none",
+     "verified": false,
+     "checked_at": "2026-12-11",
+     "notes": "GitHub REST repository advisories (list, public repos need no token; format per docs.github.com repository-advisories page, endpoint itself not fetched). Unverified.",
+     "product": "buildkit"
+    }
+   ],
+   "csaf": null
+  },
+  {
+   "slug": "containerd",
+   "name": "containerd",
+   "aliases": [
+    "CNCF containerd"
+   ],
+   "kind": "software",
+   "products": [
+    {
+     "slug": "containerd",
+     "name": "containerd",
+     "aliases": [],
+     "version_scheme": "semver 1.7.x/2.0.x"
+    }
+   ],
+   "channels": [
+    {
+     "kind": "ghsa_repo",
+     "url": "https://api.github.com/repos/containerd/containerd/security-advisories",
+     "auth": "none",
+     "verified": false,
+     "checked_at": "2026-12-11",
+     "notes": "GitHub REST repository advisories (list, public repos need no token; format per docs.github.com repository-advisories page, endpoint itself not fetched). Unverified.",
+     "product": "containerd"
+    }
+   ],
+   "csaf": null
+  },
+  {
+   "slug": "runc",
+   "name": "runc",
+   "aliases": [
+    "Open Container Initiative runc",
+    "opencontainers"
+   ],
+   "kind": "software",
+   "products": [
+    {
+     "slug": "runc",
+     "name": "runc",
+     "aliases": [],
+     "version_scheme": "semver 1.x.y"
+    }
+   ],
+   "channels": [
+    {
+     "kind": "ghsa_repo",
+     "url": "https://api.github.com/repos/opencontainers/runc/security-advisories",
+     "auth": "none",
+     "verified": false,
+     "checked_at": "2026-12-11",
+     "notes": "GitHub REST repository advisories (list, public repos need no token; format per docs.github.com repository-advisories page, endpoint itself not fetched). Unverified.",
+     "product": "runc"
+    }
+   ],
+   "csaf": null
+  },
+  {
+   "slug": "kubernetes",
+   "name": "Kubernetes",
+   "aliases": [
+    "K8s",
+    "CNCF Kubernetes"
+   ],
+   "kind": "software",
+   "products": [
+    {
+     "slug": "kubernetes",
+     "name": "Kubernetes",
+     "aliases": [
+      "k8s",
+      "kube-apiserver",
+      "kubelet",
+      "kubectl"
+     ],
+     "version_scheme": "v1.N.M; supported minors only"
+    },
+    {
+     "slug": "ingress-nginx",
+     "name": "ingress-nginx",
+     "aliases": [
+      "Ingress NGINX Controller"
+     ],
+     "version_scheme": "semver 1.x.y"
+    }
+   ],
+   "channels": [
+    {
+     "kind": "jsonfeed",
+     "url": "https://kubernetes.io/docs/reference/issues-security/official-cve-feed/index.json",
+     "auth": "none",
+     "verified": true,
+     "checked_at": "2026-12-11",
+     "notes": "JSON Feed (top-level _kubernetes_io, feed_url, items). Item fields: id (CVE), summary, url (GitHub issue), external_url (cve.org), date_published, status, content_text (affected/fixed versions in prose only, no structured ranges). Fetched via WebFetch 2026-12-11 (summarizing fetcher). Statements stay pending.",
+     "product": "kubernetes"
+    }
+   ],
+   "csaf": null
+  },
+  {
+   "slug": "alpine-linux",
+   "name": "Alpine Linux",
+   "aliases": [
+    "Alpine"
+   ],
+   "kind": "software",
+   "products": [
+    {
+     "slug": "alpine",
+     "name": "Alpine Linux base image and packages",
+     "aliases": [
+      "alpine-base",
+      "apk"
+     ],
+     "version_scheme": "3.N release branches; package versions with -rN",
+     "emitted_as": [
+      {
+       "vendor": "alpine",
+       "product": "alpine"
+      }
+     ],
+     "images": [
+      "alpine"
+     ]
+    }
+   ],
+   "channels": [
+    {
+     "kind": "html",
+     "url": "https://security.alpinelinux.org/",
+     "auth": "none",
+     "verified": false,
+     "checked_at": "2026-12-11",
+     "notes": "Security tracker; per-branch secdb JSON at https://secdb.alpinelinux.org/ (large; headers only wanted). Not fetched."
+    }
+   ],
+   "csaf": null
+  },
+  {
+   "slug": "debian",
+   "name": "Debian",
+   "aliases": [
+    "Debian GNU/Linux"
+   ],
+   "kind": "software",
+   "products": [
+    {
+     "slug": "debian",
+     "name": "Debian packages and base images",
+     "aliases": [
+      "debian-slim",
+      "bookworm",
+      "bullseye",
+      "trixie"
+     ],
+     "version_scheme": "epoch:upstream-revision",
+     "images": [
+      "debian"
+     ]
+    }
+   ],
+   "channels": [
+    {
+     "kind": "rss",
+     "url": "https://www.debian.org/security/dsa",
+     "auth": "none",
+     "verified": false,
+     "checked_at": "2026-12-11",
+     "notes": "DSA feed (dsa.rdf / dsa-long.rdf also published); headers-only parse intended. Not fetched."
+    }
+   ],
+   "csaf": null
+  },
+  {
+   "slug": "ubuntu",
+   "name": "Ubuntu (Canonical)",
+   "aliases": [
+    "Canonical",
+    "Ubuntu LTS"
+   ],
+   "kind": "software",
+   "products": [
+    {
+     "slug": "ubuntu",
+     "name": "Ubuntu packages and base images",
+     "aliases": [
+      "ubuntu-lts",
+      "jammy",
+      "noble"
+     ],
+     "version_scheme": "epoch:upstream-0ubuntuN",
+     "emitted_as": [
+      {
+       "vendor": "canonical",
+       "product": "ubuntu"
+      }
+     ],
+     "images": [
+      "ubuntu"
+     ]
+    }
+   ],
+   "channels": [
+    {
+     "kind": "rss",
+     "url": "https://ubuntu.com/security/notices/rss.xml",
+     "auth": "none",
+     "verified": false,
+     "checked_at": "2026-12-11",
+     "notes": "USN RSS; not fetched. Headers only wanted: each notice lists many packages."
     }
    ],
    "csaf": null

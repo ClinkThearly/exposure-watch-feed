@@ -1,0 +1,103 @@
+# Exposure Watch central feed. Copy to .github/workflows/central.yml in a PUBLIC repository (free Actions minutes)
+# that contains central/ and skills/exposure-setup/assets/collector/triage.py. Settings -> Pages -> Source: GitHub Actions.
+#
+# Every 30 minutes: restore state, run central/feed.py, deploy out/ to GitHub Pages, attest v1/manifest.json.
+# Weekly: probe every catalogue channel (feed.py verify-channels); the report is kept in state (the feed reads it to
+# decide which unverified channels to use) and uploaded as an artifact.
+# Secrets: none required. Optional: VULNCHECK_TOKEN (sent only to api.vulncheck.com), ANTHROPIC_API_KEY (LLM quote stage).
+# Every action is GitHub's own and pinned by full commit SHA.
+name: exposure-watch-central
+
+on:
+  schedule:
+    - cron: "*/30 * * * *"
+    - cron: "17 4 * * 1"            # weekly channel verification (Monday 04:17 UTC)
+  workflow_dispatch:
+    inputs:
+      job:
+        description: "feed or verify"
+        type: choice
+        options: [feed, verify]
+        default: feed
+
+permissions:
+  contents: read
+
+concurrency:
+  group: exposure-watch-central     # feed and verify share the state cache: never run two at once
+  cancel-in-progress: false
+
+env:
+  FEED_CONTACT: ${{ github.server_url }}/${{ github.repository }}
+  FEED_BASE_URL: ${{ vars.FEED_BASE_URL || format('https://{0}.github.io/{1}', github.repository_owner, github.event.repository.name) }}
+
+jobs:
+  feed:
+    if: github.event.schedule != '17 4 * * 1' && (github.event_name != 'workflow_dispatch' || inputs.job == 'feed')
+    runs-on: ubuntu-slim
+    timeout-minutes: 12
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+      attestations: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Restore state
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: state
+          key: central-state-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: central-state-
+      - name: Fetch the published manifest (version floor if the state cache was evicted)
+        run: curl -fsS --max-time 20 -o prev-manifest.json "$FEED_BASE_URL/v1/manifest.json" || echo '{}' > prev-manifest.json
+      - name: Run the feed
+        env:
+          VULNCHECK_TOKEN: ${{ secrets.VULNCHECK_TOKEN }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: python3 -I central/feed.py --out out --state state --data central/data --previous-manifest prev-manifest.json --deadline 540
+      - name: Save state
+        if: always()
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: state
+          key: central-state-${{ github.run_id }}-${{ github.run_attempt }}
+      - name: Attest the manifest
+        uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2
+        with:
+          subject-path: out/v1/manifest.json
+      - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
+        with:
+          path: out
+      - id: deploy
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
+
+  verify:
+    if: github.event.schedule == '17 4 * * 1' || (github.event_name == 'workflow_dispatch' && inputs.job == 'verify')
+    runs-on: ubuntu-slim
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: state
+          key: central-state-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: central-state-
+      - name: Probe every channel (never edits the catalogue)
+        run: python3 -I central/feed.py verify-channels --data central/data --out channel-report.json --state state --deadline 420
+      - uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: state
+          key: central-state-${{ github.run_id }}-${{ github.run_attempt }}
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: channel-report
+          path: channel-report.json
+          retention-days: 90

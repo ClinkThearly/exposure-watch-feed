@@ -1,0 +1,36 @@
+# Exposure Watch feed contract v1 (draft, cheap version)
+
+The central job publishes; every install downloads all files and matches locally. Nothing user-specific is ever published.
+
+## Layout (served over HTTPS from one origin; GitHub Pages for the cheap version, R2 + Cloudflare later)
+- `v1/manifest.json` — small, re-fetched often (ETag). Fields: `schema: 1`, `version` (monotonic integer), `generated_at`, `expires_at` (generated_at + 24 h; clients refuse an expired or lower-version manifest), `files: [{path, sha256, bytes, kind}]`, `sources: {id: {status, last_ok_at}}`.
+- `v1/events/<yyyy>/<mm>/<dd>/<sha256-prefix>.jsonl.gz` — immutable daily-or-finer bundles of statements, never rewritten; a new bundle per publish.
+- `v1/snapshot/current-<sha256-prefix>.jsonl.gz` — all statements whose status is not withdrawn/deprecated, for new installs; rebuilt daily.
+- `v1/vendors/vendors-<sha256-prefix>.json` — vendor/product catalogue (identity, aliases, signals, credential types, channels, sub-processors).
+Clients verify every file's sha256 against the manifest. Clients always fetch every listed file (never a subset), so traffic never reveals an inventory.
+
+## Statement (one JSON object per line)
+- `id`: stable content id (`ew:` + sha256 of source + subject + claim, 16 hex).
+- `kind`: `exploited` | `edge_advisory` | `vendor_advisory` | `saas_incident` | `malware` | `extension_takedown` | `mcp_advisory` | `withdrawal`.
+- `subject`: one of
+  - `{"type": "purl", "purl": "pkg:npm/x", "ranges": [{"introduced": "1.0.0", "fixed": "1.2.3"}] | null, "versions": [..] | null}`
+  - `{"type": "product", "vendor": "<vendor slug>", "product": "<product slug>", "ranges": [{"train": "7.4", "introduced": "7.4.0", "fixed": "7.4.6"}] | null, "versions": [..] | null}`
+  - `{"type": "vendor", "vendor": "<vendor slug>"}` (SaaS/IdP incident; no versions)
+  - `{"type": "extension", "store": "chrome"|"edge"|"vscode"|"openvsx", "id": "<extension id>"}`
+- `refs`: ids (CVE-, GHSA-, MAL-, vendor advisory id), list.
+- `exploited`: true | false | null (null = not checked).
+- `severity`: `critical|high|medium|low|unknown` (from the source; never a composite score).
+- `credential_types`: list of credential-type slugs from the vendor catalogue when the source names them, else [].
+- `status`: `pending` (single source / automated / LLM-extracted, not yet confirmed) | `normal` | `withdrawn` | `deprecated`; `reason` when not normal.
+- `sources`: `[{url, tier: "authoritative"|"vendor"|"research"|"news"|"social", fetched_at, quote}]` — `quote` ≤ 300 chars, verbatim from the source, checked by code to appear in it.
+- `method`: `structured` (parsed from a machine-readable feed) | `rules` | `llm:<model>:<prompt-version>`.
+- `first_seen_at`, `updated_at`.
+
+A later statement with the same `id` supersedes the earlier one (latest `updated_at` wins); a `withdrawal` statement names the withdrawn `id` in `refs`.
+
+## Matching rules (client side)
+- purl subjects: delegate to OSV-equivalent range logic already in the collector.
+- product subjects: match against the declared inventory (`inventory/declared.txt` or `.json`) by vendor + product slug (aliases from the catalogue), then version against ranges per train; no version declared → `possible`.
+- vendor subjects: match against SSO app list / OAuth grants / repo integrations via catalogue aliases and domains.
+- extension subjects: match against osquery/MDM extension exports by exact id.
+- `pending` statements never open an issue on their own; they show in the digest as unconfirmed.

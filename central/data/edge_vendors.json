@@ -1,0 +1,1553 @@
+{
+ "schema": 1,
+ "generated_at": "2026-12-11T21:30:00Z",
+ "method_note": "Fetched via WebFetch (summarizing fetcher) and WebSearch only; fetched page content treated as data. verified=true means the URL was fetched in this run and reported in the expected format (or, for html, the page loaded). Several fetches were blocked by permission prompts or robots and are listed in blocked_fetches; those channels are verified=false.",
+ "sources": [
+  "https://sec.cloudapps.cisco.com/security/center/psirtrss20/CiscoSecurityAdvisory.xml",
+  "https://sec.cloudapps.cisco.com/security/center/cvrfListing.x",
+  "https://www.fortiguard.com/rss-feeds",
+  "https://security.paloaltonetworks.com/api",
+  "https://security.paloaltonetworks.com/rss.xml",
+  "https://security.paloaltonetworks.com/.well-known/csaf/provider-metadata.json",
+  "https://www.ivanti.com/blog/topics/security-advisory/rss",
+  "https://psirt.watchguard.com/subscribe/",
+  "https://psirt.watchguard.com/feeds/rss.xml",
+  "https://www.sophos.com/en-us/security-advisories",
+  "https://www.synology.com/api/rssfeed/security/en-uk",
+  "https://advisory.splunk.com/feed.xml",
+  "https://www.solarwinds.com/shared-content/rss-feed/solarwinds-cve-rss-feed.xml",
+  "https://www.veeam.com/services/open/kb/rss-feed",
+  "https://www.oracle.com/security-alerts",
+  "https://www.oracle.com/ocom/groups/public/@otn/documents/webcontent/rss-otn-sec.xml",
+  "https://www.mozilla.org/en-US/security/advisories/",
+  "https://support.apple.com/en-gb/HT201222",
+  "https://community.f5.com/kb/technicalarticles/rss-feeds-are-now-available-for-the-f5-support-knowledge-base-on-myf5/308347",
+  "https://community.checkpoint.com/t5/General-Topics/New-Security-Advisories-Page/m-p/241149/highlight/true",
+  "https://www.ghacks.net/2022/10/17/microsoft-adds-rss-feed-support-to-its-security-update-guide-service/",
+  "https://williamlam.com/2024/09/quick-tip-api-for-broadcom-security-advisories.html",
+  "https://feeder.co/discover/33b3e675b6/psirt-global-sonicwall-com",
+  "https://feeder.co/discover/e5b37f4b03/chromereleases-googleblog-com",
+  "https://feeder.co/discover/f90820fe55/atlassian-com-trust-security-advisories",
+  "https://mysupport.zyxel.com/hc/en-us/articles/37023445035794-Zyxel-Vulnerability-Alerts-Patching-How-to-Monitor-Security-Advisories-and-Keep-Your-Devices-Protected"
+ ],
+ "blocked_fetches": [
+  "https://support.citrix.com/feed/products/all/securitybulletins.rss",
+  "https://www.fortra.com/security/advisories/product-security",
+  "https://filestore.fortinet.com/fortiguard/rss/ir.xml",
+  "https://api.msrc.microsoft.com/update-guide/rss",
+  "https://psirtapi.global.sonicwall.com/api/v1/feed/rss.xml",
+  "https://www.sophos.com/security-advisories/feed",
+  "https://chromereleases.googleblog.com/feeds/posts/default?alt=rss",
+  "https://msrc.microsoft.com/csaf/provider-metadata.json (client_error)",
+  "https://sec.cloudapps.cisco.com/security/csaf/provider-metadata.json (robots_disallowed)",
+  "https://wiki.scn.sap.com/wiki/display/PSR/Security+Notes+RSS (robots_disallowed)"
+ ],
+ "vendors": [
+  {
+   "slug": "cisco",
+   "name": "Cisco",
+   "aliases": [
+    "Cisco Systems"
+   ],
+   "kind": "edge",
+   "products": [
+    {
+     "slug": "ios-xe",
+     "name": "Cisco IOS XE",
+     "aliases": [
+      "IOS XE"
+     ],
+     "version_scheme": "Dotted train e.g. 17.9.4a; rebuild letters"
+    },
+    {
+     "slug": "asa-ftd",
+     "name": "Cisco ASA / Secure Firewall FTD",
+     "aliases": [
+      "ASA",
+      "FTD",
+      "Firepower"
+     ],
+     "version_scheme": "ASA 9.x.y(z) interim; FTD 7.x.y"
+    },
+    {
+     "slug": "nx-os",
+     "name": "Cisco NX-OS",
+     "aliases": [
+      "NXOS"
+     ],
+     "version_scheme": "10.x(y)"
+    }
+   ],
+   "channels": [
+    {
+     "kind": "rss",
+     "url": "https://sec.cloudapps.cisco.com/security/center/psirtrss20/CiscoSecurityAdvisory.xml",
+     "auth": "none",
+     "verified": true,
+     "checked_at": "2026-12-11",
+     "notes": "RSS 2.0, title 'Cisco Security Advisory'. Verified via WebFetch (page fetched through a summarizing fetcher, not a raw HTTP client)."
+    },
+    {
+     "kind": "html",
+     "url": "https://sec.cloudapps.cisco.com/security/center/cvrfListing.x",
+     "auth": "none",
+     "verified": true,
+     "checked_at": "2026-12-11",
+     "notes": "CVRF repository page (CVRF, not CSAF); file pattern .../contentxml/{type}/{id}/cvrf/{id}_cvrf.xml. Listing is a JS template. Verified via WebFetch (page fetched through a summarizing fetcher, not a raw HTTP client)."
+    },
+    {
+     "kind": "csaf",
+     "url": "https://sec.cloudapps.cisco.com/security/csaf/provider-metadata.json",
+     "auth": "none",
+     "verified": false,
+     "checked_at": "2026-12-11",
+     "notes": "Fetch refused (robots_disallowed); existence unconfirmed. Cisco publishes CSAF per a community article seen in search, not verified."
+    }
+   ],
+   "csaf": null,
+   "terms_note": "No terms found on CVRF page."
+  },
+  {
+   "slug": "palo-alto-networks",
+   "name": "Palo Alto Networks",
+   "aliases": [
+    "PANW",
+    "Palo Alto"
+   ],
+   "kind": "edge",
+   "products": [
+    {
+     "slug": "pan-os",
+     "name": "PAN-OS",
+     "aliases": [
+      "PanOS"
+     ],
+     "version_scheme": "Trains 10.1/10.2/11.0/11.1/11.2/12.1; hotfix suffix -hN"
+    },
+    {
+     "slug": "globalprotect",
+     "name": "GlobalProtect",
+     "aliases": [
+      "GP"
+     ],
+     "version_scheme": "App version; tied to PAN-OS"
+    },
+    {
+     "slug": "cortex-xdr-agent",
+     "name": "Cortex XDR Agent",
+     "aliases": [],
+     "version_scheme": "Major.minor with CE releases"
+    }
+   ],
+   "channels": [
+    {
+     "kind": "rss",
+     "url": "https://security.paloaltonetworks.com/rss.xml",
+     "auth": "none",
+     "verified": true,
+     "checked_at": "2026-12-11",
+     "notes": "RSS 2.0, 'Palo Alto Networks Security Advisories'. Verified via WebFetch (page fetched through a summarizing fetcher, not a raw HTTP client)."
+    },
+    {
+     "kind": "csaf",
+     "url": "https://security.paloaltonetworks.com/.well-known/csaf/provider-metadata.json",
+     "auth": "none",
+     "verified": true,
+     "checked_at": "2026-12-11",
+     "notes": "CSAF provider-metadata 2.0, role csaf_publisher, directory https://security.paloaltonetworks.com/.well-known/csaf/. Verified via WebFetch (page fetched through a summarizing fetcher, not a raw HTTP client)."
+    },
+    {
+     "kind": "json_api",
+     "url": "https://security.paloaltonetworks.com/json",
+     "auth": "none",
+     "verified": false,
+     "checked_at": "2026-12-11",
+     "notes": "Documented BETA API (GET /json, /json/{ID}, /api/v1/products...), filterable by product/version/severity. Documentation page fetched; endpoint itself not fetched."
+    }
+   ],
+   "csaf": true,
+   "csaf_provider_metadata_url": "https://security.paloaltonetworks.com/.well-known/csaf/provider-metadata.json",
+   "terms_note": "API page warns BETA API may change or be deprecated; Terms of use linked but not read."
+  },
+  {
+   "slug": "fortinet",
+   "name": "Fortinet",
+   "aliases": [
+    "FortiGuard",
+    "Fortinet Inc"
+   ],
+   "kind": "edge",
+   "products": [
+    {
+     "slug": "fortios",
+     "name": "FortiOS",
+     "aliases": [
+      "FortiGate OS"
+     ],
+     "version_scheme": "Trains 7.0/7.2/7.4/7.6; hotfix builds; 'and above' ranges per train"
+    },
+    {
+     "slug": "fortiproxy",
+     "name": "FortiProxy",
+     "aliases": [],
+     "version_scheme": "7.x trains"
+    },
+    {
+     "slug": "fortiweb",
+     "name": "FortiWeb",
+     "aliases": [],
+     "version_scheme": "7.x trains"
+    },
+    {
+     "slug": "fortimanager",
+     "name": "FortiManager",
+     "aliases": [],
+     "version_scheme": "7.x trains"
+    },
+    {
+     "slug": "forticlient-ems",
+     "name": "FortiClient EMS",
+     "aliases": [
+      "EMS"
+     ],
+     "version_scheme": "7.x"
+    }
+   ],
+   "channels": [
+    {
+     "kind": "rss",
+     "url": "https://filestore.fortinet.com/fortiguard/rss/ir.xml",
+     "auth": "none",
+     "verified": false,
+     "checked_at": "2026-12-11",
+     "notes": "PSIRT advisories feed URL as listed on the FortiGuard RSS page; direct fetch blocked by permission prompt in this run."
+    },
+    {
+     "kind": "rss",
+     "url": "https://filestore.fortinet.com/fortiguard/rss/outbreakalert.xml",
+     "auth": "none",
+     "verified": false,
+     "checked_at": "2026-12-11",
+     "notes": "Outbreak alerts feed per FortiGuard RSS page; not fetched."
+    },
+    {
+     "kind": "html",
+     "url": "https://www.fortiguard.com/rss-feeds",
+     "auth": "none",
+     "verified": true,
+     "checked_at": "2026-12-11",
+     "notes": "Page listing feeds. Verified via WebFetch (page fetched through a summarizing fetcher, not a raw HTTP client)."
+    }
+   ],
+   "csaf": null,
+   "terms_note": "No feed-specific terms on the feeds page; legal footer not read."
+  },
+  {
+   "slug": "ivanti",
+   "name": "Ivanti",
+   "aliases": [
+    "Pulse Secure",
+    "Ivanti Connect Secure"
+   ],
+   "kind": "edge",
+   "products": [
+    {
+     "slug": "connect-secure",
+     "name": "Ivanti Connect Secure",
+     "aliases": [
+      "ICS",
+      "Pulse Connect Secure"
+     ],
+     "version_scheme": "22.x builds e.g. 22.7R2.5"
+    },
+    {
+     "slug": "policy-secure",
+     "name": "Ivanti Policy Secure",
+     "aliases": [
+      "IPS"
+     ],
+     "version_scheme": "22.x"
+    },
+    {
+     "slug": "epmm",
+     "name": "Ivanti Endpoint Manager Mobile",
+     "aliases": [
+      "EPMM",
+      "MobileIron Core"
+     ],
+     "version_scheme": "12.x"
+    },
+    {
+     "slug": "epm",
+     "name": "Ivanti Endpoint Manager",
+     "aliases": [
+      "EPM"
+     ],
+     "version_scheme": "year-based e.g. 2024 SU3"
+    }
+   ],
+   "channels": [
+    {
+     "kind": "rss",
+     "url": "https://www.ivanti.com/blog/topics/security-advisory/rss",
+     "auth": "none",
+     "verified": true,
+     "checked_at": "2026-12-11",
+     "notes": "RSS 2.0 'Ivanti Blog: Security Advisory'; blog posts (e.g. monthly security update), not the advisory portal. Verified via WebFetch (page fetched through a summarizing fetcher, not a raw HTTP client)."
+    }
+   ],
+   "csaf": null
+  },
+  {
+   "slug": "citrix",
+   "name": "Citrix / NetScaler",
+   "aliases": [
+    "Cloud Software Group",
+    "NetScaler",
+    "Citrix ADC"
+   ],
+   "kind": "edge",
+   "products": [
+    {
+     "slug": "netscaler-adc",
+     "name": "NetScaler ADC",
+     "aliases": [
+      "Citrix ADC",
+      "NetScaler Gateway"
+     ],
+     "version_scheme": "13.1-xx.yy / 14.1-xx.yy builds; FIPS builds separate"
+    },
+    {
+     "slug": "citrix-virtual-apps",
+     "name": "Citrix Virtual Apps and Desktops",
+     "aliases": [
+      "XenApp",
+      "CVAD"
+     ],
+     "version_scheme": "LTSR CUx / CR"
+    }
+   ],
+   "channels": [
+    {
+     "kind": "rss",
+     "url": "https://support.citrix.com/feed/products/all/securitybulletins.rss",
+     "auth": "none",
+     "verified": false,
+     "checked_at": "2026-12-11",
+     "notes": "URL inferred from a feeder.co listing slug seen in search; direct fetch blocked. Unverified."
+    }
+   ],
+   "csaf": null
+  },
+  {
+   "slug": "sonicwall",
+   "name": "SonicWall",
+   "aliases": [],
+   "kind": "edge",
+   "products": [
+    {
+     "slug": "sonicos",
+     "name": "SonicOS",
+     "aliases": [
+      "SonicWall firewall"
+     ],
+     "version_scheme": "Gen7 7.x.y-nnnn; Gen6 6.5.4.x; Gen8 8.x"
+    },
+    {
+     "slug": "sma",
+     "name": "SMA 100/1000",
+     "aliases": [
+      "Secure Mobile Access"
+     ],
+     "version_scheme": "10.2.x"
+    },
+    {
+     "slug": "email-security",
+     "name": "SonicWall Email Security",
+     "aliases": [],
+     "version_scheme": "10.x"
+    }
+   ],
+   "channels": [
+    {
+     "kind": "rss",
+     "url": "https://psirtapi.global.sonicwall.com/api/v1/feed/rss.xml",
+     "auth": "none",
+     "verified": false,
+     "checked_at": "2026-12-11",
+     "notes": "Listed by feeder.co as the PSIRT RSS; direct fetch blocked. Unverified."
+    },
+    {
+     "kind": "html",
+     "url": "https://psirt.global.sonicwall.com/vuln-list",
+     "auth": "none",
+     "verified": false,
+     "checked_at": "2026-12-11",
+     "notes": "Advisory list page; not fetched."
+    }
+   ],
+   "csaf": null
+  },
+  {
+   "slug": "juniper",
+   "name": "Juniper Networks",
+   "aliases": [
+    "Juniper",
+    "HPE Juniper"
+   ],
+   "kind": "edge",
+   "products": [
+    {
+     "slug": "junos-os",
+     "name": "Junos OS",
+     "aliases": [
+      "JUNOS"
+     ],
+     "version_scheme": "Release like 23.4R2-S1; service releases -Sn; EVO separate"
+    },
+    {
+     "slug": "junos-evolved",
+     "name": "Junos OS Evolved",
+     "aliases": [
+      "Junos EVO"
+     ],
+     "version_scheme": "23.4R2-S1-EVO"
+    }
+   ],
+   "channels": [
+    {
+     "kind": "html",
+     "url": "https://supportportal.juniper.net/",
+     "auth": "none",
+     "verified": false,
+     "checked_at": "2026-12-11",
+     "notes": "Security advisories portal (JSA IDs); RSS reportedly broken at times (j-nsp 2022 thread). No feed fetched."
+    }
+   ],
+   "csaf": null
+  },
+  {
+   "slug": "check-point",
+   "name": "Check Point",
+   "aliases": [
+    "Checkpoint"
+   ],
+   "kind": "edge",
+   "products": [
+    {
+     "slug": "quantum-gateway",
+     "name": "Quantum Security Gateway",
+     "aliases": [
+      "Gaia",
+      "R81.20"
+     ],
+     "version_scheme": "R8x releases + JHF take number"
+    },
+    {
+     "slug": "harmony-endpoint",
+     "name": "Harmony Endpoint",
+     "aliases": [],
+     "version_scheme": "E86.x"
+    }
+   ],
+   "channels": [
+    {
+     "kind": "html",
+     "url": "https://support.checkpoint.com/security-advisories",
+     "auth": "none",
+     "verified": false,
+     "checked_at": "2026-12-11",
+     "notes": "Per CheckMates thread, new advisories page needs no login; Check Point rep said no RSS planned; email subscription only. Page not fetched."
+    }
+   ],
+   "csaf": null
+  },
+  {
+   "slug": "f5",
+   "name": "F5",
+   "aliases": [
+    "F5 Networks"
+   ],
+   "kind": "edge",
+   "products": [
+    {
+     "slug": "big-ip",
+     "name": "BIG-IP",
+     "aliases": [
+      "TMOS"
+     ],
+     "version_scheme": "15.1.x/16.1.x/17.1.x; ranges per branch; EoTS branches unsupported"
+    },
+    {
+     "slug": "big-ip-next",
+     "name": "BIG-IP Next",
+     "aliases": [],
+     "version_scheme": "20.x"
+    }
+   ],
+   "channels": [
+    {
+     "kind": "html",
+     "url": "https://community.f5.com/kb/technicalarticles/rss-feeds-are-now-available-for-the-f5-support-knowledge-base-on-myf5/308347",
+     "auth": "none",
+     "verified": true,
+     "checked_at": "2026-12-11",
+     "notes": "Page says MyF5 KB RSS feeds exist (custom feed via K9957; quarterly notification overview K12201527) but lists no feed URL. Verified via WebFetch (page fetched through a summarizing fetcher, not a raw HTTP client)."
+    }
+   ],
+   "csaf": null
+  },
+  {
+   "slug": "zyxel",
+   "name": "Zyxel",
+   "aliases": [],
+   "kind": "edge",
+   "products": [
+    {
+     "slug": "zld-firewall",
+     "name": "Zyxel ATP/USG FLEX/VPN firewalls (ZLD)",
+     "aliases": [
+      "ZyWALL",
+      "USG"
+     ],
+     "version_scheme": "ZLD V5.xx(ABxx.y)"
+    },
+    {
+     "slug": "zyxel-nas",
+     "name": "Zyxel NAS",
+     "aliases": [],
+     "version_scheme": "firmware V5.xx"
+    }
+   ],
+   "channels": [
+    {
+     "kind": "html",
+     "url": "https://www.zyxel.com/global/en/support/security-advisories",
+     "auth": "none",
+     "verified": false,
+     "checked_at": "2026-12-11",
+     "notes": "Advisories portal; support KB article says nothing about a feed. No RSS/API found."
+    }
+   ],
+   "csaf": null
+  },
+  {
+   "slug": "watchguard",
+   "name": "WatchGuard",
+   "aliases": [],
+   "kind": "edge",
+   "products": [
+    {
+     "slug": "fireware-os",
+     "name": "Fireware OS",
+     "aliases": [
+      "Firebox"
+     ],
+     "version_scheme": "12.x.y; 12.5.x T/M series LTS lines"
+    },
+    {
+     "slug": "authpoint",
+     "name": "AuthPoint",
+     "aliases": [],
+     "version_scheme": "cloud/agent versions"
+    }
+   ],
+   "channels": [
+    {
+     "kind": "rss",
+     "url": "https://psirt.watchguard.com/feeds/rss.xml",
+     "auth": "none",
+     "verified": true,
+     "checked_at": "2026-12-11",
+     "notes": "RSS 2.0 'WatchGuard PSIRT - Security advisories & CVEs'. Verified via WebFetch (page fetched through a summarizing fetcher, not a raw HTTP client)."
+    },
+    {
+     "kind": "html",
+     "url": "https://psirt.watchguard.com/subscribe/",
+     "auth": "none",
+     "verified": true,
+     "checked_at": "2026-12-11",
+     "notes": "Email subscription by product plus RSS link. Verified via WebFetch (page fetched through a summarizing fetcher, not a raw HTTP client)."
+    }
+   ],
+   "csaf": null
+  },
+  {
+   "slug": "progress",
+   "name": "Progress Software",
+   "aliases": [
+    "Progress",
+    "Ipswitch"
+   ],
+   "kind": "enterprise",
+   "products": [
+    {
+     "slug": "moveit-transfer",
+     "name": "MOVEit Transfer",
+     "aliases": [
+      "MOVEit"
+     ],
+     "version_scheme": "year.minor.patch e.g. 2023.0.1"
+    },
+    {
+     "slug": "ws-ftp",
+     "name": "WS_FTP Server",
+     "aliases": [
+      "WS_FTP"
+     ],
+     "version_scheme": "2022.0.x / 2020.0.x"
+    }
+   ],
+   "channels": [],
+   "csaf": null
+  },
+  {
+   "slug": "fortra",
+   "name": "Fortra",
+   "aliases": [
+    "HelpSystems"
+   ],
+   "kind": "enterprise",
+   "products": [
+    {
+     "slug": "goanywhere-mft",
+     "name": "GoAnywhere MFT",
+     "aliases": [
+      "GoAnywhere"
+     ],
+     "version_scheme": "7.x.y"
+    }
+   ],
+   "channels": [
+    {
+     "kind": "html",
+     "url": "https://www.fortra.com/security/advisories/product-security",
+     "auth": "none",
+     "verified": false,
+     "checked_at": "2026-12-11",
+     "notes": "Product security advisories list; fetch blocked by permission prompt. Unverified."
+    }
+   ],
+   "csaf": null
+  },
+  {
+   "slug": "barracuda",
+   "name": "Barracuda Networks",
+   "aliases": [
+    "Barracuda"
+   ],
+   "kind": "edge",
+   "products": [
+    {
+     "slug": "esg",
+     "name": "Email Security Gateway",
+     "aliases": [
+      "ESG"
+     ],
+     "version_scheme": "firmware 9.x/10.x; appliance EoL"
+    },
+    {
+     "slug": "cloudgen-firewall",
+     "name": "CloudGen Firewall",
+     "aliases": [],
+     "version_scheme": "8.x/9.x"
+    }
+   ],
+   "channels": [],
+   "csaf": null
+  },
+  {
+   "slug": "sophos",
+   "name": "Sophos",
+   "aliases": [],
+   "kind": "edge",
+   "products": [
+    {
+     "slug": "sophos-firewall",
+     "name": "Sophos Firewall",
+     "aliases": [
+      "XG",
+      "SFOS"
+     ],
+     "version_scheme": "SFOS 20.x/21.x, MR builds, hotfixes"
+    },
+    {
+     "slug": "sophos-intercept-x",
+     "name": "Sophos Intercept X",
+     "aliases": [],
+     "version_scheme": "agent versions"
+    }
+   ],
+   "channels": [
+    {
+     "kind": "rss",
+     "url": "https://www.sophos.com/security-advisories/feed",
+     "auth": "none",
+     "verified": false,
+     "checked_at": "2026-12-11",
+     "notes": "Link labelled RSS on the advisories page; direct fetch blocked. Unverified."
+    },
+    {
+     "kind": "html",
+     "url": "https://www.sophos.com/en-us/security-advisories",
+     "auth": "none",
+     "verified": true,
+     "checked_at": "2026-12-11",
+     "notes": "Advisories page. Verified via WebFetch (page fetched through a summarizing fetcher, not a raw HTTP client)."
+    }
+   ],
+   "csaf": null
+  },
+  {
+   "slug": "array-networks",
+   "name": "Array Networks",
+   "aliases": [],
+   "kind": "edge",
+   "products": [
+    {
+     "slug": "array-ag",
+     "name": "Array AG / SSL VPN",
+     "aliases": [
+      "ArrayOS AG"
+     ],
+     "version_scheme": "ArrayOS AG 9.4.x"
+    }
+   ],
+   "channels": [],
+   "csaf": null
+  },
+  {
+   "slug": "crushftp",
+   "name": "CrushFTP",
+   "aliases": [],
+   "kind": "enterprise",
+   "products": [
+    {
+     "slug": "crushftp",
+     "name": "CrushFTP",
+     "aliases": [],
+     "version_scheme": "v10/v11 builds"
+    }
+   ],
+   "channels": [],
+   "csaf": null
+  },
+  {
+   "slug": "solarwinds",
+   "name": "SolarWinds",
+   "aliases": [],
+   "kind": "enterprise",
+   "products": [
+    {
+     "slug": "serv-u",
+     "name": "Serv-U",
+     "aliases": [],
+     "version_scheme": "15.x"
+    },
+    {
+     "slug": "web-help-desk",
+     "name": "Web Help Desk",
+     "aliases": [
+      "WHD"
+     ],
+     "version_scheme": "12.x"
+    },
+    {
+     "slug": "orion-platform",
+     "name": "Orion Platform",
+     "aliases": [
+      "SolarWinds Platform"
+     ],
+     "version_scheme": "year.n e.g. 2024.2"
+    }
+   ],
+   "channels": [
+    {
+     "kind": "rss",
+     "url": "https://www.solarwinds.com/shared-content/rss-feed/solarwinds-cve-rss-feed.xml",
+     "auth": "none",
+     "verified": true,
+     "checked_at": "2026-12-11",
+     "notes": "RSS 2.0 'SolarWinds Trust Center Security Advisories'. Verified via WebFetch (page fetched through a summarizing fetcher, not a raw HTTP client)."
+    }
+   ],
+   "csaf": null
+  },
+  {
+   "slug": "atlassian",
+   "name": "Atlassian",
+   "aliases": [],
+   "kind": "enterprise",
+   "products": [
+    {
+     "slug": "confluence-dc",
+     "name": "Confluence Data Center/Server",
+     "aliases": [
+      "Confluence"
+     ],
+     "version_scheme": "8.5.x LTS, 9.x"
+    },
+    {
+     "slug": "jira-dc",
+     "name": "Jira Data Center/Server",
+     "aliases": [
+      "Jira"
+     ],
+     "version_scheme": "9.12.x LTS, 10.x"
+    },
+    {
+     "slug": "bitbucket-dc",
+     "name": "Bitbucket Data Center",
+     "aliases": [
+      "Bitbucket"
+     ],
+     "version_scheme": "8.19.x LTS, 9.x"
+    }
+   ],
+   "channels": [
+    {
+     "kind": "html",
+     "url": "https://confluence.atlassian.com/security/security-advisories-bulletins-1236937381.html",
+     "auth": "none",
+     "verified": false,
+     "checked_at": "2026-12-11",
+     "notes": "Security bulletins index (monthly bulletins). Atlassian has no native feed (per feeder.co page). Not fetched."
+    }
+   ],
+   "csaf": null
+  },
+  {
+   "slug": "vmware-broadcom",
+   "name": "VMware by Broadcom",
+   "aliases": [
+    "VMware",
+    "Broadcom"
+   ],
+   "kind": "enterprise",
+   "products": [
+    {
+     "slug": "vcenter-server",
+     "name": "VMware vCenter Server",
+     "aliases": [
+      "vCenter"
+     ],
+     "version_scheme": "7.0 Uxx / 8.0 Uxx build numbers"
+    },
+    {
+     "slug": "esxi",
+     "name": "VMware ESXi",
+     "aliases": [
+      "ESX"
+     ],
+     "version_scheme": "7.0/8.0 patch builds"
+    },
+    {
+     "slug": "aria-operations",
+     "name": "Aria / VCF Operations",
+     "aliases": [
+      "vRealize"
+     ],
+     "version_scheme": "8.x"
+    }
+   ],
+   "channels": [
+    {
+     "kind": "json_api",
+     "url": "https://support.broadcom.com/web/ecx/security-advisory/-/securityadvisory/getSecurityAdvisoryList",
+     "auth": "none",
+     "verified": false,
+     "checked_at": "2026-12-11",
+     "notes": "Undocumented POST JSON endpoint (body: pageNumber,pageSize,searchVal,segment,sortInfo; no auth) per a third-party post; does not return fixed versions; reportedly anti-bot blocked late 2026. Not fetched."
+    }
+   ],
+   "csaf": null,
+   "terms_note": "Undocumented API; use may be restricted."
+  },
+  {
+   "slug": "microsoft",
+   "name": "Microsoft",
+   "aliases": [
+    "MSRC",
+    "Microsoft Corp"
+   ],
+   "kind": "os",
+   "products": [
+    {
+     "slug": "windows",
+     "name": "Windows",
+     "aliases": [
+      "Windows 10",
+      "Windows 11",
+      "Windows Server"
+     ],
+     "version_scheme": "Build numbers e.g. 10.0.26100.x; KB per month"
+    },
+    {
+     "slug": "exchange-server",
+     "name": "Exchange Server",
+     "aliases": [],
+     "version_scheme": "CU + SU e.g. 2019 CU14 SU"
+    },
+    {
+     "slug": "sharepoint-server",
+     "name": "SharePoint Server",
+     "aliases": [],
+     "version_scheme": "Subscription Edition/2019 build"
+    }
+   ],
+   "channels": [
+    {
+     "kind": "rss",
+     "url": "https://api.msrc.microsoft.com/update-guide/rss",
+     "auth": "none",
+     "verified": false,
+     "checked_at": "2026-12-11",
+     "notes": "URL per ghacks article (single feed, all updates, no product filter); direct fetch blocked. Unverified."
+    },
+    {
+     "kind": "csaf",
+     "url": "https://msrc.microsoft.com/csaf/provider-metadata.json",
+     "auth": "none",
+     "verified": false,
+     "checked_at": "2026-12-11",
+     "notes": "Microsoft announced machine-readable CSAF (MSRC Nov 2024 blog, seen in search); guessed metadata URL returned a client error. Location unconfirmed."
+    }
+   ],
+   "csaf": null
+  },
+  {
+   "slug": "apple",
+   "name": "Apple",
+   "aliases": [],
+   "kind": "os",
+   "products": [
+    {
+     "slug": "ios-ipados",
+     "name": "iOS and iPadOS",
+     "aliases": [
+      "iOS",
+      "iPadOS"
+     ],
+     "version_scheme": "major.minor.patch + (a) Rapid Security Responses"
+    },
+    {
+     "slug": "macos",
+     "name": "macOS",
+     "aliases": [],
+     "version_scheme": "major.minor.patch, named releases"
+    },
+    {
+     "slug": "safari",
+     "name": "Safari",
+     "aliases": [],
+     "version_scheme": "major.minor"
+    }
+   ],
+   "channels": [
+    {
+     "kind": "html",
+     "url": "https://support.apple.com/en-gb/HT201222",
+     "auth": "none",
+     "verified": true,
+     "checked_at": "2026-12-11",
+     "notes": "Apple security releases index; no feed link seen in first 100k chars. Verified via WebFetch (page fetched through a summarizing fetcher, not a raw HTTP client)."
+    }
+   ],
+   "csaf": null
+  },
+  {
+   "slug": "google",
+   "name": "Google",
+   "aliases": [
+    "Alphabet"
+   ],
+   "kind": "browser",
+   "products": [
+    {
+     "slug": "chrome",
+     "name": "Chrome",
+     "aliases": [
+      "Google Chrome",
+      "Chromium"
+     ],
+     "version_scheme": "major.0.build.patch e.g. 131.0.6778.204; channel Stable/Extended; Win/Mac vs Linux numbers differ"
+    },
+    {
+     "slug": "android",
+     "name": "Android",
+     "aliases": [
+      "AOSP",
+      "Android Security Bulletin"
+     ],
+     "version_scheme": "Patch level YYYY-MM-01/05"
+    }
+   ],
+   "channels": [
+    {
+     "kind": "rss",
+     "url": "https://chromereleases.googleblog.com/feeds/posts/default?alt=rss",
+     "auth": "none",
+     "verified": false,
+     "checked_at": "2026-12-11",
+     "notes": "Blogger feed URL listed on a feeder.co page; direct fetch blocked. Unverified."
+    }
+   ],
+   "csaf": null
+  },
+  {
+   "slug": "mozilla",
+   "name": "Mozilla",
+   "aliases": [],
+   "kind": "browser",
+   "products": [
+    {
+     "slug": "firefox",
+     "name": "Firefox",
+     "aliases": [],
+     "version_scheme": "major (ESR 115/128/140 lines)"
+    },
+    {
+     "slug": "thunderbird",
+     "name": "Thunderbird",
+     "aliases": [],
+     "version_scheme": "major"
+    }
+   ],
+   "channels": [
+    {
+     "kind": "html",
+     "url": "https://www.mozilla.org/en-US/security/advisories/",
+     "auth": "none",
+     "verified": true,
+     "checked_at": "2026-12-11",
+     "notes": "MFSA list; no feed or JSON link on page. Verified via WebFetch (page fetched through a summarizing fetcher, not a raw HTTP client)."
+    }
+   ],
+   "csaf": null
+  },
+  {
+   "slug": "adobe",
+   "name": "Adobe",
+   "aliases": [],
+   "kind": "enterprise",
+   "products": [
+    {
+     "slug": "acrobat-reader",
+     "name": "Acrobat / Reader",
+     "aliases": [],
+     "version_scheme": "Continuous 24.x/25.x; Classic 2020"
+    },
+    {
+     "slug": "coldfusion",
+     "name": "ColdFusion",
+     "aliases": [],
+     "version_scheme": "2021/2023/2025 Update n"
+    }
+   ],
+   "channels": [
+    {
+     "kind": "html",
+     "url": "https://www.adobe.com/go/security-notify",
+     "auth": "none",
+     "verified": false,
+     "checked_at": "2026-12-11",
+     "notes": "Security notification page; not fetched."
+    }
+   ],
+   "csaf": null
+  },
+  {
+   "slug": "oracle",
+   "name": "Oracle",
+   "aliases": [],
+   "kind": "enterprise",
+   "products": [
+    {
+     "slug": "weblogic",
+     "name": "WebLogic Server",
+     "aliases": [],
+     "version_scheme": "12.2.1.4.0, 14.1.1.0.0"
+    },
+    {
+     "slug": "oracle-ebs",
+     "name": "E-Business Suite",
+     "aliases": [
+      "EBS"
+     ],
+     "version_scheme": "12.2.x"
+    },
+    {
+     "slug": "java-se",
+     "name": "Java SE",
+     "aliases": [
+      "JDK"
+     ],
+     "version_scheme": "8u/11/17/21 CPU"
+    }
+   ],
+   "channels": [
+    {
+     "kind": "rss",
+     "url": "https://www.oracle.com/ocom/groups/public/@otn/documents/webcontent/rss-otn-sec.xml",
+     "auth": "none",
+     "verified": true,
+     "checked_at": "2026-12-11",
+     "notes": "RSS 2.0 'Oracle Security Alerts'; quarterly CPU entries. Verified via WebFetch (page fetched through a summarizing fetcher, not a raw HTTP client)."
+    },
+    {
+     "kind": "html",
+     "url": "https://www.oracle.com/security-alerts",
+     "auth": "none",
+     "verified": true,
+     "checked_at": "2026-12-11",
+     "notes": "Page links the feed; no CSAF/JSON. Verified via WebFetch (page fetched through a summarizing fetcher, not a raw HTTP client)."
+    }
+   ],
+   "csaf": null
+  },
+  {
+   "slug": "sap",
+   "name": "SAP",
+   "aliases": [],
+   "kind": "enterprise",
+   "products": [
+    {
+     "slug": "sap-netweaver",
+     "name": "SAP NetWeaver",
+     "aliases": [
+      "NetWeaver",
+      "NetWeaver AS Java",
+      "Visual Composer"
+     ],
+     "version_scheme": "Release 7.x/7.5 + SP/patch level per Security Note"
+    },
+    {
+     "slug": "sap-s4hana",
+     "name": "SAP S/4HANA",
+     "aliases": [
+      "S4HANA"
+     ],
+     "version_scheme": "Release 2023 + SPS"
+    }
+   ],
+   "channels": [
+    {
+     "kind": "html",
+     "url": "https://support.sap.com/en/my-support/knowledge-base/security-notes-news.html",
+     "auth": "free_registration",
+     "verified": false,
+     "checked_at": "2026-12-11",
+     "notes": "Security Patch Day (second Tuesday) bulletins; SAP login may be needed for notes. SAP wiki RSS page blocked by robots. Not fetched."
+    }
+   ],
+   "csaf": null
+  },
+  {
+   "slug": "apache",
+   "name": "Apache Software Foundation",
+   "aliases": [
+    "ASF"
+   ],
+   "kind": "enterprise",
+   "products": [
+    {
+     "slug": "struts",
+     "name": "Apache Struts",
+     "aliases": [
+      "Struts2"
+     ],
+     "version_scheme": "2.5.x/6.x/7.x"
+    },
+    {
+     "slug": "tomcat",
+     "name": "Apache Tomcat",
+     "aliases": [],
+     "version_scheme": "9.0.x/10.1.x/11.0.x"
+    },
+    {
+     "slug": "activemq",
+     "name": "Apache ActiveMQ",
+     "aliases": [],
+     "version_scheme": "5.x/6.x Classic; Artemis separate"
+    }
+   ],
+   "channels": [
+    {
+     "kind": "html",
+     "url": "https://tomcat.apache.org/security.html",
+     "auth": "none",
+     "verified": false,
+     "checked_at": "2026-12-11",
+     "notes": "Not fetched."
+    },
+    {
+     "kind": "html",
+     "url": "https://struts.apache.org/security.html",
+     "auth": "none",
+     "verified": false,
+     "checked_at": "2026-12-11",
+     "notes": "Not fetched."
+    },
+    {
+     "kind": "html",
+     "url": "https://activemq.apache.org/security-advisories",
+     "auth": "none",
+     "verified": false,
+     "checked_at": "2026-12-11",
+     "notes": "Not fetched."
+    },
+    {
+     "kind": "html",
+     "url": "https://security.apache.org/projects/",
+     "auth": "none",
+     "verified": false,
+     "checked_at": "2026-12-11",
+     "notes": "Cross-project index; not fetched."
+    }
+   ],
+   "csaf": null
+  },
+  {
+   "slug": "veeam",
+   "name": "Veeam",
+   "aliases": [],
+   "kind": "enterprise",
+   "products": [
+    {
+     "slug": "vbr",
+     "name": "Veeam Backup & Replication",
+     "aliases": [
+      "VBR"
+     ],
+     "version_scheme": "12.x.y.build e.g. 12.3.1.1139; v13"
+    },
+    {
+     "slug": "veeam-one",
+     "name": "Veeam ONE",
+     "aliases": [],
+     "version_scheme": "12.x"
+    }
+   ],
+   "channels": [
+    {
+     "kind": "atom",
+     "url": "https://www.veeam.com/services/open/kb/rss-feed",
+     "auth": "none",
+     "verified": true,
+     "checked_at": "2026-12-11",
+     "notes": "Atom 'Veeam Support Knowledge Base'; ALL KB articles, not security-only; must filter to security bulletins (KB4649 style). Verified via WebFetch (page fetched through a summarizing fetcher, not a raw HTTP client)."
+    },
+    {
+     "kind": "html",
+     "url": "https://veeam.com/kb4649",
+     "auth": "none",
+     "verified": false,
+     "checked_at": "2026-12-11",
+     "notes": "Security bulletin KB example (Sep 2024); not fetched."
+    }
+   ],
+   "csaf": null
+  },
+  {
+   "slug": "connectwise",
+   "name": "ConnectWise",
+   "aliases": [],
+   "kind": "enterprise",
+   "products": [
+    {
+     "slug": "screenconnect",
+     "name": "ScreenConnect",
+     "aliases": [
+      "ConnectWise Control"
+     ],
+     "version_scheme": "year.n e.g. 25.2.4"
+    },
+    {
+     "slug": "automate",
+     "name": "ConnectWise Automate",
+     "aliases": [],
+     "version_scheme": "year.n"
+    }
+   ],
+   "channels": [
+    {
+     "kind": "html",
+     "url": "https://www.connectwise.com/company/trust/security-bulletins",
+     "auth": "none",
+     "verified": false,
+     "checked_at": "2026-12-11",
+     "notes": "Not fetched."
+    }
+   ],
+   "csaf": null
+  },
+  {
+   "slug": "kaseya",
+   "name": "Kaseya",
+   "aliases": [],
+   "kind": "enterprise",
+   "products": [
+    {
+     "slug": "vsa",
+     "name": "Kaseya VSA",
+     "aliases": [],
+     "version_scheme": "9.5.x/10.x"
+    },
+    {
+     "slug": "vsa-saas",
+     "name": "Kaseya VSA SaaS",
+     "aliases": [],
+     "version_scheme": "SaaS only"
+    }
+   ],
+   "channels": [
+    {
+     "kind": "html",
+     "url": "https://www.kaseya.com/trust-center/security/",
+     "auth": "none",
+     "verified": false,
+     "checked_at": "2026-12-11",
+     "notes": "Not fetched."
+    }
+   ],
+   "csaf": null
+  },
+  {
+   "slug": "synology",
+   "name": "Synology",
+   "aliases": [],
+   "kind": "nas",
+   "products": [
+    {
+     "slug": "dsm",
+     "name": "DiskStation Manager",
+     "aliases": [
+      "DSM"
+     ],
+     "version_scheme": "7.2.2-72806 Update n; 7.1.1; 6.2.4"
+    },
+    {
+     "slug": "srm",
+     "name": "Synology Router Manager",
+     "aliases": [
+      "SRM"
+     ],
+     "version_scheme": "1.3.1-xxxxx"
+    }
+   ],
+   "channels": [
+    {
+     "kind": "rss",
+     "url": "https://www.synology.com/api/rssfeed/security/en-uk",
+     "auth": "none",
+     "verified": true,
+     "checked_at": "2026-12-11",
+     "notes": "RSS 2.0 'Synology Product Security Advisory' (Synology-SA-yy:nn). Other locales exist (en-ca, en-au, de-de...). Verified via WebFetch (page fetched through a summarizing fetcher, not a raw HTTP client)."
+    }
+   ],
+   "csaf": null
+  },
+  {
+   "slug": "qnap",
+   "name": "QNAP",
+   "aliases": [],
+   "kind": "nas",
+   "products": [
+    {
+     "slug": "qts",
+     "name": "QTS",
+     "aliases": [],
+     "version_scheme": "5.2.x build date"
+    },
+    {
+     "slug": "quts-hero",
+     "name": "QuTS hero",
+     "aliases": [],
+     "version_scheme": "h5.2.x"
+    }
+   ],
+   "channels": [],
+   "csaf": null
+  },
+  {
+   "slug": "d-link",
+   "name": "D-Link",
+   "aliases": [],
+   "kind": "iot",
+   "products": [
+    {
+     "slug": "dir-routers",
+     "name": "DIR routers",
+     "aliases": [
+      "DIR-"
+     ],
+     "version_scheme": "Hardware rev + fw x.xx; many EoL"
+    }
+   ],
+   "channels": [
+    {
+     "kind": "html",
+     "url": "https://www.dlink.com/us/en/security-advisories",
+     "auth": "none",
+     "verified": false,
+     "checked_at": "2026-12-11",
+     "notes": "Not fetched."
+    },
+    {
+     "kind": "html",
+     "url": "https://supportannouncement.us.dlink.com/",
+     "auth": "none",
+     "verified": false,
+     "checked_at": "2026-12-11",
+     "notes": "Security announcements; not fetched."
+    }
+   ],
+   "csaf": null
+  },
+  {
+   "slug": "tp-link",
+   "name": "TP-Link",
+   "aliases": [],
+   "kind": "iot",
+   "products": [
+    {
+     "slug": "archer-routers",
+     "name": "Archer routers",
+     "aliases": [
+      "Archer"
+     ],
+     "version_scheme": "Model + hardware version + fw build date"
+    }
+   ],
+   "channels": [
+    {
+     "kind": "html",
+     "url": "https://www.tp-link.com/press/security-advisory/",
+     "auth": "none",
+     "verified": false,
+     "checked_at": "2026-12-11",
+     "notes": "Not fetched."
+    }
+   ],
+   "csaf": null
+  },
+  {
+   "slug": "zimbra",
+   "name": "Zimbra",
+   "aliases": [
+    "Synacor Zimbra"
+   ],
+   "kind": "enterprise",
+   "products": [
+    {
+     "slug": "zimbra-collaboration",
+     "name": "Zimbra Collaboration",
+     "aliases": [
+      "ZCS"
+     ],
+     "version_scheme": "9.0.0 Patch n; 10.0.x; 10.1.x"
+    }
+   ],
+   "channels": [],
+   "csaf": null
+  },
+  {
+   "slug": "commvault",
+   "name": "Commvault",
+   "aliases": [],
+   "kind": "enterprise",
+   "products": [
+    {
+     "slug": "commvault-platform",
+     "name": "Commvault Platform / Command Center",
+     "aliases": [
+      "CommServe"
+     ],
+     "version_scheme": "11.36.x / 11.32.x feature releases"
+    }
+   ],
+   "channels": [
+    {
+     "kind": "html",
+     "url": "https://documentation.commvault.com/11.46/software/security_vulnerability_and_reporting.html",
+     "auth": "none",
+     "verified": false,
+     "checked_at": "2026-12-11",
+     "notes": "Policy page; advisories at documentation.commvault.com/securityadvisories/CV_YYYY_MM_n.html (seen in search). Not fetched."
+    }
+   ],
+   "csaf": null
+  },
+  {
+   "slug": "gladinet",
+   "name": "Gladinet",
+   "aliases": [],
+   "kind": "enterprise",
+   "products": [
+    {
+     "slug": "centrestack",
+     "name": "CentreStack / Triofox",
+     "aliases": [
+      "Triofox"
+     ],
+     "version_scheme": "build numbers"
+    }
+   ],
+   "channels": [],
+   "csaf": null
+  },
+  {
+   "slug": "cleo",
+   "name": "Cleo",
+   "aliases": [],
+   "kind": "enterprise",
+   "products": [
+    {
+     "slug": "cleo-harmony",
+     "name": "Cleo Harmony / VLTrader / LexiCom",
+     "aliases": [
+      "Harmony",
+      "VLTrader",
+      "LexiCom"
+     ],
+     "version_scheme": "5.8.0.x"
+    }
+   ],
+   "channels": [],
+   "csaf": null
+  },
+  {
+   "slug": "splunk",
+   "name": "Splunk",
+   "aliases": [
+    "Cisco Splunk"
+   ],
+   "kind": "enterprise",
+   "products": [
+    {
+     "slug": "splunk-enterprise",
+     "name": "Splunk Enterprise",
+     "aliases": [],
+     "version_scheme": "9.x.y; 10.x"
+    },
+    {
+     "slug": "splunk-cloud",
+     "name": "Splunk Cloud Platform",
+     "aliases": [],
+     "version_scheme": "build yymm"
+    }
+   ],
+   "channels": [
+    {
+     "kind": "rss",
+     "url": "https://advisory.splunk.com/feed.xml",
+     "auth": "none",
+     "verified": true,
+     "checked_at": "2026-12-11",
+     "notes": "RSS 2.0 'Splunk Security Announcements' (SVD-yyyy-nnnn). Verified via WebFetch (page fetched through a summarizing fetcher, not a raw HTTP client)."
+    }
+   ],
+   "csaf": null
+  }
+ ]
+}

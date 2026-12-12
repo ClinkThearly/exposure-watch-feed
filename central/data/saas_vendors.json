@@ -1,7 +1,7 @@
 {
  "schema": "ew-saas-vendors/v1-draft",
  "generated_at": "2026-12-11",
- "count": 326,
+ "count": 338,
  "sources": [
   {
    "id": "schema",
@@ -28883,6 +28883,441 @@
     }
    ],
    "notes": "batch K 2026-12-12: provider SDK vendor of notification/messaging stacks; npm/pypi names fetched from the registries (repository field read); other ecosystems recalled, unchecked."
+  },
+  {
+   "slug": "cursor",
+   "name": "Cursor",
+   "aliases": [
+    "Anysphere",
+    "Cursor IDE"
+   ],
+   "domains": [
+    "cursor.com",
+    "cursor.sh",
+    "anysphere.co"
+   ],
+   "parent": null,
+   "acquisitions": null,
+   "kind": "developer-tool",
+   "products": [
+    {
+     "slug": "cursor",
+     "name": "Cursor"
+    }
+   ],
+   "signals": {
+    "env_vars": [
+     "CURSOR_API_KEY"
+    ],
+    "env_vars_basis": "recalled_from_vendor_docs_not_fetched"
+   },
+   "credential_types": [],
+   "channels": [],
+   "notes": "Added from coverage-loop evidence: signals recalled, not fetched; no channels yet (no URL confirmed by search)."
+  },
+  {
+   "slug": "chainguard",
+   "name": "Chainguard",
+   "aliases": [],
+   "domains": [
+    "chainguard.dev",
+    "cgr.dev"
+   ],
+   "parent": null,
+   "acquisitions": null,
+   "kind": "security",
+   "products": [
+    {
+     "slug": "chainguard",
+     "name": "Chainguard"
+    }
+   ],
+   "signals": {
+    "sdk_packages": {
+     "go": [
+      "github.com/chainguard-dev/"
+     ]
+    },
+    "sdk_packages_basis": "recalled_not_fetched"
+   },
+   "credential_types": [],
+   "channels": [],
+   "notes": "Added from coverage-loop evidence: signals recalled, not fetched; no channels yet (no URL confirmed by search).",
+   "github_orgs": [
+    "chainguard-dev",
+    "chainguard-images"
+   ],
+   "github_orgs_basis": "the org the vendor publishes its GitHub Actions under"
+  },
+  {
+   "slug": "zephyr",
+   "name": "Zephyr (SmartBear)",
+   "aliases": [
+    "Zephyr Scale",
+    "Zephyr Enterprise",
+    "SmartBear Zephyr"
+   ],
+   "domains": [
+    "zephyrscale.smartbear.com"
+   ],
+   "parent": null,
+   "acquisitions": null,
+   "kind": "developer-tool",
+   "products": [
+    {
+     "slug": "zephyr",
+     "name": "Zephyr (SmartBear)"
+    }
+   ],
+   "signals": {
+    "env_vars": [
+     "ZEPHYR_API_TOKEN",
+     "ZEPHYR_TOKEN"
+    ],
+    "env_vars_basis": "recalled_from_vendor_docs_not_fetched"
+   },
+   "credential_types": [],
+   "channels": [],
+   "notes": "Added from coverage-loop evidence: signals recalled, not fetched; no channels yet (no URL confirmed by search)."
+  },
+  {
+   "slug": "anchore",
+   "name": "Anchore",
+   "aliases": [
+    "Anchore Enterprise"
+   ],
+   "domains": [
+    "anchore.com"
+   ],
+   "parent": null,
+   "acquisitions": null,
+   "kind": "security",
+   "products": [
+    {
+     "slug": "anchore",
+     "name": "Anchore"
+    }
+   ],
+   "signals": {
+    "sdk_packages": {
+     "pypi": [
+      "anchorecli"
+     ],
+     "go": [
+      "github.com/anchore/"
+     ]
+    },
+    "sdk_packages_basis": "recalled_not_fetched",
+    "env_vars": [
+     "ANCHORE_CLI_USER",
+     "ANCHORE_CLI_PASS"
+    ],
+    "env_vars_basis": "recalled_from_vendor_docs_not_fetched"
+   },
+   "credential_types": [],
+   "channels": [],
+   "notes": "Added from coverage-loop evidence: signals recalled, not fetched; no channels yet (no URL confirmed by search).",
+   "github_orgs": [
+    "anchore"
+   ],
+   "github_orgs_basis": "the org the vendor publishes its GitHub Actions under"
+  },
+  {
+   "slug": "stepsecurity",
+   "name": "StepSecurity",
+   "aliases": [
+    "Harden-Runner"
+   ],
+   "domains": [
+    "stepsecurity.io"
+   ],
+   "parent": null,
+   "acquisitions": null,
+   "kind": "security",
+   "products": [
+    {
+     "slug": "stepsecurity",
+     "name": "StepSecurity"
+    }
+   ],
+   "signals": {},
+   "credential_types": [],
+   "channels": [],
+   "notes": "Added from coverage-loop evidence: signals recalled, not fetched; no channels yet (no URL confirmed by search).",
+   "github_orgs": [
+    "step-security"
+   ],
+   "github_orgs_basis": "the org the vendor publishes its GitHub Actions under"
+  },
+  {
+   "slug": "aikido",
+   "name": "Aikido Security",
+   "aliases": [],
+   "domains": [
+    "aikido.dev"
+   ],
+   "parent": null,
+   "acquisitions": null,
+   "kind": "security",
+   "products": [
+    {
+     "slug": "aikido",
+     "name": "Aikido Security"
+    }
+   ],
+   "signals": {
+    "sdk_packages": {
+     "npm": [
+      "@aikidosec/safe-chain",
+      "@aikidosec/firewall"
+     ]
+    },
+    "sdk_packages_basis": "recalled_not_fetched",
+    "env_vars": [
+     "AIKIDO_API_KEY"
+    ],
+    "env_vars_basis": "recalled_from_vendor_docs_not_fetched"
+   },
+   "credential_types": [],
+   "channels": [],
+   "notes": "Added from coverage-loop evidence: signals recalled, not fetched; no channels yet (no URL confirmed by search).",
+   "github_orgs": [
+    "AikidoSec"
+   ],
+   "github_orgs_basis": "the org the vendor publishes its GitHub Actions under"
+  },
+  {
+   "slug": "socket",
+   "name": "Socket",
+   "aliases": [
+    "Socket.dev",
+    "Socket Security"
+   ],
+   "domains": [
+    "socket.dev"
+   ],
+   "parent": null,
+   "acquisitions": null,
+   "kind": "security",
+   "products": [
+    {
+     "slug": "socket",
+     "name": "Socket"
+    }
+   ],
+   "signals": {
+    "sdk_packages": {
+     "npm": [
+      "@socketsecurity/cli",
+      "@socketsecurity/sdk"
+     ]
+    },
+    "sdk_packages_basis": "recalled_not_fetched",
+    "env_vars": [
+     "SOCKET_SECURITY_API_KEY",
+     "SOCKET_CLI_API_TOKEN"
+    ],
+    "env_vars_basis": "recalled_from_vendor_docs_not_fetched"
+   },
+   "credential_types": [],
+   "channels": [],
+   "notes": "Added from coverage-loop evidence: signals recalled, not fetched; no channels yet (no URL confirmed by search).",
+   "github_orgs": [
+    "SocketDev"
+   ],
+   "github_orgs_basis": "the org the vendor publishes its GitHub Actions under"
+  },
+  {
+   "slug": "boostsecurity",
+   "name": "BoostSecurity",
+   "aliases": [],
+   "domains": [
+    "boostsecurity.io"
+   ],
+   "parent": null,
+   "acquisitions": null,
+   "kind": "security",
+   "products": [
+    {
+     "slug": "boostsecurity",
+     "name": "BoostSecurity"
+    }
+   ],
+   "signals": {
+    "env_vars": [
+     "BOOST_API_TOKEN"
+    ],
+    "env_vars_basis": "recalled_from_vendor_docs_not_fetched"
+   },
+   "credential_types": [],
+   "channels": [],
+   "notes": "Added from coverage-loop evidence: signals recalled, not fetched; no channels yet (no URL confirmed by search).",
+   "github_orgs": [
+    "boostsecurityio"
+   ],
+   "github_orgs_basis": "the org the vendor publishes its GitHub Actions under"
+  },
+  {
+   "slug": "codspeed",
+   "name": "CodSpeed",
+   "aliases": [],
+   "domains": [
+    "codspeed.io"
+   ],
+   "parent": null,
+   "acquisitions": null,
+   "kind": "developer-tool",
+   "products": [
+    {
+     "slug": "codspeed",
+     "name": "CodSpeed"
+    }
+   ],
+   "signals": {
+    "sdk_packages": {
+     "npm": [
+      "@codspeed/core",
+      "@codspeed/vitest-plugin"
+     ],
+     "pypi": [
+      "pytest-codspeed"
+     ]
+    },
+    "sdk_packages_basis": "recalled_not_fetched",
+    "env_vars": [
+     "CODSPEED_TOKEN"
+    ],
+    "env_vars_basis": "recalled_from_vendor_docs_not_fetched",
+    "env_prefixes": [
+     "CODSPEED_"
+    ],
+    "env_prefixes_basis": "memory"
+   },
+   "credential_types": [],
+   "channels": [],
+   "notes": "Added from coverage-loop evidence: signals recalled, not fetched; no channels yet (no URL confirmed by search).",
+   "github_orgs": [
+    "CodSpeedHQ"
+   ],
+   "github_orgs_basis": "the org the vendor publishes its GitHub Actions under"
+  },
+  {
+   "slug": "currents",
+   "name": "Currents",
+   "aliases": [],
+   "domains": [
+    "currents.dev"
+   ],
+   "parent": null,
+   "acquisitions": null,
+   "kind": "developer-tool",
+   "products": [
+    {
+     "slug": "currents",
+     "name": "Currents"
+    }
+   ],
+   "signals": {
+    "sdk_packages": {
+     "npm": [
+      "@currents/playwright",
+      "@currents/cmd"
+     ]
+    },
+    "sdk_packages_basis": "recalled_not_fetched",
+    "env_vars": [
+     "CURRENTS_RECORD_KEY",
+     "CURRENTS_API_KEY",
+     "CURRENTS_PROJECT_ID"
+    ],
+    "env_vars_basis": "recalled_from_vendor_docs_not_fetched",
+    "env_prefixes": [
+     "CURRENTS_"
+    ],
+    "env_prefixes_basis": "memory"
+   },
+   "credential_types": [],
+   "channels": [],
+   "notes": "Added from coverage-loop evidence: signals recalled, not fetched; no channels yet (no URL confirmed by search).",
+   "github_orgs": [
+    "currents-dev"
+   ],
+   "github_orgs_basis": "the org the vendor publishes its GitHub Actions under"
+  },
+  {
+   "slug": "daytona",
+   "name": "Daytona",
+   "aliases": [],
+   "domains": [
+    "daytona.io"
+   ],
+   "parent": null,
+   "acquisitions": null,
+   "kind": "developer-tool",
+   "products": [
+    {
+     "slug": "daytona",
+     "name": "Daytona"
+    }
+   ],
+   "signals": {
+    "sdk_packages": {
+     "npm": [
+      "@daytonaio/sdk"
+     ],
+     "pypi": [
+      "daytona",
+      "daytona-sdk"
+     ]
+    },
+    "sdk_packages_basis": "recalled_not_fetched",
+    "env_vars": [
+     "DAYTONA_API_KEY",
+     "DAYTONA_API_URL"
+    ],
+    "env_vars_basis": "recalled_from_vendor_docs_not_fetched",
+    "env_prefixes": [
+     "DAYTONA_"
+    ],
+    "env_prefixes_basis": "memory"
+   },
+   "credential_types": [],
+   "channels": [],
+   "notes": "Added from coverage-loop evidence: signals recalled, not fetched; no channels yet (no URL confirmed by search).",
+   "github_orgs": [
+    "daytonaio"
+   ],
+   "github_orgs_basis": "the org the vendor publishes its GitHub Actions under"
+  },
+  {
+   "slug": "brave-search",
+   "name": "Brave Search API",
+   "aliases": [
+    "Brave Search"
+   ],
+   "domains": [
+    "api.search.brave.com",
+    "search.brave.com"
+   ],
+   "parent": null,
+   "acquisitions": null,
+   "kind": "api",
+   "products": [
+    {
+     "slug": "brave-search",
+     "name": "Brave Search API"
+    }
+   ],
+   "signals": {
+    "env_vars": [
+     "BRAVE_API_KEY",
+     "BRAVE_SEARCH_API_KEY"
+    ],
+    "env_vars_basis": "recalled_from_vendor_docs_not_fetched"
+   },
+   "credential_types": [],
+   "channels": [],
+   "notes": "Added from coverage-loop evidence: signals recalled, not fetched; no channels yet (no URL confirmed by search)."
   }
  ]
 }

@@ -76,7 +76,7 @@ LIMITS = {
     "osv_first_days": 7,
     "vulncheck_pages": 3,
     "statuspage_items": 50,
-    "html_bytes": 1 << 20, "html_pages_per_run": 8, "html_items": 25, "html_first_items": 10, "html_seen": 3000,
+    "html_bytes": 1 << 20, "html_pages_per_run": 8, "html_page_cost_s": 3.0, "html_budget_share": 0.4, "html_max_age_h": 20, "html_reserve_s": 60, "html_items": 25, "html_first_items": 10, "html_seen": 3000,
     "html_nodes": 6000, "ext_items": 10000,
     "line_bytes": 16 << 10,
     "shrink_guard": 0.5,          # a full-list source shrinking below half its last size withdraws nothing
@@ -1944,6 +1944,7 @@ def html_advisories(ctx, sst, vslug, kind, ch, url):
     baseline = [c[0] for c in new] if first else taken
     sst["html_seen"] = list(dict.fromkeys([c[0] for c in cands if c[0] in known] + baseline + sorted(known)))[:LIMITS["html_seen"]]
     sst["html_sha"] = digest
+    sst["html_changed_at"] = ctx.stamp
     return {"status": "ok", "items": n, "changed": changed}
 
 
@@ -2579,6 +2580,7 @@ def saas_html_items(ctx, sst, vslug, ch, url):
     baseline = [c[0] for c in fresh] if first else taken
     sst["html_seen"] = list(dict.fromkeys([c[0] for c in cands if c[0] in known] + baseline + sorted(known)))[:LIMITS["html_seen"]]
     sst["html_sha"] = digest
+    sst["html_changed_at"] = ctx.stamp
     return {"status": "ok", "items": n, "changed": changed}
 
 
@@ -3119,7 +3121,58 @@ def channel_gate(ch, report):
 SAAS_KINDS = ("rss", "atom", "statuspage", "html", "ghsa_repo")   # html: change detection, bounded per run like edge pages
 
 
-def source_plan(catalogue, report=None, state=None, news=None):
+def html_cap(n, deadline_s=None):
+    """Pages of HTML a run may fetch. With no deadline given, the fixed cap; else what the run's budget pays for (the share of the
+    deadline set aside for pages, over the cost of one page), never below the fixed cap and never above the pages there are."""
+    base = LIMITS["html_pages_per_run"]
+    if not deadline_s:
+        return base
+    return max(base, min(n, int(float(deadline_s) * LIMITS["html_budget_share"] / LIMITS["html_page_cost_s"])))
+
+
+def _age_h(stamp, now):
+    try:
+        return (now - parse_time(stamp)).total_seconds() / 3600.0
+    except Exception:
+        return None
+
+
+def html_order(sids, state, info, now=None):
+    """Indexes of `sids` in the order their pages should be fetched: pages never tried or not tried within html_max_age_h first
+    (oldest try first, so every page is visited at least daily), then by priority: a page that changed in the last 14 days, and a
+    page on one of its vendor's own advisory hosts or declared authoritative; ties by oldest try."""
+    now = now or datetime.now(timezone.utc)
+    sources = (state or {}).get("sources") or {}
+    rows = []
+    for i, sid in enumerate(sids):
+        sst = sources.get(sid) or {}
+        tried = _age_h(sst.get("html_tried_at"), now) if sst.get("html_tried_at") else None
+        changed = _age_h(sst.get("html_changed_at"), now) if sst.get("html_changed_at") else None
+        entry, ch = info.get(sid, ({}, {}))
+        host = (urllib.parse.urlsplit(ch.get("url") or "").hostname or "").lower()
+        own = bool(host) and _on_domain(host, {str(d).lower() for d in _strings(entry.get("advisory_domains"))})
+        score = (2 if changed is not None and changed <= 14 * 24 else 0) + (1 if own or ch.get("authoritative") else 0)
+        overdue = tried is None or tried >= LIMITS["html_max_age_h"]
+        rows.append((0 if overdue else 1, -(tried if tried is not None else 10 ** 9) if overdue else -score, -(tried if tried is not None else 10 ** 9), sid, i))
+    return [r[4] for r in sorted(rows)]
+
+
+def source_rank(item):
+    """Run order: KEV and malware, then repository advisories, then other structured channels, then pages, then news."""
+    sid = item[0]
+    if sid in ("cisa-kev", "vulncheck-kev", "kev-packages", "ghsa-malware") or sid.startswith("osv-malicious"):
+        return 0
+    kind = sid.split(":")[-1]
+    if sid.startswith("news"):
+        return 4
+    if kind in ("ghsa_repo", "cve5", "osv_list", "csaf") or (item[2] == "catalogue" and kind in ("rss", "atom", "jsonfeed")):
+        return 1
+    if kind == "html":
+        return 3
+    return 2
+
+
+def source_plan(catalogue, report=None, state=None, news=None, deadline_s=None, now=None):
     """Every source of a run, in a fixed order: (id, function, verified_by). Vendor channels of a kind the job has no
     parser for (html, trust portals, sub-processor pages) are not planned; they are only probed by verify-channels."""
     plan = [("cisa-kev", src_cisa_kev, None), ("vulncheck-kev", src_vulncheck_kev, None), ("kev-packages", src_kev_packages, None),
@@ -3127,6 +3180,7 @@ def source_plan(catalogue, report=None, state=None, news=None):
             (VSCODE_ID, src_vscode_marketplace, None), (MCP_ID, src_ghsa_mcp, None)]
     for eco in MALWARE_ECOSYSTEMS:
         plan.append((f"osv-malicious-{slugify(eco)}", lambda ctx, sst, eco=eco: src_osv_malicious(ctx, sst, eco), None))
+    info = {}
     for group, entries in (("edge", catalogue.edge), ("saas", catalogue.saas), ("software", catalogue.software)):
         for entry in sorted(entries, key=_slug_of):
             vslug = _slug_of(entry)
@@ -3135,6 +3189,8 @@ def source_plan(catalogue, report=None, state=None, news=None):
                 if ch["type"] not in PARSED_KINDS or (group == "saas" and ch["type"] not in SAAS_KINDS):
                     continue
                 sid = f"{group}:{vslug}:{ch['type']}"
+                if ch["type"] == "html":
+                    info[sid] = (entry, ch)
                 by, skip = channel_gate(ch, report)
                 if skip:
                     fn = lambda ctx, sst, why=skip: {"status": why}
@@ -3142,15 +3198,17 @@ def source_plan(catalogue, report=None, state=None, news=None):
                     fn = lambda ctx, sst, v=vslug, k=kind, c=ch, e=(group != "saas"): vendor_channel(ctx, sst, v, k, c, edge=e)
                 plan.append((sid, fn, by))
     plan += news_plan(news or [], state)
-    htmls = [i for i, (sid, _, _) in enumerate(plan) if sid.split(":")[-1] == "html"]
-    cap = LIMITS["html_pages_per_run"]
-    if len(htmls) > cap:                      # round-robin: this run's window of pages, the next run takes the next
+    htmls = [i for i, (sid, _, by) in enumerate(plan) if sid.split(":")[-1] == "html" and by]   # a skipped (unverified) page costs nothing
+    cap = html_cap(len(htmls), deadline_s)
+    if len(htmls) > cap:                      # this run's window of pages; the next run takes the pages least recently tried
         st = state if isinstance(state, dict) else {}
-        start = int(st.get("html_cursor") or 0) % len(htmls)
-        keep = {htmls[(start + k) % len(htmls)] for k in range(cap)}
+        order = html_order([plan[i][0] for i in htmls], st, info, now)
+        keep = {htmls[k] for k in order[:cap]}
         plan = [p for i, p in enumerate(plan) if i not in htmls or i in keep]
         if isinstance(state, dict):
-            state["html_cursor"] = (start + cap) % len(htmls)
+            state["html_cursor"] = (int(st.get("html_cursor") or 0) + cap) % max(1, len(htmls))   # kept for older state files
+    if isinstance(state, dict):
+        plan.sort(key=lambda p: source_rank(p))   # the highest-value sources first: a deadline drops the least valuable
     seen, out = {}, []
     for sid, fn, by in plan:
         n = seen.get(sid, 0)
@@ -3221,8 +3279,16 @@ def run(out_dir, state_dir, now=None, *, data_dir=None, opener=None, llm_opener=
     sources["channel-report"] = ({"status": "ok", "last_ok_at": report_at} if report is not None
                                  else {"status": "missing", "last_ok_at": None})
     news = news_feed_list(news_sources) if news_sources else []
-    for sid, fn, by in source_plan(catalogue, report, state, news):
+    skipped_for_time = []
+    for sid, fn, by in source_plan(catalogue, report, state, news, deadline_s=deadline_s, now=now):
         sst = state["sources"].setdefault(sid, {})
+        is_html = sid.split(":")[-1].split("-")[0] == "html" and bool(by)
+        if is_html and fetcher.remaining() < LIMITS["html_reserve_s"]:   # pages never eat the time the other stages need
+            skipped_for_time.append(sid)
+            sources[sid] = {"status": "skipped_for_time", "last_ok_at": sst.get("last_ok_at")}
+            continue
+        if is_html:
+            sst["html_tried_at"] = ctx.stamp
         try:
             if fetcher.remaining() < 1.0:
                 raise Deadline()

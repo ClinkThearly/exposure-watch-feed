@@ -11657,26 +11657,23 @@
      "aliases": [],
      "images": [
       "busybox"
-     ],
-     "github_repo": "mirror/busybox"
+     ]
     }
    ],
-   "github_repo": "mirror/busybox",
    "images": [
     "busybox"
    ],
    "channels": [
     {
-     "kind": "ghsa_repo",
-     "url": "https://api.github.com/repos/mirror/busybox/security-advisories",
+     "kind": "html",
+     "url": "https://busybox.net/news.html",
      "auth": "none",
-     "verified": true,
-     "checked_at": "2026-12-12T05:05:20Z",
-     "repo_checked": "git ls-remote HEAD ok 2026-12-11",
-     "product": "busybox",
-     "notes": "GitHub repository advisories for the project's repo. Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it.",
-     "verified_by": "channel-report"
+     "verified": false,
+     "notes": "The BusyBox project's own news page (release announcements, security fixes). Replaces the mirror/busybox GitHub channel, which was a mirror, not the project. URL from a search result for the project's news page; unverified until verify-channels probes it."
     }
+   ],
+   "advisory_domains": [
+    "busybox.net"
    ]
   },
   {
@@ -14272,6 +14269,90 @@
     "google/cloud-sdk",
     "gcr.io/cloud-builders/gcloud"
    ]
+  },
+  {
+   "slug": "atlassian-jira-dc",
+   "name": "Jira Data Center",
+   "aliases": [],
+   "kind": "software",
+   "products": [
+    {
+     "slug": "atlassian-jira-dc",
+     "name": "Jira Data Center",
+     "aliases": [
+      "Jira Core",
+      "Jira Server",
+      "Jira Service Management",
+      "Jira self-managed"
+     ],
+     "images": [
+      "atlassian/jira-software",
+      "atlassian/jira-core",
+      "atlassian/jira-servicemanagement",
+      "atlassian/jira-servicedesk"
+     ]
+    }
+   ],
+   "images": [
+    "atlassian/jira-software",
+    "atlassian/jira-core",
+    "atlassian/jira-servicemanagement",
+    "atlassian/jira-servicedesk"
+   ],
+   "channels": [],
+   "notes": "Self-managed (Data Center / Server) product of Atlassian, distinct from the cloud products of the atlassian vendor. Images only; no advisory channel yet (no URL confirmed by search)."
+  },
+  {
+   "slug": "atlassian-confluence-dc",
+   "name": "Confluence Data Center",
+   "aliases": [],
+   "kind": "software",
+   "products": [
+    {
+     "slug": "atlassian-confluence-dc",
+     "name": "Confluence Data Center",
+     "aliases": [
+      "Confluence Server",
+      "Confluence self-managed"
+     ],
+     "images": [
+      "atlassian/confluence",
+      "atlassian/confluence-server"
+     ]
+    }
+   ],
+   "images": [
+    "atlassian/confluence",
+    "atlassian/confluence-server"
+   ],
+   "channels": [],
+   "notes": "Self-managed (Data Center / Server) product of Atlassian, distinct from the cloud products of the atlassian vendor. Images only; no advisory channel yet (no URL confirmed by search)."
+  },
+  {
+   "slug": "atlassian-bitbucket-dc",
+   "name": "Bitbucket Data Center",
+   "aliases": [],
+   "kind": "software",
+   "products": [
+    {
+     "slug": "atlassian-bitbucket-dc",
+     "name": "Bitbucket Data Center",
+     "aliases": [
+      "Bitbucket Server",
+      "Bitbucket self-managed"
+     ],
+     "images": [
+      "atlassian/bitbucket",
+      "atlassian/bitbucket-server"
+     ]
+    }
+   ],
+   "images": [
+    "atlassian/bitbucket",
+    "atlassian/bitbucket-server"
+   ],
+   "channels": [],
+   "notes": "Self-managed (Data Center / Server) product of Atlassian, distinct from the cloud products of the atlassian vendor. Images only; no advisory channel yet (no URL confirmed by search)."
   }
  ]
 }

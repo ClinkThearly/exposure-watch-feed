@@ -9605,7 +9605,7 @@
      "kind": "subprocessors_page",
      "url": "https://cloud.google.com/terms/subprocessors",
      "verified": false,
-     "checked_at": "2026-12-12T05:05:20Z",
+     "checked_at": "2026-12-12T05:36:24Z",
      "origin": "draft-cycle-16",
      "note": "subprocessor_list",
      "verified_by": "channel-report"
@@ -20593,8 +20593,8 @@
     {
      "kind": "html",
      "url": "https://status.together.ai",
-     "verified": true,
-     "checked_at": "2026-12-12T04:28:54Z",
+     "verified": false,
+     "checked_at": "2026-12-12T05:36:24Z",
      "origin": "recalled-candidate",
      "note": "status page (candidate)",
      "verified_by": "channel-report"
@@ -26118,18 +26118,20 @@
     {
      "kind": "html",
      "url": "https://status.crates.io/",
-     "verified": false,
-     "checked_at": "2026-12-12",
+     "verified": true,
+     "checked_at": "2026-12-12T05:36:24Z",
      "origin": "websearch-result",
-     "note": "status page (search result: status.crates.io/incidents/...)"
+     "note": "status page (search result: status.crates.io/incidents/...)",
+     "verified_by": "channel-report"
     },
     {
      "kind": "html",
      "url": "https://blog.rust-lang.org/",
-     "verified": false,
-     "checked_at": "2026-12-12",
+     "verified": true,
+     "checked_at": "2026-12-12T05:36:24Z",
      "origin": "websearch-result",
-     "note": "Rust blog: crates.io security incident posts (search result: blog.rust-lang.org/2025/04/11/crates-io-security-session-cookies/)"
+     "note": "Rust blog: crates.io security incident posts (search result: blog.rust-lang.org/2025/04/11/crates-io-security-session-cookies/)",
+     "verified_by": "channel-report"
     }
    ],
    "notes": "added by coverage loop batch J 2026-12-12; sdk/env/prefix names recalled from memory, not fetched; channels are WebSearch result URLs, verified:false"
@@ -26184,18 +26186,20 @@
     {
      "kind": "html",
      "url": "https://status.rubygems.org/",
-     "verified": false,
-     "checked_at": "2026-12-12",
+     "verified": true,
+     "checked_at": "2026-12-12T05:36:24Z",
      "origin": "websearch-result",
-     "note": "status page (search result)"
+     "note": "status page (search result)",
+     "verified_by": "channel-report"
     },
     {
      "kind": "html",
      "url": "https://blog.rubygems.org/",
-     "verified": false,
-     "checked_at": "2026-12-12",
+     "verified": true,
+     "checked_at": "2026-12-12T05:36:24Z",
      "origin": "websearch-result",
-     "note": "RubyGems blog, security response posts (search result: blog.rubygems.org/2025/08/25/rubygems-security-response.html)"
+     "note": "RubyGems blog, security response posts (search result: blog.rubygems.org/2025/08/25/rubygems-security-response.html)",
+     "verified_by": "channel-report"
     }
    ],
    "notes": "added by coverage loop batch J 2026-12-12; sdk/env/prefix names recalled from memory, not fetched; channels are WebSearch result URLs, verified:false"
@@ -26249,18 +26253,20 @@
     {
      "kind": "html",
      "url": "https://status.nuget.org/",
-     "verified": false,
-     "checked_at": "2026-12-12",
+     "verified": true,
+     "checked_at": "2026-12-12T05:36:24Z",
      "origin": "websearch-result",
-     "note": "status page (search result)"
+     "note": "status page (search result)",
+     "verified_by": "channel-report"
     },
     {
      "kind": "html",
      "url": "https://devblogs.microsoft.com/nuget/",
-     "verified": false,
-     "checked_at": "2026-12-12",
+     "verified": true,
+     "checked_at": "2026-12-12T05:36:24Z",
      "origin": "websearch-result",
-     "note": "NuGet blog (search result: devblogs.microsoft.com/nuget/)"
+     "note": "NuGet blog (search result: devblogs.microsoft.com/nuget/)",
+     "verified_by": "channel-report"
     }
    ],
    "notes": "added by coverage loop batch J 2026-12-12; sdk/env/prefix names recalled from memory, not fetched; channels are WebSearch result URLs, verified:false"
@@ -26384,18 +26390,20 @@
     {
      "kind": "html",
      "url": "https://developer.apple.com/system-status/",
-     "verified": false,
-     "checked_at": "2026-12-12",
+     "verified": true,
+     "checked_at": "2026-12-12T05:36:24Z",
      "origin": "websearch-result",
-     "note": "Apple Developer system status (search-confirmed Apple domain; page not fetched)"
+     "note": "Apple Developer system status (search-confirmed Apple domain; page not fetched)",
+     "verified_by": "channel-report"
     },
     {
      "kind": "html",
      "url": "https://support.apple.com/en-us/100100",
-     "verified": false,
-     "checked_at": "2026-12-12",
+     "verified": true,
+     "checked_at": "2026-12-12T05:36:24Z",
      "origin": "websearch-result",
-     "note": "Apple security releases (search result: support.apple.com/kb/HT1222)"
+     "note": "Apple security releases (search result: support.apple.com/kb/HT1222)",
+     "verified_by": "channel-report"
     }
    ],
    "notes": "added by coverage loop batch J 2026-12-12; sdk/env/prefix names recalled from memory, not fetched; channels are WebSearch result URLs, verified:false"
@@ -26483,18 +26491,20 @@
     {
      "kind": "html",
      "url": "https://status.play.google.com/",
-     "verified": false,
-     "checked_at": "2026-12-12",
+     "verified": true,
+     "checked_at": "2026-12-12T05:36:24Z",
      "origin": "websearch-result",
-     "note": "Google Play Status Dashboard (search result)"
+     "note": "Google Play Status Dashboard (search result)",
+     "verified_by": "channel-report"
     },
     {
      "kind": "html",
      "url": "https://source.android.com/docs/security/bulletin",
-     "verified": false,
-     "checked_at": "2026-12-12",
+     "verified": true,
+     "checked_at": "2026-12-12T05:36:24Z",
      "origin": "websearch-result",
-     "note": "Android security bulletins (candidate)"
+     "note": "Android security bulletins (candidate)",
+     "verified_by": "channel-report"
     }
    ],
    "notes": "added by coverage loop batch J 2026-12-12; sdk/env/prefix names recalled from memory, not fetched; channels are WebSearch result URLs, verified:false"
@@ -26564,18 +26574,20 @@
     {
      "kind": "html",
      "url": "https://status.expo.dev/",
-     "verified": false,
-     "checked_at": "2026-12-12",
+     "verified": true,
+     "checked_at": "2026-12-12T05:36:24Z",
      "origin": "websearch-result",
-     "note": "Expo status page (search result: status.expo.dev/incidents/...)"
+     "note": "Expo status page (search result: status.expo.dev/incidents/...)",
+     "verified_by": "channel-report"
     },
     {
      "kind": "html",
      "url": "https://expo.dev/changelog",
-     "verified": false,
-     "checked_at": "2026-12-12",
+     "verified": true,
+     "checked_at": "2026-12-12T05:36:24Z",
      "origin": "websearch-result",
-     "note": "Expo changelog (candidate)"
+     "note": "Expo changelog (candidate)",
+     "verified_by": "channel-report"
     }
    ],
    "notes": "added by coverage loop batch J 2026-12-12; sdk/env/prefix names recalled from memory, not fetched; channels are WebSearch result URLs, verified:false"
@@ -26645,18 +26657,20 @@
     {
      "kind": "html",
      "url": "https://github.com/tauri-apps/tauri/security/advisories",
-     "verified": false,
-     "checked_at": "2026-12-12",
+     "verified": true,
+     "checked_at": "2026-12-12T05:36:24Z",
      "origin": "websearch-result",
-     "note": "Tauri GitHub security advisories (search result: github.com/tauri-apps/tauri/security/advisories/GHSA-2rcp-jvr4-r259)"
+     "note": "Tauri GitHub security advisories (search result: github.com/tauri-apps/tauri/security/advisories/GHSA-2rcp-jvr4-r259)",
+     "verified_by": "channel-report"
     },
     {
      "kind": "html",
      "url": "https://v2.tauri.app/blog/",
-     "verified": false,
-     "checked_at": "2026-12-12",
+     "verified": true,
+     "checked_at": "2026-12-12T05:36:24Z",
      "origin": "websearch-result",
-     "note": "Tauri blog (candidate)"
+     "note": "Tauri blog (candidate)",
+     "verified_by": "channel-report"
     }
    ],
    "notes": "added by coverage loop batch J 2026-12-12; sdk/env/prefix names recalled from memory, not fetched; channels are WebSearch result URLs, verified:false"
@@ -26771,18 +26785,20 @@
     {
      "kind": "html",
      "url": "https://discordstatus.com/",
-     "verified": false,
-     "checked_at": "2026-12-12",
+     "verified": true,
+     "checked_at": "2026-12-12T05:36:24Z",
      "origin": "websearch-result",
-     "note": "Discord status (search-confirmed Discord domain; page not fetched)"
+     "note": "Discord status (search-confirmed Discord domain; page not fetched)",
+     "verified_by": "channel-report"
     },
     {
      "kind": "html",
      "url": "https://discord.com/press-releases/update-on-security-incident-involving-third-party-customer-service",
-     "verified": false,
-     "checked_at": "2026-12-12",
+     "verified": true,
+     "checked_at": "2026-12-12T05:36:24Z",
      "origin": "websearch-result",
-     "note": "Discord security incident press release (search result)"
+     "note": "Discord security incident press release (search result)",
+     "verified_by": "channel-report"
     }
    ],
    "notes": "added by coverage loop batch J 2026-12-12; sdk/env/prefix names recalled from memory, not fetched; channels are WebSearch result URLs, verified:false"
@@ -26850,10 +26866,11 @@
     {
      "kind": "html",
      "url": "https://github.com/electron-userland/electron-builder/security/advisories",
-     "verified": false,
-     "checked_at": "2026-12-12",
+     "verified": true,
+     "checked_at": "2026-12-12T05:36:24Z",
      "origin": "websearch-result",
-     "note": "electron-builder GitHub security advisories (candidate)"
+     "note": "electron-builder GitHub security advisories (candidate)",
+     "verified_by": "channel-report"
     }
    ],
    "notes": "added by coverage loop batch J 2026-12-12; sdk/env/prefix names recalled from memory, not fetched; channels are WebSearch result URLs, verified:false"

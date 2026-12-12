@@ -109,7 +109,11 @@
     }
    ],
    "csaf": null,
-   "terms_note": "No terms found on CVRF page."
+   "terms_note": "No terms found on CVRF page.",
+   "advisory_domains": [
+    "cisco.com"
+   ],
+   "advisory_domains_basis": "registrable domain of the vendor's own advisory channel hosts (shared hosts excluded)"
   },
   {
    "slug": "palo-alto-networks",
@@ -172,7 +176,11 @@
    ],
    "csaf": true,
    "csaf_provider_metadata_url": "https://security.paloaltonetworks.com/.well-known/csaf/provider-metadata.json",
-   "terms_note": "API page warns BETA API may change or be deprecated; Terms of use linked but not read."
+   "terms_note": "API page warns BETA API may change or be deprecated; Terms of use linked but not read.",
+   "advisory_domains": [
+    "paloaltonetworks.com"
+   ],
+   "advisory_domains_basis": "registrable domain of the vendor's own advisory channel hosts (shared hosts excluded)"
   },
   {
    "slug": "fortinet",
@@ -247,7 +255,12 @@
     }
    ],
    "csaf": null,
-   "terms_note": "No feed-specific terms on the feeds page; legal footer not read."
+   "terms_note": "No feed-specific terms on the feeds page; legal footer not read.",
+   "advisory_domains": [
+    "fortiguard.com",
+    "fortinet.com"
+   ],
+   "advisory_domains_basis": "registrable domain of the vendor's own advisory channel hosts (shared hosts excluded)"
   },
   {
    "slug": "ivanti",
@@ -303,7 +316,11 @@
      "notes": "RSS 2.0 'Ivanti Blog: Security Advisory'; blog posts (e.g. monthly security update), not the advisory portal. Verified via WebFetch (page fetched through a summarizing fetcher, not a raw HTTP client)."
     }
    ],
-   "csaf": null
+   "csaf": null,
+   "advisory_domains": [
+    "ivanti.com"
+   ],
+   "advisory_domains_basis": "registrable domain of the vendor's own advisory channel hosts (shared hosts excluded)"
   },
   {
    "slug": "citrix",
@@ -344,7 +361,11 @@
      "notes": "URL inferred from a feeder.co listing slug seen in search; direct fetch blocked. Unverified."
     }
    ],
-   "csaf": null
+   "csaf": null,
+   "advisory_domains": [
+    "citrix.com"
+   ],
+   "advisory_domains_basis": "registrable domain of the vendor's own advisory channel hosts (shared hosts excluded)"
   },
   {
    "slug": "sonicwall",
@@ -395,7 +416,11 @@
      "verified_by": "channel-report"
     }
    ],
-   "csaf": null
+   "csaf": null,
+   "advisory_domains": [
+    "sonicwall.com"
+   ],
+   "advisory_domains_basis": "registrable domain of the vendor's own advisory channel hosts (shared hosts excluded)"
   },
   {
    "slug": "juniper",
@@ -434,7 +459,11 @@
      "verified_by": "channel-report"
     }
    ],
-   "csaf": null
+   "csaf": null,
+   "advisory_domains": [
+    "juniper.net"
+   ],
+   "advisory_domains_basis": "registrable domain of the vendor's own advisory channel hosts (shared hosts excluded)"
   },
   {
    "slug": "check-point",
@@ -470,7 +499,11 @@
      "notes": "Per CheckMates thread, new advisories page needs no login; Check Point rep said no RSS planned; email subscription only. Page not fetched."
     }
    ],
-   "csaf": null
+   "csaf": null,
+   "advisory_domains": [
+    "checkpoint.com"
+   ],
+   "advisory_domains_basis": "registrable domain of the vendor's own advisory channel hosts (shared hosts excluded)"
   },
   {
    "slug": "f5",
@@ -505,7 +538,11 @@
      "notes": "Page says MyF5 KB RSS feeds exist (custom feed via K9957; quarterly notification overview K12201527) but lists no feed URL. Verified via WebFetch (page fetched through a summarizing fetcher, not a raw HTTP client)."
     }
    ],
-   "csaf": null
+   "csaf": null,
+   "advisory_domains": [
+    "f5.com"
+   ],
+   "advisory_domains_basis": "registrable domain of the vendor's own advisory channel hosts (shared hosts excluded)"
   },
   {
    "slug": "zyxel",
@@ -540,7 +577,11 @@
      "verified_by": "channel-report"
     }
    ],
-   "csaf": null
+   "csaf": null,
+   "advisory_domains": [
+    "zyxel.com"
+   ],
+   "advisory_domains_basis": "registrable domain of the vendor's own advisory channel hosts (shared hosts excluded)"
   },
   {
    "slug": "watchguard",
@@ -581,7 +622,11 @@
      "notes": "Email subscription by product plus RSS link. Verified via WebFetch (page fetched through a summarizing fetcher, not a raw HTTP client)."
     }
    ],
-   "csaf": null
+   "csaf": null,
+   "advisory_domains": [
+    "watchguard.com"
+   ],
+   "advisory_domains_basis": "registrable domain of the vendor's own advisory channel hosts (shared hosts excluded)"
   },
   {
    "slug": "progress",
@@ -640,7 +685,11 @@
      "verified_by": "channel-report"
     }
    ],
-   "csaf": null
+   "csaf": null,
+   "advisory_domains": [
+    "fortra.com"
+   ],
+   "advisory_domains_basis": "registrable domain of the vendor's own advisory channel hosts (shared hosts excluded)"
   },
   {
    "slug": "barracuda",
@@ -709,7 +758,11 @@
      "notes": "Advisories page. Verified via WebFetch (page fetched through a summarizing fetcher, not a raw HTTP client)."
     }
    ],
-   "csaf": null
+   "csaf": null,
+   "advisory_domains": [
+    "sophos.com"
+   ],
+   "advisory_domains_basis": "registrable domain of the vendor's own advisory channel hosts (shared hosts excluded)"
   },
   {
    "slug": "array-networks",
@@ -784,7 +837,11 @@
      "notes": "RSS 2.0 'SolarWinds Trust Center Security Advisories'. Verified via WebFetch (page fetched through a summarizing fetcher, not a raw HTTP client)."
     }
    ],
-   "csaf": null
+   "csaf": null,
+   "advisory_domains": [
+    "solarwinds.com"
+   ],
+   "advisory_domains_basis": "registrable domain of the vendor's own advisory channel hosts (shared hosts excluded)"
   },
   {
    "slug": "atlassian",
@@ -828,7 +885,11 @@
      "verified_by": "channel-report"
     }
    ],
-   "csaf": null
+   "csaf": null,
+   "advisory_domains": [
+    "atlassian.com"
+   ],
+   "advisory_domains_basis": "registrable domain of the vendor's own advisory channel hosts (shared hosts excluded)"
   },
   {
    "slug": "vmware-broadcom",
@@ -876,7 +937,11 @@
     }
    ],
    "csaf": null,
-   "terms_note": "Undocumented API; use may be restricted."
+   "terms_note": "Undocumented API; use may be restricted.",
+   "advisory_domains": [
+    "broadcom.com"
+   ],
+   "advisory_domains_basis": "registrable domain of the vendor's own advisory channel hosts (shared hosts excluded)"
   },
   {
    "slug": "microsoft",
@@ -929,7 +994,11 @@
      "verified_by": "channel-report"
     }
    ],
-   "csaf": null
+   "csaf": null,
+   "advisory_domains": [
+    "microsoft.com"
+   ],
+   "advisory_domains_basis": "registrable domain of the vendor's own advisory channel hosts (shared hosts excluded)"
   },
   {
    "slug": "apple",
@@ -969,7 +1038,11 @@
      "notes": "Apple security releases index; no feed link seen in first 100k chars. Verified via WebFetch (page fetched through a summarizing fetcher, not a raw HTTP client)."
     }
    ],
-   "csaf": null
+   "csaf": null,
+   "advisory_domains": [
+    "apple.com"
+   ],
+   "advisory_domains_basis": "registrable domain of the vendor's own advisory channel hosts (shared hosts excluded)"
   },
   {
    "slug": "google",
@@ -1008,7 +1081,11 @@
      "notes": "Blogger feed URL listed on a feeder.co page; direct fetch blocked. Unverified."
     }
    ],
-   "csaf": null
+   "csaf": null,
+   "advisory_domains": [
+    "googleblog.com"
+   ],
+   "advisory_domains_basis": "registrable domain of the vendor's own advisory channel hosts (shared hosts excluded)"
   },
   {
    "slug": "mozilla",
@@ -1039,7 +1116,11 @@
      "notes": "MFSA list; no feed or JSON link on page. Verified via WebFetch (page fetched through a summarizing fetcher, not a raw HTTP client)."
     }
    ],
-   "csaf": null
+   "csaf": null,
+   "advisory_domains": [
+    "mozilla.org"
+   ],
+   "advisory_domains_basis": "registrable domain of the vendor's own advisory channel hosts (shared hosts excluded)"
   },
   {
    "slug": "adobe",
@@ -1071,7 +1152,11 @@
      "verified_by": "channel-report"
     }
    ],
-   "csaf": null
+   "csaf": null,
+   "advisory_domains": [
+    "adobe.com"
+   ],
+   "advisory_domains_basis": "registrable domain of the vendor's own advisory channel hosts (shared hosts excluded)"
   },
   {
    "slug": "oracle",
@@ -1120,7 +1205,11 @@
      "notes": "Page links the feed; no CSAF/JSON. Verified via WebFetch (page fetched through a summarizing fetcher, not a raw HTTP client)."
     }
    ],
-   "csaf": null
+   "csaf": null,
+   "advisory_domains": [
+    "oracle.com"
+   ],
+   "advisory_domains_basis": "registrable domain of the vendor's own advisory channel hosts (shared hosts excluded)"
   },
   {
    "slug": "sap",
@@ -1158,7 +1247,11 @@
      "verified_by": "channel-report"
     }
    ],
-   "csaf": null
+   "csaf": null,
+   "advisory_domains": [
+    "sap.com"
+   ],
+   "advisory_domains_basis": "registrable domain of the vendor's own advisory channel hosts (shared hosts excluded)"
   },
   {
    "slug": "apache",
@@ -1227,7 +1320,11 @@
      "verified_by": "channel-report"
     }
    ],
-   "csaf": null
+   "csaf": null,
+   "advisory_domains": [
+    "apache.org"
+   ],
+   "advisory_domains_basis": "registrable domain of the vendor's own advisory channel hosts (shared hosts excluded)"
   },
   {
    "slug": "veeam",
@@ -1269,7 +1366,11 @@
      "verified_by": "channel-report"
     }
    ],
-   "csaf": null
+   "csaf": null,
+   "advisory_domains": [
+    "veeam.com"
+   ],
+   "advisory_domains_basis": "registrable domain of the vendor's own advisory channel hosts (shared hosts excluded)"
   },
   {
    "slug": "connectwise",
@@ -1303,7 +1404,11 @@
      "verified_by": "channel-report"
     }
    ],
-   "csaf": null
+   "csaf": null,
+   "advisory_domains": [
+    "connectwise.com"
+   ],
+   "advisory_domains_basis": "registrable domain of the vendor's own advisory channel hosts (shared hosts excluded)"
   },
   {
    "slug": "kaseya",
@@ -1335,7 +1440,11 @@
      "verified_by": "channel-report"
     }
    ],
-   "csaf": null
+   "csaf": null,
+   "advisory_domains": [
+    "kaseya.com"
+   ],
+   "advisory_domains_basis": "registrable domain of the vendor's own advisory channel hosts (shared hosts excluded)"
   },
   {
    "slug": "synology",
@@ -1370,7 +1479,11 @@
      "notes": "RSS 2.0 'Synology Product Security Advisory' (Synology-SA-yy:nn). Other locales exist (en-ca, en-au, de-de...). Verified via WebFetch (page fetched through a summarizing fetcher, not a raw HTTP client)."
     }
    ],
-   "csaf": null
+   "csaf": null,
+   "advisory_domains": [
+    "synology.com"
+   ],
+   "advisory_domains_basis": "registrable domain of the vendor's own advisory channel hosts (shared hosts excluded)"
   },
   {
    "slug": "qnap",
@@ -1429,7 +1542,11 @@
      "verified_by": "channel-report"
     }
    ],
-   "csaf": null
+   "csaf": null,
+   "advisory_domains": [
+    "dlink.com"
+   ],
+   "advisory_domains_basis": "registrable domain of the vendor's own advisory channel hosts (shared hosts excluded)"
   },
   {
    "slug": "tp-link",
@@ -1457,7 +1574,11 @@
      "verified_by": "channel-report"
     }
    ],
-   "csaf": null
+   "csaf": null,
+   "advisory_domains": [
+    "tp-link.com"
+   ],
+   "advisory_domains_basis": "registrable domain of the vendor's own advisory channel hosts (shared hosts excluded)"
   },
   {
    "slug": "zimbra",
@@ -1505,7 +1626,11 @@
      "verified_by": "channel-report"
     }
    ],
-   "csaf": null
+   "csaf": null,
+   "advisory_domains": [
+    "commvault.com"
+   ],
+   "advisory_domains_basis": "registrable domain of the vendor's own advisory channel hosts (shared hosts excluded)"
   },
   {
    "slug": "gladinet",
@@ -1576,7 +1701,11 @@
      "notes": "RSS 2.0 'Splunk Security Announcements' (SVD-yyyy-nnnn). Verified via WebFetch (page fetched through a summarizing fetcher, not a raw HTTP client)."
     }
    ],
-   "csaf": null
+   "csaf": null,
+   "advisory_domains": [
+    "splunk.com"
+   ],
+   "advisory_domains_basis": "registrable domain of the vendor's own advisory channel hosts (shared hosts excluded)"
   },
   {
    "slug": "nodejs",
@@ -1629,7 +1758,11 @@
      "verified_by": "channel-report"
     }
    ],
-   "csaf": null
+   "csaf": null,
+   "advisory_domains": [
+    "nodejs.org"
+   ],
+   "advisory_domains_basis": "registrable domain of the vendor's own advisory channel hosts (shared hosts excluded)"
   },
   {
    "slug": "python",
@@ -1681,7 +1814,11 @@
      "verified_by": "channel-report"
     }
    ],
-   "csaf": null
+   "csaf": null,
+   "advisory_domains": [
+    "python.org"
+   ],
+   "advisory_domains_basis": "registrable domain of the vendor's own advisory channel hosts (shared hosts excluded)"
   },
   {
    "slug": "golang",
@@ -1727,7 +1864,11 @@
      "verified_by": "channel-report"
     }
    ],
-   "csaf": null
+   "csaf": null,
+   "advisory_domains": [
+    "go.dev"
+   ],
+   "advisory_domains_basis": "registrable domain of the vendor's own advisory channel hosts (shared hosts excluded)"
   },
   {
    "slug": "postgresql",
@@ -1774,7 +1915,11 @@
      "verified_by": "channel-report"
     }
    ],
-   "csaf": null
+   "csaf": null,
+   "advisory_domains": [
+    "postgresql.org"
+   ],
+   "advisory_domains_basis": "registrable domain of the vendor's own advisory channel hosts (shared hosts excluded)"
   },
   {
    "slug": "redis",
@@ -1890,7 +2035,11 @@
      "verified_by": "channel-report"
     }
    ],
-   "csaf": null
+   "csaf": null,
+   "advisory_domains": [
+    "mariadb.com"
+   ],
+   "advisory_domains_basis": "registrable domain of the vendor's own advisory channel hosts (shared hosts excluded)"
   },
   {
    "slug": "nginx",
@@ -1926,7 +2075,11 @@
      "verified_by": "channel-report"
     }
    ],
-   "csaf": null
+   "csaf": null,
+   "advisory_domains": [
+    "nginx.org"
+   ],
+   "advisory_domains_basis": "registrable domain of the vendor's own advisory channel hosts (shared hosts excluded)"
   },
   {
    "slug": "openssl",
@@ -1967,7 +2120,11 @@
      "verified_by": "channel-report"
     }
    ],
-   "csaf": null
+   "csaf": null,
+   "advisory_domains": [
+    "openssl-library.org"
+   ],
+   "advisory_domains_basis": "registrable domain of the vendor's own advisory channel hosts (shared hosts excluded)"
   },
   {
    "slug": "curl",
@@ -2030,7 +2187,11 @@
      "verified_by": "channel-report"
     }
    ],
-   "csaf": null
+   "csaf": null,
+   "advisory_domains": [
+    "libreoffice.org"
+   ],
+   "advisory_domains_basis": "registrable domain of the vendor's own advisory channel hosts (shared hosts excluded)"
   },
   {
    "slug": "docker",
@@ -2225,7 +2386,11 @@
      "notes": "Security tracker; per-branch secdb JSON at https://secdb.alpinelinux.org/ (large; headers only wanted). Not fetched."
     }
    ],
-   "csaf": null
+   "csaf": null,
+   "advisory_domains": [
+    "alpinelinux.org"
+   ],
+   "advisory_domains_basis": "registrable domain of the vendor's own advisory channel hosts (shared hosts excluded)"
   },
   {
    "slug": "debian",
@@ -2261,7 +2426,11 @@
      "verified_by": "channel-report"
     }
    ],
-   "csaf": null
+   "csaf": null,
+   "advisory_domains": [
+    "debian.org"
+   ],
+   "advisory_domains_basis": "registrable domain of the vendor's own advisory channel hosts (shared hosts excluded)"
   },
   {
    "slug": "ubuntu",
@@ -2303,7 +2472,11 @@
      "verified_by": "channel-report"
     }
    ],
-   "csaf": null
+   "csaf": null,
+   "advisory_domains": [
+    "ubuntu.com"
+   ],
+   "advisory_domains_basis": "registrable domain of the vendor's own advisory channel hosts (shared hosts excluded)"
   }
  ]
 }

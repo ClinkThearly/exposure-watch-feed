@@ -1290,7 +1290,11 @@
      "notes": "Vendor security RSS recalled, not fetched in this run; verify-channels decides.",
      "verified_by": "channel-report"
     }
-   ]
+   ],
+   "advisory_domains": [
+    "elastic.co"
+   ],
+   "advisory_domains_basis": "registrable domain of the vendor's own advisory channel hosts (shared hosts excluded)"
   },
   {
    "slug": "kibana",
@@ -3530,7 +3534,11 @@
      "notes": "Vendor security RSS recalled, not fetched in this run; verify-channels decides.",
      "verified_by": "channel-report"
     }
-   ]
+   ],
+   "advisory_domains": [
+    "jenkins.io"
+   ],
+   "advisory_domains_basis": "registrable domain of the vendor's own advisory channel hosts (shared hosts excluded)"
   },
   {
    "slug": "gitlab-ce",
@@ -3581,7 +3589,11 @@
      "notes": "Vendor security RSS recalled, not fetched in this run; verify-channels decides.",
      "verified_by": "channel-report"
     }
-   ]
+   ],
+   "advisory_domains": [
+    "gitlab.com"
+   ],
+   "advisory_domains_basis": "registrable domain of the vendor's own advisory channel hosts (shared hosts excluded)"
   },
   {
    "slug": "gitea",
@@ -5940,7 +5952,11 @@
      "notes": "Vendor security RSS recalled, not fetched in this run; verify-channels decides.",
      "verified_by": "channel-report"
     }
-   ]
+   ],
+   "advisory_domains": [
+    "wordpress.org"
+   ],
+   "advisory_domains_basis": "registrable domain of the vendor's own advisory channel hosts (shared hosts excluded)"
   },
   {
    "slug": "ghost",
@@ -6270,7 +6286,11 @@
      "notes": "Vendor security RSS recalled, not fetched in this run; verify-channels decides.",
      "verified_by": "channel-report"
     }
-   ]
+   ],
+   "advisory_domains": [
+    "drupal.org"
+   ],
+   "advisory_domains_basis": "registrable domain of the vendor's own advisory channel hosts (shared hosts excluded)"
   },
   {
    "slug": "joomla",
@@ -6319,7 +6339,11 @@
      "notes": "Vendor security RSS recalled, not fetched in this run; verify-channels decides.",
      "verified_by": "channel-report"
     }
-   ]
+   ],
+   "advisory_domains": [
+    "joomla.org"
+   ],
+   "advisory_domains_basis": "registrable domain of the vendor's own advisory channel hosts (shared hosts excluded)"
   },
   {
    "slug": "mediawiki",
@@ -13521,7 +13545,11 @@
      "checked_at": "2026-12-12T06:48:39Z",
      "verified_by": "channel-report"
     }
-   ]
+   ],
+   "advisory_domains": [
+    "collaboraonline.com"
+   ],
+   "advisory_domains_basis": "registrable domain of the vendor's own advisory channel hosts (shared hosts excluded)"
   },
   {
    "slug": "onlyoffice-documentserver",
@@ -13698,7 +13726,11 @@
      "checked_at": "2026-12-12T06:48:39Z",
      "verified_by": "channel-report"
     }
-   ]
+   ],
+   "advisory_domains": [
+    "jitsi.org"
+   ],
+   "advisory_domains_basis": "registrable domain of the vendor's own advisory channel hosts (shared hosts excluded)"
   },
   {
    "slug": "jitsi-videobridge",
@@ -13747,7 +13779,11 @@
      "checked_at": "2026-12-12T06:48:39Z",
      "verified_by": "channel-report"
     }
-   ]
+   ],
+   "advisory_domains": [
+    "jitsi.org"
+   ],
+   "advisory_domains_basis": "registrable domain of the vendor's own advisory channel hosts (shared hosts excluded)"
   },
   {
    "slug": "element-web",
@@ -13983,6 +14019,259 @@
    ],
    "channels": [],
    "notes": "hosted on gitea.com, not GitHub: no repository channel; advisories come through the gitea entry"
+  },
+  {
+   "slug": "cloud-sql-proxy",
+   "name": "Cloud SQL Auth Proxy",
+   "aliases": [
+    "cloudsql-proxy",
+    "Cloud SQL Proxy"
+   ],
+   "kind": "software",
+   "products": [
+    {
+     "slug": "cloud-sql-proxy",
+     "name": "Cloud SQL Auth Proxy",
+     "aliases": [
+      "cloudsql-proxy",
+      "gce-proxy"
+     ],
+     "images": [
+      "gcr.io/cloud-sql-connectors/cloud-sql-proxy",
+      "gcr.io/cloudsql-docker/gce-proxy"
+     ],
+     "github_repo": "GoogleCloudPlatform/cloud-sql-proxy"
+    }
+   ],
+   "github_repo": "GoogleCloudPlatform/cloud-sql-proxy",
+   "channels": [
+    {
+     "kind": "ghsa_repo",
+     "url": "https://api.github.com/repos/GoogleCloudPlatform/cloud-sql-proxy/security-advisories",
+     "auth": "none",
+     "verified": false,
+     "checked_at": "2026-12-12",
+     "repo_checked": "git ls-remote HEAD ok 2026-12-12",
+     "product": "cloud-sql-proxy",
+     "notes": "GitHub repository advisories for the project's repo. Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it."
+    }
+   ],
+   "images": [
+    "gcr.io/cloud-sql-connectors/cloud-sql-proxy",
+    "gcr.io/cloudsql-docker/gce-proxy"
+   ]
+  },
+  {
+   "slug": "redhat",
+   "name": "Red Hat",
+   "aliases": [
+    "Red Hat, Inc."
+   ],
+   "kind": "software",
+   "advisory_domains": [
+    "redhat.com"
+   ],
+   "products": [
+    {
+     "slug": "ubi",
+     "name": "Red Hat Universal Base Image",
+     "aliases": [
+      "UBI",
+      "Universal Base Image"
+     ],
+     "images": [
+      "registry.access.redhat.com/ubi8",
+      "registry.access.redhat.com/ubi8/ubi",
+      "registry.access.redhat.com/ubi8/ubi-minimal",
+      "registry.access.redhat.com/ubi8/ubi-micro",
+      "registry.access.redhat.com/ubi9",
+      "registry.access.redhat.com/ubi9/ubi",
+      "registry.access.redhat.com/ubi9/ubi-minimal",
+      "registry.access.redhat.com/ubi9/ubi-micro",
+      "registry.access.redhat.com/ubi10/ubi",
+      "registry.access.redhat.com/ubi10/ubi-minimal",
+      "redhat/ubi8",
+      "redhat/ubi8-minimal",
+      "redhat/ubi9",
+      "redhat/ubi9-minimal",
+      "redhat/ubi9-micro"
+     ]
+    }
+   ],
+   "channels": [],
+   "images": [
+    "registry.access.redhat.com/ubi8",
+    "registry.access.redhat.com/ubi8/ubi",
+    "registry.access.redhat.com/ubi8/ubi-minimal",
+    "registry.access.redhat.com/ubi8/ubi-micro",
+    "registry.access.redhat.com/ubi9",
+    "registry.access.redhat.com/ubi9/ubi",
+    "registry.access.redhat.com/ubi9/ubi-minimal",
+    "registry.access.redhat.com/ubi9/ubi-micro",
+    "registry.access.redhat.com/ubi10/ubi",
+    "registry.access.redhat.com/ubi10/ubi-minimal",
+    "redhat/ubi8",
+    "redhat/ubi8-minimal",
+    "redhat/ubi9",
+    "redhat/ubi9-minimal",
+    "redhat/ubi9-micro"
+   ]
+  },
+  {
+   "slug": "astral",
+   "name": "Astral",
+   "aliases": [
+    "astral-sh"
+   ],
+   "kind": "software",
+   "advisory_domains": [
+    "astral.sh"
+   ],
+   "products": [
+    {
+     "slug": "uv",
+     "name": "uv",
+     "aliases": [
+      "astral uv"
+     ],
+     "images": [
+      "ghcr.io/astral-sh/uv"
+     ],
+     "github_repo": "astral-sh/uv"
+    }
+   ],
+   "github_repo": "astral-sh/uv",
+   "channels": [
+    {
+     "kind": "ghsa_repo",
+     "url": "https://api.github.com/repos/astral-sh/uv/security-advisories",
+     "auth": "none",
+     "verified": false,
+     "checked_at": "2026-12-12",
+     "repo_checked": "git ls-remote HEAD ok 2026-12-12",
+     "product": "uv",
+     "notes": "GitHub repository advisories for the project's repo. Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it."
+    }
+   ],
+   "images": [
+    "ghcr.io/astral-sh/uv"
+   ]
+  },
+  {
+   "slug": "devcontainers",
+   "name": "Dev Containers",
+   "aliases": [
+    "Development Containers"
+   ],
+   "kind": "software",
+   "products": [
+    {
+     "slug": "devcontainer-images",
+     "name": "Dev Container images",
+     "aliases": [
+      "devcontainers images"
+     ],
+     "images": [
+      "mcr.microsoft.com/devcontainers/base",
+      "mcr.microsoft.com/devcontainers/universal",
+      "mcr.microsoft.com/devcontainers/python",
+      "mcr.microsoft.com/devcontainers/typescript-node",
+      "mcr.microsoft.com/devcontainers/javascript-node",
+      "mcr.microsoft.com/devcontainers/java",
+      "mcr.microsoft.com/devcontainers/go",
+      "mcr.microsoft.com/devcontainers/rust",
+      "mcr.microsoft.com/devcontainers/dotnet",
+      "mcr.microsoft.com/devcontainers/cpp",
+      "mcr.microsoft.com/devcontainers/php",
+      "mcr.microsoft.com/devcontainers/ruby",
+      "mcr.microsoft.com/devcontainers/miniconda",
+      "mcr.microsoft.com/devcontainers/anaconda",
+      "mcr.microsoft.com/devcontainers/jekyll",
+      "mcr.microsoft.com/vscode/devcontainers/base",
+      "mcr.microsoft.com/vscode/devcontainers/universal",
+      "mcr.microsoft.com/vscode/devcontainers/python",
+      "mcr.microsoft.com/vscode/devcontainers/typescript-node",
+      "mcr.microsoft.com/vscode/devcontainers/javascript-node",
+      "mcr.microsoft.com/vscode/devcontainers/java",
+      "mcr.microsoft.com/vscode/devcontainers/go",
+      "mcr.microsoft.com/vscode/devcontainers/rust",
+      "mcr.microsoft.com/vscode/devcontainers/dotnet"
+     ],
+     "github_repo": "devcontainers/images"
+    }
+   ],
+   "github_repo": "devcontainers/images",
+   "channels": [
+    {
+     "kind": "ghsa_repo",
+     "url": "https://api.github.com/repos/devcontainers/images/security-advisories",
+     "auth": "none",
+     "verified": false,
+     "checked_at": "2026-12-12",
+     "repo_checked": "git ls-remote HEAD ok 2026-12-12",
+     "product": "devcontainer-images",
+     "notes": "GitHub repository advisories for the project's repo. Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it."
+    }
+   ],
+   "images": [
+    "mcr.microsoft.com/devcontainers/base",
+    "mcr.microsoft.com/devcontainers/universal",
+    "mcr.microsoft.com/devcontainers/python",
+    "mcr.microsoft.com/devcontainers/typescript-node",
+    "mcr.microsoft.com/devcontainers/javascript-node",
+    "mcr.microsoft.com/devcontainers/java",
+    "mcr.microsoft.com/devcontainers/go",
+    "mcr.microsoft.com/devcontainers/rust",
+    "mcr.microsoft.com/devcontainers/dotnet",
+    "mcr.microsoft.com/devcontainers/cpp",
+    "mcr.microsoft.com/devcontainers/php",
+    "mcr.microsoft.com/devcontainers/ruby",
+    "mcr.microsoft.com/devcontainers/miniconda",
+    "mcr.microsoft.com/devcontainers/anaconda",
+    "mcr.microsoft.com/devcontainers/jekyll",
+    "mcr.microsoft.com/vscode/devcontainers/base",
+    "mcr.microsoft.com/vscode/devcontainers/universal",
+    "mcr.microsoft.com/vscode/devcontainers/python",
+    "mcr.microsoft.com/vscode/devcontainers/typescript-node",
+    "mcr.microsoft.com/vscode/devcontainers/javascript-node",
+    "mcr.microsoft.com/vscode/devcontainers/java",
+    "mcr.microsoft.com/vscode/devcontainers/go",
+    "mcr.microsoft.com/vscode/devcontainers/rust",
+    "mcr.microsoft.com/vscode/devcontainers/dotnet"
+   ]
+  },
+  {
+   "slug": "google-cloud-sdk",
+   "name": "Google Cloud SDK",
+   "aliases": [
+    "gcloud",
+    "Google Cloud CLI"
+   ],
+   "kind": "software",
+   "products": [
+    {
+     "slug": "google-cloud-cli",
+     "name": "Google Cloud CLI",
+     "aliases": [
+      "gcloud",
+      "cloud-sdk",
+      "gcloud emulators"
+     ],
+     "images": [
+      "gcr.io/google.com/cloudsdktool/google-cloud-cli",
+      "gcr.io/google.com/cloudsdktool/cloud-sdk",
+      "google/cloud-sdk",
+      "gcr.io/cloud-builders/gcloud"
+     ]
+    }
+   ],
+   "channels": [],
+   "images": [
+    "gcr.io/google.com/cloudsdktool/google-cloud-cli",
+    "gcr.io/google.com/cloudsdktool/cloud-sdk",
+    "google/cloud-sdk",
+    "gcr.io/cloud-builders/gcloud"
+   ]
   }
  ]
 }

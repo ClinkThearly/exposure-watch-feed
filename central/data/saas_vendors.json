@@ -985,6 +985,15 @@
      "checked_at": null,
      "origin": "recalled-candidate",
      "note": "status page"
+    },
+    {
+     "kind": "ghsa_repo",
+     "url": "https://api.github.com/repos/onelogin/onelogin/security-advisories",
+     "auth": "none",
+     "verified": false,
+     "checked_at": "2026-12-12",
+     "repo_checked": "git ls-remote HEAD ok 2026-12-12",
+     "notes": "GitHub repository advisories of the vendor's own open-source product (same-named repo of its org). Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it."
     }
    ],
    "notes": null
@@ -1202,6 +1211,15 @@
      "origin": "recalled-candidate",
      "note": "status page",
      "verified_by": "channel-report"
+    },
+    {
+     "kind": "ghsa_repo",
+     "url": "https://api.github.com/repos/auth0/auth0/security-advisories",
+     "auth": "none",
+     "verified": false,
+     "checked_at": "2026-12-12",
+     "repo_checked": "git ls-remote HEAD ok 2026-12-12",
+     "notes": "GitHub repository advisories of the vendor's own open-source product (same-named repo of its org). Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it."
     }
    ],
    "notes": "env vars recalled from Auth0 SDK quickstarts, not fetched this run; coverage loop batch E 2026-12-11: sdk_packages extended (Maven/RubyGems/other from memory, registries unreachable: check=unverified)"
@@ -1445,7 +1463,11 @@
      "verified_by": "channel-report"
     }
    ],
-   "notes": "env vars and ops_ prefix recalled from 1Password docs/GitHub list, not fetched this run"
+   "notes": "env vars and ops_ prefix recalled from 1Password docs/GitHub list, not fetched this run",
+   "github_orgs": [
+    "1Password"
+   ],
+   "github_orgs_basis": "the org the vendor publishes its GitHub Actions under"
   },
   {
    "slug": "lastpass",
@@ -1581,6 +1603,15 @@
      "origin": "recalled-candidate",
      "note": "status page",
      "verified_by": "channel-report"
+    },
+    {
+     "kind": "ghsa_repo",
+     "url": "https://api.github.com/repos/bitwarden/bitwarden/security-advisories",
+     "auth": "none",
+     "verified": false,
+     "checked_at": "2026-12-12",
+     "repo_checked": "git ls-remote HEAD ok 2026-12-12",
+     "notes": "GitHub repository advisories of the vendor's own open-source product (same-named repo of its org). Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it."
     }
    ],
    "notes": null
@@ -2066,7 +2097,17 @@
      "rotate_url": null
     }
    ],
-   "channels": [],
+   "channels": [
+    {
+     "kind": "ghsa_repo",
+     "url": "https://api.github.com/repos/drift/drift/security-advisories",
+     "auth": "none",
+     "verified": false,
+     "checked_at": "2026-12-12",
+     "repo_checked": "git ls-remote HEAD ok 2026-12-12",
+     "notes": "GitHub repository advisories of the vendor's own open-source product (same-named repo of its org). Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it."
+    }
+   ],
    "notes": "acquired by Salesloft (recalled 2024)"
   },
   {
@@ -2747,6 +2788,15 @@
      "origin": "draft-cycle-16",
      "note": "trust_portal",
      "verified_by": "channel-report"
+    },
+    {
+     "kind": "ghsa_repo",
+     "url": "https://api.github.com/repos/clay/clay/security-advisories",
+     "auth": "none",
+     "verified": false,
+     "checked_at": "2026-12-12",
+     "repo_checked": "git ls-remote HEAD ok 2026-12-12",
+     "notes": "GitHub repository advisories of the vendor's own open-source product (same-named repo of its org). Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it."
     }
    ],
    "notes": "merged from draft cycle-16 (see draft_import)"
@@ -2929,7 +2979,17 @@
      "rotate_url": null
     }
    ],
-   "channels": [],
+   "channels": [
+    {
+     "kind": "ghsa_repo",
+     "url": "https://api.github.com/repos/gong/gong/security-advisories",
+     "auth": "none",
+     "verified": false,
+     "checked_at": "2026-12-12",
+     "repo_checked": "git ls-remote HEAD ok 2026-12-12",
+     "notes": "GitHub repository advisories of the vendor's own open-source product (same-named repo of its org). Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it."
+    }
+   ],
    "notes": null
   },
   {
@@ -3314,7 +3374,11 @@
      "origin": "recalled-candidate"
     }
    ],
-   "notes": "status API (api/v2.0.0/current) redirect from status.slack.com seen this run; JSON not fetched; coverage loop batch E 2026-12-11: sdk_packages extended (Maven/RubyGems/other from memory, registries unreachable: check=unverified)"
+   "notes": "status API (api/v2.0.0/current) redirect from status.slack.com seen this run; JSON not fetched; coverage loop batch E 2026-12-11: sdk_packages extended (Maven/RubyGems/other from memory, registries unreachable: check=unverified)",
+   "github_orgs": [
+    "slackapi"
+   ],
+   "github_orgs_basis": "the org the vendor publishes its GitHub Actions under"
   },
   {
    "slug": "zoom",
@@ -4379,6 +4443,15 @@
      "origin": "recalled-candidate",
      "note": "status page",
      "verified_by": "channel-report"
+    },
+    {
+     "kind": "ghsa_repo",
+     "url": "https://api.github.com/repos/linear/linear/security-advisories",
+     "auth": "none",
+     "verified": false,
+     "checked_at": "2026-12-12",
+     "repo_checked": "git ls-remote HEAD ok 2026-12-12",
+     "notes": "GitHub repository advisories of the vendor's own open-source product (same-named repo of its org). Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it."
     }
    ],
    "notes": null
@@ -5823,6 +5896,15 @@
      "origin": "recalled-candidate",
      "note": "status page",
      "verified_by": "channel-report"
+    },
+    {
+     "kind": "ghsa_repo",
+     "url": "https://api.github.com/repos/stripe/stripe/security-advisories",
+     "auth": "none",
+     "verified": false,
+     "checked_at": "2026-12-12",
+     "repo_checked": "git ls-remote HEAD ok 2026-12-12",
+     "notes": "GitHub repository advisories of the vendor's own open-source product (same-named repo of its org). Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it."
     }
    ],
    "notes": "prefixes on GitHub secret-scanning list (recalled); env names recalled from Stripe docs/CLI; unverified this run; coverage loop batch E 2026-12-11: sdk_packages extended (Maven/RubyGems/other from memory, registries unreachable: check=unverified)"
@@ -6484,6 +6566,15 @@
      "origin": "recalled-candidate",
      "note": "status page",
      "verified_by": "channel-report"
+    },
+    {
+     "kind": "ghsa_repo",
+     "url": "https://api.github.com/repos/xero/xero/security-advisories",
+     "auth": "none",
+     "verified": false,
+     "checked_at": "2026-12-12",
+     "repo_checked": "git ls-remote HEAD ok 2026-12-12",
+     "notes": "GitHub repository advisories of the vendor's own open-source product (same-named repo of its org). Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it."
     }
    ],
    "notes": null
@@ -6964,6 +7055,15 @@
      "checked_at": null,
      "origin": "draft-cycle-16",
      "note": "subprocessor_list"
+    },
+    {
+     "kind": "ghsa_repo",
+     "url": "https://api.github.com/repos/snowflake/snowflake/security-advisories",
+     "auth": "none",
+     "verified": false,
+     "checked_at": "2026-12-12",
+     "repo_checked": "git ls-remote HEAD ok 2026-12-12",
+     "notes": "GitHub repository advisories of the vendor's own open-source product (same-named repo of its org). Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it."
     }
    ],
    "notes": "merged from draft cycle-16 (see draft_import); coverage loop batch E 2026-12-11: sdk_packages extended (Maven/RubyGems/other from memory, registries unreachable: check=unverified)"
@@ -7527,9 +7627,22 @@
      "origin": "recalled-candidate",
      "note": "status page",
      "verified_by": "channel-report"
+    },
+    {
+     "kind": "ghsa_repo",
+     "url": "https://api.github.com/repos/supabase/supabase/security-advisories",
+     "auth": "none",
+     "verified": false,
+     "checked_at": "2026-12-12",
+     "repo_checked": "git ls-remote HEAD ok 2026-12-12",
+     "notes": "GitHub repository advisories of the vendor's own open-source product (same-named repo of its org). Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it."
     }
    ],
-   "notes": "sbp_ shape recalled from GitHub list; unverified"
+   "notes": "sbp_ shape recalled from GitHub list; unverified",
+   "github_orgs": [
+    "supabase"
+   ],
+   "github_orgs_basis": "the org the vendor publishes its GitHub Actions under"
   },
   {
    "slug": "planetscale",
@@ -8344,6 +8457,15 @@
      "origin": "draft-cycle-16",
      "note": "status_page",
      "verified_by": "channel-report"
+    },
+    {
+     "kind": "ghsa_repo",
+     "url": "https://api.github.com/repos/posthog/posthog/security-advisories",
+     "auth": "none",
+     "verified": false,
+     "checked_at": "2026-12-12",
+     "repo_checked": "git ls-remote HEAD ok 2026-12-12",
+     "notes": "GitHub repository advisories of the vendor's own open-source product (same-named repo of its org). Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it."
     }
    ],
    "notes": "merged from draft cycle-16 (see draft_import); coverage loop batch E 2026-12-11: sdk_packages extended (Maven/RubyGems/other from memory, registries unreachable: check=unverified)"
@@ -8593,9 +8715,22 @@
      "origin": "recalled-candidate",
      "note": "status page",
      "verified_by": "channel-report"
+    },
+    {
+     "kind": "ghsa_repo",
+     "url": "https://api.github.com/repos/datadog/datadog/security-advisories",
+     "auth": "none",
+     "verified": false,
+     "checked_at": "2026-12-12",
+     "repo_checked": "git ls-remote HEAD ok 2026-12-12",
+     "notes": "GitHub repository advisories of the vendor's own open-source product (same-named repo of its org). Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it."
     }
    ],
-   "notes": "merged from draft cycle-16; env names recalled; coverage loop batch E 2026-12-11: sdk_packages extended (Maven/RubyGems/other from memory, registries unreachable: check=unverified)"
+   "notes": "merged from draft cycle-16; env names recalled; coverage loop batch E 2026-12-11: sdk_packages extended (Maven/RubyGems/other from memory, registries unreachable: check=unverified)",
+   "github_orgs": [
+    "DataDog"
+   ],
+   "github_orgs_basis": "the org the vendor publishes its GitHub Actions under"
   },
   {
    "slug": "newrelic",
@@ -8822,7 +8957,11 @@
      "verified_by": "channel-report"
     }
    ],
-   "notes": "coverage loop batch E 2026-12-11: sdk_packages extended (Maven/RubyGems/other from memory, registries unreachable: check=unverified)"
+   "notes": "coverage loop batch E 2026-12-11: sdk_packages extended (Maven/RubyGems/other from memory, registries unreachable: check=unverified)",
+   "github_orgs": [
+    "getsentry"
+   ],
+   "github_orgs_basis": "the org the vendor publishes its GitHub Actions under"
   },
   {
    "slug": "pagerduty",
@@ -9081,6 +9220,15 @@
      "origin": "recalled-candidate",
      "note": "security bulletins / advisories page (candidate)",
      "verified_by": "channel-report"
+    },
+    {
+     "kind": "ghsa_repo",
+     "url": "https://api.github.com/repos/splunk/splunk/security-advisories",
+     "auth": "none",
+     "verified": false,
+     "checked_at": "2026-12-12",
+     "repo_checked": "git ls-remote HEAD ok 2026-12-12",
+     "notes": "GitHub repository advisories of the vendor's own open-source product (same-named repo of its org). Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it."
     }
    ],
    "notes": null
@@ -9361,7 +9509,11 @@
      "verified_by": "channel-report"
     }
    ],
-   "notes": "merged from draft cycle-16 (see draft_import); coverage loop batch E 2026-12-11: sdk_packages extended (Maven/RubyGems/other from memory, registries unreachable: check=unverified)"
+   "notes": "merged from draft cycle-16 (see draft_import); coverage loop batch E 2026-12-11: sdk_packages extended (Maven/RubyGems/other from memory, registries unreachable: check=unverified)",
+   "github_orgs": [
+    "aws-actions"
+   ],
+   "github_orgs_basis": "the org the vendor publishes its GitHub Actions under"
   },
   {
    "slug": "google-cloud",
@@ -9617,13 +9769,17 @@
      "kind": "subprocessors_page",
      "url": "https://cloud.google.com/terms/subprocessors",
      "verified": false,
-     "checked_at": "2026-12-12T06:48:39Z",
+     "checked_at": "2026-12-12T07:39:58Z",
      "origin": "draft-cycle-16",
      "note": "subprocessor_list",
      "verified_by": "channel-report"
     }
    ],
-   "notes": "merged from draft cycle-16 (draft slug \"google\"); coverage loop batch E 2026-12-11: sdk_packages extended (Maven/RubyGems/other from memory, registries unreachable: check=unverified)"
+   "notes": "merged from draft cycle-16 (draft slug \"google\"); coverage loop batch E 2026-12-11: sdk_packages extended (Maven/RubyGems/other from memory, registries unreachable: check=unverified)",
+   "github_orgs": [
+    "google-github-actions"
+   ],
+   "github_orgs_basis": "the org the vendor publishes its GitHub Actions under"
   },
   {
    "slug": "azure",
@@ -9874,7 +10030,11 @@
      "verified_by": "channel-report"
     }
    ],
-   "notes": "merged from draft cycle-16; Entra ID split into slug entra-id; coverage loop batch E 2026-12-11: sdk_packages extended (Maven/RubyGems/other from memory, registries unreachable: check=unverified)"
+   "notes": "merged from draft cycle-16; Entra ID split into slug entra-id; coverage loop batch E 2026-12-11: sdk_packages extended (Maven/RubyGems/other from memory, registries unreachable: check=unverified)",
+   "github_orgs": [
+    "Azure"
+   ],
+   "github_orgs_basis": "the org the vendor publishes its GitHub Actions under"
   },
   {
    "slug": "cloudflare",
@@ -10061,7 +10221,11 @@
      "origin": "recalled-candidate"
     }
    ],
-   "notes": "env names recalled from wrangler docs; unverified this run"
+   "notes": "env names recalled from wrangler docs; unverified this run",
+   "github_orgs": [
+    "cloudflare"
+   ],
+   "github_orgs_basis": "the org the vendor publishes its GitHub Actions under"
   },
   {
    "slug": "fastly",
@@ -10348,9 +10512,22 @@
      "origin": "draft-cycle-16",
      "note": "trust_portal",
      "verified_by": "channel-report"
+    },
+    {
+     "kind": "ghsa_repo",
+     "url": "https://api.github.com/repos/vercel/vercel/security-advisories",
+     "auth": "none",
+     "verified": false,
+     "checked_at": "2026-12-12",
+     "repo_checked": "git ls-remote HEAD ok 2026-12-12",
+     "notes": "GitHub repository advisories of the vendor's own open-source product (same-named repo of its org). Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it."
     }
    ],
-   "notes": "merged from draft cycle-16 (see draft_import)"
+   "notes": "merged from draft cycle-16 (see draft_import)",
+   "github_orgs": [
+    "vercel"
+   ],
+   "github_orgs_basis": "the org the vendor publishes its GitHub Actions under"
   },
   {
    "slug": "netlify",
@@ -10423,7 +10600,11 @@
      "verified_by": "channel-report"
     }
    ],
-   "notes": "nfp_ recalled from GitHub list; unverified"
+   "notes": "nfp_ recalled from GitHub list; unverified",
+   "github_orgs": [
+    "netlify"
+   ],
+   "github_orgs_basis": "the org the vendor publishes its GitHub Actions under"
   },
   {
    "slug": "render",
@@ -10550,6 +10731,15 @@
      "origin": "recalled-candidate",
      "note": "status page",
      "verified_by": "channel-report"
+    },
+    {
+     "kind": "ghsa_repo",
+     "url": "https://api.github.com/repos/heroku/heroku/security-advisories",
+     "auth": "none",
+     "verified": false,
+     "checked_at": "2026-12-12",
+     "repo_checked": "git ls-remote HEAD ok 2026-12-12",
+     "notes": "GitHub repository advisories of the vendor's own open-source product (same-named repo of its org). Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it."
     }
    ],
    "notes": null
@@ -10646,7 +10836,11 @@
      "verified_by": "channel-report"
     }
    ],
-   "notes": null
+   "notes": null,
+   "github_orgs": [
+    "digitalocean"
+   ],
+   "github_orgs_basis": "the org the vendor publishes its GitHub Actions under"
   },
   {
    "slug": "flyio",
@@ -10705,7 +10899,11 @@
      "verified_by": "channel-report"
     }
    ],
-   "notes": null
+   "notes": null,
+   "github_orgs": [
+    "superfly"
+   ],
+   "github_orgs_basis": "the org the vendor publishes its GitHub Actions under"
   },
   {
    "slug": "hashicorp",
@@ -10804,7 +11002,11 @@
      "verified_by": "channel-report"
     }
    ],
-   "notes": "IBM acquisition recalled (2025); unverified"
+   "notes": "IBM acquisition recalled (2025); unverified",
+   "github_orgs": [
+    "hashicorp"
+   ],
+   "github_orgs_basis": "the org the vendor publishes its GitHub Actions under"
   },
   {
    "slug": "twilio",
@@ -12140,6 +12342,15 @@
      "origin": "draft-cycle-16",
      "note": "subprocessor_list",
      "verified_by": "channel-report"
+    },
+    {
+     "kind": "ghsa_repo",
+     "url": "https://api.github.com/repos/langfuse/langfuse/security-advisories",
+     "auth": "none",
+     "verified": false,
+     "checked_at": "2026-12-12",
+     "repo_checked": "git ls-remote HEAD ok 2026-12-12",
+     "notes": "GitHub repository advisories of the vendor's own open-source product (same-named repo of its org). Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it."
     }
    ],
    "notes": "merged from draft cycle-16 (see draft_import)"
@@ -12529,6 +12740,15 @@
      "checked_at": null,
      "origin": "recalled-candidate",
      "note": "status page"
+    },
+    {
+     "kind": "ghsa_repo",
+     "url": "https://api.github.com/repos/wandb/wandb/security-advisories",
+     "auth": "none",
+     "verified": false,
+     "checked_at": "2026-12-12",
+     "repo_checked": "git ls-remote HEAD ok 2026-12-12",
+     "notes": "GitHub repository advisories of the vendor's own open-source product (same-named repo of its org). Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it."
     }
    ],
    "notes": null
@@ -13055,7 +13275,11 @@
      "note": "security bulletins / advisories page (candidate)"
     }
    ],
-   "notes": "cmVmdGtu is base64 of reftkn; recalled from GitHub list; unverified"
+   "notes": "cmVmdGtu is base64 of reftkn; recalled from GitHub list; unverified",
+   "github_orgs": [
+    "jfrog"
+   ],
+   "github_orgs_basis": "the org the vendor publishes its GitHub Actions under"
   },
   {
    "slug": "docker-hub",
@@ -13170,7 +13394,11 @@
      "verified_by": "channel-report"
     }
    ],
-   "notes": "dckr_pat_ recalled from GitHub list; unverified"
+   "notes": "dckr_pat_ recalled from GitHub list; unverified",
+   "github_orgs": [
+    "docker"
+   ],
+   "github_orgs_basis": "the org the vendor publishes its GitHub Actions under"
   },
   {
    "slug": "npm",
@@ -13387,14 +13615,27 @@
     {
      "kind": "html",
      "url": "https://security.snyk.io",
-     "verified": true,
-     "checked_at": "2026-12-12T04:28:54Z",
+     "verified": false,
+     "checked_at": "2026-12-12T07:39:58Z",
      "origin": "recalled-candidate",
      "note": "security bulletins / advisories page (candidate)",
      "verified_by": "channel-report"
+    },
+    {
+     "kind": "ghsa_repo",
+     "url": "https://api.github.com/repos/snyk/snyk/security-advisories",
+     "auth": "none",
+     "verified": false,
+     "checked_at": "2026-12-12",
+     "repo_checked": "git ls-remote HEAD ok 2026-12-12",
+     "notes": "GitHub repository advisories of the vendor's own open-source product (same-named repo of its org). Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it."
     }
    ],
-   "notes": null
+   "notes": null,
+   "github_orgs": [
+    "snyk"
+   ],
+   "github_orgs_basis": "the org the vendor publishes its GitHub Actions under"
   },
   {
    "slug": "wiz",
@@ -13604,6 +13845,15 @@
      "origin": "recalled-candidate",
      "note": "status page",
      "verified_by": "channel-report"
+    },
+    {
+     "kind": "ghsa_repo",
+     "url": "https://api.github.com/repos/jamf/jamf/security-advisories",
+     "auth": "none",
+     "verified": false,
+     "checked_at": "2026-12-12",
+     "repo_checked": "git ls-remote HEAD ok 2026-12-12",
+     "notes": "GitHub repository advisories of the vendor's own open-source product (same-named repo of its org). Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it."
     }
    ],
    "notes": null
@@ -14207,7 +14457,11 @@
      "verified_by": "channel-report"
     }
    ],
-   "notes": "added by coverage loop 2026-12-11; sdk/env names recalled from memory, not fetched; status channel is a candidate unless verified=true"
+   "notes": "added by coverage loop 2026-12-11; sdk/env names recalled from memory, not fetched; status channel is a candidate unless verified=true",
+   "github_orgs": [
+    "railwayapp"
+   ],
+   "github_orgs_basis": "the org the vendor publishes its GitHub Actions under"
   },
   {
    "slug": "coolify",
@@ -14835,7 +15089,11 @@
      "verified_by": "channel-report"
     }
    ],
-   "notes": "added by coverage loop 2026-12-11; sdk/env names recalled from memory, not fetched; status channel is a candidate unless verified=true"
+   "notes": "added by coverage loop 2026-12-11; sdk/env names recalled from memory, not fetched; status channel is a candidate unless verified=true",
+   "github_orgs": [
+    "FirebaseExtended"
+   ],
+   "github_orgs_basis": "the org the vendor publishes its GitHub Actions under"
   },
   {
    "slug": "appwrite",
@@ -14927,6 +15185,15 @@
      "origin": "recalled-candidate",
      "note": "status page (candidate)",
      "verified_by": "channel-report"
+    },
+    {
+     "kind": "ghsa_repo",
+     "url": "https://api.github.com/repos/appwrite/appwrite/security-advisories",
+     "auth": "none",
+     "verified": false,
+     "checked_at": "2026-12-12",
+     "repo_checked": "git ls-remote HEAD ok 2026-12-12",
+     "notes": "GitHub repository advisories of the vendor's own open-source product (same-named repo of its org). Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it."
     }
    ],
    "notes": "added by coverage loop 2026-12-11; sdk/env names recalled from memory, not fetched; status channel is a candidate unless verified=true"
@@ -15533,6 +15800,15 @@
      "origin": "recalled-candidate",
      "note": "status page (candidate)",
      "verified_by": "channel-report"
+    },
+    {
+     "kind": "ghsa_repo",
+     "url": "https://api.github.com/repos/qdrant/qdrant/security-advisories",
+     "auth": "none",
+     "verified": false,
+     "checked_at": "2026-12-12",
+     "repo_checked": "git ls-remote HEAD ok 2026-12-12",
+     "notes": "GitHub repository advisories of the vendor's own open-source product (same-named repo of its org). Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it."
     }
    ],
    "notes": "added by coverage loop 2026-12-11; sdk/env names recalled from memory, not fetched; status channel is a candidate unless verified=true; coverage loop batch E 2026-12-11: sdk_packages extended (Maven/RubyGems/other from memory, registries unreachable: check=unverified)"
@@ -15619,6 +15895,15 @@
      "checked_at": null,
      "origin": "recalled-candidate",
      "note": "status page (candidate)"
+    },
+    {
+     "kind": "ghsa_repo",
+     "url": "https://api.github.com/repos/weaviate/weaviate/security-advisories",
+     "auth": "none",
+     "verified": false,
+     "checked_at": "2026-12-12",
+     "repo_checked": "git ls-remote HEAD ok 2026-12-12",
+     "notes": "GitHub repository advisories of the vendor's own open-source product (same-named repo of its org). Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it."
     }
    ],
    "notes": "added by coverage loop 2026-12-11; sdk/env names recalled from memory, not fetched; status channel is a candidate unless verified=true; coverage loop batch E 2026-12-11: sdk_packages extended (Maven/RubyGems/other from memory, registries unreachable: check=unverified)"
@@ -17112,6 +17397,15 @@
      "origin": "recalled-candidate",
      "note": "status page (candidate)",
      "verified_by": "channel-report"
+    },
+    {
+     "kind": "ghsa_repo",
+     "url": "https://api.github.com/repos/livekit/livekit/security-advisories",
+     "auth": "none",
+     "verified": false,
+     "checked_at": "2026-12-12",
+     "repo_checked": "git ls-remote HEAD ok 2026-12-12",
+     "notes": "GitHub repository advisories of the vendor's own open-source product (same-named repo of its org). Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it."
     }
    ],
    "notes": "added by coverage loop 2026-12-11; sdk/env names recalled from memory, not fetched; status channel is a candidate unless verified=true; coverage loop batch E 2026-12-11: sdk_packages extended (Maven/RubyGems/other from memory, registries unreachable: check=unverified)"
@@ -17282,6 +17576,15 @@
      "checked_at": "2026-12-11",
      "origin": "fetched-this-run (url from search result)",
      "note": "incident.io-hosted status page (footer \"Powered by incident.io\"); no feed link on page; page fetched from search-result URL"
+    },
+    {
+     "kind": "ghsa_repo",
+     "url": "https://api.github.com/repos/inngest/inngest/security-advisories",
+     "auth": "none",
+     "verified": false,
+     "checked_at": "2026-12-12",
+     "repo_checked": "git ls-remote HEAD ok 2026-12-12",
+     "notes": "GitHub repository advisories of the vendor's own open-source product (same-named repo of its org). Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it."
     }
    ],
    "notes": "added by coverage loop 2026-12-11; sdk/env names recalled from memory, not fetched; status channel is a candidate unless verified=true"
@@ -17504,7 +17807,17 @@
      "rotate_url": null
     }
    ],
-   "channels": [],
+   "channels": [
+    {
+     "kind": "ghsa_repo",
+     "url": "https://api.github.com/repos/hatchet/hatchet/security-advisories",
+     "auth": "none",
+     "verified": false,
+     "checked_at": "2026-12-12",
+     "repo_checked": "git ls-remote HEAD ok 2026-12-12",
+     "notes": "GitHub repository advisories of the vendor's own open-source product (same-named repo of its org). Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it."
+    }
+   ],
    "notes": "added by coverage loop 2026-12-11; sdk/env names recalled from memory, not fetched; status channel is a candidate unless verified=true"
   },
   {
@@ -18230,6 +18543,15 @@
      "origin": "recalled-candidate",
      "note": "status page (candidate)",
      "verified_by": "channel-report"
+    },
+    {
+     "kind": "ghsa_repo",
+     "url": "https://api.github.com/repos/plausible/plausible/security-advisories",
+     "auth": "none",
+     "verified": false,
+     "checked_at": "2026-12-12",
+     "repo_checked": "git ls-remote HEAD ok 2026-12-12",
+     "notes": "GitHub repository advisories of the vendor's own open-source product (same-named repo of its org). Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it."
     }
    ],
    "notes": "added by coverage loop 2026-12-11; sdk/env names recalled from memory, not fetched; status channel is a candidate unless verified=true"
@@ -18491,6 +18813,15 @@
      "origin": "recalled-candidate",
      "note": "status page (candidate)",
      "verified_by": "channel-report"
+    },
+    {
+     "kind": "ghsa_repo",
+     "url": "https://api.github.com/repos/growthbook/growthbook/security-advisories",
+     "auth": "none",
+     "verified": false,
+     "checked_at": "2026-12-12",
+     "repo_checked": "git ls-remote HEAD ok 2026-12-12",
+     "notes": "GitHub repository advisories of the vendor's own open-source product (same-named repo of its org). Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it."
     }
    ],
    "notes": "added by coverage loop 2026-12-11; sdk/env names recalled from memory, not fetched; status channel is a candidate unless verified=true"
@@ -18576,6 +18907,15 @@
      "checked_at": null,
      "origin": "recalled-candidate",
      "note": "status page (candidate)"
+    },
+    {
+     "kind": "ghsa_repo",
+     "url": "https://api.github.com/repos/unleash/unleash/security-advisories",
+     "auth": "none",
+     "verified": false,
+     "checked_at": "2026-12-12",
+     "repo_checked": "git ls-remote HEAD ok 2026-12-12",
+     "notes": "GitHub repository advisories of the vendor's own open-source product (same-named repo of its org). Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it."
     }
    ],
    "notes": "added by coverage loop 2026-12-11; sdk/env names recalled from memory, not fetched; status channel is a candidate unless verified=true"
@@ -18748,6 +19088,15 @@
      "origin": "recalled-candidate",
      "note": "status page (candidate)",
      "verified_by": "channel-report"
+    },
+    {
+     "kind": "ghsa_repo",
+     "url": "https://api.github.com/repos/flagsmith/flagsmith/security-advisories",
+     "auth": "none",
+     "verified": false,
+     "checked_at": "2026-12-12",
+     "repo_checked": "git ls-remote HEAD ok 2026-12-12",
+     "notes": "GitHub repository advisories of the vendor's own open-source product (same-named repo of its org). Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it."
     }
    ],
    "notes": "added by coverage loop 2026-12-11; sdk/env names recalled from memory, not fetched; status channel is a candidate unless verified=true"
@@ -19072,7 +19421,17 @@
      "rotate_url": null
     }
    ],
-   "channels": [],
+   "channels": [
+    {
+     "kind": "ghsa_repo",
+     "url": "https://api.github.com/repos/keycloak/keycloak/security-advisories",
+     "auth": "none",
+     "verified": false,
+     "checked_at": "2026-12-12",
+     "repo_checked": "git ls-remote HEAD ok 2026-12-12",
+     "notes": "GitHub repository advisories of the vendor's own open-source product (same-named repo of its org). Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it."
+    }
+   ],
    "notes": "added by coverage loop 2026-12-11; sdk/env names recalled from memory, not fetched; status channel is a candidate unless verified=true"
   },
   {
@@ -20132,6 +20491,15 @@
      "origin": "recalled-candidate",
      "note": "status page (candidate)",
      "verified_by": "channel-report"
+    },
+    {
+     "kind": "ghsa_repo",
+     "url": "https://api.github.com/repos/storyblok/storyblok/security-advisories",
+     "auth": "none",
+     "verified": false,
+     "checked_at": "2026-12-12",
+     "repo_checked": "git ls-remote HEAD ok 2026-12-12",
+     "notes": "GitHub repository advisories of the vendor's own open-source product (same-named repo of its org). Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it."
     }
    ],
    "notes": "added by coverage loop 2026-12-11; sdk/env names recalled from memory, not fetched; status channel is a candidate unless verified=true"
@@ -20478,6 +20846,15 @@
      "checked_at": null,
      "origin": "recalled-candidate",
      "note": "status page (candidate)"
+    },
+    {
+     "kind": "ghsa_repo",
+     "url": "https://api.github.com/repos/typesense/typesense/security-advisories",
+     "auth": "none",
+     "verified": false,
+     "checked_at": "2026-12-12",
+     "repo_checked": "git ls-remote HEAD ok 2026-12-12",
+     "notes": "GitHub repository advisories of the vendor's own open-source product (same-named repo of its org). Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it."
     }
    ],
    "notes": "added by coverage loop 2026-12-11; sdk/env names recalled from memory, not fetched; status channel is a candidate unless verified=true"
@@ -20567,11 +20944,20 @@
     {
      "kind": "html",
      "url": "https://status.meilisearch.com",
-     "verified": false,
-     "checked_at": "2026-12-12T06:48:39Z",
+     "verified": true,
+     "checked_at": "2026-12-12T07:39:58Z",
      "origin": "recalled-candidate",
      "note": "status page (candidate)",
      "verified_by": "channel-report"
+    },
+    {
+     "kind": "ghsa_repo",
+     "url": "https://api.github.com/repos/meilisearch/meilisearch/security-advisories",
+     "auth": "none",
+     "verified": false,
+     "checked_at": "2026-12-12",
+     "repo_checked": "git ls-remote HEAD ok 2026-12-12",
+     "notes": "GitHub repository advisories of the vendor's own open-source product (same-named repo of its org). Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it."
     }
    ],
    "notes": "added by coverage loop 2026-12-11; sdk/env names recalled from memory, not fetched; status channel is a candidate unless verified=true"
@@ -20656,6 +21042,15 @@
      "origin": "recalled-candidate",
      "note": "status page (candidate)",
      "verified_by": "channel-report"
+    },
+    {
+     "kind": "ghsa_repo",
+     "url": "https://api.github.com/repos/togethercomputer/together/security-advisories",
+     "auth": "none",
+     "verified": false,
+     "checked_at": "2026-12-12",
+     "repo_checked": "git ls-remote HEAD ok 2026-12-12",
+     "notes": "GitHub repository advisories of the vendor's own open-source product (same-named repo of its org). Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it."
     }
    ],
    "notes": "added by coverage loop 2026-12-11; sdk/env names recalled from memory, not fetched; status channel is a candidate unless verified=true"
@@ -22107,6 +22502,15 @@
      "origin": "recalled-candidate",
      "note": "status page (candidate)",
      "verified_by": "channel-report"
+    },
+    {
+     "kind": "ghsa_repo",
+     "url": "https://api.github.com/repos/honeycombio/honeycomb/security-advisories",
+     "auth": "none",
+     "verified": false,
+     "checked_at": "2026-12-12",
+     "repo_checked": "git ls-remote HEAD ok 2026-12-12",
+     "notes": "GitHub repository advisories of the vendor's own open-source product (same-named repo of its org). Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it."
     }
    ],
    "notes": "added by coverage loop 2026-12-11; sdk/env names recalled from memory, not fetched; status channel is a candidate unless verified=true; coverage loop batch E 2026-12-11: sdk_packages extended (Maven/RubyGems/other from memory, registries unreachable: check=unverified)"
@@ -22202,6 +22606,15 @@
      "origin": "recalled-candidate",
      "note": "status page (candidate)",
      "verified_by": "channel-report"
+    },
+    {
+     "kind": "ghsa_repo",
+     "url": "https://api.github.com/repos/axiom/axiom/security-advisories",
+     "auth": "none",
+     "verified": false,
+     "checked_at": "2026-12-12",
+     "repo_checked": "git ls-remote HEAD ok 2026-12-12",
+     "notes": "GitHub repository advisories of the vendor's own open-source product (same-named repo of its org). Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it."
     }
    ],
    "notes": "added by coverage loop 2026-12-11; sdk/env names recalled from memory, not fetched; status channel is a candidate unless verified=true"
@@ -22276,6 +22689,15 @@
      "origin": "recalled-candidate",
      "note": "status page (candidate)",
      "verified_by": "channel-report"
+    },
+    {
+     "kind": "ghsa_repo",
+     "url": "https://api.github.com/repos/highlight/highlight/security-advisories",
+     "auth": "none",
+     "verified": false,
+     "checked_at": "2026-12-12",
+     "repo_checked": "git ls-remote HEAD ok 2026-12-12",
+     "notes": "GitHub repository advisories of the vendor's own open-source product (same-named repo of its org). Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it."
     }
    ],
    "notes": "added by coverage loop 2026-12-11; sdk/env names recalled from memory, not fetched; status channel is a candidate unless verified=true"
@@ -22351,6 +22773,15 @@
      "origin": "recalled-candidate",
      "note": "status page (candidate)",
      "verified_by": "channel-report"
+    },
+    {
+     "kind": "ghsa_repo",
+     "url": "https://api.github.com/repos/logrocket/logrocket/security-advisories",
+     "auth": "none",
+     "verified": false,
+     "checked_at": "2026-12-12",
+     "repo_checked": "git ls-remote HEAD ok 2026-12-12",
+     "notes": "GitHub repository advisories of the vendor's own open-source product (same-named repo of its org). Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it."
     }
    ],
    "notes": "added by coverage loop 2026-12-11; sdk/env names recalled from memory, not fetched; status channel is a candidate unless verified=true"
@@ -22423,6 +22854,15 @@
      "origin": "recalled-candidate",
      "note": "status page (candidate)",
      "verified_by": "channel-report"
+    },
+    {
+     "kind": "ghsa_repo",
+     "url": "https://api.github.com/repos/checkly/checkly/security-advisories",
+     "auth": "none",
+     "verified": false,
+     "checked_at": "2026-12-12",
+     "repo_checked": "git ls-remote HEAD ok 2026-12-12",
+     "notes": "GitHub repository advisories of the vendor's own open-source product (same-named repo of its org). Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it."
     }
    ],
    "notes": "added by coverage loop 2026-12-11; sdk/env names recalled from memory, not fetched; status channel is a candidate unless verified=true"
@@ -22518,6 +22958,15 @@
      "origin": "recalled-candidate",
      "note": "status page (candidate)",
      "verified_by": "channel-report"
+    },
+    {
+     "kind": "ghsa_repo",
+     "url": "https://api.github.com/repos/rollbar/rollbar/security-advisories",
+     "auth": "none",
+     "verified": false,
+     "checked_at": "2026-12-12",
+     "repo_checked": "git ls-remote HEAD ok 2026-12-12",
+     "notes": "GitHub repository advisories of the vendor's own open-source product (same-named repo of its org). Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it."
     }
    ],
    "notes": "added by coverage loop 2026-12-11; sdk/env names recalled from memory, not fetched; status channel is a candidate unless verified=true; coverage loop batch E 2026-12-11: sdk_packages extended (Maven/RubyGems/other from memory, registries unreachable: check=unverified)"
@@ -22894,6 +23343,15 @@
      "origin": "recalled-candidate",
      "note": "status page (candidate)",
      "verified_by": "channel-report"
+    },
+    {
+     "kind": "ghsa_repo",
+     "url": "https://api.github.com/repos/browserless/browserless/security-advisories",
+     "auth": "none",
+     "verified": false,
+     "checked_at": "2026-12-12",
+     "repo_checked": "git ls-remote HEAD ok 2026-12-12",
+     "notes": "GitHub repository advisories of the vendor's own open-source product (same-named repo of its org). Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it."
     }
    ],
    "notes": "added by coverage loop 2026-12-11; sdk/env names recalled from memory, not fetched; status channel is a candidate unless verified=true"
@@ -23048,6 +23506,15 @@
      "origin": "recalled-candidate",
      "note": "status page (candidate)",
      "verified_by": "channel-report"
+    },
+    {
+     "kind": "ghsa_repo",
+     "url": "https://api.github.com/repos/polarsource/polar/security-advisories",
+     "auth": "none",
+     "verified": false,
+     "checked_at": "2026-12-12",
+     "repo_checked": "git ls-remote HEAD ok 2026-12-12",
+     "notes": "GitHub repository advisories of the vendor's own open-source product (same-named repo of its org). Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it."
     }
    ],
    "notes": "added by coverage loop 2026-12-11; sdk/env names recalled from memory, not fetched; status channel is a candidate unless verified=true"
@@ -23710,7 +24177,11 @@
      "verified_by": "channel-report"
     }
    ],
-   "notes": "added by coverage loop 2026-12-11; sdk/env names recalled from memory, not fetched; status channel is a candidate unless verified=true"
+   "notes": "added by coverage loop 2026-12-11; sdk/env names recalled from memory, not fetched; status channel is a candidate unless verified=true",
+   "github_orgs": [
+    "depot"
+   ],
+   "github_orgs_basis": "the org the vendor publishes its GitHub Actions under"
   },
   {
    "slug": "blacksmith",
@@ -23767,7 +24238,11 @@
      "verified_by": "channel-report"
     }
    ],
-   "notes": "added by coverage loop 2026-12-11; sdk/env names recalled from memory, not fetched; status channel is a candidate unless verified=true"
+   "notes": "added by coverage loop 2026-12-11; sdk/env names recalled from memory, not fetched; status channel is a candidate unless verified=true",
+   "github_orgs": [
+    "useblacksmith"
+   ],
+   "github_orgs_basis": "the org the vendor publishes its GitHub Actions under"
   },
   {
    "slug": "bitbucket",
@@ -23940,7 +24415,11 @@
      "verified_by": "channel-report"
     }
    ],
-   "notes": "added by coverage loop 2026-12-11; sdk/env names recalled from memory, not fetched; status channel is a candidate unless verified=true"
+   "notes": "added by coverage loop 2026-12-11; sdk/env names recalled from memory, not fetched; status channel is a candidate unless verified=true",
+   "github_orgs": [
+    "codecov"
+   ],
+   "github_orgs_basis": "the org the vendor publishes its GitHub Actions under"
   },
   {
    "slug": "harness",
@@ -24016,6 +24495,15 @@
      "origin": "recalled-candidate",
      "note": "status page (candidate)",
      "verified_by": "channel-report"
+    },
+    {
+     "kind": "ghsa_repo",
+     "url": "https://api.github.com/repos/harness/harness/security-advisories",
+     "auth": "none",
+     "verified": false,
+     "checked_at": "2026-12-12",
+     "repo_checked": "git ls-remote HEAD ok 2026-12-12",
+     "notes": "GitHub repository advisories of the vendor's own open-source product (same-named repo of its org). Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it."
     }
    ],
    "notes": "added by coverage loop 2026-12-11; sdk/env names recalled from memory, not fetched; status channel is a candidate unless verified=true"
@@ -24223,6 +24711,15 @@
      "origin": "recalled-candidate",
      "note": "status page (candidate)",
      "verified_by": "channel-report"
+    },
+    {
+     "kind": "ghsa_repo",
+     "url": "https://api.github.com/repos/quay/quay/security-advisories",
+     "auth": "none",
+     "verified": false,
+     "checked_at": "2026-12-12",
+     "repo_checked": "git ls-remote HEAD ok 2026-12-12",
+     "notes": "GitHub repository advisories of the vendor's own open-source product (same-named repo of its org). Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it."
     }
    ],
    "notes": "added by coverage loop 2026-12-11; sdk/env names recalled from memory, not fetched; status channel is a candidate unless verified=true"
@@ -24694,7 +25191,17 @@
      "rotate_url": null
     }
    ],
-   "channels": [],
+   "channels": [
+    {
+     "kind": "ghsa_repo",
+     "url": "https://api.github.com/repos/snowplow/snowplow/security-advisories",
+     "auth": "none",
+     "verified": false,
+     "checked_at": "2026-12-12",
+     "repo_checked": "git ls-remote HEAD ok 2026-12-12",
+     "notes": "GitHub repository advisories of the vendor's own open-source product (same-named repo of its org). Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it."
+    }
+   ],
    "notes": "coverage loop batch E 2026-12-11: new vendor; sdk/env names recalled from memory; npm/pypi names marked registry_exists were fetched (existence only, owner not checked); status channel is a candidate"
   },
   {
@@ -24825,7 +25332,11 @@
      "verified_by": "channel-report"
     }
    ],
-   "notes": "coverage loop batch E 2026-12-11: new vendor; sdk/env names recalled from memory; npm/pypi names marked registry_exists were fetched (existence only, owner not checked); status channel is a candidate"
+   "notes": "coverage loop batch E 2026-12-11: new vendor; sdk/env names recalled from memory; npm/pypi names marked registry_exists were fetched (existence only, owner not checked); status channel is a candidate",
+   "github_orgs": [
+    "chromaui"
+   ],
+   "github_orgs_basis": "the org the vendor publishes its GitHub Actions under"
   },
   {
    "slug": "tailscale",
@@ -24903,6 +25414,15 @@
      "origin": "recalled-candidate",
      "note": "status page (candidate)",
      "verified_by": "channel-report"
+    },
+    {
+     "kind": "ghsa_repo",
+     "url": "https://api.github.com/repos/tailscale/tailscale/security-advisories",
+     "auth": "none",
+     "verified": false,
+     "checked_at": "2026-12-12",
+     "repo_checked": "git ls-remote HEAD ok 2026-12-12",
+     "notes": "GitHub repository advisories of the vendor's own open-source product (same-named repo of its org). Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it."
     }
    ],
    "notes": "coverage loop batch E 2026-12-11: new vendor; sdk/env names recalled from memory; npm/pypi names marked registry_exists were fetched (existence only, owner not checked); status channel is a candidate"
@@ -24963,7 +25483,11 @@
     }
    ],
    "channels": [],
-   "notes": "coverage loop batch E 2026-12-11: new vendor; sdk/env names recalled from memory; npm/pypi names marked registry_exists were fetched (existence only, owner not checked); status channel is a candidate"
+   "notes": "coverage loop batch E 2026-12-11: new vendor; sdk/env names recalled from memory; npm/pypi names marked registry_exists were fetched (existence only, owner not checked); status channel is a candidate",
+   "github_orgs": [
+    "percy"
+   ],
+   "github_orgs_basis": "the org the vendor publishes its GitHub Actions under"
   },
   {
    "slug": "browserstack",
@@ -25040,7 +25564,11 @@
      "verified_by": "channel-report"
     }
    ],
-   "notes": "coverage loop batch E 2026-12-11: new vendor; sdk/env names recalled from memory; npm/pypi names marked registry_exists were fetched (existence only, owner not checked); status channel is a candidate"
+   "notes": "coverage loop batch E 2026-12-11: new vendor; sdk/env names recalled from memory; npm/pypi names marked registry_exists were fetched (existence only, owner not checked); status channel is a candidate",
+   "github_orgs": [
+    "browserstack"
+   ],
+   "github_orgs_basis": "the org the vendor publishes its GitHub Actions under"
   },
   {
    "slug": "saucelabs",
@@ -25176,7 +25704,11 @@
     }
    ],
    "channels": [],
-   "notes": "coverage loop batch E 2026-12-11: new vendor; sdk/env names recalled from memory; npm/pypi names marked registry_exists were fetched (existence only, owner not checked); status channel is a candidate"
+   "notes": "coverage loop batch E 2026-12-11: new vendor; sdk/env names recalled from memory; npm/pypi names marked registry_exists were fetched (existence only, owner not checked); status channel is a candidate",
+   "github_orgs": [
+    "coverallsapp"
+   ],
+   "github_orgs_basis": "the org the vendor publishes its GitHub Actions under"
   },
   {
    "slug": "firebolt",
@@ -25696,7 +26228,11 @@
      "verified_by": "channel-report"
     }
    ],
-   "notes": "added by coverage loop batch H 2026-12-11; sdk/env/prefix names recalled from memory, not fetched; status channel is a candidate unless verified=true"
+   "notes": "added by coverage loop batch H 2026-12-11; sdk/env/prefix names recalled from memory, not fetched; status channel is a candidate unless verified=true",
+   "github_orgs": [
+    "WarpBuilds"
+   ],
+   "github_orgs_basis": "the org the vendor publishes its GitHub Actions under"
   },
   {
    "slug": "mintlify",
@@ -25818,6 +26354,15 @@
      "origin": "recalled-candidate",
      "note": "status page (candidate)",
      "verified_by": "channel-report"
+    },
+    {
+     "kind": "ghsa_repo",
+     "url": "https://api.github.com/repos/firecrawl/firecrawl/security-advisories",
+     "auth": "none",
+     "verified": false,
+     "checked_at": "2026-12-12",
+     "repo_checked": "git ls-remote HEAD ok 2026-12-12",
+     "notes": "GitHub repository advisories of the vendor's own open-source product (same-named repo of its org). Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it."
     }
    ],
    "notes": "added by coverage loop batch H 2026-12-11; sdk/env/prefix names recalled from memory, not fetched; status channel is a candidate unless verified=true"
@@ -26261,6 +26806,15 @@
      "origin": "websearch-result",
      "note": "RubyGems blog, security response posts (search result: blog.rubygems.org/2025/08/25/rubygems-security-response.html)",
      "verified_by": "channel-report"
+    },
+    {
+     "kind": "ghsa_repo",
+     "url": "https://api.github.com/repos/rubygems/rubygems/security-advisories",
+     "auth": "none",
+     "verified": false,
+     "checked_at": "2026-12-12",
+     "repo_checked": "git ls-remote HEAD ok 2026-12-12",
+     "notes": "GitHub repository advisories of the vendor's own open-source product (same-named repo of its org). Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it."
     }
    ],
    "notes": "added by coverage loop batch J 2026-12-12; sdk/env/prefix names recalled from memory, not fetched; channels are WebSearch result URLs, verified:false"
@@ -26649,9 +27203,22 @@
      "origin": "websearch-result",
      "note": "Expo changelog (candidate)",
      "verified_by": "channel-report"
+    },
+    {
+     "kind": "ghsa_repo",
+     "url": "https://api.github.com/repos/expo/expo/security-advisories",
+     "auth": "none",
+     "verified": false,
+     "checked_at": "2026-12-12",
+     "repo_checked": "git ls-remote HEAD ok 2026-12-12",
+     "notes": "GitHub repository advisories of the vendor's own open-source product (same-named repo of its org). Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it."
     }
    ],
-   "notes": "added by coverage loop batch J 2026-12-12; sdk/env/prefix names recalled from memory, not fetched; channels are WebSearch result URLs, verified:false"
+   "notes": "added by coverage loop batch J 2026-12-12; sdk/env/prefix names recalled from memory, not fetched; channels are WebSearch result URLs, verified:false",
+   "github_orgs": [
+    "expo"
+   ],
+   "github_orgs_basis": "the org the vendor publishes its GitHub Actions under"
   },
   {
    "slug": "tauri",
@@ -26732,6 +27299,15 @@
      "origin": "websearch-result",
      "note": "Tauri blog (candidate)",
      "verified_by": "channel-report"
+    },
+    {
+     "kind": "ghsa_repo",
+     "url": "https://api.github.com/repos/tauri-apps/tauri/security-advisories",
+     "auth": "none",
+     "verified": false,
+     "checked_at": "2026-12-12",
+     "repo_checked": "git ls-remote HEAD ok 2026-12-12",
+     "notes": "GitHub repository advisories of the vendor's own open-source product (same-named repo of its org). Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it."
     }
    ],
    "notes": "added by coverage loop batch J 2026-12-12; sdk/env/prefix names recalled from memory, not fetched; channels are WebSearch result URLs, verified:false"
@@ -27214,6 +27790,15 @@
      "note": "vendor status or security page recalled, not fetched (host blocked in this session); verify-channels probes it weekly",
      "checked_at": "2026-12-12T06:48:39Z",
      "verified_by": "channel-report"
+    },
+    {
+     "kind": "ghsa_repo",
+     "url": "https://api.github.com/repos/ringcentral/ringcentral/security-advisories",
+     "auth": "none",
+     "verified": false,
+     "checked_at": "2026-12-12",
+     "repo_checked": "git ls-remote HEAD ok 2026-12-12",
+     "notes": "GitHub repository advisories of the vendor's own open-source product (same-named repo of its org). Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it."
     }
    ],
    "notes": "batch K 2026-12-12: provider SDK vendor of notification/messaging stacks; npm/pypi names fetched from the registries (repository field read); other ecosystems recalled, unchecked."
@@ -28207,7 +28792,11 @@
      "note": "vendor status or security page recalled, not fetched (host blocked in this session); verify-channels probes it weekly"
     }
    ],
-   "notes": "batch K 2026-12-12: provider SDK vendor of notification/messaging stacks; npm/pypi names fetched from the registries (repository field read); other ecosystems recalled, unchecked."
+   "notes": "batch K 2026-12-12: provider SDK vendor of notification/messaging stacks; npm/pypi names fetched from the registries (repository field read); other ecosystems recalled, unchecked.",
+   "github_orgs": [
+    "SonarSource"
+   ],
+   "github_orgs_basis": "the org the vendor publishes its GitHub Actions under"
   },
   {
    "slug": "mend-renovate",

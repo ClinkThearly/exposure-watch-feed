@@ -83,6 +83,7 @@ LIMITS = {
     "bundle_days": 8,
     "llm_items": 20, "llm_max_usd": 0.10, "llm_timeout_s": 20,
     "news_feeds_per_run": 16, "named_org_items": 60,
+    "kev_osv_per_run": 40, "kev_osv_aliases": 2, "kev_osv_cache": 4000, "kev_osv_bytes": 2 << 20,
 }
 SOURCE_TIMEOUT_S = 30
 RUN_DEADLINE_S = 540             # the job has 12 minutes; setup, cache and deploy need the rest
@@ -768,6 +769,47 @@ def _channel_list(entry):
     return uniq
 
 
+STATUS_PLATFORMS = ("statuspage.io", "instatus.com", "betteruptime.com", "incident.io", "status.io", "statuspal.io", "hund.io",
+                    "sorryapp.com", "cachethq.io", "uptime.com")
+_STATUS_WORD = re.compile(r"^(?:status[-]?(?P<a>[a-z0-9-]+)|(?P<b>[a-z0-9-]+?)[-]?status)$")
+_SECOND_LEVEL = {"co", "com", "net", "org", "gov", "ac", "edu"}
+
+
+def _reg_label(host):
+    """The registrable label of a host: acme of api.acme.com and of acme.co.uk."""
+    parts = [x for x in host.lower().split(".") if x]
+    if len(parts) >= 3 and parts[-2] in _SECOND_LEVEL and len(parts[-1]) == 2:
+        return parts[-3]
+    return parts[-2] if len(parts) >= 2 else ""
+
+
+def status_host_of(host, domains, slug=""):
+    """Is `host` a status page of the vendor whose domains are `domains` (and slug `slug`)? Only the status-page shapes:
+    a hosted platform page named after the vendor (acme.statuspage.io, acme.instatus.com, status.acme.incident.io),
+    a status sub-domain of the vendor's name under another suffix (status.acme.io for acme.com), or a status domain that
+    carries the vendor's name (acmestatus.com, status-acme.com). Callers use it only for a channel the vendor declares."""
+    host = (host or "").lower().rstrip(".")
+    labels = {_reg_label(d) for d in domains} | ({slug.replace("-", "")} if slug else set())
+    labels = {x.replace("-", "") for x in labels if len(x.replace("-", "")) >= 3}
+    if not host or not labels:
+        return False
+    for plat in STATUS_PLATFORMS:
+        if host.endswith("." + plat):
+            left = host[: -len(plat) - 1].split(".")
+            return any(re.sub(r"(?:^status-?|-?status$)", "", x).replace("-", "") in labels for x in left)
+    parts = host.split(".")
+    reg = _reg_label(host)
+    if parts[0] == "status" and reg.replace("-", "") in labels:
+        return True
+    m = _STATUS_WORD.match(reg)
+    return bool(m and (m.group("a") or m.group("b") or "").replace("-", "") in labels)
+
+
+def own_hosts(v):
+    """A catalogue vendor's own hosts: its domains, its advisory hosts and the status pages it declares."""
+    return set(v.get("domains") or ()) | set(v.get("status_hosts") or ()) | set(v.get("advisory_domains") or ())
+
+
 class Catalogue:
     def __init__(self, data_dir):
         self.files, self.vendors, self.alias, self.edge, self.saas, self.errors = {}, {}, {}, [], [], []
@@ -828,6 +870,14 @@ class Catalogue:
             host = urllib.parse.urlsplit(d if "://" in d else "https://" + d).hostname
             if host:
                 v["domains"].add(host.lower().lstrip("."))
+        for d in _strings(entry.get("advisory_domains")):   # the project's own advisory hosts (feed side only; never a usage signal)
+            host = urllib.parse.urlsplit(d if "://" in d else "https://" + d).hostname
+            if host:
+                v.setdefault("advisory_domains", set()).add(host.lower().lstrip("."))
+        for ch in _channel_list(entry):           # a status page on its own host, declared by this vendor, speaks for it
+            host = (urllib.parse.urlsplit(ch.get("url") or "").hostname or "").lower()
+            if host and ch.get("official") is not False and status_host_of(host, v["domains"], slug):
+                v.setdefault("status_hosts", set()).add(host)
         for p in entry.get("products") or []:
             if isinstance(p, str):
                 p = {"slug": p}
@@ -918,7 +968,7 @@ class Catalogue:
             return bool(flag)
         host = (urllib.parse.urlsplit(url).hostname or "").lower()
         v = self.vendors.get(vslug)
-        return bool(v and any(host == d or host.endswith("." + d) for d in v["domains"]))
+        return bool(v and _on_domain(host, own_hosts(v)))
 
     def published(self):
         """The catalogue as published: every data file, with keys that could describe a user removed."""
@@ -1167,6 +1217,105 @@ def src_cisa_kev(ctx, sst):
     guard = track_full_list(ctx, sst, "cisa-kev", asserted, KEV_URL, "authoritative")
     return {"status": "partial" if guard.get("guard") else "ok", "items": len(asserted), "changed": changed,
             "error": "shrink_guard" if guard.get("guard") else None}
+
+
+OSV_API = "https://api.osv.dev/v1/vulns/"
+
+
+def _osv_packages(rec):
+    """{purl: (ranges, versions)} of an OSV record's package-ecosystem entries; ids it is an alias of."""
+    out = {}
+    for aff in (rec.get("affected") or [])[:50] if isinstance(rec, dict) else []:
+        pkg = aff.get("package") if isinstance(aff, dict) else None
+        if not isinstance(pkg, dict):
+            continue
+        ptype = OSV_TYPES.get(pkg.get("ecosystem"))
+        purl = make_purl(ptype, pkg.get("name")) if ptype and ptype != "githubactions" else None
+        if not purl:
+            continue
+        ranges, versions = osv_ranges(aff)
+        if not ranges and not versions:
+            continue
+        r0, v0 = out.get(purl, ([], []))
+        out[purl] = (_union(r0, ranges or []), sorted(set(v0) | set(versions or [])))
+    aliases = [a for a in (rec.get("aliases") or [])[:20] if isinstance(a, str) and REF.match(a)] if isinstance(rec, dict) else []
+    rid = rec.get("id") if isinstance(rec, dict) and isinstance(rec.get("id"), str) else None
+    return out, ([rid] if rid and REF.match(rid) else []) + aliases
+
+
+def src_kev_packages(ctx, sst):
+    """KEV names vendors and products; an exploited application library also needs a package subject so the flag reaches
+    the repositories that install it. For each KEV CVE: OSV's record for the CVE (and, when that has no package entries,
+    up to two of its aliases, e.g. the GHSA) gives the affected packages and ranges; each becomes an `exploited`
+    statement with a purl subject, refs = the CVE and its aliases (so a client merges it with the OSV advisory it already
+    holds). Lookups are bounded per run (newest KEV entries first) and cached in the source state; a CVE with no package
+    record is cached as such. Only CVE ids go to OSV."""
+    kev = sorted((st for st in ctx.ledger.all().values() if st["kind"] == "exploited" and st["status"] == "normal"
+                  and st["refs"] and any(e["url"] == KEV_URL for e in st["sources"])),
+                 key=lambda st: (st.get("first_seen_at") or ctx.stamp, st["refs"][0]), reverse=True)
+    cves = list(dict.fromkeys(st["refs"][0] for st in kev if re.fullmatch(r"CVE-\d{4}-\d{4,7}", st["refs"][0])))
+    quote_of = {st["refs"][0]: (st["sources"][0].get("quote") or st["refs"][0]) for st in kev}
+    cache = sst.get("osv") if isinstance(sst.get("osv"), dict) else {}
+    budget, looked, failed = LIMITS["kev_osv_per_run"], 0, 0
+
+    def fetch(ident):
+        try:
+            r = ctx.get(OSV_API + urllib.parse.quote(ident), limit=LIMITS["kev_osv_bytes"], accept="application/json", conditional=False)
+        except FetchError as err:
+            if err.code == "http_404":
+                return {}
+            raise
+        return load_json(r.body) if r.body else {}
+
+    for cve in cves:
+        if cve in cache or budget <= 0:
+            continue
+        budget -= 1
+        try:
+            rec = fetch(cve)
+            pkgs, ids = _osv_packages(rec)
+            for alias in [a for a in ids if a != cve and not a.startswith("CVE-")][:LIMITS["kev_osv_aliases"]]:
+                if pkgs:
+                    break
+                more, more_ids = _osv_packages(fetch(alias))
+                pkgs.update(more)
+                ids += more_ids
+        except FetchError:
+            failed += 1
+            if failed >= 3:
+                break             # OSV unreachable this run: the rest wait for the next one
+            continue
+        looked += 1
+        cache[cve] = {"ids": [i for i in dict.fromkeys(ids) if i != cve][:10],
+                      "packages": [[purl, r, v] for purl, (r, v) in sorted(pkgs.items())][:20]}
+    keep = set(cves)
+    cache = {k: v for k, v in cache.items() if k in keep}
+    if len(cache) > LIMITS["kev_osv_cache"]:
+        cache = dict(sorted(cache.items())[-LIMITS["kev_osv_cache"]:])
+    sst["osv"] = cache
+    asserted, changed = [], 0
+    for cve in cves:
+        row = cache.get(cve)
+        if not isinstance(row, dict):
+            continue
+        for purl, ranges, versions in row.get("packages") or []:
+            subject = {"type": "purl", "purl": purl, "ranges": ranges or None, "versions": versions or None}
+            quote = quote_of.get(cve) or cve
+            st = statement(source="kev-osv", kind="exploited", subject=subject, refs=[cve] + list(row.get("ids") or []),
+                           primary=cve, exploited=True, severity="unknown", status="normal", method="structured",
+                           sources=[src(KEV_URL, "authoritative", ctx.stamp, quote, quote),
+                                    src(OSV_API + cve, "authoritative", ctx.stamp, "", "")])
+            if valid(st):
+                asserted.append(st["id"])
+                changed += ctx.put(st)
+    out = {"status": "ok" if not failed else "partial", "items": len(asserted), "changed": changed, "looked_up": looked}
+    if failed:
+        out["error"] = "osv_unreachable"
+    if not failed:
+        g = track_full_list(ctx, sst, "kev-osv", asserted, KEV_URL, "authoritative")
+        if g.get("guard"):
+            out.update(status="partial", error="shrink_guard")
+    return out
 
 
 def src_vulncheck_kev(ctx, sst):
@@ -1722,9 +1871,10 @@ class _AdvisoryPage(HTMLParser):
                 return
 
 
-def html_candidates(body, base):
+def html_candidates(body, base, accept=None):
     """[(title, link)] of advisory-like entries in an HTML page, in page order: a CVE or advisory id, "security
-    advisory / bulletin / update", or a version string next to a security word. Navigation labels are skipped."""
+    advisory / bulletin / update", or a version string next to a security word (or, with `accept`, entries that
+    `accept(title)` keeps). Navigation labels are skipped."""
     parser = _AdvisoryPage(base)
     try:
         parser.feed(body.decode("utf-8", "replace"))
@@ -1739,8 +1889,11 @@ def html_candidates(body, base):
             link = safe_url(urllib.parse.urljoin(base, href))
         if len(title) < 10 or HTML_GENERIC.match(title):
             continue
-        ok = ID_SHAPES.search(title + " " + (link or "")) or HTML_ADVISORY.search(title) \
-            or (HTML_VERSION.search(title) and HTML_VERSION_WORDS.search(title))
+        if accept is not None:
+            ok = accept(title)
+        else:
+            ok = ID_SHAPES.search(title + " " + (link or "")) or HTML_ADVISORY.search(title) \
+                or (HTML_VERSION.search(title) and HTML_VERSION_WORDS.search(title))
         key = sha256(f"{link or ''}\n{title}".encode())[:16]
         if ok and key not in seen:
             seen.add(key)
@@ -1771,10 +1924,19 @@ def html_advisories(ctx, sst, vslug, kind, ch, url):
         refs = refs_in(title + " " + (link or ""))
         advisory = next((x for x in refs if not x.startswith("CVE-")), None)
         primary = advisory or (refs[0] if refs else "link:" + sha256(f"{link or url}\n{title}".encode())[:16])
-        st = statement(source=f"edge:{vslug}:html", kind=kind, subject=_vendor_subject(ctx, vslug, ch, title), refs=refs,
-                       primary=primary, exploited=True if EXPLOITED.search(title) else None, severity="unknown",
-                       status="pending", reason="entry on an HTML advisory page, found by change detection; not confirmed",
-                       method="rules", sources=[src(link or url, "vendor", ctx.stamp, make_quote(title), text)])
+        subject = _vendor_subject(ctx, vslug, ch, title)
+        parsed = own_fix(ctx, vslug, ch, url, refs, subject, title, title)
+        if parsed:
+            ranges, snippet = parsed
+            st = statement(source=f"edge:{vslug}:html", kind=kind, subject=_with_versions(subject, ranges, None), refs=refs,
+                           primary=primary, exploited=True if EXPLOITED.search(title) else None, severity="unknown",
+                           status="normal", method="rules",
+                           sources=[src(link or url, "vendor", ctx.stamp, make_quote(title, around=re.compile(re.escape(snippet))), text)])
+        else:
+            st = statement(source=f"edge:{vslug}:html", kind=kind, subject=subject, refs=refs,
+                           primary=primary, exploited=True if EXPLOITED.search(title) else None, severity="unknown",
+                           status="pending", reason="entry on an HTML advisory page, found by change detection; not confirmed",
+                           method="rules", sources=[src(link or url, "vendor", ctx.stamp, make_quote(title), text)])
         taken.append(key)
         if valid(st):
             n += 1
@@ -1814,13 +1976,59 @@ def parse_fixed_version(text):
     return [{"introduced": "0", "last_affected": ver}], last[0][1]
 
 
+_RELEASE_SECURITY = re.compile(r"\bsecurity (?:release|update|fix(?:es)?|patch(?:es)?|advisor(?:y|ies)|vulnerabilit(?:y|ies))\b|"
+                               r"\b(?:fixes|addresses|patches|includes fixes for) (?:the following )?(?:security|vulnerabilit|CVE-)", re.I)
+
+
+def parse_release_version(title, text):
+    """(ranges, matched text) for a release announcement: a title that names exactly one version, and a body that says it
+    is a security release (or fixes security issues). The release is the fix of its line: affected is the same major
+    line below it (the same major.minor for a 0.x or 1.x project, whose lines are minor versions)."""
+    vers = {m.group(1) for m in re.finditer(_VER, title or "")}
+    if len(vers) != 1 or PROMO_LEAD.search(title or "") and not re.search(r"\bsecurity\b", title or "", re.I):
+        return None
+    if not _RELEASE_SECURITY.search(text or ""):
+        return None
+    ver = next(iter(vers))
+    if not VERSION.match(ver):
+        return None
+    parts = ver.split(".")
+    start = f"{parts[0]}.0.0" if parts[0] not in ("0", "1") else f"{parts[0]}.{parts[1]}.0"
+    if start == ver or start + ".0" == ver:
+        return None
+    m = re.search(r"(?<![\w.])v?" + re.escape(ver) + r"(?![\w]|\.\d)", title)
+    line = parts[0] if parts[0] not in ("0", "1") else f"{parts[0]}.{parts[1]}"
+    return [{"introduced": start, "fixed": ver, "train": line}], m.group(0) if m else ver
+
+
+def channel_authoritative(ctx, vslug, ch, url):
+    """Is this channel the product project speaking about itself? Declared `authoritative`, or a feed/page on one of the
+    vendor's own hosts (catalogue `domains`, or a status page it declares) that the catalogue does not mark unofficial."""
+    if ch.get("authoritative"):
+        return True
+    if ch.get("official") is False:
+        return False
+    return ctx.cat.is_official(vslug, url, None)
+
+
+def own_fix(ctx, vslug, ch, url, refs, subject, text, title):
+    """(ranges, snippet) when an item of the product project's own channel names a CVE and its fixed version: "fixed in X"
+    style text with exactly one version, or a security release announcement whose title names one version. Else None."""
+    if not channel_authoritative(ctx, vslug, ch, url) or subject["type"] not in ("purl", "product"):
+        return None
+    if not any(x.startswith("CVE-") for x in refs):
+        return None
+    if len({m.group(1) for m in re.finditer(_VER, text or "")}) > 1:
+        return parse_release_version(title, text)   # several versions in the text: only a release title can say which one fixes
+    return parse_fixed_version(text) or parse_release_version(title, text)
+
+
 def rss_advisories(ctx, sst, vslug, kind, ch, url):
     r = ctx.get(url, limit=LIMITS["feed_bytes"], accept="application/rss+xml, application/atom+xml, application/xml")
     if r.status == 304:
         return {"status": "not_modified"}
     items = parse_feed(r.body)
     n = 0
-    own_feed = bool(ch.get("authoritative")) or (ch.get("raw_kind") == "security_bulletin_rss" and ctx.cat.is_official(vslug, url, None))
     for it in items:
         link = safe_url(it["link"]) or url
         text = clean(f"{it['title']} {it['text']}")
@@ -1834,9 +2042,7 @@ def rss_advisories(ctx, sst, vslug, kind, ch, url):
             subject = {"type": "vendor", "vendor": vslug}
         advisory = next((x for x in refs if not x.startswith("CVE-")), None)
         primary = advisory or (refs[0] if refs else "link:" + sha256(link.encode())[:16])
-        parsed = None
-        if own_feed and any(x.startswith("CVE-") for x in refs) and subject["type"] in ("purl", "product"):
-            parsed = parse_fixed_version(text)
+        parsed = own_fix(ctx, vslug, ch, url, refs, subject, text, it["title"])
         if parsed:
             ranges, snippet = parsed
             st = statement(source=f"edge:{vslug}:{ch['type']}", kind=kind, subject=_with_versions(subject, ranges, None),
@@ -2336,6 +2542,46 @@ def saas_items(ctx, sst, vslug, ch, url):
 
 
 
+def saas_html_items(ctx, sst, vslug, ch, url):
+    """A SaaS vendor's HTML page (security, trust or incident page): change detection as for edge advisory pages, bounded
+    per run by the same round robin. Entries that read as a security matter (security_relevance: a plain outage never)
+    become saas_incident statements; normal only when the page is the vendor's own and the entry reports an incident
+    (not a promotion or a how-to), else pending for corroboration."""
+    official = ctx.cat.is_official(vslug, url, ch.get("official"))
+    r = ctx.get(url, limit=LIMITS["html_bytes"], accept="text/html,application/xhtml+xml")
+    if r.status == 304:
+        return {"status": "not_modified"}
+    digest = sha256(r.body)
+    if sst.get("html_sha") == digest:
+        return {"status": "ok", "items": 0, "changed": 0}
+    cands = html_candidates(r.body, url, accept=lambda t: security_relevance(t)[0] and not FEATURE_STORY.search(t))
+    first = "html_seen" not in sst
+    known = set(sst.get("html_seen") or [])
+    fresh = [c for c in cands if c[0] not in known]
+    cap = LIMITS["html_items"] if not first else LIMITS["html_first_items"]
+    n = changed = 0
+    taken = []
+    for key, title, link in fresh[:cap]:
+        taken.append(key)
+        strong = security_relevance(title)[1]
+        normal = official and _incident_text(title)
+        refs = refs_in(title + " " + (link or ""))
+        st = statement(source=f"saas:{vslug}:html", kind="saas_incident", subject={"type": "vendor", "vendor": vslug},
+                       refs=refs, primary="link:" + sha256(f"{link or url}\n{title}".encode())[:16], exploited=None,
+                       severity="unknown", credential_types=ctx.cat.credential_types_in(vslug, title),
+                       status="normal" if normal else "pending",
+                       reason=None if normal else "entry on an HTML page, found by change detection; not confirmed",
+                       method="rules", sources=[src(link or url, "vendor" if official else "news", ctx.stamp,
+                                                    make_quote(title, around=STRONG if strong else WEAK), title)])
+        if valid(st):
+            n += 1
+            changed += ctx.put(st)
+    baseline = [c[0] for c in fresh] if first else taken
+    sst["html_seen"] = list(dict.fromkeys([c[0] for c in cands if c[0] in known] + baseline + sorted(known)))[:LIMITS["html_seen"]]
+    sst["html_sha"] = digest
+    return {"status": "ok", "items": n, "changed": changed}
+
+
 # ---- named organisations in security news: the catch-all for vendors no catalogue lists ----------------------------------
 # Headlines of the news and research feeds the collector's news watch reads (news_sources.json). When one reports a breach,
 # compromise, unauthorized access or leaked tokens AT an organisation, the organisation's name is taken by a few conservative
@@ -2490,7 +2736,8 @@ def news_plan(feeds, state):
 
 # ---- corroboration: a pending vendor statement the vendor itself, or a second independent source, backs -------------------
 INCIDENT_WORDS = re.compile(
-    r"\b(breach(?:ed|es)?|unauthori[sz]ed (?:access|party|actor|user|activity)|compromis(?:e|ed|ing)|security incident|"
+    r"\b(breach(?:ed|es)?|unauthori[sz]ed(?: (?:access|party|actor|user|activity))?|compromis(?:e|ed|ing)|security incident|"
+    r"hack(?:ed|s)?|stolen|exfiltrat(?:ed|ion)|ransomware|extortion|leak(?:ed|s)?|intrusion|"
     r"exposed (?:customer )?(?:credentials?|tokens?|api keys?|secrets?)|(?:credentials?|tokens?|api keys?|secrets?) (?:were |was |have been )?"
     r"(?:exposed|leaked|stolen)|rotate (?:your |all |any |the )?(?:api |access |secret |auth |personal )?(?:keys?|tokens?|credentials?|secrets?|passwords?))\b", re.I)
 PROMO_LEAD = re.compile(r"^\W*(introducing|announcing|new\b|launch(?:ing|es|ed)?|now (?:available|live)|how to|webinar|guide|best practices|why |learn |"
@@ -2499,9 +2746,24 @@ CORROBORATION_HOURS = 72
 CORROBORATED_KINDS = ("saas_incident", "vendor_advisory")
 
 
+# "hack" and "leak" also name harmless things: a growth hack, a hackathon is not matched (whole word), a memory leak, a
+# leak test; a quote whose only incident word is one of these is not an incident.
+BENIGN_INCIDENT = re.compile(r"\b(?:growth|life|productivity|seo|marketing) hacks?\b|\bhack (?:day|week|night)\b|"
+                             r"\b(?:memory|resource|connection|goroutine|handle|thread) leaks?\b|\bleak (?:test|detection|detector|check)s?\b|"
+                             r"\b401 unauthori[sz]ed\b|\bunauthori[sz]ed (?:error|response|status|exception)\b", re.I)
+
+
 def _incident_text(text):
     text = clean(text, 1000)
-    return bool(INCIDENT_WORDS.search(text)) and not PROMO_LEAD.search(text)
+    if PROMO_LEAD.search(text) or FEATURE_STORY.search(text[:200]) and not STRONG.search(text):
+        return False
+    hits = [m.group(0) for m in INCIDENT_WORDS.finditer(text)]
+    if not hits:
+        return False
+    soft = {"hack", "hacks", "leak", "leaks", "unauthorized", "unauthorised"}
+    if all(h.lower() in soft for h in hits) and BENIGN_INCIDENT.search(text):
+        return False
+    return True
 
 
 def _host(url):
@@ -2510,6 +2772,70 @@ def _host(url):
 
 def _on_domain(host, domains):
     return any(host == d or host.endswith("." + d) for d in domains)
+
+
+PRODUCT_CORROBORATED_KINDS = ("vendor_advisory", "edge_advisory")
+
+
+def _product_names(ctx, subject):
+    """Names a product subject goes by: the catalogue product's names, or a package's own name."""
+    if subject["type"] == "product":
+        v = ctx.cat.vendors.get(subject.get("vendor")) or {}
+        prod = (v.get("products") or {}).get(subject.get("product")) or {}
+        return {n for n in (prod.get("names") or {subject.get("product", "").replace("-", " ")}) if len(n) >= 3}
+    name = subject["purl"].split("/")[-1].split("@")[0]
+    names = {norm_name(urllib.parse.unquote(name))}
+    for v in ctx.cat.vendors.values():
+        for prod in v["products"].values():
+            if prod.get("purl") == subject["purl"]:
+                names |= prod["names"]
+    return {n for n in names if len(n) >= 3}
+
+
+def _same_product(a, b):
+    if a.get("type") != b.get("type"):
+        return False
+    return a.get("purl") == b.get("purl") if a["type"] == "purl" else (a.get("vendor"), a.get("product")) == (b.get("vendor"), b.get("product"))
+
+
+def _corroborate_product(ctx, st, snapshot):
+    """A pending product advisory naming a CVE becomes normal when an independent source (another host, not social) states
+    the same CVE about the same product, or quotes the CVE together with the product's name."""
+    cves = {r for r in st["refs"] if r.startswith("CVE-")}
+    if not cves:
+        return 0
+    names = _product_names(ctx, st["subject"])
+    hosts = {_host(e["url"]) for e in st["sources"]}
+    extra = []
+    for other in snapshot:
+        if other["id"] == st["id"] or other["status"] in ("withdrawn", "deprecated") or not cves & set(other.get("refs") or ()):
+            continue
+        same = _same_product(other["subject"], st["subject"])
+        for e in other["sources"]:
+            if e["tier"] == "social" or _host(e["url"]) in hosts:
+                continue
+            quote = norm_name(e["quote"])
+            named = any(c.lower() in e["quote"].lower() for c in cves) and \
+                any(re.search(r"(?<![a-z0-9])" + re.escape(n) + r"(?![a-z0-9])", quote) for n in names)
+            if same or named:
+                extra.append(e)
+                break
+    return _promote(ctx, st, extra) if extra else 0
+
+
+def _promote(ctx, st, extra):
+    """`st` as normal, method rules:corroborated, with up to three corroborating sources added."""
+    sources = list(st["sources"])
+    for e in sorted({e["url"]: e for e in extra}.values(), key=lambda e: e["url"])[:3]:
+        if e["url"] not in {x["url"] for x in sources}:
+            sources.append(e)
+    new = {k: val for k, val in st.items() if k != "reason"}
+    new.update(status="normal", method="rules:corroborated", sources=sources[:6])
+    before = ctx.ledger.current.get(st["id"])
+    if before is not None and core(before) == core(new):
+        ctx.ledger.changes.pop(st["id"], None)   # unchanged since the last run: no new line
+        return 0
+    return ctx.put(new)
 
 
 def corroborate(ctx):
@@ -2531,6 +2857,9 @@ def corroborate(ctx):
         return [e for e in st["sources"] if e["tier"] != "social" and (tiers is None or e["tier"] in tiers)]
 
     for st in snapshot:
+        if st["status"] == "pending" and st["kind"] in PRODUCT_CORROBORATED_KINDS and st["subject"].get("type") in ("product", "purl"):
+            done += _corroborate_product(ctx, st, snapshot)
+            continue
         if st["status"] != "pending" or st["kind"] not in CORROBORATED_KINDS or st["subject"].get("type") != "vendor":
             continue
         v = ctx.cat.vendors.get(st["subject"]["vendor"])
@@ -2541,7 +2870,7 @@ def corroborate(ctx):
         mine = [e for e in quotes(st) if _incident_text(e["quote"])]
         if not mine:
             continue   # nothing non-social that says an incident, whoever else says it
-        own = [e for e in mine if _on_domain(_host(e["url"]), v["domains"])]
+        own = [e for e in mine if _on_domain(_host(e["url"]), own_hosts(v))]
         extra = []
         if not own:
             hosts = {_host(e["url"]) for e in st["sources"]}
@@ -2558,17 +2887,7 @@ def corroborate(ctx):
                         break
         if not own and not extra:
             continue
-        sources = list(st["sources"])
-        for e in sorted({e["url"]: e for e in extra}.values(), key=lambda e: e["url"])[:3]:
-            if e["url"] not in {x["url"] for x in sources}:
-                sources.append(e)
-        new = {k: val for k, val in st.items() if k != "reason"}
-        new.update(status="normal", method="rules:corroborated", sources=sources[:6])
-        before = ctx.ledger.current.get(st["id"])
-        if before is not None and core(before) == core(new):
-            ctx.ledger.changes.pop(st["id"], None)   # unchanged since the last run: no new line
-            continue
-        done += ctx.put(new)
+        done += _promote(ctx, st, extra)
     return {"status": "ok", "items": done}
 
 
@@ -2797,10 +3116,13 @@ def channel_gate(ch, report):
     return None, ("unreachable" if probe else "unverified")
 
 
+SAAS_KINDS = ("rss", "atom", "statuspage", "html", "ghsa_repo")   # html: change detection, bounded per run like edge pages
+
+
 def source_plan(catalogue, report=None, state=None, news=None):
     """Every source of a run, in a fixed order: (id, function, verified_by). Vendor channels of a kind the job has no
     parser for (html, trust portals, sub-processor pages) are not planned; they are only probed by verify-channels."""
-    plan = [("cisa-kev", src_cisa_kev, None), ("vulncheck-kev", src_vulncheck_kev, None),
+    plan = [("cisa-kev", src_cisa_kev, None), ("vulncheck-kev", src_vulncheck_kev, None), ("kev-packages", src_kev_packages, None),
             ("ghsa-malware", src_ghsa_malware, None), (ACTIONS_ID, src_ghsa_actions, None),
             (VSCODE_ID, src_vscode_marketplace, None), (MCP_ID, src_ghsa_mcp, None)]
     for eco in MALWARE_ECOSYSTEMS:
@@ -2810,7 +3132,7 @@ def source_plan(catalogue, report=None, state=None, news=None):
             vslug = _slug_of(entry)
             kind = _kind_of_edge(entry) if group != "saas" else None
             for ch in _channel_list(entry):
-                if ch["type"] not in PARSED_KINDS or (group == "saas" and ch["type"] not in ("rss", "atom", "statuspage")):
+                if ch["type"] not in PARSED_KINDS or (group == "saas" and ch["type"] not in SAAS_KINDS):
                     continue
                 sid = f"{group}:{vslug}:{ch['type']}"
                 by, skip = channel_gate(ch, report)
@@ -2858,6 +3180,10 @@ def vendor_channel(ctx, sst, vslug, kind, ch, edge):
     else:
         if t in ("statuspage", "rss", "atom") and url:
             return saas_items(ctx, sst, vslug, ch, url)
+        if url and t == "html":
+            return saas_html_items(ctx, sst, vslug, ch, url)
+        if t == "ghsa_repo" and url:           # a SaaS vendor's own open-source product: its repository advisories
+            return ghsa_repo_advisories(ctx, sst, vslug, "vendor_advisory", ch, url)
     if ch.get("url") and not url:
         return {"status": "error", "error": "insecure_url"}
     return {"status": "unsupported", "error": f"type:{slugify(t)}"}

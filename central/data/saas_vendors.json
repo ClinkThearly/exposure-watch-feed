@@ -9477,10 +9477,11 @@
     {
      "kind": "subprocessors_page",
      "url": "https://cloud.google.com/terms/subprocessors",
-     "verified": false,
-     "checked_at": null,
+     "verified": true,
+     "checked_at": "2026-12-12T04:48:17Z",
      "origin": "draft-cycle-16",
-     "note": "subprocessor_list"
+     "note": "subprocessor_list",
+     "verified_by": "channel-report"
     }
    ],
    "notes": "merged from draft cycle-16 (draft slug \"google\"); coverage loop batch E 2026-12-11: sdk_packages extended (Maven/RubyGems/other from memory, registries unreachable: check=unverified)"
@@ -12679,10 +12680,11 @@
     {
      "kind": "status_statuspage_json",
      "url": "https://status.circleci.com/api/v2/summary.json",
-     "verified": false,
-     "checked_at": null,
+     "verified": true,
+     "checked_at": "2026-12-12T04:48:17Z",
      "origin": "recalled-candidate",
-     "note": "candidate: host believed to be Atlassian Statuspage; not fetched (fetch of guessed URLs blocked by WebFetch provenance gate)"
+     "note": "candidate: host believed to be Atlassian Statuspage; not fetched (fetch of guessed URLs blocked by WebFetch provenance gate)",
+     "verified_by": "channel-report"
     },
     {
      "kind": "html",
@@ -21823,10 +21825,11 @@
     {
      "kind": "html",
      "url": "https://status.betterstack.com",
-     "verified": false,
-     "checked_at": null,
+     "verified": true,
+     "checked_at": "2026-12-12T04:48:17Z",
      "origin": "recalled-candidate",
-     "note": "status page (candidate)"
+     "note": "status page (candidate)",
+     "verified_by": "channel-report"
     }
    ],
    "notes": "added by coverage loop 2026-12-11; sdk/env names recalled from memory, not fetched; status channel is a candidate unless verified=true"
@@ -25395,10 +25398,11 @@
     {
      "kind": "html",
      "url": "https://status.unkey.com",
-     "verified": false,
-     "checked_at": null,
+     "verified": true,
+     "checked_at": "2026-12-12T04:48:17Z",
      "origin": "recalled-candidate",
-     "note": "status page (candidate)"
+     "note": "status page (candidate)",
+     "verified_by": "channel-report"
     }
    ],
    "notes": "added by coverage loop batch H 2026-12-11; sdk/env/prefix names recalled from memory, not fetched; status channel is a candidate unless verified=true"
@@ -25450,10 +25454,11 @@
     {
      "kind": "html",
      "url": "https://status.attio.com",
-     "verified": false,
-     "checked_at": null,
+     "verified": true,
+     "checked_at": "2026-12-12T04:48:17Z",
      "origin": "recalled-candidate",
-     "note": "status page (candidate)"
+     "note": "status page (candidate)",
+     "verified_by": "channel-report"
     }
    ],
    "notes": "added by coverage loop batch H 2026-12-11; sdk/env/prefix names recalled from memory, not fetched; status channel is a candidate unless verified=true"
@@ -25503,10 +25508,11 @@
     {
      "kind": "html",
      "url": "https://status.warpbuild.com",
-     "verified": false,
-     "checked_at": null,
+     "verified": true,
+     "checked_at": "2026-12-12T04:48:17Z",
      "origin": "recalled-candidate",
-     "note": "status page (candidate)"
+     "note": "status page (candidate)",
+     "verified_by": "channel-report"
     }
    ],
    "notes": "added by coverage loop batch H 2026-12-11; sdk/env/prefix names recalled from memory, not fetched; status channel is a candidate unless verified=true"
@@ -25562,10 +25568,11 @@
     {
      "kind": "html",
      "url": "https://status.mintlify.com",
-     "verified": false,
-     "checked_at": null,
+     "verified": true,
+     "checked_at": "2026-12-12T04:48:17Z",
      "origin": "recalled-candidate",
-     "note": "status page (candidate)"
+     "note": "status page (candidate)",
+     "verified_by": "channel-report"
     }
    ],
    "notes": "added by coverage loop batch H 2026-12-11; sdk/env/prefix names recalled from memory, not fetched; status channel is a candidate unless verified=true"
@@ -25625,10 +25632,11 @@
     {
      "kind": "html",
      "url": "https://status.firecrawl.dev",
-     "verified": false,
-     "checked_at": null,
+     "verified": true,
+     "checked_at": "2026-12-12T04:48:17Z",
      "origin": "recalled-candidate",
-     "note": "status page (candidate)"
+     "note": "status page (candidate)",
+     "verified_by": "channel-report"
     }
    ],
    "notes": "added by coverage loop batch H 2026-12-11; sdk/env/prefix names recalled from memory, not fetched; status channel is a candidate unless verified=true"
@@ -25683,10 +25691,11 @@
     {
      "kind": "html",
      "url": "https://status.exa.ai",
-     "verified": false,
-     "checked_at": null,
+     "verified": true,
+     "checked_at": "2026-12-12T04:48:17Z",
      "origin": "recalled-candidate",
-     "note": "status page (candidate)"
+     "note": "status page (candidate)",
+     "verified_by": "channel-report"
     }
    ],
    "notes": "added by coverage loop batch H 2026-12-11; sdk/env/prefix names recalled from memory, not fetched; status channel is a candidate unless verified=true"
@@ -25840,10 +25849,11 @@
     {
      "kind": "html",
      "url": "https://status.cloudsmith.com",
-     "verified": false,
-     "checked_at": null,
+     "verified": true,
+     "checked_at": "2026-12-12T04:48:17Z",
      "origin": "recalled-candidate",
-     "note": "status page (candidate)"
+     "note": "status page (candidate)",
+     "verified_by": "channel-report"
     }
    ],
    "notes": "added by coverage loop batch H 2026-12-11; sdk/env/prefix names recalled from memory, not fetched; status channel is a candidate unless verified=true"

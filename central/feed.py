@@ -35,6 +35,7 @@ import gzip
 import hashlib
 import html
 import io
+import difflib
 import json
 import os
 import re
@@ -127,7 +128,7 @@ SEVERITY_WORDS = {"critical": "critical", "high": "high", "important": "high", "
                   "moderate": "medium", "low": "low", "none": "low", "informational": "low"}
 USER_SPECIFIC_KEY = re.compile(r"(watched|observed|repo_count|_repos?$|^repos?$|inventory|private_)", re.I)
 USER_SPECIFIC_BASIS = re.compile(r"(watched|observed|collector snapshot|state repo|private repo)", re.I)
-PUBLIC_KEYS = {"github_repo"}        # an upstream project's own repository, never the user's
+PUBLIC_KEYS = {"github_repo", "github_repos"}   # an upstream project's own repositories, never the user's        # an upstream project's own repository, never the user's
 UNPUBLISHED_KEYS = {"draft_import"}   # cycle-16 draft records, built partly from the user's own repositories
 PARSED_KINDS = {"rss", "atom", "csaf", "cve5", "statuspage", "jsonfeed", "ghsa_repo", "osv_list", "html"}
 VSCODE_CONTROL_URL = "https://main.vscode-cdn.net/extensions/marketplace.json"
@@ -746,6 +747,33 @@ def _strings(value):
     return []
 
 
+GH_REPO = re.compile(r"^[A-Za-z0-9](?:[A-Za-z0-9-]{0,38})/[A-Za-z0-9._-]{1,100}$")
+
+
+def sibling_repos(entry):
+    """[(owner/repo, product slug or None)] of a vendor's other public repositories (`github_repos`, vendor level or per product):
+    GitHub's org-wide advisory endpoint needs an org security-manager role, so the catalogue lists the service repositories and
+    each is polled like a project's own repository. A repository listed under a product is that product's; one listed only at
+    vendor level speaks for the vendor. Owners must be one of the vendor's `github_orgs` or its own `github_repo` owner."""
+    owners = {o.lower() for o in _strings(entry.get("github_orgs"))}
+    if isinstance(entry.get("github_repo"), str) and "/" in entry["github_repo"]:
+        owners.add(entry["github_repo"].split("/")[0].lower())
+    out, seen = [], set()
+    for p in entry.get("products") or []:
+        if not isinstance(p, dict):
+            continue
+        pslug = _slug_of({k: p.get(k) for k in ("slug", "product_id", "id", "product", "name") if p.get(k)})
+        for repo in _strings(p.get("github_repos"))[:20]:
+            if GH_REPO.match(repo) and repo.split("/")[0].lower() in owners and repo.lower() not in seen:
+                seen.add(repo.lower())
+                out.append((repo, pslug))
+    for repo in _strings(entry.get("github_repos"))[:40]:
+        if GH_REPO.match(repo) and repo.split("/")[0].lower() in owners and repo.lower() not in seen:
+            seen.add(repo.lower())
+            out.append((repo, None))
+    return out
+
+
 def _channel_list(entry):
     """Channels a vendor entry declares, as [{type, url, official, full_list}], in any of the shapes accepted."""
     out = []
@@ -790,6 +818,8 @@ def _channel_list(entry):
             domain = entry.get("csaf_domain") or next(iter(_strings(entry.get("domains"))), None)
             add("csaf", entry.get("csaf_provider_metadata_url") or entry.get("csaf_provider_metadata") or "",
                 {"domain": domain, "official": True})
+    for repo, product in sibling_repos(entry):   # a multi-repository project: each service repository's advisories
+        add("ghsa_repo", f"https://api.github.com/repos/{repo}/security-advisories", {"product": product, "sibling": True})
     seen, uniq = set(), []
     for ch in out:
         key = (ch["type"], ch["url"] or ch.get("domain"))
@@ -840,11 +870,19 @@ def own_hosts(v):
     return set(v.get("domains") or ()) | set(v.get("status_hosts") or ()) | set(v.get("advisory_domains") or ())
 
 
+_ONPREM = re.compile(r"(?<![a-z0-9])(?:ce\s*/?\s*ee|ce|ee|community(?: and enterprise)? editions?|enterprise editions?|self[- ]managed|"
+                     r"self[- ]hosted|on[- ]prem(?:ises)?|server|data center|datacenter)(?![a-z0-9])", re.I)
+_KEV_SUFFIX = re.compile(r"(?<![a-z0-9])(?:inc|incorporated|corp|corporation|ltd|limited|llc|plc|gmbh|co|company|ag|s a|sa|"
+                         r"technologies|technology|software|systems|networks|labs|group|project)(?![a-z0-9])", re.I)
+KEV_FUZZY = 0.9
+_KEV_STOP = frozenset("multiple products product products appliance appliances software server and or the".split())
+
+
 class Catalogue:
     def __init__(self, data_dir):
         self.files, self.vendors, self.alias, self.edge, self.saas, self.errors = {}, {}, {}, [], [], []
         self.credential_types = {}
-        self.equiv, self.images, self.software = {}, {}, []
+        self.equiv, self.images, self.software, self.repo_images = {}, {}, [], {}
         data_dir = Path(data_dir) if data_dir else None
         if data_dir and data_dir.is_dir():
             for path in sorted(data_dir.glob("*.json")):
@@ -854,9 +892,19 @@ class Catalogue:
                     self.files[path.stem] = json.loads(path.read_text(encoding="utf-8"))
                 except (OSError, ValueError, RecursionError):
                     self.errors.append(path.name)
+        self.groups, self.kev_names = {}, {}   # vendor slug -> {file stem}; (vendor, product) KEV spelling -> (vendor, product)
         for stem in sorted(self.files):
             for entry in _entries(self.files[stem]):
                 self._add_vendor(entry)
+                if _slug_of(entry):
+                    self.groups.setdefault(_slug_of(entry), set()).add(stem)
+            data = self.files[stem]
+            for row in (data.get("kev_names") if isinstance(data, dict) and isinstance(data.get("kev_names"), list) else [])[:2000]:
+                if isinstance(row, dict) and isinstance(row.get("to"), dict):
+                    key = (norm_name(row.get("vendor")), norm_name(row.get("product") or "*") if row.get("product") != "*" else "*")
+                    to = (slugify(row["to"].get("vendor")), slugify(row["to"].get("product")))
+                    if key[0] and SLUG.match(to[0]) and SLUG.match(to[1]):
+                        self.kev_names.setdefault(key, to)
             data = self.files[stem]
             if isinstance(data, dict):
                 for ct in _entries({"vendors": data.get("credential_types")}) if isinstance(data.get("credential_types"), list) else []:
@@ -932,6 +980,13 @@ class Catalogue:
                 key = image_key(img)
                 if key:
                     self.images.setdefault(key, (slug, pslug))
+            for repo in _strings(p.get("github_repo")) + _strings(p.get("github_repos")):   # <org>/<name> images a project publishes
+                if GH_REPO.match(repo):
+                    self.repo_images.setdefault(repo.lower(), (slug, pslug))
+        own = [pp for pp in v["products"] if pp == slug] or (list(v["products"]) if len(v["products"]) == 1 else [])
+        for repo in _strings(entry.get("github_repo"))[:1] if own else []:   # the vendor's own repository: the product of its name
+            if GH_REPO.match(repo):
+                self.repo_images.setdefault(repo.lower(), (slug, own[0]))
         for ct in entry.get("credential_types") or []:
             s = self._add_credential_type(ct, slug)
             if s:
@@ -953,6 +1008,9 @@ class Catalogue:
         hit = self.images.get(key) if key else None
         if key and not hit and "/" in key and re.search(r"[.:]", key.split("/", 1)[0]):
             hit = self.images.get(key.split("/", 1)[1])
+        if key and not hit:   # <org>/<name> where github.com/<org>/<name> is a catalogued project repository
+            tail = key.split("/", 1)[1] if key.count("/") == 2 and re.search(r"[.:]", key.split("/", 1)[0]) else key
+            hit = self.repo_images.get(tail)
         return {"vendor": hit[0], "product": hit[1]} if hit else None
 
     def subject_for(self, vendor_name, product_name):
@@ -969,6 +1027,116 @@ class Catalogue:
                         return {"type": "purl", "purl": prod["purl"], "ranges": None, "versions": None}
                     return {"type": "product", "vendor": vslug, "product": prod["slug"], "ranges": None, "versions": None}
         return {"type": "product", "vendor": vslug, "product": slugify(product_name), "ranges": None, "versions": None}
+
+    def _product_named(self, vslug, text, fuzzy=False):
+        """The product slug of vendor `vslug` that `text` names: an exact name, the text without the vendor's own name in front,
+        or (fuzzy) the one product whose name is a close spelling; else None."""
+        v = self.vendors.get(vslug)
+        key = norm_name(text)
+        if not v or not key:
+            return None
+        tries = [key]
+        for vn in sorted(v["names"], key=len, reverse=True):
+            if key.startswith(vn + " "):
+                tries.append(key[len(vn) + 1:])
+        tries += [m.group(1) for m in re.finditer(r"\(([^()]{2,40})\)", str(text or "").lower())]   # "(ASA)", "(ZCS)"
+        tries += [_ONPREM.sub(" ", t) for t in list(tries)]
+        tries += [_KEV_SUFFIX.sub(" ", t) for t in list(tries)]
+        tries = list(dict.fromkeys(" ".join(norm_name(re.sub(r"\([^()]*\)", " ", t)).split()) for t in tries))
+        tries = [t for t in tries if t and t not in _KEV_STOP]
+        tries += [f"{vn} {t}" for t in list(tries) for vn in sorted(v["names"]) if not t.startswith(vn + " ")][:40]   # Veeam "Backup & Replication"
+        prods = sorted(v["products"].values(), key=lambda p: p["slug"])
+        for t in tries:
+            for prod in prods:
+                if t in prod["names"] or slugify(t) in (prod["slug"], f"{vslug}-{prod['slug']}") or f"{vslug}-{slugify(t)}" == prod["slug"]:
+                    return prod["slug"]
+        for t in tries:                              # "SharePoint" for "SharePoint Server": one product whose name starts with it
+            lead = {prod["slug"] for prod in prods for n in prod["names"] if len(t) >= 4 and n.startswith(t + " ")}
+            if len(lead) == 1:
+                return next(iter(lead))
+        if fuzzy:
+            scored = sorted(((difflib.SequenceMatcher(None, t, n).ratio(), prod["slug"]) for t in tries
+                             for prod in v["products"].values() for n in prod["names"] if len(n) >= 4), reverse=True)
+            best = [x for x in scored if x[0] >= KEV_FUZZY]
+            if best and len({b[1] for b in best}) == 1 and not any(x[0] >= KEV_FUZZY - 0.07 and x[1] != best[0][1] for x in scored):
+                return best[0][1]
+        return None
+
+    def _vendor_of(self, name):
+        """The catalogue vendor slug a KEV vendor spelling names, else None: as written, then without a corporate suffix
+        (Inc, Corp, Ltd, Technologies...). A foundation (OpenJS Foundation) names no vendor: the product decides."""
+        key = norm_name(name)
+        if not key or re.search(r"\bfoundation\b", key) and key not in self.alias:
+            return None
+        for k in (key, norm_name(_KEV_SUFFIX.sub(" ", key))):
+            if k in self.alias:
+                return self.alias[k]
+        return None
+
+    def _is_saas(self, vslug):
+        return self.groups.get(vslug, set()) == {"saas_vendors"}
+
+    def resolve_kev(self, vendor_name, product_name):
+        """(vendor slug, product slug) of the catalogue product a KEV `vendorProject` / `product` pair names, else None. In order:
+        the catalogue's `kev_names` table; the vendor and one of its products; a product that leads with another vendor's name
+        (F5 "NGINX Plus", Meta "React Server Components"); a unique close spelling of one of the vendor's products. When the KEV
+        product names an on-premises edition (CE/EE, Server, Data Center, self-managed), a self-managed product wins over a SaaS
+        entry of the same name."""
+        vk, pk = norm_name(vendor_name), norm_name(product_name)
+        hit = self.kev_names.get((vk, pk)) or self.kev_names.get((vk, "*"))
+        if hit:
+            return hit
+        onprem = bool(_ONPREM.search(" " + pk + " "))
+        parts = [x for x in re.split(r"\s+and\s+|\s*[,/;]\s*", str(product_name or ""), flags=re.I) if norm_name(x)]
+        if len(parts) > 1 and not re.search(r"\bce\s*/\s*ee\b", str(product_name or ""), re.I):
+            for part in parts:                    # "NetScaler ADC and NetScaler Gateway": the first part the catalogue knows
+                found = self._resolve_one(vendor_name, part, onprem)
+                if found:
+                    return found
+        return self._resolve_one(vendor_name, product_name, onprem)
+
+    def _resolve_one(self, vendor_name, product_name, onprem):
+        vk, pk = norm_name(vendor_name), norm_name(product_name)
+        found = None
+        vslug = self._vendor_of(vendor_name)
+        if vslug:
+            prod = self._product_named(vslug, product_name)
+            if prod:
+                found = (vslug, prod)
+        if not found:                                 # the product leads with a vendor's (or a parent brand's) name
+            words = pk.split()
+            for size in range(len(words), 0, -1):
+                lead = " ".join(words[:size])
+                other = self.alias.get(lead)
+                if not other or vslug and other != vslug and slugify(lead) != other:
+                    continue                              # under a known vendor only another vendor's own name leads (F5 "NGINX")
+                rest = " ".join(words[size:])
+                prod = self._product_named(other, pk) or (self._product_named(other, rest) if rest else None)
+                if not prod and self.vendors[other]["products"]:
+                    own = [p for p in self.vendors[other]["products"] if p == other]
+                    prod = own[0] if own else (next(iter(self.vendors[other]["products"])) if len(self.vendors[other]["products"]) == 1 else None)
+                if prod:
+                    found = (other, prod)
+                    break
+        if not found and vslug:
+            prod = self._product_named(vslug, product_name, fuzzy=True)
+            if not prod and len(self.vendors[vslug]["products"]) == 1:
+                prod = next(iter(self.vendors[vslug]["products"]))   # a one-product vendor: its product
+            if prod:
+                found = (vslug, prod)
+        if onprem and found and not self._is_saas(found[0]):
+            prods = self.vendors[found[0]]["products"]
+            for suffix in ("dc", "server", "ce", "self-managed", "data-center"):   # Confluence (cloud) vs confluence-dc
+                if f"{found[1]}-{suffix}" in prods:
+                    return (found[0], f"{found[1]}-{suffix}")
+        if onprem and (not found or self._is_saas(found[0])):
+            hay = " " + (pk if vk and pk.startswith(vk) else f"{vk} {pk}") + " "
+            pool = sorted(((len(n), vs, p["slug"]) for vs, v in self.vendors.items() if not self._is_saas(vs)
+                           for p in v["products"].values() for n in p["names"] if len(n) >= 4 and f" {n} " in hay), reverse=True)
+            best = [x for x in pool if x[0] == pool[0][0]] if pool else []
+            if len({(b[1], b[2]) for b in best}) == 1:
+                found = (best[0][1], best[0][2])   # GitLab "CE/EE": the self-managed product, not the SaaS entry
+        return found
 
     def product_in_text(self, vslug, text):
         """The vendor's product named in `text` (longest alias wins), else None."""
@@ -1229,14 +1397,20 @@ def src_cisa_kev(ctx, sst):
     vulns = data.get("vulnerabilities") if isinstance(data, dict) else None
     if not isinstance(vulns, list):
         raise FetchError("bad_shape")
-    asserted, changed = [], 0
+    asserted, changed, unresolved = [], 0, set()
     for v in vulns[:LIMITS["kev_items"]]:
         if not isinstance(v, dict):
             continue
         cve = clean(v.get("cveID"), 30).upper()
         if not re.fullmatch(r"CVE-\d{4}-\d{4,7}", cve):
             continue
-        subject = ctx.cat.subject_for(clean(v.get("vendorProject"), 120), clean(v.get("product"), 120))
+        vname, pname = clean(v.get("vendorProject"), 120), clean(v.get("product"), 120)
+        pair = ctx.cat.resolve_kev(vname, pname)
+        if pair:
+            subject = ctx.cat.subject_for(*pair)
+        else:
+            subject = ctx.cat.subject_for(vname, pname)
+            unresolved.add(f"{vname} / {pname}")
         text = item_text(v)
         quote = v.get("shortDescription") or v.get("vulnerabilityName") or ""
         st = statement(source="cisa-kev", kind="exploited", subject=subject, refs=[cve], exploited=True,
@@ -1247,7 +1421,8 @@ def src_cisa_kev(ctx, sst):
             changed += ctx.put(st)
     guard = track_full_list(ctx, sst, "cisa-kev", asserted, KEV_URL, "authoritative")
     return {"status": "partial" if guard.get("guard") else "ok", "items": len(asserted), "changed": changed,
-            "error": "shrink_guard" if guard.get("guard") else None}
+            "error": "shrink_guard" if guard.get("guard") else None,
+            "unresolved_names": len(unresolved), "unresolved": sorted(unresolved)[:200]}   # KEV names the catalogue does not resolve
 
 
 OSV_API = "https://api.osv.dev/v1/vulns/"
@@ -2039,6 +2214,55 @@ def parse_release_version(title, text):
     return [{"introduced": start, "fixed": ver, "train": line}], m.group(0) if m else ver
 
 
+_DATE_LIKE = re.compile(r"^(?:(?:19|20)\d{2}\.\d{1,2}\.\d{1,2}|\d{1,2}\.\d{1,2}\.(?:19|20)\d{2})$")
+_VNUM = r"v?\d+\.\d+(?:\.\d+){0,2}(?![\w]|\.\d)"
+_VSEP = r"(?:\s+(?:mainline|stable|lts|version|versions|release|releases))*\s*(?:,\s*(?:and\s+|&\s+)?|\s+(?:and|&)\s+)(?:[A-Za-z][A-Za-z0-9]*-)?"   # a list, not prose ("fixed in X and in Y")
+_VLIST = re.compile(_VER + r"(?:" + _VSEP + _VNUM + r")+", re.I)   # "19.0.9, 18.11.12 and 18.10.15", "nginx-1.27.3 mainline and nginx-1.26.2"
+_RELEASE_WORDS = re.compile(r"\bsecurity\b|\bvulnerabilit(?:y|ies)\b|\bCVE-\d{4}-\d{4,7}\b", re.I)
+
+
+def _train_ranges(versions):
+    """One range per release train for the versions a multi-train security release lists: the train is the major, or the
+    major.minor when two listed versions share a major (or the major is 0/1, whose lines are minors); introduced is the
+    train's first release. None when the versions cannot be told apart by train."""
+    parts = [v.split(".") for v in versions]
+    majors = [p[0] for p in parts]
+    by_minor = len(set(majors)) < len(majors) or any(m in ("0", "1") for m in majors)
+    out, seen = [], set()
+    for v, p in zip(versions, parts):
+        if by_minor:
+            if len(p) < 3:
+                return None             # "17.2, 17.1": two-part versions of one major name no train
+            train, start = f"{p[0]}.{p[1]}", f"{p[0]}.{p[1]}.0"
+        else:
+            train, start = p[0], ".".join([p[0]] + ["0"] * (len(p) - 1))
+        if train in seen or start == v:
+            return None
+        seen.add(train)
+        out.append({"introduced": start, "fixed": v, "train": train})
+    return out
+
+
+def parse_release_trains(title, text):
+    """(ranges, matched text) for a security release that lists fixed versions on several release trains ("19.0.9, 18.11.12
+    and 18.10.15", "17.2, 16.6, 15.10, 14.15 and 13.18"): one range per listed train, introduced = the train's start, fixed =
+    the listed version. Trains not listed are not claimed. Needs the word security, vulnerability or a CVE id in the title or
+    body; a list that holds a date-like token (2026.12.01) is not a version list. The title's list wins over the body's."""
+    hay_title, hay_text = title or "", text or ""
+    if not _RELEASE_WORDS.search(hay_title + " " + hay_text):
+        return None
+    for hay in (hay_title, hay_text[:2000]):
+        m = _VLIST.search(hay)
+        if not m:
+            continue
+        vers = list(dict.fromkeys(x.group(1) for x in re.finditer(_VER, m.group(0))))
+        if len(vers) < 2 or len(vers) > 8 or any(_DATE_LIKE.match(v) or not VERSION.match(v) for v in vers):
+            return None
+        ranges = _train_ranges(vers)
+        return (ranges, m.group(0)) if ranges else None
+    return None
+
+
 def channel_authoritative(ctx, vslug, ch, url):
     """Is this channel the product project speaking about itself? Declared `authoritative`, or a feed/page on one of the
     vendor's own hosts (catalogue `domains`, or a status page it declares) that the catalogue does not mark unofficial."""
@@ -2054,6 +2278,9 @@ def own_fix(ctx, vslug, ch, url, refs, subject, text, title):
     style text with exactly one version, or a security release announcement whose title names one version. Else None."""
     if not channel_authoritative(ctx, vslug, ch, url) or subject["type"] not in ("purl", "product"):
         return None
+    trains = parse_release_trains(title, text)   # several trains fixed at once: one range per listed train
+    if trains:
+        return trains
     if not any(x.startswith("CVE-") for x in refs):
         return None
     if len({m.group(1) for m in re.finditer(_VER, text or "")}) > 1:
@@ -3582,6 +3809,9 @@ def run(out_dir, state_dir, now=None, *, data_dir=None, opener=None, llm_opener=
             sst["last_ok_at"] = ctx.stamp
         entry = {"status": status, "last_ok_at": sst.get("last_ok_at")}
         for k in ("items", "changed", "error", "redirect"):
+            if res.get(k) is not None:
+                entry[k] = res[k]
+        for k in ("unresolved_names", "unresolved"):   # KEV names with no catalogue product
             if res.get(k) is not None:
                 entry[k] = res[k]
         sources[sid] = entry

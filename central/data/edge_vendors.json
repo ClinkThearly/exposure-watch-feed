@@ -2477,6 +2477,400 @@
     "ubuntu.com"
    ],
    "advisory_domains_basis": "registrable domain of the vendor's own advisory channel hosts (shared hosts excluded)"
+  },
+  {
+   "slug": "react",
+   "name": "React",
+   "aliases": [],
+   "kind": "software",
+   "products": [
+    {
+     "slug": "react-server-components",
+     "name": "React Server Components",
+     "aliases": [
+      "React Server Components",
+      "RSC",
+      "react-server-dom-webpack"
+     ],
+     "github_repo": "facebook/react"
+    }
+   ],
+   "github_repo": "facebook/react",
+   "channels": [
+    {
+     "kind": "ghsa_repo",
+     "url": "https://api.github.com/repos/facebook/react/security-advisories",
+     "auth": "none",
+     "verified": false,
+     "repo_checked": "git ls-remote HEAD ok 2026-12-12",
+     "product": "react-server-components",
+     "notes": "GitHub repository advisories. Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it."
+    }
+   ],
+   "notes": "Added in fix Q (coverage loop): repository checked with git ls-remote 2026-12-12; images recalled, not fetched.",
+   "csaf": false
+  },
+  {
+   "slug": "nextjs",
+   "name": "Next.js",
+   "aliases": [
+    "Next.js",
+    "next"
+   ],
+   "kind": "software",
+   "products": [
+    {
+     "slug": "nextjs",
+     "name": "Next.js",
+     "aliases": [
+      "Next.js",
+      "next"
+     ],
+     "purl": "pkg:npm/next",
+     "github_repo": "vercel/next.js"
+    }
+   ],
+   "github_repo": "vercel/next.js",
+   "channels": [
+    {
+     "kind": "ghsa_repo",
+     "url": "https://api.github.com/repos/vercel/next.js/security-advisories",
+     "auth": "none",
+     "verified": false,
+     "repo_checked": "git ls-remote HEAD ok 2026-12-12",
+     "product": "nextjs",
+     "notes": "GitHub repository advisories. Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it."
+    }
+   ],
+   "notes": "Added in fix Q (coverage loop): repository checked with git ls-remote 2026-12-12; images recalled, not fetched.",
+   "csaf": false
+  },
+  {
+   "slug": "libgit2",
+   "name": "libgit2",
+   "aliases": [],
+   "kind": "software",
+   "products": [
+    {
+     "slug": "libgit2",
+     "name": "libgit2",
+     "aliases": [],
+     "github_repo": "libgit2/libgit2"
+    }
+   ],
+   "channels": [
+    {
+     "kind": "ghsa_repo",
+     "url": "https://api.github.com/repos/libgit2/libgit2/security-advisories",
+     "auth": "none",
+     "verified": false,
+     "repo_checked": "git ls-remote HEAD ok 2026-12-12",
+     "product": "libgit2",
+     "notes": "GitHub repository advisories. Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it."
+    }
+   ],
+   "notes": "Bundled library (fix Q): the collector emits it as a product row; repository checked with git ls-remote 2026-12-12.",
+   "github_repo": "libgit2/libgit2",
+   "csaf": false
+  },
+  {
+   "slug": "sqlite",
+   "name": "SQLite",
+   "aliases": [
+    "SQLite"
+   ],
+   "kind": "software",
+   "products": [
+    {
+     "slug": "sqlite",
+     "name": "SQLite",
+     "aliases": [
+      "SQLite"
+     ],
+     "github_repo": "sqlite/sqlite"
+    }
+   ],
+   "channels": [
+    {
+     "kind": "ghsa_repo",
+     "url": "https://api.github.com/repos/sqlite/sqlite/security-advisories",
+     "auth": "none",
+     "verified": false,
+     "repo_checked": "git ls-remote HEAD ok 2026-12-12",
+     "product": "sqlite",
+     "notes": "GitHub repository advisories. Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it."
+    }
+   ],
+   "notes": "Bundled library (fix Q): the collector emits it as a product row; repository checked with git ls-remote 2026-12-12.",
+   "github_repo": "sqlite/sqlite",
+   "csaf": false
+  },
+  {
+   "slug": "zstd",
+   "name": "Zstandard",
+   "aliases": [
+    "zstd",
+    "Zstandard",
+    "facebook zstd"
+   ],
+   "kind": "software",
+   "products": [
+    {
+     "slug": "zstd",
+     "name": "Zstandard",
+     "aliases": [
+      "zstd",
+      "Zstandard",
+      "facebook zstd"
+     ],
+     "github_repo": "facebook/zstd",
+     "emitted_as": [
+      {
+       "vendor": "facebook",
+       "product": "zstd"
+      }
+     ]
+    }
+   ],
+   "channels": [
+    {
+     "kind": "ghsa_repo",
+     "url": "https://api.github.com/repos/facebook/zstd/security-advisories",
+     "auth": "none",
+     "verified": false,
+     "repo_checked": "git ls-remote HEAD ok 2026-12-12",
+     "product": "zstd",
+     "notes": "GitHub repository advisories. Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it."
+    }
+   ],
+   "notes": "Bundled library (fix Q): the collector emits it as a product row; repository checked with git ls-remote 2026-12-12.",
+   "github_repo": "facebook/zstd",
+   "csaf": false
+  },
+  {
+   "slug": "librdkafka",
+   "name": "librdkafka",
+   "aliases": [],
+   "kind": "software",
+   "products": [
+    {
+     "slug": "librdkafka",
+     "name": "librdkafka",
+     "aliases": [],
+     "github_repo": "confluentinc/librdkafka",
+     "emitted_as": [
+      {
+       "vendor": "confluentinc",
+       "product": "librdkafka"
+      }
+     ]
+    }
+   ],
+   "channels": [
+    {
+     "kind": "ghsa_repo",
+     "url": "https://api.github.com/repos/confluentinc/librdkafka/security-advisories",
+     "auth": "none",
+     "verified": false,
+     "repo_checked": "git ls-remote HEAD ok 2026-12-12",
+     "product": "librdkafka",
+     "notes": "GitHub repository advisories. Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it."
+    }
+   ],
+   "notes": "Bundled library (fix Q): the collector emits it as a product row; repository checked with git ls-remote 2026-12-12.",
+   "github_repo": "confluentinc/librdkafka",
+   "csaf": false
+  },
+  {
+   "slug": "zlib",
+   "name": "zlib",
+   "aliases": [],
+   "kind": "software",
+   "products": [
+    {
+     "slug": "zlib",
+     "name": "zlib",
+     "aliases": [],
+     "github_repo": "madler/zlib"
+    }
+   ],
+   "channels": [
+    {
+     "kind": "ghsa_repo",
+     "url": "https://api.github.com/repos/madler/zlib/security-advisories",
+     "auth": "none",
+     "verified": false,
+     "repo_checked": "git ls-remote HEAD ok 2026-12-12",
+     "product": "zlib",
+     "notes": "GitHub repository advisories. Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it."
+    }
+   ],
+   "notes": "Bundled library (fix Q): the collector emits it as a product row; repository checked with git ls-remote 2026-12-12.",
+   "github_repo": "madler/zlib",
+   "csaf": false
+  },
+  {
+   "slug": "xz",
+   "name": "XZ Utils",
+   "aliases": [
+    "xz-utils",
+    "XZ Utils",
+    "liblzma"
+   ],
+   "kind": "software",
+   "products": [
+    {
+     "slug": "xz",
+     "name": "XZ Utils",
+     "aliases": [
+      "xz-utils",
+      "XZ Utils",
+      "liblzma"
+     ],
+     "github_repo": "tukaani-project/xz"
+    }
+   ],
+   "channels": [
+    {
+     "kind": "ghsa_repo",
+     "url": "https://api.github.com/repos/tukaani-project/xz/security-advisories",
+     "auth": "none",
+     "verified": false,
+     "repo_checked": "git ls-remote HEAD ok 2026-12-12",
+     "product": "xz",
+     "notes": "GitHub repository advisories. Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it."
+    }
+   ],
+   "notes": "Bundled library (fix Q): the collector emits it as a product row; repository checked with git ls-remote 2026-12-12.",
+   "github_repo": "tukaani-project/xz",
+   "csaf": false
+  },
+  {
+   "slug": "bzip2",
+   "name": "bzip2",
+   "aliases": [
+    "libbz2"
+   ],
+   "kind": "software",
+   "products": [
+    {
+     "slug": "bzip2",
+     "name": "bzip2",
+     "aliases": [
+      "libbz2"
+     ]
+    }
+   ],
+   "channels": [],
+   "notes": "Bundled library (fix Q): the collector emits it as a product row; repository checked with git ls-remote 2026-12-12.",
+   "csaf": false
+  },
+  {
+   "slug": "nghttp2",
+   "name": "nghttp2",
+   "aliases": [
+    "libnghttp2"
+   ],
+   "kind": "software",
+   "products": [
+    {
+     "slug": "nghttp2",
+     "name": "nghttp2",
+     "aliases": [
+      "libnghttp2"
+     ],
+     "github_repo": "nghttp2/nghttp2"
+    }
+   ],
+   "channels": [
+    {
+     "kind": "ghsa_repo",
+     "url": "https://api.github.com/repos/nghttp2/nghttp2/security-advisories",
+     "auth": "none",
+     "verified": false,
+     "repo_checked": "git ls-remote HEAD ok 2026-12-12",
+     "product": "nghttp2",
+     "notes": "GitHub repository advisories. Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it."
+    }
+   ],
+   "notes": "Bundled library (fix Q): the collector emits it as a product row; repository checked with git ls-remote 2026-12-12.",
+   "github_repo": "nghttp2/nghttp2",
+   "csaf": false
   }
- ]
+ ],
+ "kev_names": [
+  {
+   "vendor": "Google",
+   "product": "Chromium V8",
+   "to": {
+    "vendor": "google",
+    "product": "chrome"
+   }
+  },
+  {
+   "vendor": "Google",
+   "product": "Chromium",
+   "to": {
+    "vendor": "google",
+    "product": "chrome"
+   }
+  },
+  {
+   "vendor": "Google",
+   "product": "Chromium Mojo",
+   "to": {
+    "vendor": "google",
+    "product": "chrome"
+   }
+  },
+  {
+   "vendor": "SonicWall",
+   "product": "SMA100 Appliances",
+   "to": {
+    "vendor": "sonicwall",
+    "product": "sma"
+   }
+  },
+  {
+   "vendor": "SonicWall",
+   "product": "SMA1000 Appliances",
+   "to": {
+    "vendor": "sonicwall",
+    "product": "sma"
+   }
+  },
+  {
+   "vendor": "GitLab",
+   "product": "Community and Enterprise Editions",
+   "to": {
+    "vendor": "gitlab-ce",
+    "product": "gitlab-ce"
+   }
+  },
+  {
+   "vendor": "Meta",
+   "product": "React Server Components",
+   "to": {
+    "vendor": "react",
+    "product": "react-server-components"
+   }
+  },
+  {
+   "vendor": "Meta Platforms",
+   "product": "React Server Components",
+   "to": {
+    "vendor": "react",
+    "product": "react-server-components"
+   }
+  },
+  {
+   "vendor": "Vercel",
+   "product": "Next.js",
+   "to": {
+    "vendor": "nextjs",
+    "product": "nextjs"
+   }
+  }
+ ],
+ "kev_names_note": "Explicit KEV vendorProject/product spellings the resolver cannot derive (parent brands, renamed products). Public KEV names only."
 }

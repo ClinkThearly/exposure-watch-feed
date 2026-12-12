@@ -1698,7 +1698,15 @@
      "rotate_url": "https://workos.com/docs/keys"
     }
    ],
-   "channels": [],
+   "channels": [
+    {
+     "kind": "html",
+     "url": "https://status.workos.com/",
+     "verified": false,
+     "official": true,
+     "notes": "Vendor status page; URL taken from a WebSearch result 2026-12-12 (fix Q), not fetched. Platform unknown, so read as an html page until verify-channels probes it."
+    }
+   ],
    "notes": "merged from draft cycle-16 (see draft_import); coverage loop batch E 2026-12-11: sdk_packages extended (Maven/RubyGems/other from memory, registries unreachable: check=unverified)"
   },
   {
@@ -6777,7 +6785,15 @@
      "rotate_url": null
     }
    ],
-   "channels": [],
+   "channels": [
+    {
+     "kind": "html",
+     "url": "https://status.chargebee.com",
+     "verified": false,
+     "official": true,
+     "notes": "Vendor status page; URL taken from a WebSearch result 2026-12-12 (fix Q), not fetched. Platform unknown, so read as an html page until verify-channels probes it."
+    }
+   ],
    "notes": null
   },
   {
@@ -10657,7 +10673,15 @@
      "rotate_url": null
     }
    ],
-   "channels": [],
+   "channels": [
+    {
+     "kind": "html",
+     "url": "https://status.render.com",
+     "verified": false,
+     "official": true,
+     "notes": "Vendor status page; URL taken from a WebSearch result 2026-12-12 (fix Q), not fetched. Platform unknown, so read as an html page until verify-channels probes it."
+    }
+   ],
    "notes": "merged from draft cycle-16 (see draft_import); rnd_ recalled from GitHub list; unverified"
   },
   {
@@ -28912,7 +28936,15 @@
     "env_vars_basis": "recalled_from_vendor_docs_not_fetched"
    },
    "credential_types": [],
-   "channels": [],
+   "channels": [
+    {
+     "kind": "html",
+     "url": "https://status.cursor.com",
+     "verified": false,
+     "official": true,
+     "notes": "Vendor status page; URL taken from a WebSearch result 2026-12-12 (fix Q), not fetched. Platform unknown, so read as an html page until verify-channels probes it."
+    }
+   ],
    "notes": "Added from coverage-loop evidence: signals recalled, not fetched; no channels yet (no URL confirmed by search)."
   },
   {

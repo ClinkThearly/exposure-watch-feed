@@ -3064,6 +3064,12 @@
      "github_repo": "getsentry/sentry",
      "packages": [
       "pkg:pypi/sentry"
+     ],
+     "github_repos": [
+      "getsentry/self-hosted",
+      "getsentry/sentry",
+      "getsentry/relay",
+      "getsentry/snuba"
      ]
     }
    ],
@@ -3097,7 +3103,8 @@
      "notes": "Advisories published in a separate repository. Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it.",
      "verified_by": "channel-report"
     }
-   ]
+   ],
+   "github_repos_basis": "service repositories of self-hosted Sentry, checked with git ls-remote 2026-12-12"
   },
   {
    "slug": "victoriametrics",
@@ -7335,18 +7342,107 @@
       "Supabase self-hosted"
      ],
      "images": [
-      "supabase/postgres",
-      "supabase/studio",
-      "supabase/gotrue"
+      "supabase/studio"
      ],
      "github_repo": "supabase/supabase"
+    },
+    {
+     "slug": "supabase-auth",
+     "name": "Supabase Auth",
+     "aliases": [
+      "GoTrue",
+      "Supabase Auth"
+     ],
+     "github_repos": [
+      "supabase/auth"
+     ],
+     "images": [
+      "supabase/gotrue",
+      "supabase/auth"
+     ]
+    },
+    {
+     "slug": "supabase-postgres",
+     "name": "Supabase Postgres",
+     "aliases": [
+      "Supabase Postgres"
+     ],
+     "github_repos": [
+      "supabase/postgres"
+     ],
+     "images": [
+      "supabase/postgres"
+     ]
+    },
+    {
+     "slug": "supabase-storage",
+     "name": "Supabase Storage",
+     "aliases": [
+      "Supabase Storage API"
+     ],
+     "github_repos": [
+      "supabase/storage"
+     ],
+     "images": [
+      "supabase/storage-api"
+     ]
+    },
+    {
+     "slug": "supabase-realtime",
+     "name": "Supabase Realtime",
+     "aliases": [
+      "Supabase Realtime"
+     ],
+     "github_repos": [
+      "supabase/realtime"
+     ],
+     "images": [
+      "supabase/realtime"
+     ]
+    },
+    {
+     "slug": "supavisor",
+     "name": "Supavisor",
+     "aliases": [
+      "Supavisor"
+     ],
+     "github_repos": [
+      "supabase/supavisor"
+     ],
+     "images": [
+      "supabase/supavisor"
+     ]
+    },
+    {
+     "slug": "supabase-edge-runtime",
+     "name": "Supabase Edge Runtime",
+     "aliases": [
+      "Supabase Edge Runtime"
+     ],
+     "github_repos": [
+      "supabase/edge-runtime"
+     ],
+     "images": [
+      "supabase/edge-runtime"
+     ]
+    },
+    {
+     "slug": "postgres-meta",
+     "name": "postgres-meta",
+     "aliases": [
+      "Supabase postgres-meta"
+     ],
+     "github_repos": [
+      "supabase/postgres-meta"
+     ],
+     "images": [
+      "supabase/postgres-meta"
+     ]
     }
    ],
    "github_repo": "supabase/supabase",
    "images": [
-    "supabase/postgres",
-    "supabase/studio",
-    "supabase/gotrue"
+    "supabase/studio"
    ],
    "channels": [
     {
@@ -7360,7 +7456,8 @@
      "notes": "GitHub repository advisories for the project's repo. Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it.",
      "verified_by": "channel-report"
     }
-   ]
+   ],
+   "github_repos_basis": "service repositories of the self-hosted stack, each checked with git ls-remote 2026-12-12; images recalled from the self-hosting compose file, not fetched"
   },
   {
    "slug": "appwrite",
@@ -8334,7 +8431,13 @@
      "images": [
       "rust"
      ],
-     "github_repo": "rust-lang/rust"
+     "github_repo": "rust-lang/rust",
+     "emitted_as": [
+      {
+       "vendor": "rust-lang",
+       "product": "rust"
+      }
+     ]
     }
    ],
    "github_repo": "rust-lang/rust",
@@ -11773,7 +11876,9 @@
   {
    "slug": "curl",
    "name": "curl",
-   "aliases": [],
+   "aliases": [
+    "haxx"
+   ],
    "kind": "software",
    "products": [
     {
@@ -11786,7 +11891,13 @@
      "images": [
       "curlimages/curl"
      ],
-     "github_repo": "curl/curl"
+     "github_repo": "curl/curl",
+     "emitted_as": [
+      {
+       "vendor": "haxx",
+       "product": "curl"
+      }
+     ]
     }
    ],
    "github_repo": "curl/curl",
@@ -14353,6 +14464,205 @@
    ],
    "channels": [],
    "notes": "Self-managed (Data Center / Server) product of Atlassian, distinct from the cloud products of the atlassian vendor. Images only; no advisory channel yet (no URL confirmed by search)."
+  },
+  {
+   "slug": "erlang-otp",
+   "name": "Erlang/OTP",
+   "aliases": [
+    "Erlang",
+    "OTP",
+    "Erlang OTP"
+   ],
+   "kind": "software",
+   "products": [
+    {
+     "slug": "erlang-otp",
+     "name": "Erlang/OTP",
+     "aliases": [
+      "Erlang",
+      "OTP",
+      "Erlang OTP",
+      "Erlang/OTP SSH"
+     ],
+     "github_repo": "erlang/otp",
+     "images": [
+      "erlang"
+     ],
+     "emitted_as": [
+      {
+       "vendor": "erlang",
+       "product": "otp"
+      }
+     ]
+    }
+   ],
+   "github_repo": "erlang/otp",
+   "images": [
+    "erlang"
+   ],
+   "channels": [
+    {
+     "kind": "ghsa_repo",
+     "url": "https://api.github.com/repos/erlang/otp/security-advisories",
+     "auth": "none",
+     "verified": false,
+     "repo_checked": "git ls-remote HEAD ok 2026-12-12",
+     "product": "erlang-otp",
+     "notes": "GitHub repository advisories. Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it."
+    }
+   ],
+   "notes": "Added in fix Q (coverage loop): repository checked with git ls-remote 2026-12-12; images recalled, not fetched."
+  },
+  {
+   "slug": "elixir",
+   "name": "Elixir",
+   "aliases": [
+    "Elixir"
+   ],
+   "kind": "software",
+   "products": [
+    {
+     "slug": "elixir",
+     "name": "Elixir",
+     "aliases": [
+      "Elixir"
+     ],
+     "github_repo": "elixir-lang/elixir",
+     "images": [
+      "elixir"
+     ],
+     "emitted_as": [
+      {
+       "vendor": "elixir-lang",
+       "product": "elixir"
+      }
+     ]
+    }
+   ],
+   "github_repo": "elixir-lang/elixir",
+   "images": [
+    "elixir"
+   ],
+   "channels": [
+    {
+     "kind": "ghsa_repo",
+     "url": "https://api.github.com/repos/elixir-lang/elixir/security-advisories",
+     "auth": "none",
+     "verified": false,
+     "repo_checked": "git ls-remote HEAD ok 2026-12-12",
+     "product": "elixir",
+     "notes": "GitHub repository advisories. Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it."
+    }
+   ],
+   "notes": "Added in fix Q (coverage loop): repository checked with git ls-remote 2026-12-12; images recalled, not fetched."
+  },
+  {
+   "slug": "imgproxy",
+   "name": "imgproxy",
+   "aliases": [],
+   "kind": "software",
+   "products": [
+    {
+     "slug": "imgproxy",
+     "name": "imgproxy",
+     "aliases": [],
+     "github_repo": "imgproxy/imgproxy",
+     "images": [
+      "darthsim/imgproxy",
+      "ghcr.io/imgproxy/imgproxy"
+     ]
+    }
+   ],
+   "github_repo": "imgproxy/imgproxy",
+   "images": [
+    "darthsim/imgproxy"
+   ],
+   "channels": [
+    {
+     "kind": "ghsa_repo",
+     "url": "https://api.github.com/repos/imgproxy/imgproxy/security-advisories",
+     "auth": "none",
+     "verified": false,
+     "repo_checked": "git ls-remote HEAD ok 2026-12-12",
+     "product": "imgproxy",
+     "notes": "GitHub repository advisories. Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it."
+    }
+   ],
+   "notes": "Added in fix Q (coverage loop): repository checked with git ls-remote 2026-12-12; images recalled, not fetched."
+  },
+  {
+   "slug": "rustfs",
+   "name": "RustFS",
+   "aliases": [
+    "RustFS"
+   ],
+   "kind": "software",
+   "products": [
+    {
+     "slug": "rustfs",
+     "name": "RustFS",
+     "aliases": [
+      "RustFS"
+     ],
+     "github_repo": "rustfs/rustfs",
+     "images": [
+      "rustfs/rustfs"
+     ]
+    }
+   ],
+   "github_repo": "rustfs/rustfs",
+   "images": [
+    "rustfs/rustfs"
+   ],
+   "channels": [
+    {
+     "kind": "ghsa_repo",
+     "url": "https://api.github.com/repos/rustfs/rustfs/security-advisories",
+     "auth": "none",
+     "verified": false,
+     "repo_checked": "git ls-remote HEAD ok 2026-12-12",
+     "product": "rustfs",
+     "notes": "GitHub repository advisories. Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it."
+    }
+   ],
+   "notes": "Added in fix Q (coverage loop): repository checked with git ls-remote 2026-12-12; images recalled, not fetched."
+  },
+  {
+   "slug": "orioledb",
+   "name": "OrioleDB",
+   "aliases": [
+    "OrioleDB"
+   ],
+   "kind": "software",
+   "products": [
+    {
+     "slug": "orioledb",
+     "name": "OrioleDB",
+     "aliases": [
+      "OrioleDB"
+     ],
+     "github_repo": "orioledb/orioledb",
+     "images": [
+      "orioledb/orioledb"
+     ]
+    }
+   ],
+   "github_repo": "orioledb/orioledb",
+   "images": [
+    "orioledb/orioledb"
+   ],
+   "channels": [
+    {
+     "kind": "ghsa_repo",
+     "url": "https://api.github.com/repos/orioledb/orioledb/security-advisories",
+     "auth": "none",
+     "verified": false,
+     "repo_checked": "git ls-remote HEAD ok 2026-12-12",
+     "product": "orioledb",
+     "notes": "GitHub repository advisories. Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it."
+    }
+   ],
+   "notes": "Added in fix Q (coverage loop): repository checked with git ls-remote 2026-12-12; images recalled, not fetched."
   }
  ]
 }

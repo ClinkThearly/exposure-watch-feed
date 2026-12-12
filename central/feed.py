@@ -2735,7 +2735,7 @@ def verify_channels(data_dir, out_path, *, state_dir=None, now=None, opener=None
     env = os.environ if env is None else env
     cat = Catalogue(data_dir)
     jobs = []
-    for group, entries in (("edge", cat.edge), ("saas", cat.saas)):
+    for group, entries in (("edge", cat.edge), ("saas", cat.saas), ("software", cat.software)):
         for entry in sorted(entries, key=_slug_of):
             for ch in _channel_list(entry):
                 if ch.get("url"):

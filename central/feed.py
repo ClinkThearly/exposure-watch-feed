@@ -881,6 +881,16 @@ _KEV_SUFFIX = re.compile(r"(?<![a-z0-9])(?:inc|incorporated|corp|corporation|ltd
                          r"technologies|technology|software|systems|networks|labs|group|project)(?![a-z0-9])", re.I)
 KEV_FUZZY = 0.9
 _KEV_STOP = frozenset("multiple products product products appliance appliances software server and or the".split())
+# words that name a kind of product, not one product: they never tie a KEV product to a catalogue product on their own
+_GENERIC_TOKENS = frozenset("server client mobile devices multiple products software platform suite firmware driver app application os "
+                            "system service gateway appliance manager console portal web cloud enterprise edition core framework "
+                            "library tool tools".split())
+
+
+def _generic_name(name):
+    """True for a product name or alias that is one generic word ("Server"): too loose to match on."""
+    t = norm_name(name).split()
+    return len(t) == 1 and t[0] in _GENERIC_TOKENS
 
 
 class Catalogue:
@@ -1079,7 +1089,7 @@ class Catalogue:
         prods = sorted(v["products"].values(), key=lambda p: p["slug"])
         for t in tries:
             for prod in prods:
-                if t in prod["names"] or slugify(t) in (prod["slug"], f"{vslug}-{prod['slug']}") or f"{vslug}-{slugify(t)}" == prod["slug"]:
+                if t in prod["names"] and not _generic_name(t) or slugify(t) in (prod["slug"], f"{vslug}-{prod['slug']}") or f"{vslug}-{slugify(t)}" == prod["slug"]:
                     return prod["slug"]
         for t in tries:                              # "SharePoint" for "SharePoint Server": one product whose name starts with it
             lead = {prod["slug"] for prod in prods for n in prod["names"] if len(t) >= 4 and n.startswith(t + " ")}
@@ -1128,6 +1138,23 @@ class Catalogue:
     def _is_saas(self, vslug):
         return self.groups.get(vslug, set()) == {"saas_vendors"}
 
+    def _product_tokens(self, vslug, prod_slug, kev_vendor=""):
+        """The non-generic words of catalogue product (vslug, prod_slug): its names, aliases and slug, without generic words and
+        without the vendor's own name."""
+        v = self.vendors.get(vslug, {})
+        own = {t for n in v.get("names", ()) for t in n.split()} | set(norm_name(kev_vendor).split())
+        prod = v.get("products", {}).get(prod_slug, {})
+        words = {t for n in (*prod.get("names", ()), prod_slug.replace("-", " ")) for t in n.split()}
+        return words - _GENERIC_TOKENS - own
+
+    def _shares_product_token(self, vslug, prod_slug, kev_vendor, kev_product):
+        """True when the KEV product string shares a non-generic word with the catalogue product's names/aliases (the vendor's own
+        name and generic words such as server, mobile, devices do not count): a vendor named after the KEV vendorProject must not
+        take unrelated products of that vendor (Arm Mali, Dell dbutil, Samsung Mobile Devices)."""
+        own = {t for n in self.vendors.get(vslug, {}).get("names", ()) for t in n.split()} | set(norm_name(kev_vendor).split())
+        words = set(norm_name(kev_product).split()) - _GENERIC_TOKENS - own
+        return bool(words & self._product_tokens(vslug, prod_slug, kev_vendor))
+
     def resolve_kev(self, vendor_name, product_name, strict=False):
         """(vendor slug, product slug) of the catalogue product a KEV `vendorProject` / `product` pair names, else None. In order:
         the catalogue's `kev_names` table; the vendor and one of its products; a product that leads with another vendor's name
@@ -1175,8 +1202,8 @@ class Catalogue:
             prod = self._product_named(vslug, product_name, fuzzy=True)
             if not prod and len(self.vendors[vslug]["products"]) == 1:
                 only = next(iter(self.vendors[vslug]["products"].values()))
-                if not (only.get("image_only") and only["slug"] != vslug):   # Red Hat's only product is the UBI image: not JBoss, Polkit, Libuser
-                    prod = only["slug"]                      # a one-product vendor: its product
+                if not (only.get("image_only") and only["slug"] != vslug) and self._shares_product_token(vslug, only["slug"], vendor_name, product_name):
+                    prod = only["slug"]                      # a one-product vendor: its product, when the KEV product names it (not Arm Mali)
             if prod:
                 found = (vslug, prod)
         if found and not (self._vendor_agrees(vendor_name, found[0]) or strict and self._org_agrees(vendor_name, found[0])):
@@ -1189,7 +1216,8 @@ class Catalogue:
         if onprem and (not found or self._is_saas(found[0])):
             hay = " " + (pk if vk and pk.startswith(vk) else f"{vk} {pk}") + " "
             pool = sorted(((len(n), vs, p["slug"]) for vs, v in self.vendors.items() if not self._is_saas(vs)
-                           for p in v["products"].values() for n in p["names"] if len(n) >= 4 and f" {n} " in hay), reverse=True)
+                           for p in v["products"].values() for n in p["names"] if len(n) >= 4 and f" {n} " in hay and not _generic_name(n)
+                           and self._shares_product_token(vs, p["slug"], vendor_name, product_name)), reverse=True)
             best = [x for x in pool if x[0] == pool[0][0]] if pool else []
             if len({(b[1], b[2]) for b in best}) == 1:
                 found = (best[0][1], best[0][2])   # GitLab "CE/EE": the self-managed product, not the SaaS entry

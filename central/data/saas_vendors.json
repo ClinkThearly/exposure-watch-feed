@@ -848,6 +848,11 @@
     {
      "slug": "pingid",
      "name": "PingID"
+    },
+    {
+     "slug": "forgerock-am",
+     "name": "ForgeRock Access Management (AM)",
+     "product_kind": "self-hosted-software"
     }
    ],
    "signals": {
@@ -30358,5 +30363,16 @@
    "channels": [],
    "notes": "Added from coverage-loop evidence: signals recalled, not fetched; no channels yet (no URL confirmed by search)."
   }
- ]
+ ],
+ "kev_names": [
+  {
+   "vendor": "ForgeRock",
+   "product": "Access Management (AM)",
+   "to": {
+    "vendor": "ping-identity",
+    "product": "forgerock-am"
+   }
+  }
+ ],
+ "kev_names_note": "Explicit KEV vendorProject/product spellings for products in this file (catalogue bulk-merge 2026-12-12, from coverage-loop categories/work/kev_coverage.json; public KEV names only)."
 }

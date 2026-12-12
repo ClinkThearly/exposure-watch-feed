@@ -2501,10 +2501,12 @@
      "kind": "ghsa_repo",
      "url": "https://api.github.com/repos/facebook/react/security-advisories",
      "auth": "none",
-     "verified": false,
+     "verified": true,
      "repo_checked": "git ls-remote HEAD ok 2026-12-12",
      "product": "react-server-components",
-     "notes": "GitHub repository advisories. Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it."
+     "notes": "GitHub repository advisories. Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it.",
+     "checked_at": "2026-12-12T11:58:02Z",
+     "verified_by": "channel-report"
     }
    ],
    "notes": "Added in fix Q (coverage loop): repository checked with git ls-remote 2026-12-12; images recalled, not fetched.",
@@ -2536,10 +2538,12 @@
      "kind": "ghsa_repo",
      "url": "https://api.github.com/repos/vercel/next.js/security-advisories",
      "auth": "none",
-     "verified": false,
+     "verified": true,
      "repo_checked": "git ls-remote HEAD ok 2026-12-12",
      "product": "nextjs",
-     "notes": "GitHub repository advisories. Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it."
+     "notes": "GitHub repository advisories. Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it.",
+     "checked_at": "2026-12-12T11:58:02Z",
+     "verified_by": "channel-report"
     }
    ],
    "notes": "Added in fix Q (coverage loop): repository checked with git ls-remote 2026-12-12; images recalled, not fetched.",
@@ -2563,10 +2567,12 @@
      "kind": "ghsa_repo",
      "url": "https://api.github.com/repos/libgit2/libgit2/security-advisories",
      "auth": "none",
-     "verified": false,
+     "verified": true,
      "repo_checked": "git ls-remote HEAD ok 2026-12-12",
      "product": "libgit2",
-     "notes": "GitHub repository advisories. Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it."
+     "notes": "GitHub repository advisories. Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it.",
+     "checked_at": "2026-12-12T11:58:02Z",
+     "verified_by": "channel-report"
     }
    ],
    "notes": "Bundled library (fix Q): the collector emits it as a product row; repository checked with git ls-remote 2026-12-12.",
@@ -2595,10 +2601,12 @@
      "kind": "ghsa_repo",
      "url": "https://api.github.com/repos/sqlite/sqlite/security-advisories",
      "auth": "none",
-     "verified": false,
+     "verified": true,
      "repo_checked": "git ls-remote HEAD ok 2026-12-12",
      "product": "sqlite",
-     "notes": "GitHub repository advisories. Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it."
+     "notes": "GitHub repository advisories. Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it.",
+     "checked_at": "2026-12-12T11:58:02Z",
+     "verified_by": "channel-report"
     }
    ],
    "notes": "Bundled library (fix Q): the collector emits it as a product row; repository checked with git ls-remote 2026-12-12.",
@@ -2637,10 +2645,12 @@
      "kind": "ghsa_repo",
      "url": "https://api.github.com/repos/facebook/zstd/security-advisories",
      "auth": "none",
-     "verified": false,
+     "verified": true,
      "repo_checked": "git ls-remote HEAD ok 2026-12-12",
      "product": "zstd",
-     "notes": "GitHub repository advisories. Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it."
+     "notes": "GitHub repository advisories. Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it.",
+     "checked_at": "2026-12-12T11:58:02Z",
+     "verified_by": "channel-report"
     }
    ],
    "notes": "Bundled library (fix Q): the collector emits it as a product row; repository checked with git ls-remote 2026-12-12.",
@@ -2671,10 +2681,12 @@
      "kind": "ghsa_repo",
      "url": "https://api.github.com/repos/confluentinc/librdkafka/security-advisories",
      "auth": "none",
-     "verified": false,
+     "verified": true,
      "repo_checked": "git ls-remote HEAD ok 2026-12-12",
      "product": "librdkafka",
-     "notes": "GitHub repository advisories. Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it."
+     "notes": "GitHub repository advisories. Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it.",
+     "checked_at": "2026-12-12T11:58:02Z",
+     "verified_by": "channel-report"
     }
    ],
    "notes": "Bundled library (fix Q): the collector emits it as a product row; repository checked with git ls-remote 2026-12-12.",
@@ -2699,10 +2711,12 @@
      "kind": "ghsa_repo",
      "url": "https://api.github.com/repos/madler/zlib/security-advisories",
      "auth": "none",
-     "verified": false,
+     "verified": true,
      "repo_checked": "git ls-remote HEAD ok 2026-12-12",
      "product": "zlib",
-     "notes": "GitHub repository advisories. Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it."
+     "notes": "GitHub repository advisories. Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it.",
+     "checked_at": "2026-12-12T11:58:02Z",
+     "verified_by": "channel-report"
     }
    ],
    "notes": "Bundled library (fix Q): the collector emits it as a product row; repository checked with git ls-remote 2026-12-12.",
@@ -2735,10 +2749,12 @@
      "kind": "ghsa_repo",
      "url": "https://api.github.com/repos/tukaani-project/xz/security-advisories",
      "auth": "none",
-     "verified": false,
+     "verified": true,
      "repo_checked": "git ls-remote HEAD ok 2026-12-12",
      "product": "xz",
-     "notes": "GitHub repository advisories. Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it."
+     "notes": "GitHub repository advisories. Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it.",
+     "checked_at": "2026-12-12T11:58:02Z",
+     "verified_by": "channel-report"
     }
    ],
    "notes": "Bundled library (fix Q): the collector emits it as a product row; repository checked with git ls-remote 2026-12-12.",
@@ -2787,10 +2803,12 @@
      "kind": "ghsa_repo",
      "url": "https://api.github.com/repos/nghttp2/nghttp2/security-advisories",
      "auth": "none",
-     "verified": false,
+     "verified": true,
      "repo_checked": "git ls-remote HEAD ok 2026-12-12",
      "product": "nghttp2",
-     "notes": "GitHub repository advisories. Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it."
+     "notes": "GitHub repository advisories. Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it.",
+     "checked_at": "2026-12-12T11:58:02Z",
+     "verified_by": "channel-report"
     }
    ],
    "notes": "Bundled library (fix Q): the collector emits it as a product row; repository checked with git ls-remote 2026-12-12.",

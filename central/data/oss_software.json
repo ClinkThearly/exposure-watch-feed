@@ -11771,8 +11771,10 @@
      "kind": "html",
      "url": "https://busybox.net/news.html",
      "auth": "none",
-     "verified": false,
-     "notes": "The BusyBox project's own news page (release announcements, security fixes). Replaces the mirror/busybox GitHub channel, which was a mirror, not the project. URL from a search result for the project's news page; unverified until verify-channels probes it."
+     "verified": true,
+     "notes": "The BusyBox project's own news page (release announcements, security fixes). Replaces the mirror/busybox GitHub channel, which was a mirror, not the project. URL from a search result for the project's news page; unverified until verify-channels probes it.",
+     "checked_at": "2026-12-12T11:58:02Z",
+     "verified_by": "channel-report"
     }
    ],
    "advisory_domains": [
@@ -14157,11 +14159,12 @@
      "kind": "ghsa_repo",
      "url": "https://api.github.com/repos/GoogleCloudPlatform/cloud-sql-proxy/security-advisories",
      "auth": "none",
-     "verified": false,
-     "checked_at": "2026-12-12",
+     "verified": true,
+     "checked_at": "2026-12-12T11:58:02Z",
      "repo_checked": "git ls-remote HEAD ok 2026-12-12",
      "product": "cloud-sql-proxy",
-     "notes": "GitHub repository advisories for the project's repo. Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it."
+     "notes": "GitHub repository advisories for the project's repo. Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it.",
+     "verified_by": "channel-report"
     }
    ],
    "images": [
@@ -14254,11 +14257,12 @@
      "kind": "ghsa_repo",
      "url": "https://api.github.com/repos/astral-sh/uv/security-advisories",
      "auth": "none",
-     "verified": false,
-     "checked_at": "2026-12-12",
+     "verified": true,
+     "checked_at": "2026-12-12T11:58:02Z",
      "repo_checked": "git ls-remote HEAD ok 2026-12-12",
      "product": "uv",
-     "notes": "GitHub repository advisories for the project's repo. Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it."
+     "notes": "GitHub repository advisories for the project's repo. Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it.",
+     "verified_by": "channel-report"
     }
    ],
    "images": [
@@ -14314,11 +14318,12 @@
      "kind": "ghsa_repo",
      "url": "https://api.github.com/repos/devcontainers/images/security-advisories",
      "auth": "none",
-     "verified": false,
-     "checked_at": "2026-12-12",
+     "verified": true,
+     "checked_at": "2026-12-12T11:58:02Z",
      "repo_checked": "git ls-remote HEAD ok 2026-12-12",
      "product": "devcontainer-images",
-     "notes": "GitHub repository advisories for the project's repo. Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it."
+     "notes": "GitHub repository advisories for the project's repo. Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it.",
+     "verified_by": "channel-report"
     }
    ],
    "images": [
@@ -14505,10 +14510,12 @@
      "kind": "ghsa_repo",
      "url": "https://api.github.com/repos/erlang/otp/security-advisories",
      "auth": "none",
-     "verified": false,
+     "verified": true,
      "repo_checked": "git ls-remote HEAD ok 2026-12-12",
      "product": "erlang-otp",
-     "notes": "GitHub repository advisories. Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it."
+     "notes": "GitHub repository advisories. Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it.",
+     "checked_at": "2026-12-12T11:58:02Z",
+     "verified_by": "channel-report"
     }
    ],
    "notes": "Added in fix Q (coverage loop): repository checked with git ls-remote 2026-12-12; images recalled, not fetched."
@@ -14548,10 +14555,12 @@
      "kind": "ghsa_repo",
      "url": "https://api.github.com/repos/elixir-lang/elixir/security-advisories",
      "auth": "none",
-     "verified": false,
+     "verified": true,
      "repo_checked": "git ls-remote HEAD ok 2026-12-12",
      "product": "elixir",
-     "notes": "GitHub repository advisories. Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it."
+     "notes": "GitHub repository advisories. Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it.",
+     "checked_at": "2026-12-12T11:58:02Z",
+     "verified_by": "channel-report"
     }
    ],
    "notes": "Added in fix Q (coverage loop): repository checked with git ls-remote 2026-12-12; images recalled, not fetched."
@@ -14582,10 +14591,12 @@
      "kind": "ghsa_repo",
      "url": "https://api.github.com/repos/imgproxy/imgproxy/security-advisories",
      "auth": "none",
-     "verified": false,
+     "verified": true,
      "repo_checked": "git ls-remote HEAD ok 2026-12-12",
      "product": "imgproxy",
-     "notes": "GitHub repository advisories. Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it."
+     "notes": "GitHub repository advisories. Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it.",
+     "checked_at": "2026-12-12T11:58:02Z",
+     "verified_by": "channel-report"
     }
    ],
    "notes": "Added in fix Q (coverage loop): repository checked with git ls-remote 2026-12-12; images recalled, not fetched."
@@ -14619,10 +14630,12 @@
      "kind": "ghsa_repo",
      "url": "https://api.github.com/repos/rustfs/rustfs/security-advisories",
      "auth": "none",
-     "verified": false,
+     "verified": true,
      "repo_checked": "git ls-remote HEAD ok 2026-12-12",
      "product": "rustfs",
-     "notes": "GitHub repository advisories. Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it."
+     "notes": "GitHub repository advisories. Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it.",
+     "checked_at": "2026-12-12T11:58:02Z",
+     "verified_by": "channel-report"
     }
    ],
    "notes": "Added in fix Q (coverage loop): repository checked with git ls-remote 2026-12-12; images recalled, not fetched."
@@ -14656,10 +14669,12 @@
      "kind": "ghsa_repo",
      "url": "https://api.github.com/repos/orioledb/orioledb/security-advisories",
      "auth": "none",
-     "verified": false,
+     "verified": true,
      "repo_checked": "git ls-remote HEAD ok 2026-12-12",
      "product": "orioledb",
-     "notes": "GitHub repository advisories. Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it."
+     "notes": "GitHub repository advisories. Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it.",
+     "checked_at": "2026-12-12T11:58:02Z",
+     "verified_by": "channel-report"
     }
    ],
    "notes": "Added in fix Q (coverage loop): repository checked with git ls-remote 2026-12-12; images recalled, not fetched."

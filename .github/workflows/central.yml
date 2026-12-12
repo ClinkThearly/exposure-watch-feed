@@ -81,6 +81,8 @@ jobs:
   verify:
     if: github.event.schedule == '17 4 * * *' || (github.event_name == 'workflow_dispatch' && inputs.job == 'verify')
     runs-on: ubuntu-slim
+    permissions:
+      contents: write   # only to publish channel-report.json (public probe results) on the `reports` branch
     timeout-minutes: 12
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -104,3 +106,13 @@ jobs:
           name: channel-report
           path: channel-report.json
           retention-days: 90
+      - name: Publish the report on the reports branch (public facts only)
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          set -eu
+          mkdir pub && cp channel-report.json pub/ && cd pub
+          git init -q -b reports && git config user.name "exposure-watch-feed" && git config user.email "actions@users.noreply.github.com"
+          git add channel-report.json && git commit -qm "Channel report $(date -u +%Y-%m-%dT%H:%MZ)"
+          git push -q -f "https://x-access-token:${GH_TOKEN}@github.com/${REPO}.git" reports

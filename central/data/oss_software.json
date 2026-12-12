@@ -1,7 +1,7 @@
 {
  "schema": 1,
  "generated_at": "2026-12-11T00:00:00Z",
- "method_note": "Widely self-hosted open-source software that ships container images. Built from recall; every github_repo was checked to exist with git ls-remote on 2026-12-11 (failures dropped). ghsa_repo channels are unverified until the weekly verify-channels probe; rss channels are recalled, not fetched. `images` are Docker image repositories (official, vendor and bitnami namespaces; registry host and tag are ignored when matching). `emitted_as` lists the vendor/product spelling the collector emits for the same product. `packages` on a product (batch E 2026-12-11): version-less purls (`pkg:maven/group/artifact`, a trailing `*` is a prefix) of libraries that ARE the product (a server's own artifacts, a UI package versioned with it). Registry existence of npm and pypi names was checked on 2026-12-11; Maven, Go and crates names were not reachable and are from memory. The collector links a repository holding such a package to the product as a possible match, and drops it when the package's own advisory already covers the same id.",
+ "method_note": "Widely self-hosted open-source software that ships container images. Built from recall; every github_repo was checked to exist with git ls-remote on 2026-12-11 (failures dropped). ghsa_repo channels are unverified until the weekly verify-channels probe; rss channels are recalled, not fetched. `images` are Docker image repositories (official, vendor and bitnami namespaces; registry host and tag are ignored when matching). `emitted_as` lists the vendor/product spelling the collector emits for the same product. `packages` on a product (batch E 2026-12-11): version-less purls (`pkg:maven/group/artifact`, a trailing `*` is a prefix) of libraries that ARE the product (a server's own artifacts, a UI package versioned with it). Registry existence of npm and pypi names was checked on 2026-12-11; Maven, Go and crates names were not reachable and are from memory. The collector links a repository holding such a package to the product as a possible match, and drops it when the package's own advisory already covers the same id. Batch H (2026-12-11): sibling products of multi-product OSS vendors (observability, databases, operators, exporters, brokers) and common third-party images (distroless, busybox, toxiproxy, WireGuard, pnpm); same repo verification (git ls-remote); Go/Maven `packages` and image names are from memory. Products that share a repository (promtail, vmagent) reuse the parent repo's advisories.",
  "vendors": [
   {
    "slug": "mongodb",
@@ -8077,6 +8077,4970 @@
      "checked_at": "2026-12-11",
      "repo_checked": "git ls-remote HEAD ok 2026-12-11",
      "product": "dotnet",
+     "notes": "GitHub repository advisories for the project's repo. Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it."
+    }
+   ]
+  },
+  {
+   "slug": "alloy",
+   "name": "Grafana Alloy",
+   "aliases": [],
+   "kind": "software",
+   "products": [
+    {
+     "slug": "alloy",
+     "name": "Grafana Alloy",
+     "aliases": [
+      "Alloy",
+      "grafana agent flow"
+     ],
+     "images": [
+      "grafana/alloy",
+      "ghcr.io/grafana/alloy"
+     ],
+     "github_repo": "grafana/alloy",
+     "packages": [
+      "pkg:golang/github.com/grafana/alloy/*"
+     ]
+    }
+   ],
+   "github_repo": "grafana/alloy",
+   "images": [
+    "grafana/alloy",
+    "ghcr.io/grafana/alloy"
+   ],
+   "channels": [
+    {
+     "kind": "ghsa_repo",
+     "url": "https://api.github.com/repos/grafana/alloy/security-advisories",
+     "auth": "none",
+     "verified": false,
+     "checked_at": "2026-12-11",
+     "repo_checked": "git ls-remote HEAD ok 2026-12-11",
+     "product": "alloy",
+     "notes": "GitHub repository advisories for the project's repo. Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it."
+    }
+   ]
+  },
+  {
+   "slug": "grafana-agent",
+   "name": "Grafana Agent",
+   "aliases": [],
+   "kind": "software",
+   "products": [
+    {
+     "slug": "grafana-agent",
+     "name": "Grafana Agent",
+     "aliases": [
+      "Grafana Agent Flow"
+     ],
+     "images": [
+      "grafana/agent",
+      "grafana/agent-operator"
+     ],
+     "github_repo": "grafana/agent",
+     "packages": [
+      "pkg:golang/github.com/grafana/agent/*"
+     ]
+    }
+   ],
+   "github_repo": "grafana/agent",
+   "images": [
+    "grafana/agent",
+    "grafana/agent-operator"
+   ],
+   "channels": [
+    {
+     "kind": "ghsa_repo",
+     "url": "https://api.github.com/repos/grafana/agent/security-advisories",
+     "auth": "none",
+     "verified": false,
+     "checked_at": "2026-12-11",
+     "repo_checked": "git ls-remote HEAD ok 2026-12-11",
+     "product": "grafana-agent",
+     "notes": "GitHub repository advisories for the project's repo. Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it."
+    }
+   ]
+  },
+  {
+   "slug": "pyroscope",
+   "name": "Grafana Pyroscope",
+   "aliases": [],
+   "kind": "software",
+   "products": [
+    {
+     "slug": "pyroscope",
+     "name": "Grafana Pyroscope",
+     "aliases": [
+      "Pyroscope",
+      "Phlare",
+      "Grafana Phlare"
+     ],
+     "images": [
+      "grafana/pyroscope",
+      "grafana/phlare"
+     ],
+     "github_repo": "grafana/pyroscope",
+     "packages": [
+      "pkg:golang/github.com/grafana/pyroscope/*"
+     ]
+    }
+   ],
+   "github_repo": "grafana/pyroscope",
+   "images": [
+    "grafana/pyroscope",
+    "grafana/phlare"
+   ],
+   "channels": [
+    {
+     "kind": "ghsa_repo",
+     "url": "https://api.github.com/repos/grafana/pyroscope/security-advisories",
+     "auth": "none",
+     "verified": false,
+     "checked_at": "2026-12-11",
+     "repo_checked": "git ls-remote HEAD ok 2026-12-11",
+     "product": "pyroscope",
+     "notes": "GitHub repository advisories for the project's repo. Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it."
+    }
+   ]
+  },
+  {
+   "slug": "k6",
+   "name": "Grafana k6",
+   "aliases": [],
+   "kind": "software",
+   "products": [
+    {
+     "slug": "k6",
+     "name": "Grafana k6",
+     "aliases": [
+      "k6",
+      "k6 load testing"
+     ],
+     "images": [
+      "grafana/k6",
+      "loadimpact/k6"
+     ],
+     "github_repo": "grafana/k6",
+     "packages": [
+      "pkg:golang/go.k6.io/k6"
+     ]
+    }
+   ],
+   "github_repo": "grafana/k6",
+   "images": [
+    "grafana/k6",
+    "loadimpact/k6"
+   ],
+   "channels": [
+    {
+     "kind": "ghsa_repo",
+     "url": "https://api.github.com/repos/grafana/k6/security-advisories",
+     "auth": "none",
+     "verified": false,
+     "checked_at": "2026-12-11",
+     "repo_checked": "git ls-remote HEAD ok 2026-12-11",
+     "product": "k6",
+     "notes": "GitHub repository advisories for the project's repo. Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it."
+    }
+   ]
+  },
+  {
+   "slug": "k6-operator",
+   "name": "k6 Operator",
+   "aliases": [],
+   "kind": "software",
+   "products": [
+    {
+     "slug": "k6-operator",
+     "name": "k6 Operator",
+     "aliases": [
+      "k6-operator"
+     ],
+     "images": [
+      "ghcr.io/grafana/k6-operator",
+      "grafana/k6-operator"
+     ],
+     "github_repo": "grafana/k6-operator"
+    }
+   ],
+   "github_repo": "grafana/k6-operator",
+   "images": [
+    "ghcr.io/grafana/k6-operator",
+    "grafana/k6-operator"
+   ],
+   "channels": [
+    {
+     "kind": "ghsa_repo",
+     "url": "https://api.github.com/repos/grafana/k6-operator/security-advisories",
+     "auth": "none",
+     "verified": false,
+     "checked_at": "2026-12-11",
+     "repo_checked": "git ls-remote HEAD ok 2026-12-11",
+     "product": "k6-operator",
+     "notes": "GitHub repository advisories for the project's repo. Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it."
+    }
+   ]
+  },
+  {
+   "slug": "grafana-operator",
+   "name": "Grafana Operator",
+   "aliases": [],
+   "kind": "software",
+   "products": [
+    {
+     "slug": "grafana-operator",
+     "name": "Grafana Operator",
+     "aliases": [
+      "grafana-operator"
+     ],
+     "images": [
+      "ghcr.io/grafana/grafana-operator",
+      "grafana/grafana-operator"
+     ],
+     "github_repo": "grafana/grafana-operator",
+     "packages": [
+      "pkg:golang/github.com/grafana/grafana-operator/*"
+     ]
+    }
+   ],
+   "github_repo": "grafana/grafana-operator",
+   "images": [
+    "ghcr.io/grafana/grafana-operator",
+    "grafana/grafana-operator"
+   ],
+   "channels": [
+    {
+     "kind": "ghsa_repo",
+     "url": "https://api.github.com/repos/grafana/grafana-operator/security-advisories",
+     "auth": "none",
+     "verified": false,
+     "checked_at": "2026-12-11",
+     "repo_checked": "git ls-remote HEAD ok 2026-12-11",
+     "product": "grafana-operator",
+     "notes": "GitHub repository advisories for the project's repo. Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it."
+    }
+   ]
+  },
+  {
+   "slug": "grafana-oncall",
+   "name": "Grafana OnCall",
+   "aliases": [],
+   "kind": "software",
+   "products": [
+    {
+     "slug": "grafana-oncall",
+     "name": "Grafana OnCall",
+     "aliases": [],
+     "images": [
+      "grafana/oncall"
+     ],
+     "github_repo": "grafana/oncall"
+    }
+   ],
+   "github_repo": "grafana/oncall",
+   "images": [
+    "grafana/oncall"
+   ],
+   "channels": [
+    {
+     "kind": "ghsa_repo",
+     "url": "https://api.github.com/repos/grafana/oncall/security-advisories",
+     "auth": "none",
+     "verified": false,
+     "checked_at": "2026-12-11",
+     "repo_checked": "git ls-remote HEAD ok 2026-12-11",
+     "product": "grafana-oncall",
+     "notes": "GitHub repository advisories for the project's repo. Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it."
+    }
+   ]
+  },
+  {
+   "slug": "beyla",
+   "name": "Grafana Beyla",
+   "aliases": [],
+   "kind": "software",
+   "products": [
+    {
+     "slug": "beyla",
+     "name": "Grafana Beyla",
+     "aliases": [
+      "Beyla"
+     ],
+     "images": [
+      "grafana/beyla"
+     ],
+     "github_repo": "grafana/beyla",
+     "packages": [
+      "pkg:golang/github.com/grafana/beyla/*"
+     ]
+    }
+   ],
+   "github_repo": "grafana/beyla",
+   "images": [
+    "grafana/beyla"
+   ],
+   "channels": [
+    {
+     "kind": "ghsa_repo",
+     "url": "https://api.github.com/repos/grafana/beyla/security-advisories",
+     "auth": "none",
+     "verified": false,
+     "checked_at": "2026-12-11",
+     "repo_checked": "git ls-remote HEAD ok 2026-12-11",
+     "product": "beyla",
+     "notes": "GitHub repository advisories for the project's repo. Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it."
+    }
+   ]
+  },
+  {
+   "slug": "tanka",
+   "name": "Grafana Tanka",
+   "aliases": [],
+   "kind": "software",
+   "products": [
+    {
+     "slug": "tanka",
+     "name": "Grafana Tanka",
+     "aliases": [],
+     "images": [
+      "grafana/tanka"
+     ],
+     "github_repo": "grafana/tanka",
+     "packages": [
+      "pkg:golang/github.com/grafana/tanka/*"
+     ]
+    }
+   ],
+   "github_repo": "grafana/tanka",
+   "images": [
+    "grafana/tanka"
+   ],
+   "channels": [
+    {
+     "kind": "ghsa_repo",
+     "url": "https://api.github.com/repos/grafana/tanka/security-advisories",
+     "auth": "none",
+     "verified": false,
+     "checked_at": "2026-12-11",
+     "repo_checked": "git ls-remote HEAD ok 2026-12-11",
+     "product": "tanka",
+     "notes": "GitHub repository advisories for the project's repo. Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it."
+    }
+   ]
+  },
+  {
+   "slug": "promtail",
+   "name": "Grafana Promtail",
+   "aliases": [],
+   "kind": "software",
+   "products": [
+    {
+     "slug": "promtail",
+     "name": "Grafana Promtail",
+     "aliases": [
+      "Promtail"
+     ],
+     "images": [
+      "grafana/promtail"
+     ],
+     "github_repo": "grafana/loki"
+    }
+   ],
+   "github_repo": "grafana/loki",
+   "images": [
+    "grafana/promtail"
+   ],
+   "channels": [
+    {
+     "kind": "ghsa_repo",
+     "url": "https://api.github.com/repos/grafana/loki/security-advisories",
+     "auth": "none",
+     "verified": false,
+     "checked_at": "2026-12-11",
+     "repo_checked": "git ls-remote HEAD ok 2026-12-11",
+     "product": "promtail",
+     "notes": "GitHub repository advisories for the project's repo. Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it."
+    }
+   ]
+  },
+  {
+   "slug": "rollout-operator",
+   "name": "Grafana Rollout Operator",
+   "aliases": [],
+   "kind": "software",
+   "products": [
+    {
+     "slug": "rollout-operator",
+     "name": "Grafana Rollout Operator",
+     "aliases": [
+      "rollout-operator"
+     ],
+     "images": [
+      "grafana/rollout-operator"
+     ],
+     "github_repo": "grafana/rollout-operator"
+    }
+   ],
+   "github_repo": "grafana/rollout-operator",
+   "images": [
+    "grafana/rollout-operator"
+   ],
+   "channels": [
+    {
+     "kind": "ghsa_repo",
+     "url": "https://api.github.com/repos/grafana/rollout-operator/security-advisories",
+     "auth": "none",
+     "verified": false,
+     "checked_at": "2026-12-11",
+     "repo_checked": "git ls-remote HEAD ok 2026-12-11",
+     "product": "rollout-operator",
+     "notes": "GitHub repository advisories for the project's repo. Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it."
+    }
+   ]
+  },
+  {
+   "slug": "grafana-image-renderer",
+   "name": "Grafana Image Renderer",
+   "aliases": [],
+   "kind": "software",
+   "products": [
+    {
+     "slug": "grafana-image-renderer",
+     "name": "Grafana Image Renderer",
+     "aliases": [
+      "image renderer"
+     ],
+     "images": [
+      "grafana/grafana-image-renderer"
+     ],
+     "github_repo": "grafana/grafana-image-renderer"
+    }
+   ],
+   "github_repo": "grafana/grafana-image-renderer",
+   "images": [
+    "grafana/grafana-image-renderer"
+   ],
+   "channels": [
+    {
+     "kind": "ghsa_repo",
+     "url": "https://api.github.com/repos/grafana/grafana-image-renderer/security-advisories",
+     "auth": "none",
+     "verified": false,
+     "checked_at": "2026-12-11",
+     "repo_checked": "git ls-remote HEAD ok 2026-12-11",
+     "product": "grafana-image-renderer",
+     "notes": "GitHub repository advisories for the project's repo. Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it."
+    }
+   ]
+  },
+  {
+   "slug": "grafana-mcp",
+   "name": "Grafana MCP Server",
+   "aliases": [],
+   "kind": "software",
+   "products": [
+    {
+     "slug": "grafana-mcp",
+     "name": "Grafana MCP Server",
+     "aliases": [
+      "mcp-grafana"
+     ],
+     "images": [
+      "grafana/mcp-grafana"
+     ],
+     "github_repo": "grafana/mcp-grafana",
+     "packages": [
+      "pkg:golang/github.com/grafana/mcp-grafana"
+     ]
+    }
+   ],
+   "github_repo": "grafana/mcp-grafana",
+   "images": [
+    "grafana/mcp-grafana"
+   ],
+   "channels": [
+    {
+     "kind": "ghsa_repo",
+     "url": "https://api.github.com/repos/grafana/mcp-grafana/security-advisories",
+     "auth": "none",
+     "verified": false,
+     "checked_at": "2026-12-11",
+     "repo_checked": "git ls-remote HEAD ok 2026-12-11",
+     "product": "grafana-mcp",
+     "notes": "GitHub repository advisories for the project's repo. Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it."
+    }
+   ]
+  },
+  {
+   "slug": "grizzly",
+   "name": "Grafana Grizzly",
+   "aliases": [],
+   "kind": "software",
+   "products": [
+    {
+     "slug": "grizzly",
+     "name": "Grafana Grizzly",
+     "aliases": [],
+     "images": [
+      "grafana/grizzly"
+     ],
+     "github_repo": "grafana/grizzly"
+    }
+   ],
+   "github_repo": "grafana/grizzly",
+   "images": [
+    "grafana/grizzly"
+   ],
+   "channels": [
+    {
+     "kind": "ghsa_repo",
+     "url": "https://api.github.com/repos/grafana/grizzly/security-advisories",
+     "auth": "none",
+     "verified": false,
+     "checked_at": "2026-12-11",
+     "repo_checked": "git ls-remote HEAD ok 2026-12-11",
+     "product": "grizzly",
+     "notes": "GitHub repository advisories for the project's repo. Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it."
+    }
+   ]
+  },
+  {
+   "slug": "blackbox-exporter",
+   "name": "Prometheus Blackbox Exporter",
+   "aliases": [],
+   "kind": "software",
+   "products": [
+    {
+     "slug": "blackbox-exporter",
+     "name": "Prometheus Blackbox Exporter",
+     "aliases": [
+      "blackbox_exporter"
+     ],
+     "images": [
+      "prom/blackbox-exporter",
+      "quay.io/prometheus/blackbox-exporter"
+     ],
+     "github_repo": "prometheus/blackbox_exporter"
+    }
+   ],
+   "github_repo": "prometheus/blackbox_exporter",
+   "images": [
+    "prom/blackbox-exporter",
+    "quay.io/prometheus/blackbox-exporter"
+   ],
+   "channels": [
+    {
+     "kind": "ghsa_repo",
+     "url": "https://api.github.com/repos/prometheus/blackbox_exporter/security-advisories",
+     "auth": "none",
+     "verified": false,
+     "checked_at": "2026-12-11",
+     "repo_checked": "git ls-remote HEAD ok 2026-12-11",
+     "product": "blackbox-exporter",
+     "notes": "GitHub repository advisories for the project's repo. Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it."
+    }
+   ]
+  },
+  {
+   "slug": "pushgateway",
+   "name": "Prometheus Pushgateway",
+   "aliases": [],
+   "kind": "software",
+   "products": [
+    {
+     "slug": "pushgateway",
+     "name": "Prometheus Pushgateway",
+     "aliases": [
+      "pushgateway"
+     ],
+     "images": [
+      "prom/pushgateway",
+      "quay.io/prometheus/pushgateway"
+     ],
+     "github_repo": "prometheus/pushgateway"
+    }
+   ],
+   "github_repo": "prometheus/pushgateway",
+   "images": [
+    "prom/pushgateway",
+    "quay.io/prometheus/pushgateway"
+   ],
+   "channels": [
+    {
+     "kind": "ghsa_repo",
+     "url": "https://api.github.com/repos/prometheus/pushgateway/security-advisories",
+     "auth": "none",
+     "verified": false,
+     "checked_at": "2026-12-11",
+     "repo_checked": "git ls-remote HEAD ok 2026-12-11",
+     "product": "pushgateway",
+     "notes": "GitHub repository advisories for the project's repo. Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it."
+    }
+   ]
+  },
+  {
+   "slug": "mysqld-exporter",
+   "name": "Prometheus MySQL Server Exporter",
+   "aliases": [],
+   "kind": "software",
+   "products": [
+    {
+     "slug": "mysqld-exporter",
+     "name": "Prometheus MySQL Server Exporter",
+     "aliases": [
+      "mysqld_exporter"
+     ],
+     "images": [
+      "prom/mysqld-exporter",
+      "quay.io/prometheus/mysqld-exporter"
+     ],
+     "github_repo": "prometheus/mysqld_exporter"
+    }
+   ],
+   "github_repo": "prometheus/mysqld_exporter",
+   "images": [
+    "prom/mysqld-exporter",
+    "quay.io/prometheus/mysqld-exporter"
+   ],
+   "channels": [
+    {
+     "kind": "ghsa_repo",
+     "url": "https://api.github.com/repos/prometheus/mysqld_exporter/security-advisories",
+     "auth": "none",
+     "verified": false,
+     "checked_at": "2026-12-11",
+     "repo_checked": "git ls-remote HEAD ok 2026-12-11",
+     "product": "mysqld-exporter",
+     "notes": "GitHub repository advisories for the project's repo. Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it."
+    }
+   ]
+  },
+  {
+   "slug": "snmp-exporter",
+   "name": "Prometheus SNMP Exporter",
+   "aliases": [],
+   "kind": "software",
+   "products": [
+    {
+     "slug": "snmp-exporter",
+     "name": "Prometheus SNMP Exporter",
+     "aliases": [
+      "snmp_exporter"
+     ],
+     "images": [
+      "prom/snmp-exporter",
+      "quay.io/prometheus/snmp-exporter"
+     ],
+     "github_repo": "prometheus/snmp_exporter"
+    }
+   ],
+   "github_repo": "prometheus/snmp_exporter",
+   "images": [
+    "prom/snmp-exporter",
+    "quay.io/prometheus/snmp-exporter"
+   ],
+   "channels": [
+    {
+     "kind": "ghsa_repo",
+     "url": "https://api.github.com/repos/prometheus/snmp_exporter/security-advisories",
+     "auth": "none",
+     "verified": false,
+     "checked_at": "2026-12-11",
+     "repo_checked": "git ls-remote HEAD ok 2026-12-11",
+     "product": "snmp-exporter",
+     "notes": "GitHub repository advisories for the project's repo. Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it."
+    }
+   ]
+  },
+  {
+   "slug": "statsd-exporter",
+   "name": "Prometheus StatsD Exporter",
+   "aliases": [],
+   "kind": "software",
+   "products": [
+    {
+     "slug": "statsd-exporter",
+     "name": "Prometheus StatsD Exporter",
+     "aliases": [
+      "statsd_exporter"
+     ],
+     "images": [
+      "prom/statsd-exporter",
+      "quay.io/prometheus/statsd-exporter"
+     ],
+     "github_repo": "prometheus/statsd_exporter"
+    }
+   ],
+   "github_repo": "prometheus/statsd_exporter",
+   "images": [
+    "prom/statsd-exporter",
+    "quay.io/prometheus/statsd-exporter"
+   ],
+   "channels": [
+    {
+     "kind": "ghsa_repo",
+     "url": "https://api.github.com/repos/prometheus/statsd_exporter/security-advisories",
+     "auth": "none",
+     "verified": false,
+     "checked_at": "2026-12-11",
+     "repo_checked": "git ls-remote HEAD ok 2026-12-11",
+     "product": "statsd-exporter",
+     "notes": "GitHub repository advisories for the project's repo. Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it."
+    }
+   ]
+  },
+  {
+   "slug": "postgres-exporter",
+   "name": "Prometheus Postgres Exporter",
+   "aliases": [],
+   "kind": "software",
+   "products": [
+    {
+     "slug": "postgres-exporter",
+     "name": "Prometheus Postgres Exporter",
+     "aliases": [
+      "postgres_exporter"
+     ],
+     "images": [
+      "prometheuscommunity/postgres-exporter",
+      "quay.io/prometheuscommunity/postgres-exporter",
+      "wrouesnel/postgres_exporter"
+     ],
+     "github_repo": "prometheus-community/postgres_exporter"
+    }
+   ],
+   "github_repo": "prometheus-community/postgres_exporter",
+   "images": [
+    "prometheuscommunity/postgres-exporter",
+    "quay.io/prometheuscommunity/postgres-exporter",
+    "wrouesnel/postgres_exporter"
+   ],
+   "channels": [
+    {
+     "kind": "ghsa_repo",
+     "url": "https://api.github.com/repos/prometheus-community/postgres_exporter/security-advisories",
+     "auth": "none",
+     "verified": false,
+     "checked_at": "2026-12-11",
+     "repo_checked": "git ls-remote HEAD ok 2026-12-11",
+     "product": "postgres-exporter",
+     "notes": "GitHub repository advisories for the project's repo. Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it."
+    }
+   ]
+  },
+  {
+   "slug": "elasticsearch-exporter",
+   "name": "Prometheus Elasticsearch Exporter",
+   "aliases": [],
+   "kind": "software",
+   "products": [
+    {
+     "slug": "elasticsearch-exporter",
+     "name": "Prometheus Elasticsearch Exporter",
+     "aliases": [
+      "elasticsearch_exporter"
+     ],
+     "images": [
+      "prometheuscommunity/elasticsearch-exporter",
+      "quay.io/prometheuscommunity/elasticsearch-exporter"
+     ],
+     "github_repo": "prometheus-community/elasticsearch_exporter"
+    }
+   ],
+   "github_repo": "prometheus-community/elasticsearch_exporter",
+   "images": [
+    "prometheuscommunity/elasticsearch-exporter",
+    "quay.io/prometheuscommunity/elasticsearch-exporter"
+   ],
+   "channels": [
+    {
+     "kind": "ghsa_repo",
+     "url": "https://api.github.com/repos/prometheus-community/elasticsearch_exporter/security-advisories",
+     "auth": "none",
+     "verified": false,
+     "checked_at": "2026-12-11",
+     "repo_checked": "git ls-remote HEAD ok 2026-12-11",
+     "product": "elasticsearch-exporter",
+     "notes": "GitHub repository advisories for the project's repo. Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it."
+    }
+   ]
+  },
+  {
+   "slug": "redis-exporter",
+   "name": "Redis Exporter",
+   "aliases": [],
+   "kind": "software",
+   "products": [
+    {
+     "slug": "redis-exporter",
+     "name": "Redis Exporter",
+     "aliases": [
+      "redis_exporter"
+     ],
+     "images": [
+      "oliver006/redis_exporter",
+      "bitnami/redis-exporter"
+     ],
+     "github_repo": "oliver006/redis_exporter"
+    }
+   ],
+   "github_repo": "oliver006/redis_exporter",
+   "images": [
+    "oliver006/redis_exporter",
+    "bitnami/redis-exporter"
+   ],
+   "channels": [
+    {
+     "kind": "ghsa_repo",
+     "url": "https://api.github.com/repos/oliver006/redis_exporter/security-advisories",
+     "auth": "none",
+     "verified": false,
+     "checked_at": "2026-12-11",
+     "repo_checked": "git ls-remote HEAD ok 2026-12-11",
+     "product": "redis-exporter",
+     "notes": "GitHub repository advisories for the project's repo. Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it."
+    }
+   ]
+  },
+  {
+   "slug": "mongodb-exporter",
+   "name": "Percona MongoDB Exporter",
+   "aliases": [],
+   "kind": "software",
+   "products": [
+    {
+     "slug": "mongodb-exporter",
+     "name": "Percona MongoDB Exporter",
+     "aliases": [
+      "mongodb_exporter"
+     ],
+     "images": [
+      "percona/mongodb_exporter",
+      "bitnami/mongodb-exporter"
+     ],
+     "github_repo": "percona/mongodb_exporter"
+    }
+   ],
+   "github_repo": "percona/mongodb_exporter",
+   "images": [
+    "percona/mongodb_exporter",
+    "bitnami/mongodb-exporter"
+   ],
+   "channels": [
+    {
+     "kind": "ghsa_repo",
+     "url": "https://api.github.com/repos/percona/mongodb_exporter/security-advisories",
+     "auth": "none",
+     "verified": false,
+     "checked_at": "2026-12-11",
+     "repo_checked": "git ls-remote HEAD ok 2026-12-11",
+     "product": "mongodb-exporter",
+     "notes": "GitHub repository advisories for the project's repo. Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it."
+    }
+   ]
+  },
+  {
+   "slug": "kafka-exporter",
+   "name": "Kafka Exporter",
+   "aliases": [],
+   "kind": "software",
+   "products": [
+    {
+     "slug": "kafka-exporter",
+     "name": "Kafka Exporter",
+     "aliases": [
+      "kafka_exporter"
+     ],
+     "images": [
+      "danielqsj/kafka-exporter",
+      "bitnami/kafka-exporter"
+     ],
+     "github_repo": "danielqsj/kafka_exporter"
+    }
+   ],
+   "github_repo": "danielqsj/kafka_exporter",
+   "images": [
+    "danielqsj/kafka-exporter",
+    "bitnami/kafka-exporter"
+   ],
+   "channels": [
+    {
+     "kind": "ghsa_repo",
+     "url": "https://api.github.com/repos/danielqsj/kafka_exporter/security-advisories",
+     "auth": "none",
+     "verified": false,
+     "checked_at": "2026-12-11",
+     "repo_checked": "git ls-remote HEAD ok 2026-12-11",
+     "product": "kafka-exporter",
+     "notes": "GitHub repository advisories for the project's repo. Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it."
+    }
+   ]
+  },
+  {
+   "slug": "nginx-prometheus-exporter",
+   "name": "NGINX Prometheus Exporter",
+   "aliases": [],
+   "kind": "software",
+   "products": [
+    {
+     "slug": "nginx-prometheus-exporter",
+     "name": "NGINX Prometheus Exporter",
+     "aliases": [
+      "nginx-prometheus-exporter"
+     ],
+     "images": [
+      "nginx/nginx-prometheus-exporter",
+      "nginxinc/nginx-prometheus-exporter"
+     ],
+     "github_repo": "nginx/nginx-prometheus-exporter"
+    }
+   ],
+   "github_repo": "nginx/nginx-prometheus-exporter",
+   "images": [
+    "nginx/nginx-prometheus-exporter",
+    "nginxinc/nginx-prometheus-exporter"
+   ],
+   "channels": [
+    {
+     "kind": "ghsa_repo",
+     "url": "https://api.github.com/repos/nginx/nginx-prometheus-exporter/security-advisories",
+     "auth": "none",
+     "verified": false,
+     "checked_at": "2026-12-11",
+     "repo_checked": "git ls-remote HEAD ok 2026-12-11",
+     "product": "nginx-prometheus-exporter",
+     "notes": "GitHub repository advisories for the project's repo. Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it."
+    }
+   ]
+  },
+  {
+   "slug": "kube-state-metrics",
+   "name": "kube-state-metrics",
+   "aliases": [],
+   "kind": "software",
+   "products": [
+    {
+     "slug": "kube-state-metrics",
+     "name": "kube-state-metrics",
+     "aliases": [],
+     "images": [
+      "registry.k8s.io/kube-state-metrics/kube-state-metrics",
+      "bitnami/kube-state-metrics"
+     ],
+     "github_repo": "kubernetes/kube-state-metrics",
+     "packages": [
+      "pkg:golang/k8s.io/kube-state-metrics/*"
+     ]
+    }
+   ],
+   "github_repo": "kubernetes/kube-state-metrics",
+   "images": [
+    "registry.k8s.io/kube-state-metrics/kube-state-metrics",
+    "bitnami/kube-state-metrics"
+   ],
+   "channels": [
+    {
+     "kind": "ghsa_repo",
+     "url": "https://api.github.com/repos/kubernetes/kube-state-metrics/security-advisories",
+     "auth": "none",
+     "verified": false,
+     "checked_at": "2026-12-11",
+     "repo_checked": "git ls-remote HEAD ok 2026-12-11",
+     "product": "kube-state-metrics",
+     "notes": "GitHub repository advisories for the project's repo. Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it."
+    }
+   ]
+  },
+  {
+   "slug": "prometheus-operator",
+   "name": "Prometheus Operator",
+   "aliases": [],
+   "kind": "software",
+   "products": [
+    {
+     "slug": "prometheus-operator",
+     "name": "Prometheus Operator",
+     "aliases": [
+      "prometheus-config-reloader"
+     ],
+     "images": [
+      "quay.io/prometheus-operator/prometheus-operator",
+      "quay.io/prometheus-operator/prometheus-config-reloader",
+      "bitnami/prometheus-operator"
+     ],
+     "github_repo": "prometheus-operator/prometheus-operator",
+     "packages": [
+      "pkg:golang/github.com/prometheus-operator/prometheus-operator/*"
+     ]
+    }
+   ],
+   "github_repo": "prometheus-operator/prometheus-operator",
+   "images": [
+    "quay.io/prometheus-operator/prometheus-operator",
+    "quay.io/prometheus-operator/prometheus-config-reloader",
+    "bitnami/prometheus-operator"
+   ],
+   "channels": [
+    {
+     "kind": "ghsa_repo",
+     "url": "https://api.github.com/repos/prometheus-operator/prometheus-operator/security-advisories",
+     "auth": "none",
+     "verified": false,
+     "checked_at": "2026-12-11",
+     "repo_checked": "git ls-remote HEAD ok 2026-12-11",
+     "product": "prometheus-operator",
+     "notes": "GitHub repository advisories for the project's repo. Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it."
+    }
+   ]
+  },
+  {
+   "slug": "thanos",
+   "name": "Thanos",
+   "aliases": [],
+   "kind": "software",
+   "products": [
+    {
+     "slug": "thanos",
+     "name": "Thanos",
+     "aliases": [],
+     "images": [
+      "quay.io/thanos/thanos",
+      "thanosio/thanos",
+      "bitnami/thanos"
+     ],
+     "github_repo": "thanos-io/thanos",
+     "packages": [
+      "pkg:golang/github.com/thanos-io/thanos/*"
+     ]
+    }
+   ],
+   "github_repo": "thanos-io/thanos",
+   "images": [
+    "quay.io/thanos/thanos",
+    "thanosio/thanos",
+    "bitnami/thanos"
+   ],
+   "channels": [
+    {
+     "kind": "ghsa_repo",
+     "url": "https://api.github.com/repos/thanos-io/thanos/security-advisories",
+     "auth": "none",
+     "verified": false,
+     "checked_at": "2026-12-11",
+     "repo_checked": "git ls-remote HEAD ok 2026-12-11",
+     "product": "thanos",
+     "notes": "GitHub repository advisories for the project's repo. Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it."
+    }
+   ]
+  },
+  {
+   "slug": "cortex",
+   "name": "Cortex",
+   "aliases": [],
+   "kind": "software",
+   "products": [
+    {
+     "slug": "cortex",
+     "name": "Cortex",
+     "aliases": [],
+     "images": [
+      "cortexproject/cortex",
+      "quay.io/cortexproject/cortex"
+     ],
+     "github_repo": "cortexproject/cortex",
+     "packages": [
+      "pkg:golang/github.com/cortexproject/cortex/*"
+     ]
+    }
+   ],
+   "github_repo": "cortexproject/cortex",
+   "images": [
+    "cortexproject/cortex",
+    "quay.io/cortexproject/cortex"
+   ],
+   "channels": [
+    {
+     "kind": "ghsa_repo",
+     "url": "https://api.github.com/repos/cortexproject/cortex/security-advisories",
+     "auth": "none",
+     "verified": false,
+     "checked_at": "2026-12-11",
+     "repo_checked": "git ls-remote HEAD ok 2026-12-11",
+     "product": "cortex",
+     "notes": "GitHub repository advisories for the project's repo. Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it."
+    }
+   ]
+  },
+  {
+   "slug": "opentelemetry-operator",
+   "name": "OpenTelemetry Operator",
+   "aliases": [],
+   "kind": "software",
+   "products": [
+    {
+     "slug": "opentelemetry-operator",
+     "name": "OpenTelemetry Operator",
+     "aliases": [
+      "otel operator"
+     ],
+     "images": [
+      "ghcr.io/open-telemetry/opentelemetry-operator/opentelemetry-operator"
+     ],
+     "github_repo": "open-telemetry/opentelemetry-operator",
+     "packages": [
+      "pkg:golang/github.com/open-telemetry/opentelemetry-operator/*"
+     ]
+    }
+   ],
+   "github_repo": "open-telemetry/opentelemetry-operator",
+   "images": [
+    "ghcr.io/open-telemetry/opentelemetry-operator/opentelemetry-operator"
+   ],
+   "channels": [
+    {
+     "kind": "ghsa_repo",
+     "url": "https://api.github.com/repos/open-telemetry/opentelemetry-operator/security-advisories",
+     "auth": "none",
+     "verified": false,
+     "checked_at": "2026-12-11",
+     "repo_checked": "git ls-remote HEAD ok 2026-12-11",
+     "product": "opentelemetry-operator",
+     "notes": "GitHub repository advisories for the project's repo. Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it."
+    }
+   ]
+  },
+  {
+   "slug": "opentelemetry-collector-contrib",
+   "name": "OpenTelemetry Collector Contrib",
+   "aliases": [],
+   "kind": "software",
+   "products": [
+    {
+     "slug": "opentelemetry-collector-contrib",
+     "name": "OpenTelemetry Collector Contrib",
+     "aliases": [
+      "otelcol-contrib",
+      "otel contrib"
+     ],
+     "images": [
+      "ghcr.io/open-telemetry/opentelemetry-collector-releases/opentelemetry-collector-contrib",
+      "ghcr.io/open-telemetry/opentelemetry-collector-releases/opentelemetry-collector",
+      "ghcr.io/open-telemetry/opentelemetry-collector-releases/opentelemetry-collector-k8s",
+      "otel/opentelemetry-collector-k8s"
+     ],
+     "github_repo": "open-telemetry/opentelemetry-collector-contrib",
+     "packages": [
+      "pkg:golang/github.com/open-telemetry/opentelemetry-collector-contrib/*"
+     ]
+    }
+   ],
+   "github_repo": "open-telemetry/opentelemetry-collector-contrib",
+   "images": [
+    "ghcr.io/open-telemetry/opentelemetry-collector-releases/opentelemetry-collector-contrib",
+    "ghcr.io/open-telemetry/opentelemetry-collector-releases/opentelemetry-collector",
+    "ghcr.io/open-telemetry/opentelemetry-collector-releases/opentelemetry-collector-k8s",
+    "otel/opentelemetry-collector-k8s"
+   ],
+   "channels": [
+    {
+     "kind": "ghsa_repo",
+     "url": "https://api.github.com/repos/open-telemetry/opentelemetry-collector-contrib/security-advisories",
+     "auth": "none",
+     "verified": false,
+     "checked_at": "2026-12-11",
+     "repo_checked": "git ls-remote HEAD ok 2026-12-11",
+     "product": "opentelemetry-collector-contrib",
+     "notes": "GitHub repository advisories for the project's repo. Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it."
+    }
+   ]
+  },
+  {
+   "slug": "opentelemetry-ebpf-instrumentation",
+   "name": "OpenTelemetry eBPF Instrumentation",
+   "aliases": [],
+   "kind": "software",
+   "products": [
+    {
+     "slug": "opentelemetry-ebpf-instrumentation",
+     "name": "OpenTelemetry eBPF Instrumentation",
+     "aliases": [
+      "otel-ebpf"
+     ],
+     "images": [
+      "otel/ebpf-instrument"
+     ],
+     "github_repo": "open-telemetry/opentelemetry-ebpf-instrumentation"
+    }
+   ],
+   "github_repo": "open-telemetry/opentelemetry-ebpf-instrumentation",
+   "images": [
+    "otel/ebpf-instrument"
+   ],
+   "channels": [
+    {
+     "kind": "ghsa_repo",
+     "url": "https://api.github.com/repos/open-telemetry/opentelemetry-ebpf-instrumentation/security-advisories",
+     "auth": "none",
+     "verified": false,
+     "checked_at": "2026-12-11",
+     "repo_checked": "git ls-remote HEAD ok 2026-12-11",
+     "product": "opentelemetry-ebpf-instrumentation",
+     "notes": "GitHub repository advisories for the project's repo. Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it."
+    }
+   ]
+  },
+  {
+   "slug": "jaeger-operator",
+   "name": "Jaeger Operator",
+   "aliases": [],
+   "kind": "software",
+   "products": [
+    {
+     "slug": "jaeger-operator",
+     "name": "Jaeger Operator",
+     "aliases": [],
+     "images": [
+      "jaegertracing/jaeger-operator"
+     ],
+     "github_repo": "jaegertracing/jaeger-operator"
+    }
+   ],
+   "github_repo": "jaegertracing/jaeger-operator",
+   "images": [
+    "jaegertracing/jaeger-operator"
+   ],
+   "channels": [
+    {
+     "kind": "ghsa_repo",
+     "url": "https://api.github.com/repos/jaegertracing/jaeger-operator/security-advisories",
+     "auth": "none",
+     "verified": false,
+     "checked_at": "2026-12-11",
+     "repo_checked": "git ls-remote HEAD ok 2026-12-11",
+     "product": "jaeger-operator",
+     "notes": "GitHub repository advisories for the project's repo. Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it."
+    }
+   ]
+  },
+  {
+   "slug": "zipkin",
+   "name": "Zipkin",
+   "aliases": [],
+   "kind": "software",
+   "products": [
+    {
+     "slug": "zipkin",
+     "name": "Zipkin",
+     "aliases": [
+      "openzipkin"
+     ],
+     "images": [
+      "openzipkin/zipkin",
+      "openzipkin/zipkin-slim",
+      "ghcr.io/openzipkin/zipkin"
+     ],
+     "github_repo": "openzipkin/zipkin",
+     "packages": [
+      "pkg:maven/io.zipkin/*"
+     ]
+    }
+   ],
+   "github_repo": "openzipkin/zipkin",
+   "images": [
+    "openzipkin/zipkin",
+    "openzipkin/zipkin-slim",
+    "ghcr.io/openzipkin/zipkin"
+   ],
+   "channels": [
+    {
+     "kind": "ghsa_repo",
+     "url": "https://api.github.com/repos/openzipkin/zipkin/security-advisories",
+     "auth": "none",
+     "verified": false,
+     "checked_at": "2026-12-11",
+     "repo_checked": "git ls-remote HEAD ok 2026-12-11",
+     "product": "zipkin",
+     "notes": "GitHub repository advisories for the project's repo. Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it."
+    }
+   ]
+  },
+  {
+   "slug": "elastic-beats",
+   "name": "Elastic Beats",
+   "aliases": [],
+   "kind": "software",
+   "products": [
+    {
+     "slug": "elastic-beats",
+     "name": "Elastic Beats",
+     "aliases": [
+      "Filebeat",
+      "Metricbeat",
+      "Heartbeat",
+      "Packetbeat",
+      "Auditbeat"
+     ],
+     "images": [
+      "docker.elastic.co/beats/filebeat",
+      "docker.elastic.co/beats/metricbeat",
+      "docker.elastic.co/beats/heartbeat",
+      "docker.elastic.co/beats/packetbeat",
+      "docker.elastic.co/beats/auditbeat",
+      "elastic/filebeat",
+      "elastic/metricbeat"
+     ],
+     "github_repo": "elastic/beats",
+     "packages": [
+      "pkg:golang/github.com/elastic/beats/*"
+     ]
+    }
+   ],
+   "github_repo": "elastic/beats",
+   "images": [
+    "docker.elastic.co/beats/filebeat",
+    "docker.elastic.co/beats/metricbeat",
+    "docker.elastic.co/beats/heartbeat",
+    "docker.elastic.co/beats/packetbeat",
+    "docker.elastic.co/beats/auditbeat",
+    "elastic/filebeat",
+    "elastic/metricbeat"
+   ],
+   "channels": [
+    {
+     "kind": "ghsa_repo",
+     "url": "https://api.github.com/repos/elastic/beats/security-advisories",
+     "auth": "none",
+     "verified": false,
+     "checked_at": "2026-12-11",
+     "repo_checked": "git ls-remote HEAD ok 2026-12-11",
+     "product": "elastic-beats",
+     "notes": "GitHub repository advisories for the project's repo. Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it."
+    }
+   ]
+  },
+  {
+   "slug": "apm-server",
+   "name": "Elastic APM Server",
+   "aliases": [],
+   "kind": "software",
+   "products": [
+    {
+     "slug": "apm-server",
+     "name": "Elastic APM Server",
+     "aliases": [
+      "apm-server"
+     ],
+     "images": [
+      "docker.elastic.co/apm/apm-server"
+     ],
+     "github_repo": "elastic/apm-server"
+    }
+   ],
+   "github_repo": "elastic/apm-server",
+   "images": [
+    "docker.elastic.co/apm/apm-server"
+   ],
+   "channels": [
+    {
+     "kind": "ghsa_repo",
+     "url": "https://api.github.com/repos/elastic/apm-server/security-advisories",
+     "auth": "none",
+     "verified": false,
+     "checked_at": "2026-12-11",
+     "repo_checked": "git ls-remote HEAD ok 2026-12-11",
+     "product": "apm-server",
+     "notes": "GitHub repository advisories for the project's repo. Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it."
+    }
+   ]
+  },
+  {
+   "slug": "elastic-agent",
+   "name": "Elastic Agent",
+   "aliases": [],
+   "kind": "software",
+   "products": [
+    {
+     "slug": "elastic-agent",
+     "name": "Elastic Agent",
+     "aliases": [
+      "Fleet Server",
+      "elastic-agent"
+     ],
+     "images": [
+      "docker.elastic.co/elastic-agent/elastic-agent",
+      "docker.elastic.co/fleet-server/fleet-server"
+     ],
+     "github_repo": "elastic/elastic-agent"
+    }
+   ],
+   "github_repo": "elastic/elastic-agent",
+   "images": [
+    "docker.elastic.co/elastic-agent/elastic-agent",
+    "docker.elastic.co/fleet-server/fleet-server"
+   ],
+   "channels": [
+    {
+     "kind": "ghsa_repo",
+     "url": "https://api.github.com/repos/elastic/elastic-agent/security-advisories",
+     "auth": "none",
+     "verified": false,
+     "checked_at": "2026-12-11",
+     "repo_checked": "git ls-remote HEAD ok 2026-12-11",
+     "product": "elastic-agent",
+     "notes": "GitHub repository advisories for the project's repo. Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it."
+    }
+   ]
+  },
+  {
+   "slug": "eck-operator",
+   "name": "Elastic Cloud on Kubernetes",
+   "aliases": [],
+   "kind": "software",
+   "products": [
+    {
+     "slug": "eck-operator",
+     "name": "Elastic Cloud on Kubernetes",
+     "aliases": [
+      "ECK",
+      "eck-operator"
+     ],
+     "images": [
+      "docker.elastic.co/eck/eck-operator"
+     ],
+     "github_repo": "elastic/cloud-on-k8s"
+    }
+   ],
+   "github_repo": "elastic/cloud-on-k8s",
+   "images": [
+    "docker.elastic.co/eck/eck-operator"
+   ],
+   "channels": [
+    {
+     "kind": "ghsa_repo",
+     "url": "https://api.github.com/repos/elastic/cloud-on-k8s/security-advisories",
+     "auth": "none",
+     "verified": false,
+     "checked_at": "2026-12-11",
+     "repo_checked": "git ls-remote HEAD ok 2026-12-11",
+     "product": "eck-operator",
+     "notes": "GitHub repository advisories for the project's repo. Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it."
+    }
+   ]
+  },
+  {
+   "slug": "datadog-agent",
+   "name": "Datadog Agent",
+   "aliases": [],
+   "kind": "software",
+   "products": [
+    {
+     "slug": "datadog-agent",
+     "name": "Datadog Agent",
+     "aliases": [
+      "datadog/agent",
+      "Datadog Cluster Agent"
+     ],
+     "images": [
+      "datadog/agent",
+      "gcr.io/datadoghq/agent",
+      "datadog/cluster-agent",
+      "gcr.io/datadoghq/cluster-agent",
+      "datadog/dogstatsd",
+      "gcr.io/datadoghq/dogstatsd"
+     ],
+     "github_repo": "DataDog/datadog-agent",
+     "packages": [
+      "pkg:golang/github.com/DataDog/datadog-agent/*"
+     ]
+    }
+   ],
+   "github_repo": "DataDog/datadog-agent",
+   "images": [
+    "datadog/agent",
+    "gcr.io/datadoghq/agent",
+    "datadog/cluster-agent",
+    "gcr.io/datadoghq/cluster-agent",
+    "datadog/dogstatsd",
+    "gcr.io/datadoghq/dogstatsd"
+   ],
+   "channels": [
+    {
+     "kind": "ghsa_repo",
+     "url": "https://api.github.com/repos/DataDog/datadog-agent/security-advisories",
+     "auth": "none",
+     "verified": false,
+     "checked_at": "2026-12-11",
+     "repo_checked": "git ls-remote HEAD ok 2026-12-11",
+     "product": "datadog-agent",
+     "notes": "GitHub repository advisories for the project's repo. Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it."
+    }
+   ]
+  },
+  {
+   "slug": "datadog-operator",
+   "name": "Datadog Operator",
+   "aliases": [],
+   "kind": "software",
+   "products": [
+    {
+     "slug": "datadog-operator",
+     "name": "Datadog Operator",
+     "aliases": [],
+     "images": [
+      "gcr.io/datadoghq/operator",
+      "datadog/operator"
+     ],
+     "github_repo": "DataDog/datadog-operator",
+     "packages": [
+      "pkg:golang/github.com/DataDog/datadog-operator/*"
+     ]
+    }
+   ],
+   "github_repo": "DataDog/datadog-operator",
+   "images": [
+    "gcr.io/datadoghq/operator",
+    "datadog/operator"
+   ],
+   "channels": [
+    {
+     "kind": "ghsa_repo",
+     "url": "https://api.github.com/repos/DataDog/datadog-operator/security-advisories",
+     "auth": "none",
+     "verified": false,
+     "checked_at": "2026-12-11",
+     "repo_checked": "git ls-remote HEAD ok 2026-12-11",
+     "product": "datadog-operator",
+     "notes": "GitHub repository advisories for the project's repo. Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it."
+    }
+   ]
+  },
+  {
+   "slug": "sentry-relay",
+   "name": "Sentry Relay",
+   "aliases": [],
+   "kind": "software",
+   "products": [
+    {
+     "slug": "sentry-relay",
+     "name": "Sentry Relay",
+     "aliases": [],
+     "images": [
+      "getsentry/relay"
+     ],
+     "github_repo": "getsentry/relay"
+    }
+   ],
+   "github_repo": "getsentry/relay",
+   "images": [
+    "getsentry/relay"
+   ],
+   "channels": [
+    {
+     "kind": "ghsa_repo",
+     "url": "https://api.github.com/repos/getsentry/relay/security-advisories",
+     "auth": "none",
+     "verified": false,
+     "checked_at": "2026-12-11",
+     "repo_checked": "git ls-remote HEAD ok 2026-12-11",
+     "product": "sentry-relay",
+     "notes": "GitHub repository advisories for the project's repo. Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it."
+    }
+   ]
+  },
+  {
+   "slug": "sentry-snuba",
+   "name": "Sentry Snuba",
+   "aliases": [],
+   "kind": "software",
+   "products": [
+    {
+     "slug": "sentry-snuba",
+     "name": "Sentry Snuba",
+     "aliases": [],
+     "images": [
+      "getsentry/snuba"
+     ],
+     "github_repo": "getsentry/snuba"
+    }
+   ],
+   "github_repo": "getsentry/snuba",
+   "images": [
+    "getsentry/snuba"
+   ],
+   "channels": [
+    {
+     "kind": "ghsa_repo",
+     "url": "https://api.github.com/repos/getsentry/snuba/security-advisories",
+     "auth": "none",
+     "verified": false,
+     "checked_at": "2026-12-11",
+     "repo_checked": "git ls-remote HEAD ok 2026-12-11",
+     "product": "sentry-snuba",
+     "notes": "GitHub repository advisories for the project's repo. Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it."
+    }
+   ]
+  },
+  {
+   "slug": "sentry-symbolicator",
+   "name": "Sentry Symbolicator",
+   "aliases": [],
+   "kind": "software",
+   "products": [
+    {
+     "slug": "sentry-symbolicator",
+     "name": "Sentry Symbolicator",
+     "aliases": [],
+     "images": [
+      "getsentry/symbolicator",
+      "ghcr.io/getsentry/symbolicator"
+     ],
+     "github_repo": "getsentry/symbolicator"
+    }
+   ],
+   "github_repo": "getsentry/symbolicator",
+   "images": [
+    "getsentry/symbolicator",
+    "ghcr.io/getsentry/symbolicator"
+   ],
+   "channels": [
+    {
+     "kind": "ghsa_repo",
+     "url": "https://api.github.com/repos/getsentry/symbolicator/security-advisories",
+     "auth": "none",
+     "verified": false,
+     "checked_at": "2026-12-11",
+     "repo_checked": "git ls-remote HEAD ok 2026-12-11",
+     "product": "sentry-symbolicator",
+     "notes": "GitHub repository advisories for the project's repo. Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it."
+    }
+   ]
+  },
+  {
+   "slug": "signoz-otel-collector",
+   "name": "SigNoz OTel Collector",
+   "aliases": [],
+   "kind": "software",
+   "products": [
+    {
+     "slug": "signoz-otel-collector",
+     "name": "SigNoz OTel Collector",
+     "aliases": [
+      "signoz-otel-collector"
+     ],
+     "images": [
+      "signoz/signoz-otel-collector"
+     ],
+     "github_repo": "SigNoz/signoz-otel-collector"
+    }
+   ],
+   "github_repo": "SigNoz/signoz-otel-collector",
+   "images": [
+    "signoz/signoz-otel-collector"
+   ],
+   "channels": [
+    {
+     "kind": "ghsa_repo",
+     "url": "https://api.github.com/repos/SigNoz/signoz-otel-collector/security-advisories",
+     "auth": "none",
+     "verified": false,
+     "checked_at": "2026-12-11",
+     "repo_checked": "git ls-remote HEAD ok 2026-12-11",
+     "product": "signoz-otel-collector",
+     "notes": "GitHub repository advisories for the project's repo. Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it."
+    }
+   ]
+  },
+  {
+   "slug": "victorialogs",
+   "name": "VictoriaLogs",
+   "aliases": [],
+   "kind": "software",
+   "products": [
+    {
+     "slug": "victorialogs",
+     "name": "VictoriaLogs",
+     "aliases": [],
+     "images": [
+      "victoriametrics/victoria-logs"
+     ],
+     "github_repo": "VictoriaMetrics/VictoriaMetrics"
+    }
+   ],
+   "github_repo": "VictoriaMetrics/VictoriaMetrics",
+   "images": [
+    "victoriametrics/victoria-logs"
+   ],
+   "channels": [
+    {
+     "kind": "ghsa_repo",
+     "url": "https://api.github.com/repos/VictoriaMetrics/VictoriaMetrics/security-advisories",
+     "auth": "none",
+     "verified": false,
+     "checked_at": "2026-12-11",
+     "repo_checked": "git ls-remote HEAD ok 2026-12-11",
+     "product": "victorialogs",
+     "notes": "GitHub repository advisories for the project's repo. Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it."
+    }
+   ]
+  },
+  {
+   "slug": "vmagent",
+   "name": "vmagent",
+   "aliases": [],
+   "kind": "software",
+   "products": [
+    {
+     "slug": "vmagent",
+     "name": "vmagent",
+     "aliases": [
+      "vmalert",
+      "vmauth"
+     ],
+     "images": [
+      "victoriametrics/vmagent",
+      "victoriametrics/vmalert",
+      "victoriametrics/vmauth"
+     ],
+     "github_repo": "VictoriaMetrics/VictoriaMetrics"
+    }
+   ],
+   "github_repo": "VictoriaMetrics/VictoriaMetrics",
+   "images": [
+    "victoriametrics/vmagent",
+    "victoriametrics/vmalert",
+    "victoriametrics/vmauth"
+   ],
+   "channels": [
+    {
+     "kind": "ghsa_repo",
+     "url": "https://api.github.com/repos/VictoriaMetrics/VictoriaMetrics/security-advisories",
+     "auth": "none",
+     "verified": false,
+     "checked_at": "2026-12-11",
+     "repo_checked": "git ls-remote HEAD ok 2026-12-11",
+     "product": "vmagent",
+     "notes": "GitHub repository advisories for the project's repo. Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it."
+    }
+   ]
+  },
+  {
+   "slug": "graphite",
+   "name": "Graphite",
+   "aliases": [],
+   "kind": "software",
+   "products": [
+    {
+     "slug": "graphite",
+     "name": "Graphite",
+     "aliases": [
+      "graphite-web"
+     ],
+     "images": [
+      "graphiteapp/graphite-statsd"
+     ],
+     "github_repo": "graphite-project/graphite-web"
+    }
+   ],
+   "github_repo": "graphite-project/graphite-web",
+   "images": [
+    "graphiteapp/graphite-statsd"
+   ],
+   "channels": [
+    {
+     "kind": "ghsa_repo",
+     "url": "https://api.github.com/repos/graphite-project/graphite-web/security-advisories",
+     "auth": "none",
+     "verified": false,
+     "checked_at": "2026-12-11",
+     "repo_checked": "git ls-remote HEAD ok 2026-12-11",
+     "product": "graphite",
+     "notes": "GitHub repository advisories for the project's repo. Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it."
+    }
+   ]
+  },
+  {
+   "slug": "statsd",
+   "name": "StatsD",
+   "aliases": [],
+   "kind": "software",
+   "products": [
+    {
+     "slug": "statsd",
+     "name": "StatsD",
+     "aliases": [],
+     "images": [
+      "statsd/statsd"
+     ],
+     "github_repo": "statsd/statsd",
+     "packages": [
+      "pkg:npm/statsd"
+     ]
+    }
+   ],
+   "github_repo": "statsd/statsd",
+   "images": [
+    "statsd/statsd"
+   ],
+   "channels": [
+    {
+     "kind": "ghsa_repo",
+     "url": "https://api.github.com/repos/statsd/statsd/security-advisories",
+     "auth": "none",
+     "verified": false,
+     "checked_at": "2026-12-11",
+     "repo_checked": "git ls-remote HEAD ok 2026-12-11",
+     "product": "statsd",
+     "notes": "GitHub repository advisories for the project's repo. Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it."
+    }
+   ]
+  },
+  {
+   "slug": "kapacitor",
+   "name": "Kapacitor",
+   "aliases": [],
+   "kind": "software",
+   "products": [
+    {
+     "slug": "kapacitor",
+     "name": "Kapacitor",
+     "aliases": [],
+     "images": [
+      "kapacitor"
+     ],
+     "github_repo": "influxdata/kapacitor"
+    }
+   ],
+   "github_repo": "influxdata/kapacitor",
+   "images": [
+    "kapacitor"
+   ],
+   "channels": [
+    {
+     "kind": "ghsa_repo",
+     "url": "https://api.github.com/repos/influxdata/kapacitor/security-advisories",
+     "auth": "none",
+     "verified": false,
+     "checked_at": "2026-12-11",
+     "repo_checked": "git ls-remote HEAD ok 2026-12-11",
+     "product": "kapacitor",
+     "notes": "GitHub repository advisories for the project's repo. Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it."
+    }
+   ]
+  },
+  {
+   "slug": "chronograf",
+   "name": "Chronograf",
+   "aliases": [],
+   "kind": "software",
+   "products": [
+    {
+     "slug": "chronograf",
+     "name": "Chronograf",
+     "aliases": [],
+     "images": [
+      "chronograf"
+     ],
+     "github_repo": "influxdata/chronograf"
+    }
+   ],
+   "github_repo": "influxdata/chronograf",
+   "images": [
+    "chronograf"
+   ],
+   "channels": [
+    {
+     "kind": "ghsa_repo",
+     "url": "https://api.github.com/repos/influxdata/chronograf/security-advisories",
+     "auth": "none",
+     "verified": false,
+     "checked_at": "2026-12-11",
+     "repo_checked": "git ls-remote HEAD ok 2026-12-11",
+     "product": "chronograf",
+     "notes": "GitHub repository advisories for the project's repo. Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it."
+    }
+   ]
+  },
+  {
+   "slug": "harbor-scanner-trivy",
+   "name": "Harbor Scanner Trivy",
+   "aliases": [],
+   "kind": "software",
+   "products": [
+    {
+     "slug": "harbor-scanner-trivy",
+     "name": "Harbor Scanner Trivy",
+     "aliases": [
+      "harbor-scanner-trivy"
+     ],
+     "images": [
+      "goharbor/trivy-adapter-photon",
+      "aquasec/harbor-scanner-trivy"
+     ],
+     "github_repo": "aquasecurity/harbor-scanner-trivy"
+    }
+   ],
+   "github_repo": "aquasecurity/harbor-scanner-trivy",
+   "images": [
+    "goharbor/trivy-adapter-photon",
+    "aquasec/harbor-scanner-trivy"
+   ],
+   "channels": [
+    {
+     "kind": "ghsa_repo",
+     "url": "https://api.github.com/repos/aquasecurity/harbor-scanner-trivy/security-advisories",
+     "auth": "none",
+     "verified": false,
+     "checked_at": "2026-12-11",
+     "repo_checked": "git ls-remote HEAD ok 2026-12-11",
+     "product": "harbor-scanner-trivy",
+     "notes": "GitHub repository advisories for the project's repo. Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it."
+    }
+   ]
+  },
+  {
+   "slug": "valkey",
+   "name": "Valkey",
+   "aliases": [],
+   "kind": "software",
+   "products": [
+    {
+     "slug": "valkey",
+     "name": "Valkey",
+     "aliases": [
+      "valkey-server"
+     ],
+     "images": [
+      "valkey/valkey",
+      "bitnami/valkey"
+     ],
+     "github_repo": "valkey-io/valkey"
+    }
+   ],
+   "github_repo": "valkey-io/valkey",
+   "images": [
+    "valkey/valkey",
+    "bitnami/valkey"
+   ],
+   "channels": [
+    {
+     "kind": "ghsa_repo",
+     "url": "https://api.github.com/repos/valkey-io/valkey/security-advisories",
+     "auth": "none",
+     "verified": true,
+     "checked_at": "2026-12-12T04:28:54Z",
+     "repo_checked": "git ls-remote HEAD ok 2026-12-11",
+     "product": "valkey",
+     "notes": "GitHub repository advisories for the project's repo. Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it.",
+     "verified_by": "channel-report"
+    }
+   ]
+  },
+  {
+   "slug": "keydb",
+   "name": "KeyDB",
+   "aliases": [],
+   "kind": "software",
+   "products": [
+    {
+     "slug": "keydb",
+     "name": "KeyDB",
+     "aliases": [],
+     "images": [
+      "eqalpha/keydb",
+      "bitnami/keydb"
+     ],
+     "github_repo": "Snapchat/KeyDB"
+    }
+   ],
+   "github_repo": "Snapchat/KeyDB",
+   "images": [
+    "eqalpha/keydb",
+    "bitnami/keydb"
+   ],
+   "channels": [
+    {
+     "kind": "ghsa_repo",
+     "url": "https://api.github.com/repos/Snapchat/KeyDB/security-advisories",
+     "auth": "none",
+     "verified": false,
+     "checked_at": "2026-12-11",
+     "repo_checked": "git ls-remote HEAD ok 2026-12-11",
+     "product": "keydb",
+     "notes": "GitHub repository advisories for the project's repo. Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it."
+    }
+   ]
+  },
+  {
+   "slug": "redisinsight",
+   "name": "RedisInsight",
+   "aliases": [],
+   "kind": "software",
+   "products": [
+    {
+     "slug": "redisinsight",
+     "name": "RedisInsight",
+     "aliases": [
+      "redis insight"
+     ],
+     "images": [
+      "redis/redisinsight",
+      "redislabs/redisinsight"
+     ],
+     "github_repo": "RedisInsight/RedisInsight"
+    }
+   ],
+   "github_repo": "RedisInsight/RedisInsight",
+   "images": [
+    "redis/redisinsight",
+    "redislabs/redisinsight"
+   ],
+   "channels": [
+    {
+     "kind": "ghsa_repo",
+     "url": "https://api.github.com/repos/RedisInsight/RedisInsight/security-advisories",
+     "auth": "none",
+     "verified": false,
+     "checked_at": "2026-12-11",
+     "repo_checked": "git ls-remote HEAD ok 2026-12-11",
+     "product": "redisinsight",
+     "notes": "GitHub repository advisories for the project's repo. Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it."
+    }
+   ]
+  },
+  {
+   "slug": "redis-stack",
+   "name": "Redis Stack",
+   "aliases": [],
+   "kind": "software",
+   "products": [
+    {
+     "slug": "redis-stack",
+     "name": "Redis Stack",
+     "aliases": [
+      "redis-stack-server",
+      "redislabs/redismod"
+     ],
+     "images": [
+      "redis/redis-stack",
+      "redis/redis-stack-server"
+     ],
+     "github_repo": "redis-stack/redis-stack-website"
+    }
+   ],
+   "github_repo": "redis-stack/redis-stack-website",
+   "images": [
+    "redis/redis-stack",
+    "redis/redis-stack-server"
+   ],
+   "channels": [
+    {
+     "kind": "ghsa_repo",
+     "url": "https://api.github.com/repos/redis-stack/redis-stack-website/security-advisories",
+     "auth": "none",
+     "verified": false,
+     "checked_at": "2026-12-11",
+     "repo_checked": "git ls-remote HEAD ok 2026-12-11",
+     "product": "redis-stack",
+     "notes": "GitHub repository advisories for the project's repo. Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it."
+    }
+   ]
+  },
+  {
+   "slug": "mongo-express",
+   "name": "mongo-express",
+   "aliases": [],
+   "kind": "software",
+   "products": [
+    {
+     "slug": "mongo-express",
+     "name": "mongo-express",
+     "aliases": [],
+     "images": [
+      "mongo-express"
+     ],
+     "github_repo": "mongo-express/mongo-express",
+     "packages": [
+      "pkg:npm/mongo-express"
+     ]
+    }
+   ],
+   "github_repo": "mongo-express/mongo-express",
+   "images": [
+    "mongo-express"
+   ],
+   "channels": [
+    {
+     "kind": "ghsa_repo",
+     "url": "https://api.github.com/repos/mongo-express/mongo-express/security-advisories",
+     "auth": "none",
+     "verified": false,
+     "checked_at": "2026-12-11",
+     "repo_checked": "git ls-remote HEAD ok 2026-12-11",
+     "product": "mongo-express",
+     "notes": "GitHub repository advisories for the project's repo. Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it."
+    }
+   ]
+  },
+  {
+   "slug": "mongodb-kubernetes-operator",
+   "name": "MongoDB Community Kubernetes Operator",
+   "aliases": [],
+   "kind": "software",
+   "products": [
+    {
+     "slug": "mongodb-kubernetes-operator",
+     "name": "MongoDB Community Kubernetes Operator",
+     "aliases": [],
+     "images": [
+      "quay.io/mongodb/mongodb-kubernetes-operator",
+      "mongodb/mongodb-kubernetes-operator"
+     ],
+     "github_repo": "mongodb/mongodb-kubernetes-operator"
+    }
+   ],
+   "github_repo": "mongodb/mongodb-kubernetes-operator",
+   "images": [
+    "quay.io/mongodb/mongodb-kubernetes-operator",
+    "mongodb/mongodb-kubernetes-operator"
+   ],
+   "channels": [
+    {
+     "kind": "ghsa_repo",
+     "url": "https://api.github.com/repos/mongodb/mongodb-kubernetes-operator/security-advisories",
+     "auth": "none",
+     "verified": false,
+     "checked_at": "2026-12-11",
+     "repo_checked": "git ls-remote HEAD ok 2026-12-11",
+     "product": "mongodb-kubernetes-operator",
+     "notes": "GitHub repository advisories for the project's repo. Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it."
+    }
+   ]
+  },
+  {
+   "slug": "scylladb",
+   "name": "ScyllaDB",
+   "aliases": [],
+   "kind": "software",
+   "products": [
+    {
+     "slug": "scylladb",
+     "name": "ScyllaDB",
+     "aliases": [
+      "Scylla"
+     ],
+     "images": [
+      "scylladb/scylla",
+      "scylladb/scylla-enterprise"
+     ],
+     "github_repo": "scylladb/scylladb"
+    }
+   ],
+   "github_repo": "scylladb/scylladb",
+   "images": [
+    "scylladb/scylla",
+    "scylladb/scylla-enterprise"
+   ],
+   "channels": [
+    {
+     "kind": "ghsa_repo",
+     "url": "https://api.github.com/repos/scylladb/scylladb/security-advisories",
+     "auth": "none",
+     "verified": false,
+     "checked_at": "2026-12-11",
+     "repo_checked": "git ls-remote HEAD ok 2026-12-11",
+     "product": "scylladb",
+     "notes": "GitHub repository advisories for the project's repo. Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it."
+    }
+   ]
+  },
+  {
+   "slug": "debezium",
+   "name": "Debezium",
+   "aliases": [],
+   "kind": "software",
+   "products": [
+    {
+     "slug": "debezium",
+     "name": "Debezium",
+     "aliases": [
+      "debezium-connect",
+      "debezium-server"
+     ],
+     "images": [
+      "debezium/connect",
+      "debezium/server",
+      "debezium/zookeeper",
+      "quay.io/debezium/connect",
+      "quay.io/debezium/server"
+     ],
+     "github_repo": "debezium/debezium",
+     "packages": [
+      "pkg:maven/io.debezium/*"
+     ]
+    }
+   ],
+   "github_repo": "debezium/debezium",
+   "images": [
+    "debezium/connect",
+    "debezium/server",
+    "debezium/zookeeper",
+    "quay.io/debezium/connect",
+    "quay.io/debezium/server"
+   ],
+   "channels": [
+    {
+     "kind": "ghsa_repo",
+     "url": "https://api.github.com/repos/debezium/debezium/security-advisories",
+     "auth": "none",
+     "verified": false,
+     "checked_at": "2026-12-11",
+     "repo_checked": "git ls-remote HEAD ok 2026-12-11",
+     "product": "debezium",
+     "notes": "GitHub repository advisories for the project's repo. Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it."
+    }
+   ]
+  },
+  {
+   "slug": "patroni",
+   "name": "Patroni",
+   "aliases": [],
+   "kind": "software",
+   "products": [
+    {
+     "slug": "patroni",
+     "name": "Patroni",
+     "aliases": [
+      "spilo"
+     ],
+     "images": [
+      "zalando/patroni",
+      "ghcr.io/zalando/spilo-17",
+      "registry.opensource.zalan.do/acid/spilo-17"
+     ],
+     "github_repo": "patroni/patroni",
+     "packages": [
+      "pkg:pypi/patroni"
+     ]
+    }
+   ],
+   "github_repo": "patroni/patroni",
+   "images": [
+    "zalando/patroni",
+    "ghcr.io/zalando/spilo-17",
+    "registry.opensource.zalan.do/acid/spilo-17"
+   ],
+   "channels": [
+    {
+     "kind": "ghsa_repo",
+     "url": "https://api.github.com/repos/patroni/patroni/security-advisories",
+     "auth": "none",
+     "verified": false,
+     "checked_at": "2026-12-11",
+     "repo_checked": "git ls-remote HEAD ok 2026-12-11",
+     "product": "patroni",
+     "notes": "GitHub repository advisories for the project's repo. Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it."
+    }
+   ]
+  },
+  {
+   "slug": "zalando-postgres-operator",
+   "name": "Zalando Postgres Operator",
+   "aliases": [],
+   "kind": "software",
+   "products": [
+    {
+     "slug": "zalando-postgres-operator",
+     "name": "Zalando Postgres Operator",
+     "aliases": [
+      "postgres-operator"
+     ],
+     "images": [
+      "registry.opensource.zalan.do/acid/postgres-operator",
+      "ghcr.io/zalando/postgres-operator"
+     ],
+     "github_repo": "zalando/postgres-operator"
+    }
+   ],
+   "github_repo": "zalando/postgres-operator",
+   "images": [
+    "registry.opensource.zalan.do/acid/postgres-operator",
+    "ghcr.io/zalando/postgres-operator"
+   ],
+   "channels": [
+    {
+     "kind": "ghsa_repo",
+     "url": "https://api.github.com/repos/zalando/postgres-operator/security-advisories",
+     "auth": "none",
+     "verified": false,
+     "checked_at": "2026-12-11",
+     "repo_checked": "git ls-remote HEAD ok 2026-12-11",
+     "product": "zalando-postgres-operator",
+     "notes": "GitHub repository advisories for the project's repo. Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it."
+    }
+   ]
+  },
+  {
+   "slug": "cloudnative-pg",
+   "name": "CloudNativePG",
+   "aliases": [],
+   "kind": "software",
+   "products": [
+    {
+     "slug": "cloudnative-pg",
+     "name": "CloudNativePG",
+     "aliases": [
+      "cnpg"
+     ],
+     "images": [
+      "ghcr.io/cloudnative-pg/cloudnative-pg",
+      "ghcr.io/cloudnative-pg/postgresql"
+     ],
+     "github_repo": "cloudnative-pg/cloudnative-pg",
+     "packages": [
+      "pkg:golang/github.com/cloudnative-pg/cloudnative-pg/*"
+     ]
+    }
+   ],
+   "github_repo": "cloudnative-pg/cloudnative-pg",
+   "images": [
+    "ghcr.io/cloudnative-pg/cloudnative-pg",
+    "ghcr.io/cloudnative-pg/postgresql"
+   ],
+   "channels": [
+    {
+     "kind": "ghsa_repo",
+     "url": "https://api.github.com/repos/cloudnative-pg/cloudnative-pg/security-advisories",
+     "auth": "none",
+     "verified": false,
+     "checked_at": "2026-12-11",
+     "repo_checked": "git ls-remote HEAD ok 2026-12-11",
+     "product": "cloudnative-pg",
+     "notes": "GitHub repository advisories for the project's repo. Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it."
+    }
+   ]
+  },
+  {
+   "slug": "pgbackrest",
+   "name": "pgBackRest",
+   "aliases": [],
+   "kind": "software",
+   "products": [
+    {
+     "slug": "pgbackrest",
+     "name": "pgBackRest",
+     "aliases": [],
+     "images": [
+      "pgbackrest/pgbackrest"
+     ],
+     "github_repo": "pgbackrest/pgbackrest"
+    }
+   ],
+   "github_repo": "pgbackrest/pgbackrest",
+   "images": [
+    "pgbackrest/pgbackrest"
+   ],
+   "channels": [
+    {
+     "kind": "ghsa_repo",
+     "url": "https://api.github.com/repos/pgbackrest/pgbackrest/security-advisories",
+     "auth": "none",
+     "verified": false,
+     "checked_at": "2026-12-11",
+     "repo_checked": "git ls-remote HEAD ok 2026-12-11",
+     "product": "pgbackrest",
+     "notes": "GitHub repository advisories for the project's repo. Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it."
+    }
+   ]
+  },
+  {
+   "slug": "pgpool",
+   "name": "Pgpool-II",
+   "aliases": [],
+   "kind": "software",
+   "products": [
+    {
+     "slug": "pgpool",
+     "name": "Pgpool-II",
+     "aliases": [
+      "pgpool2"
+     ],
+     "images": [
+      "bitnami/pgpool",
+      "pgpool/pgpool"
+     ],
+     "github_repo": "pgpool/pgpool2"
+    }
+   ],
+   "github_repo": "pgpool/pgpool2",
+   "images": [
+    "bitnami/pgpool",
+    "pgpool/pgpool"
+   ],
+   "channels": [
+    {
+     "kind": "ghsa_repo",
+     "url": "https://api.github.com/repos/pgpool/pgpool2/security-advisories",
+     "auth": "none",
+     "verified": false,
+     "checked_at": "2026-12-11",
+     "repo_checked": "git ls-remote HEAD ok 2026-12-11",
+     "product": "pgpool",
+     "notes": "GitHub repository advisories for the project's repo. Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it."
+    }
+   ]
+  },
+  {
+   "slug": "postgis",
+   "name": "PostGIS",
+   "aliases": [],
+   "kind": "software",
+   "products": [
+    {
+     "slug": "postgis",
+     "name": "PostGIS",
+     "aliases": [],
+     "images": [
+      "postgis/postgis",
+      "kartoza/postgis"
+     ],
+     "github_repo": "postgis/postgis"
+    }
+   ],
+   "github_repo": "postgis/postgis",
+   "images": [
+    "postgis/postgis",
+    "kartoza/postgis"
+   ],
+   "channels": [
+    {
+     "kind": "ghsa_repo",
+     "url": "https://api.github.com/repos/postgis/postgis/security-advisories",
+     "auth": "none",
+     "verified": false,
+     "checked_at": "2026-12-11",
+     "repo_checked": "git ls-remote HEAD ok 2026-12-11",
+     "product": "postgis",
+     "notes": "GitHub repository advisories for the project's repo. Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it."
+    }
+   ]
+  },
+  {
+   "slug": "ferretdb",
+   "name": "FerretDB",
+   "aliases": [],
+   "kind": "software",
+   "products": [
+    {
+     "slug": "ferretdb",
+     "name": "FerretDB",
+     "aliases": [],
+     "images": [
+      "ghcr.io/ferretdb/ferretdb",
+      "ferretdb/ferretdb"
+     ],
+     "github_repo": "FerretDB/FerretDB",
+     "packages": [
+      "pkg:golang/github.com/FerretDB/FerretDB/*"
+     ]
+    }
+   ],
+   "github_repo": "FerretDB/FerretDB",
+   "images": [
+    "ghcr.io/ferretdb/ferretdb",
+    "ferretdb/ferretdb"
+   ],
+   "channels": [
+    {
+     "kind": "ghsa_repo",
+     "url": "https://api.github.com/repos/FerretDB/FerretDB/security-advisories",
+     "auth": "none",
+     "verified": false,
+     "checked_at": "2026-12-11",
+     "repo_checked": "git ls-remote HEAD ok 2026-12-11",
+     "product": "ferretdb",
+     "notes": "GitHub repository advisories for the project's repo. Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it."
+    }
+   ]
+  },
+  {
+   "slug": "strimzi",
+   "name": "Strimzi",
+   "aliases": [],
+   "kind": "software",
+   "products": [
+    {
+     "slug": "strimzi",
+     "name": "Strimzi",
+     "aliases": [
+      "strimzi-kafka-operator"
+     ],
+     "images": [
+      "quay.io/strimzi/operator",
+      "quay.io/strimzi/kafka",
+      "strimzi/operator"
+     ],
+     "github_repo": "strimzi/strimzi-kafka-operator",
+     "packages": [
+      "pkg:maven/io.strimzi/*"
+     ]
+    }
+   ],
+   "github_repo": "strimzi/strimzi-kafka-operator",
+   "images": [
+    "quay.io/strimzi/operator",
+    "quay.io/strimzi/kafka",
+    "strimzi/operator"
+   ],
+   "channels": [
+    {
+     "kind": "ghsa_repo",
+     "url": "https://api.github.com/repos/strimzi/strimzi-kafka-operator/security-advisories",
+     "auth": "none",
+     "verified": false,
+     "checked_at": "2026-12-11",
+     "repo_checked": "git ls-remote HEAD ok 2026-12-11",
+     "product": "strimzi",
+     "notes": "GitHub repository advisories for the project's repo. Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it."
+    }
+   ]
+  },
+  {
+   "slug": "kafka-ui",
+   "name": "Kafka UI",
+   "aliases": [],
+   "kind": "software",
+   "products": [
+    {
+     "slug": "kafka-ui",
+     "name": "Kafka UI",
+     "aliases": [
+      "provectus kafka-ui"
+     ],
+     "images": [
+      "provectuslabs/kafka-ui",
+      "ghcr.io/kafbat/kafka-ui",
+      "kafbat/kafka-ui"
+     ],
+     "github_repo": "provectus/kafka-ui"
+    }
+   ],
+   "github_repo": "provectus/kafka-ui",
+   "images": [
+    "provectuslabs/kafka-ui",
+    "ghcr.io/kafbat/kafka-ui",
+    "kafbat/kafka-ui"
+   ],
+   "channels": [
+    {
+     "kind": "ghsa_repo",
+     "url": "https://api.github.com/repos/provectus/kafka-ui/security-advisories",
+     "auth": "none",
+     "verified": false,
+     "checked_at": "2026-12-11",
+     "repo_checked": "git ls-remote HEAD ok 2026-12-11",
+     "product": "kafka-ui",
+     "notes": "GitHub repository advisories for the project's repo. Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it."
+    }
+   ]
+  },
+  {
+   "slug": "redpanda-console",
+   "name": "Redpanda Console",
+   "aliases": [],
+   "kind": "software",
+   "products": [
+    {
+     "slug": "redpanda-console",
+     "name": "Redpanda Console",
+     "aliases": [],
+     "images": [
+      "redpandadata/console",
+      "docker.redpanda.com/redpandadata/console"
+     ],
+     "github_repo": "redpanda-data/console"
+    }
+   ],
+   "github_repo": "redpanda-data/console",
+   "images": [
+    "redpandadata/console",
+    "docker.redpanda.com/redpandadata/console"
+   ],
+   "channels": [
+    {
+     "kind": "ghsa_repo",
+     "url": "https://api.github.com/repos/redpanda-data/console/security-advisories",
+     "auth": "none",
+     "verified": false,
+     "checked_at": "2026-12-11",
+     "repo_checked": "git ls-remote HEAD ok 2026-12-11",
+     "product": "redpanda-console",
+     "notes": "GitHub repository advisories for the project's repo. Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it."
+    }
+   ]
+  },
+  {
+   "slug": "schema-registry",
+   "name": "Confluent Schema Registry",
+   "aliases": [],
+   "kind": "software",
+   "products": [
+    {
+     "slug": "schema-registry",
+     "name": "Confluent Schema Registry",
+     "aliases": [
+      "cp-schema-registry"
+     ],
+     "images": [
+      "confluentinc/cp-schema-registry",
+      "confluentinc/cp-kafka-connect"
+     ],
+     "github_repo": "confluentinc/schema-registry"
+    }
+   ],
+   "github_repo": "confluentinc/schema-registry",
+   "images": [
+    "confluentinc/cp-schema-registry",
+    "confluentinc/cp-kafka-connect"
+   ],
+   "channels": [
+    {
+     "kind": "ghsa_repo",
+     "url": "https://api.github.com/repos/confluentinc/schema-registry/security-advisories",
+     "auth": "none",
+     "verified": false,
+     "checked_at": "2026-12-11",
+     "repo_checked": "git ls-remote HEAD ok 2026-12-11",
+     "product": "schema-registry",
+     "notes": "GitHub repository advisories for the project's repo. Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it."
+    }
+   ]
+  },
+  {
+   "slug": "apache-flink",
+   "name": "Apache Flink",
+   "aliases": [],
+   "kind": "software",
+   "products": [
+    {
+     "slug": "apache-flink",
+     "name": "Apache Flink",
+     "aliases": [],
+     "images": [
+      "flink",
+      "apache/flink"
+     ],
+     "github_repo": "apache/flink",
+     "packages": [
+      "pkg:maven/org.apache.flink/*"
+     ]
+    }
+   ],
+   "github_repo": "apache/flink",
+   "images": [
+    "flink",
+    "apache/flink"
+   ],
+   "channels": [
+    {
+     "kind": "ghsa_repo",
+     "url": "https://api.github.com/repos/apache/flink/security-advisories",
+     "auth": "none",
+     "verified": false,
+     "checked_at": "2026-12-11",
+     "repo_checked": "git ls-remote HEAD ok 2026-12-11",
+     "product": "apache-flink",
+     "notes": "GitHub repository advisories for the project's repo. Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it."
+    }
+   ]
+  },
+  {
+   "slug": "apache-spark",
+   "name": "Apache Spark",
+   "aliases": [],
+   "kind": "software",
+   "products": [
+    {
+     "slug": "apache-spark",
+     "name": "Apache Spark",
+     "aliases": [],
+     "images": [
+      "spark",
+      "apache/spark",
+      "bitnami/spark"
+     ],
+     "github_repo": "apache/spark",
+     "packages": [
+      "pkg:maven/org.apache.spark/*",
+      "pkg:pypi/pyspark"
+     ]
+    }
+   ],
+   "github_repo": "apache/spark",
+   "images": [
+    "spark",
+    "apache/spark",
+    "bitnami/spark"
+   ],
+   "channels": [
+    {
+     "kind": "ghsa_repo",
+     "url": "https://api.github.com/repos/apache/spark/security-advisories",
+     "auth": "none",
+     "verified": false,
+     "checked_at": "2026-12-11",
+     "repo_checked": "git ls-remote HEAD ok 2026-12-11",
+     "product": "apache-spark",
+     "notes": "GitHub repository advisories for the project's repo. Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it."
+    }
+   ]
+  },
+  {
+   "slug": "apache-nifi",
+   "name": "Apache NiFi",
+   "aliases": [],
+   "kind": "software",
+   "products": [
+    {
+     "slug": "apache-nifi",
+     "name": "Apache NiFi",
+     "aliases": [],
+     "images": [
+      "apache/nifi",
+      "apache/nifi-registry"
+     ],
+     "github_repo": "apache/nifi"
+    }
+   ],
+   "github_repo": "apache/nifi",
+   "images": [
+    "apache/nifi",
+    "apache/nifi-registry"
+   ],
+   "channels": [
+    {
+     "kind": "ghsa_repo",
+     "url": "https://api.github.com/repos/apache/nifi/security-advisories",
+     "auth": "none",
+     "verified": false,
+     "checked_at": "2026-12-11",
+     "repo_checked": "git ls-remote HEAD ok 2026-12-11",
+     "product": "apache-nifi",
+     "notes": "GitHub repository advisories for the project's repo. Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it."
+    }
+   ]
+  },
+  {
+   "slug": "apache-hadoop",
+   "name": "Apache Hadoop",
+   "aliases": [],
+   "kind": "software",
+   "products": [
+    {
+     "slug": "apache-hadoop",
+     "name": "Apache Hadoop",
+     "aliases": [],
+     "images": [
+      "apache/hadoop"
+     ],
+     "github_repo": "apache/hadoop",
+     "packages": [
+      "pkg:maven/org.apache.hadoop/*"
+     ]
+    }
+   ],
+   "github_repo": "apache/hadoop",
+   "images": [
+    "apache/hadoop"
+   ],
+   "channels": [
+    {
+     "kind": "ghsa_repo",
+     "url": "https://api.github.com/repos/apache/hadoop/security-advisories",
+     "auth": "none",
+     "verified": false,
+     "checked_at": "2026-12-11",
+     "repo_checked": "git ls-remote HEAD ok 2026-12-11",
+     "product": "apache-hadoop",
+     "notes": "GitHub repository advisories for the project's repo. Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it."
+    }
+   ]
+  },
+  {
+   "slug": "hive",
+   "name": "Apache Hive",
+   "aliases": [],
+   "kind": "software",
+   "products": [
+    {
+     "slug": "hive",
+     "name": "Apache Hive",
+     "aliases": [
+      "hive"
+     ],
+     "images": [
+      "apache/hive"
+     ],
+     "github_repo": "apache/hive",
+     "packages": [
+      "pkg:maven/org.apache.hive/*"
+     ]
+    }
+   ],
+   "github_repo": "apache/hive",
+   "images": [
+    "apache/hive"
+   ],
+   "channels": [
+    {
+     "kind": "ghsa_repo",
+     "url": "https://api.github.com/repos/apache/hive/security-advisories",
+     "auth": "none",
+     "verified": false,
+     "checked_at": "2026-12-11",
+     "repo_checked": "git ls-remote HEAD ok 2026-12-11",
+     "product": "hive",
+     "notes": "GitHub repository advisories for the project's repo. Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it."
+    }
+   ]
+  },
+  {
+   "slug": "hbase",
+   "name": "Apache HBase",
+   "aliases": [],
+   "kind": "software",
+   "products": [
+    {
+     "slug": "hbase",
+     "name": "Apache HBase",
+     "aliases": [],
+     "images": [
+      "harisekhon/hbase"
+     ],
+     "github_repo": "apache/hbase",
+     "packages": [
+      "pkg:maven/org.apache.hbase/*"
+     ]
+    }
+   ],
+   "github_repo": "apache/hbase",
+   "images": [
+    "harisekhon/hbase"
+   ],
+   "channels": [
+    {
+     "kind": "ghsa_repo",
+     "url": "https://api.github.com/repos/apache/hbase/security-advisories",
+     "auth": "none",
+     "verified": false,
+     "checked_at": "2026-12-11",
+     "repo_checked": "git ls-remote HEAD ok 2026-12-11",
+     "product": "hbase",
+     "notes": "GitHub repository advisories for the project's repo. Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it."
+    }
+   ]
+  },
+  {
+   "slug": "clickhouse-operator",
+   "name": "Altinity ClickHouse Operator",
+   "aliases": [],
+   "kind": "software",
+   "products": [
+    {
+     "slug": "clickhouse-operator",
+     "name": "Altinity ClickHouse Operator",
+     "aliases": [
+      "clickhouse-operator"
+     ],
+     "images": [
+      "altinity/clickhouse-operator",
+      "altinity/metrics-exporter"
+     ],
+     "github_repo": "Altinity/clickhouse-operator"
+    }
+   ],
+   "github_repo": "Altinity/clickhouse-operator",
+   "images": [
+    "altinity/clickhouse-operator",
+    "altinity/metrics-exporter"
+   ],
+   "channels": [
+    {
+     "kind": "ghsa_repo",
+     "url": "https://api.github.com/repos/Altinity/clickhouse-operator/security-advisories",
+     "auth": "none",
+     "verified": false,
+     "checked_at": "2026-12-11",
+     "repo_checked": "git ls-remote HEAD ok 2026-12-11",
+     "product": "clickhouse-operator",
+     "notes": "GitHub repository advisories for the project's repo. Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it."
+    }
+   ]
+  },
+  {
+   "slug": "clickhouse-keeper",
+   "name": "ClickHouse Keeper",
+   "aliases": [],
+   "kind": "software",
+   "products": [
+    {
+     "slug": "clickhouse-keeper",
+     "name": "ClickHouse Keeper",
+     "aliases": [],
+     "images": [
+      "clickhouse/clickhouse-keeper"
+     ],
+     "github_repo": "ClickHouse/ClickHouse"
+    }
+   ],
+   "github_repo": "ClickHouse/ClickHouse",
+   "images": [
+    "clickhouse/clickhouse-keeper"
+   ],
+   "channels": [
+    {
+     "kind": "ghsa_repo",
+     "url": "https://api.github.com/repos/ClickHouse/ClickHouse/security-advisories",
+     "auth": "none",
+     "verified": false,
+     "checked_at": "2026-12-11",
+     "repo_checked": "git ls-remote HEAD ok 2026-12-11",
+     "product": "clickhouse-keeper",
+     "notes": "GitHub repository advisories for the project's repo. Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it."
+    }
+   ]
+  },
+  {
+   "slug": "nats-server",
+   "name": "NATS Server",
+   "aliases": [],
+   "kind": "software",
+   "products": [
+    {
+     "slug": "nats-server",
+     "name": "NATS Server",
+     "aliases": [
+      "nats-streaming",
+      "nats-box"
+     ],
+     "images": [
+      "natsio/nats-box",
+      "synadia/nats-server",
+      "nats-streaming"
+     ],
+     "github_repo": "nats-io/nats-server",
+     "packages": [
+      "pkg:golang/github.com/nats-io/nats-server/*"
+     ]
+    }
+   ],
+   "github_repo": "nats-io/nats-server",
+   "images": [
+    "natsio/nats-box",
+    "synadia/nats-server",
+    "nats-streaming"
+   ],
+   "channels": [
+    {
+     "kind": "ghsa_repo",
+     "url": "https://api.github.com/repos/nats-io/nats-server/security-advisories",
+     "auth": "none",
+     "verified": false,
+     "checked_at": "2026-12-11",
+     "repo_checked": "git ls-remote HEAD ok 2026-12-11",
+     "product": "nats-server",
+     "notes": "GitHub repository advisories for the project's repo. Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it."
+    }
+   ]
+  },
+  {
+   "slug": "vernemq",
+   "name": "VerneMQ",
+   "aliases": [],
+   "kind": "software",
+   "products": [
+    {
+     "slug": "vernemq",
+     "name": "VerneMQ",
+     "aliases": [],
+     "images": [
+      "vernemq/vernemq"
+     ],
+     "github_repo": "vernemq/vernemq"
+    }
+   ],
+   "github_repo": "vernemq/vernemq",
+   "images": [
+    "vernemq/vernemq"
+   ],
+   "channels": [
+    {
+     "kind": "ghsa_repo",
+     "url": "https://api.github.com/repos/vernemq/vernemq/security-advisories",
+     "auth": "none",
+     "verified": false,
+     "checked_at": "2026-12-11",
+     "repo_checked": "git ls-remote HEAD ok 2026-12-11",
+     "product": "vernemq",
+     "notes": "GitHub repository advisories for the project's repo. Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it."
+    }
+   ]
+  },
+  {
+   "slug": "rabbitmq-operator",
+   "name": "RabbitMQ Cluster Operator",
+   "aliases": [],
+   "kind": "software",
+   "products": [
+    {
+     "slug": "rabbitmq-operator",
+     "name": "RabbitMQ Cluster Operator",
+     "aliases": [
+      "rabbitmq cluster operator"
+     ],
+     "images": [
+      "rabbitmqoperator/cluster-operator",
+      "rabbitmqoperator/messaging-topology-operator"
+     ],
+     "github_repo": "rabbitmq/cluster-operator"
+    }
+   ],
+   "github_repo": "rabbitmq/cluster-operator",
+   "images": [
+    "rabbitmqoperator/cluster-operator",
+    "rabbitmqoperator/messaging-topology-operator"
+   ],
+   "channels": [
+    {
+     "kind": "ghsa_repo",
+     "url": "https://api.github.com/repos/rabbitmq/cluster-operator/security-advisories",
+     "auth": "none",
+     "verified": false,
+     "checked_at": "2026-12-11",
+     "repo_checked": "git ls-remote HEAD ok 2026-12-11",
+     "product": "rabbitmq-operator",
+     "notes": "GitHub repository advisories for the project's repo. Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it."
+    }
+   ]
+  },
+  {
+   "slug": "toxiproxy",
+   "name": "Toxiproxy",
+   "aliases": [],
+   "kind": "software",
+   "products": [
+    {
+     "slug": "toxiproxy",
+     "name": "Toxiproxy",
+     "aliases": [],
+     "images": [
+      "ghcr.io/shopify/toxiproxy",
+      "shopify/toxiproxy"
+     ],
+     "github_repo": "Shopify/toxiproxy",
+     "packages": [
+      "pkg:golang/github.com/Shopify/toxiproxy/*"
+     ]
+    }
+   ],
+   "github_repo": "Shopify/toxiproxy",
+   "images": [
+    "ghcr.io/shopify/toxiproxy",
+    "shopify/toxiproxy"
+   ],
+   "channels": [
+    {
+     "kind": "ghsa_repo",
+     "url": "https://api.github.com/repos/Shopify/toxiproxy/security-advisories",
+     "auth": "none",
+     "verified": false,
+     "checked_at": "2026-12-11",
+     "repo_checked": "git ls-remote HEAD ok 2026-12-11",
+     "product": "toxiproxy",
+     "notes": "GitHub repository advisories for the project's repo. Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it."
+    }
+   ]
+  },
+  {
+   "slug": "wireguard",
+   "name": "WireGuard",
+   "aliases": [],
+   "kind": "software",
+   "products": [
+    {
+     "slug": "wireguard",
+     "name": "WireGuard",
+     "aliases": [
+      "wireguard-tools",
+      "wg-easy",
+      "wireguard-go"
+     ],
+     "images": [
+      "linuxserver/wireguard",
+      "lscr.io/linuxserver/wireguard",
+      "ghcr.io/wg-easy/wg-easy",
+      "weejewel/wg-easy",
+      "masipcat/wireguard-go"
+     ],
+     "github_repo": "WireGuard/wireguard-go",
+     "packages": [
+      "pkg:golang/golang.zx2c4.com/wireguard/*"
+     ]
+    }
+   ],
+   "github_repo": "WireGuard/wireguard-go",
+   "images": [
+    "linuxserver/wireguard",
+    "lscr.io/linuxserver/wireguard",
+    "ghcr.io/wg-easy/wg-easy",
+    "weejewel/wg-easy",
+    "masipcat/wireguard-go"
+   ],
+   "channels": [
+    {
+     "kind": "ghsa_repo",
+     "url": "https://api.github.com/repos/WireGuard/wireguard-go/security-advisories",
+     "auth": "none",
+     "verified": false,
+     "checked_at": "2026-12-11",
+     "repo_checked": "git ls-remote HEAD ok 2026-12-11",
+     "product": "wireguard",
+     "notes": "GitHub repository advisories for the project's repo. Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it."
+    }
+   ]
+  },
+  {
+   "slug": "pnpm",
+   "name": "pnpm",
+   "aliases": [],
+   "kind": "software",
+   "products": [
+    {
+     "slug": "pnpm",
+     "name": "pnpm",
+     "aliases": [
+      "pnpm package manager"
+     ],
+     "images": [
+      "pnpm/pnpm"
+     ],
+     "github_repo": "pnpm/pnpm",
+     "packages": [
+      "pkg:npm/pnpm"
+     ]
+    }
+   ],
+   "github_repo": "pnpm/pnpm",
+   "images": [
+    "pnpm/pnpm"
+   ],
+   "channels": [
+    {
+     "kind": "ghsa_repo",
+     "url": "https://api.github.com/repos/pnpm/pnpm/security-advisories",
+     "auth": "none",
+     "verified": false,
+     "checked_at": "2026-12-11",
+     "repo_checked": "git ls-remote HEAD ok 2026-12-11",
+     "product": "pnpm",
+     "notes": "GitHub repository advisories for the project's repo. Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it."
+    }
+   ]
+  },
+  {
+   "slug": "busybox",
+   "name": "BusyBox",
+   "aliases": [],
+   "kind": "software",
+   "products": [
+    {
+     "slug": "busybox",
+     "name": "BusyBox",
+     "aliases": [],
+     "images": [
+      "busybox"
+     ],
+     "github_repo": "mirror/busybox"
+    }
+   ],
+   "github_repo": "mirror/busybox",
+   "images": [
+    "busybox"
+   ],
+   "channels": [
+    {
+     "kind": "ghsa_repo",
+     "url": "https://api.github.com/repos/mirror/busybox/security-advisories",
+     "auth": "none",
+     "verified": false,
+     "checked_at": "2026-12-11",
+     "repo_checked": "git ls-remote HEAD ok 2026-12-11",
+     "product": "busybox",
+     "notes": "GitHub repository advisories for the project's repo. Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it."
+    }
+   ]
+  },
+  {
+   "slug": "distroless",
+   "name": "Distroless",
+   "aliases": [],
+   "kind": "software",
+   "products": [
+    {
+     "slug": "distroless",
+     "name": "Distroless",
+     "aliases": [
+      "gcr.io/distroless"
+     ],
+     "images": [
+      "gcr.io/distroless/static",
+      "gcr.io/distroless/base",
+      "gcr.io/distroless/base-debian12",
+      "gcr.io/distroless/cc",
+      "gcr.io/distroless/cc-debian12",
+      "gcr.io/distroless/java",
+      "gcr.io/distroless/java17-debian12",
+      "gcr.io/distroless/nodejs",
+      "gcr.io/distroless/nodejs20-debian12",
+      "gcr.io/distroless/python3",
+      "gcr.io/distroless/static-debian12"
+     ],
+     "github_repo": "GoogleContainerTools/distroless"
+    }
+   ],
+   "github_repo": "GoogleContainerTools/distroless",
+   "images": [
+    "gcr.io/distroless/static",
+    "gcr.io/distroless/base",
+    "gcr.io/distroless/base-debian12",
+    "gcr.io/distroless/cc",
+    "gcr.io/distroless/cc-debian12",
+    "gcr.io/distroless/java",
+    "gcr.io/distroless/java17-debian12",
+    "gcr.io/distroless/nodejs",
+    "gcr.io/distroless/nodejs20-debian12",
+    "gcr.io/distroless/python3",
+    "gcr.io/distroless/static-debian12"
+   ],
+   "channels": [
+    {
+     "kind": "ghsa_repo",
+     "url": "https://api.github.com/repos/GoogleContainerTools/distroless/security-advisories",
+     "auth": "none",
+     "verified": false,
+     "checked_at": "2026-12-11",
+     "repo_checked": "git ls-remote HEAD ok 2026-12-11",
+     "product": "distroless",
+     "notes": "GitHub repository advisories for the project's repo. Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it."
+    }
+   ]
+  },
+  {
+   "slug": "chainguard-images",
+   "name": "Chainguard Images",
+   "aliases": [],
+   "kind": "software",
+   "products": [
+    {
+     "slug": "chainguard-images",
+     "name": "Chainguard Images",
+     "aliases": [
+      "wolfi"
+     ],
+     "images": [
+      "cgr.dev/chainguard/static",
+      "cgr.dev/chainguard/wolfi-base"
+     ],
+     "github_repo": "wolfi-dev/os"
+    }
+   ],
+   "github_repo": "wolfi-dev/os",
+   "images": [
+    "cgr.dev/chainguard/static",
+    "cgr.dev/chainguard/wolfi-base"
+   ],
+   "channels": [
+    {
+     "kind": "ghsa_repo",
+     "url": "https://api.github.com/repos/wolfi-dev/os/security-advisories",
+     "auth": "none",
+     "verified": false,
+     "checked_at": "2026-12-11",
+     "repo_checked": "git ls-remote HEAD ok 2026-12-11",
+     "product": "chainguard-images",
+     "notes": "GitHub repository advisories for the project's repo. Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it."
+    }
+   ]
+  },
+  {
+   "slug": "curl",
+   "name": "curl",
+   "aliases": [],
+   "kind": "software",
+   "products": [
+    {
+     "slug": "curl",
+     "name": "curl",
+     "aliases": [
+      "curlimages/curl",
+      "libcurl"
+     ],
+     "images": [
+      "curlimages/curl"
+     ],
+     "github_repo": "curl/curl"
+    }
+   ],
+   "github_repo": "curl/curl",
+   "images": [
+    "curlimages/curl"
+   ],
+   "channels": [
+    {
+     "kind": "ghsa_repo",
+     "url": "https://api.github.com/repos/curl/curl/security-advisories",
+     "auth": "none",
+     "verified": false,
+     "checked_at": "2026-12-11",
+     "repo_checked": "git ls-remote HEAD ok 2026-12-11",
+     "product": "curl",
+     "notes": "GitHub repository advisories for the project's repo. Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it."
+    }
+   ]
+  },
+  {
+   "slug": "docker-engine",
+   "name": "Docker Engine",
+   "aliases": [],
+   "kind": "software",
+   "products": [
+    {
+     "slug": "docker-engine",
+     "name": "Docker Engine",
+     "aliases": [
+      "docker dind",
+      "docker-dind",
+      "moby"
+     ],
+     "images": [
+      "docker",
+      "docker/dind"
+     ],
+     "github_repo": "moby/moby",
+     "packages": [
+      "pkg:golang/github.com/docker/docker/*",
+      "pkg:golang/github.com/moby/moby/*"
+     ]
+    }
+   ],
+   "github_repo": "moby/moby",
+   "images": [
+    "docker",
+    "docker/dind"
+   ],
+   "channels": [
+    {
+     "kind": "ghsa_repo",
+     "url": "https://api.github.com/repos/moby/moby/security-advisories",
+     "auth": "none",
+     "verified": false,
+     "checked_at": "2026-12-11",
+     "repo_checked": "git ls-remote HEAD ok 2026-12-11",
+     "product": "docker-engine",
+     "notes": "GitHub repository advisories for the project's repo. Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it."
+    }
+   ]
+  },
+  {
+   "slug": "buildkit",
+   "name": "BuildKit",
+   "aliases": [],
+   "kind": "software",
+   "products": [
+    {
+     "slug": "buildkit",
+     "name": "BuildKit",
+     "aliases": [
+      "moby/buildkit"
+     ],
+     "images": [
+      "moby/buildkit",
+      "docker/buildx-bin"
+     ],
+     "github_repo": "moby/buildkit",
+     "packages": [
+      "pkg:golang/github.com/moby/buildkit/*"
+     ]
+    }
+   ],
+   "github_repo": "moby/buildkit",
+   "images": [
+    "moby/buildkit",
+    "docker/buildx-bin"
+   ],
+   "channels": [
+    {
+     "kind": "ghsa_repo",
+     "url": "https://api.github.com/repos/moby/buildkit/security-advisories",
+     "auth": "none",
+     "verified": false,
+     "checked_at": "2026-12-11",
+     "repo_checked": "git ls-remote HEAD ok 2026-12-11",
+     "product": "buildkit",
+     "notes": "GitHub repository advisories for the project's repo. Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it."
+    }
+   ]
+  },
+  {
+   "slug": "registry-ui",
+   "name": "Docker Registry UI",
+   "aliases": [],
+   "kind": "software",
+   "products": [
+    {
+     "slug": "registry-ui",
+     "name": "Docker Registry UI",
+     "aliases": [
+      "joxit"
+     ],
+     "images": [
+      "joxit/docker-registry-ui"
+     ],
+     "github_repo": "Joxit/docker-registry-ui"
+    }
+   ],
+   "github_repo": "Joxit/docker-registry-ui",
+   "images": [
+    "joxit/docker-registry-ui"
+   ],
+   "channels": [
+    {
+     "kind": "ghsa_repo",
+     "url": "https://api.github.com/repos/Joxit/docker-registry-ui/security-advisories",
+     "auth": "none",
+     "verified": false,
+     "checked_at": "2026-12-11",
+     "repo_checked": "git ls-remote HEAD ok 2026-12-11",
+     "product": "registry-ui",
+     "notes": "GitHub repository advisories for the project's repo. Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it."
+    }
+   ]
+  },
+  {
+   "slug": "kubernetes-dashboard",
+   "name": "Kubernetes Dashboard",
+   "aliases": [],
+   "kind": "software",
+   "products": [
+    {
+     "slug": "kubernetes-dashboard",
+     "name": "Kubernetes Dashboard",
+     "aliases": [],
+     "images": [
+      "kubernetesui/dashboard"
+     ],
+     "github_repo": "kubernetes/dashboard"
+    }
+   ],
+   "github_repo": "kubernetes/dashboard",
+   "images": [
+    "kubernetesui/dashboard"
+   ],
+   "channels": [
+    {
+     "kind": "ghsa_repo",
+     "url": "https://api.github.com/repos/kubernetes/dashboard/security-advisories",
+     "auth": "none",
+     "verified": false,
+     "checked_at": "2026-12-11",
+     "repo_checked": "git ls-remote HEAD ok 2026-12-11",
+     "product": "kubernetes-dashboard",
+     "notes": "GitHub repository advisories for the project's repo. Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it."
+    }
+   ]
+  },
+  {
+   "slug": "ingress-nginx",
+   "name": "ingress-nginx",
+   "aliases": [],
+   "kind": "software",
+   "products": [
+    {
+     "slug": "ingress-nginx",
+     "name": "ingress-nginx",
+     "aliases": [
+      "nginx ingress controller"
+     ],
+     "images": [
+      "registry.k8s.io/ingress-nginx/controller",
+      "k8s.gcr.io/ingress-nginx/controller"
+     ],
+     "github_repo": "kubernetes/ingress-nginx"
+    }
+   ],
+   "github_repo": "kubernetes/ingress-nginx",
+   "images": [
+    "registry.k8s.io/ingress-nginx/controller",
+    "k8s.gcr.io/ingress-nginx/controller"
+   ],
+   "channels": [
+    {
+     "kind": "ghsa_repo",
+     "url": "https://api.github.com/repos/kubernetes/ingress-nginx/security-advisories",
+     "auth": "none",
+     "verified": false,
+     "checked_at": "2026-12-11",
+     "repo_checked": "git ls-remote HEAD ok 2026-12-11",
+     "product": "ingress-nginx",
+     "notes": "GitHub repository advisories for the project's repo. Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it."
+    }
+   ]
+  },
+  {
+   "slug": "external-secrets",
+   "name": "External Secrets Operator",
+   "aliases": [],
+   "kind": "software",
+   "products": [
+    {
+     "slug": "external-secrets",
+     "name": "External Secrets Operator",
+     "aliases": [],
+     "images": [
+      "ghcr.io/external-secrets/external-secrets",
+      "oci.external-secrets.io/external-secrets/external-secrets"
+     ],
+     "github_repo": "external-secrets/external-secrets",
+     "packages": [
+      "pkg:golang/github.com/external-secrets/external-secrets/*"
+     ]
+    }
+   ],
+   "github_repo": "external-secrets/external-secrets",
+   "images": [
+    "ghcr.io/external-secrets/external-secrets",
+    "oci.external-secrets.io/external-secrets/external-secrets"
+   ],
+   "channels": [
+    {
+     "kind": "ghsa_repo",
+     "url": "https://api.github.com/repos/external-secrets/external-secrets/security-advisories",
+     "auth": "none",
+     "verified": false,
+     "checked_at": "2026-12-11",
+     "repo_checked": "git ls-remote HEAD ok 2026-12-11",
+     "product": "external-secrets",
+     "notes": "GitHub repository advisories for the project's repo. Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it."
+    }
+   ]
+  },
+  {
+   "slug": "keda",
+   "name": "KEDA",
+   "aliases": [],
+   "kind": "software",
+   "products": [
+    {
+     "slug": "keda",
+     "name": "KEDA",
+     "aliases": [],
+     "images": [
+      "ghcr.io/kedacore/keda",
+      "ghcr.io/kedacore/keda-metrics-apiserver"
+     ],
+     "github_repo": "kedacore/keda",
+     "packages": [
+      "pkg:golang/github.com/kedacore/keda/*"
+     ]
+    }
+   ],
+   "github_repo": "kedacore/keda",
+   "images": [
+    "ghcr.io/kedacore/keda",
+    "ghcr.io/kedacore/keda-metrics-apiserver"
+   ],
+   "channels": [
+    {
+     "kind": "ghsa_repo",
+     "url": "https://api.github.com/repos/kedacore/keda/security-advisories",
+     "auth": "none",
+     "verified": false,
+     "checked_at": "2026-12-11",
+     "repo_checked": "git ls-remote HEAD ok 2026-12-11",
+     "product": "keda",
+     "notes": "GitHub repository advisories for the project's repo. Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it."
+    }
+   ]
+  },
+  {
+   "slug": "argo-workflows",
+   "name": "Argo Workflows",
+   "aliases": [],
+   "kind": "software",
+   "products": [
+    {
+     "slug": "argo-workflows",
+     "name": "Argo Workflows",
+     "aliases": [],
+     "images": [
+      "quay.io/argoproj/workflow-controller",
+      "quay.io/argoproj/argocli",
+      "argoproj/argocli"
+     ],
+     "github_repo": "argoproj/argo-workflows",
+     "packages": [
+      "pkg:golang/github.com/argoproj/argo-workflows/*"
+     ]
+    }
+   ],
+   "github_repo": "argoproj/argo-workflows",
+   "images": [
+    "quay.io/argoproj/workflow-controller",
+    "quay.io/argoproj/argocli",
+    "argoproj/argocli"
+   ],
+   "channels": [
+    {
+     "kind": "ghsa_repo",
+     "url": "https://api.github.com/repos/argoproj/argo-workflows/security-advisories",
+     "auth": "none",
+     "verified": false,
+     "checked_at": "2026-12-11",
+     "repo_checked": "git ls-remote HEAD ok 2026-12-11",
+     "product": "argo-workflows",
+     "notes": "GitHub repository advisories for the project's repo. Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it."
+    }
+   ]
+  },
+  {
+   "slug": "argo-rollouts",
+   "name": "Argo Rollouts",
+   "aliases": [],
+   "kind": "software",
+   "products": [
+    {
+     "slug": "argo-rollouts",
+     "name": "Argo Rollouts",
+     "aliases": [],
+     "images": [
+      "quay.io/argoproj/argo-rollouts",
+      "argoproj/argo-rollouts"
+     ],
+     "github_repo": "argoproj/argo-rollouts",
+     "packages": [
+      "pkg:golang/github.com/argoproj/argo-rollouts/*"
+     ]
+    }
+   ],
+   "github_repo": "argoproj/argo-rollouts",
+   "images": [
+    "quay.io/argoproj/argo-rollouts",
+    "argoproj/argo-rollouts"
+   ],
+   "channels": [
+    {
+     "kind": "ghsa_repo",
+     "url": "https://api.github.com/repos/argoproj/argo-rollouts/security-advisories",
+     "auth": "none",
+     "verified": false,
+     "checked_at": "2026-12-11",
+     "repo_checked": "git ls-remote HEAD ok 2026-12-11",
+     "product": "argo-rollouts",
+     "notes": "GitHub repository advisories for the project's repo. Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it."
+    }
+   ]
+  },
+  {
+   "slug": "sealed-secrets",
+   "name": "Sealed Secrets",
+   "aliases": [],
+   "kind": "software",
+   "products": [
+    {
+     "slug": "sealed-secrets",
+     "name": "Sealed Secrets",
+     "aliases": [
+      "bitnami-labs"
+     ],
+     "images": [
+      "bitnami/sealed-secrets-controller",
+      "docker.io/bitnami/sealed-secrets-controller"
+     ],
+     "github_repo": "bitnami-labs/sealed-secrets"
+    }
+   ],
+   "github_repo": "bitnami-labs/sealed-secrets",
+   "images": [
+    "bitnami/sealed-secrets-controller",
+    "docker.io/bitnami/sealed-secrets-controller"
+   ],
+   "channels": [
+    {
+     "kind": "ghsa_repo",
+     "url": "https://api.github.com/repos/bitnami-labs/sealed-secrets/security-advisories",
+     "auth": "none",
+     "verified": false,
+     "checked_at": "2026-12-11",
+     "repo_checked": "git ls-remote HEAD ok 2026-12-11",
+     "product": "sealed-secrets",
+     "notes": "GitHub repository advisories for the project's repo. Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it."
+    }
+   ]
+  },
+  {
+   "slug": "kubernetes-metrics-server",
+   "name": "Kubernetes Metrics Server",
+   "aliases": [],
+   "kind": "software",
+   "products": [
+    {
+     "slug": "kubernetes-metrics-server",
+     "name": "Kubernetes Metrics Server",
+     "aliases": [
+      "metrics-server"
+     ],
+     "images": [
+      "registry.k8s.io/metrics-server/metrics-server",
+      "bitnami/metrics-server"
+     ],
+     "github_repo": "kubernetes-sigs/metrics-server"
+    }
+   ],
+   "github_repo": "kubernetes-sigs/metrics-server",
+   "images": [
+    "registry.k8s.io/metrics-server/metrics-server",
+    "bitnami/metrics-server"
+   ],
+   "channels": [
+    {
+     "kind": "ghsa_repo",
+     "url": "https://api.github.com/repos/kubernetes-sigs/metrics-server/security-advisories",
+     "auth": "none",
+     "verified": false,
+     "checked_at": "2026-12-11",
+     "repo_checked": "git ls-remote HEAD ok 2026-12-11",
+     "product": "kubernetes-metrics-server",
+     "notes": "GitHub repository advisories for the project's repo. Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it."
+    }
+   ]
+  },
+  {
+   "slug": "csi-driver",
+   "name": "Kubernetes CSI sidecars",
+   "aliases": [],
+   "kind": "software",
+   "products": [
+    {
+     "slug": "csi-driver",
+     "name": "Kubernetes CSI sidecars",
+     "aliases": [
+      "csi-provisioner",
+      "csi-attacher"
+     ],
+     "images": [
+      "registry.k8s.io/sig-storage/csi-provisioner",
+      "registry.k8s.io/sig-storage/csi-attacher",
+      "registry.k8s.io/sig-storage/csi-node-driver-registrar",
+      "registry.k8s.io/sig-storage/livenessprobe"
+     ],
+     "github_repo": "kubernetes-csi/external-provisioner"
+    }
+   ],
+   "github_repo": "kubernetes-csi/external-provisioner",
+   "images": [
+    "registry.k8s.io/sig-storage/csi-provisioner",
+    "registry.k8s.io/sig-storage/csi-attacher",
+    "registry.k8s.io/sig-storage/csi-node-driver-registrar",
+    "registry.k8s.io/sig-storage/livenessprobe"
+   ],
+   "channels": [
+    {
+     "kind": "ghsa_repo",
+     "url": "https://api.github.com/repos/kubernetes-csi/external-provisioner/security-advisories",
+     "auth": "none",
+     "verified": false,
+     "checked_at": "2026-12-11",
+     "repo_checked": "git ls-remote HEAD ok 2026-12-11",
+     "product": "csi-driver",
+     "notes": "GitHub repository advisories for the project's repo. Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it."
+    }
+   ]
+  },
+  {
+   "slug": "localstack",
+   "name": "LocalStack",
+   "aliases": [],
+   "kind": "software",
+   "products": [
+    {
+     "slug": "localstack",
+     "name": "LocalStack",
+     "aliases": [],
+     "images": [
+      "localstack/localstack",
+      "localstack/localstack-pro"
+     ],
+     "github_repo": "localstack/localstack",
+     "packages": [
+      "pkg:pypi/localstack"
+     ]
+    }
+   ],
+   "github_repo": "localstack/localstack",
+   "images": [
+    "localstack/localstack",
+    "localstack/localstack-pro"
+   ],
+   "channels": [
+    {
+     "kind": "ghsa_repo",
+     "url": "https://api.github.com/repos/localstack/localstack/security-advisories",
+     "auth": "none",
+     "verified": false,
+     "checked_at": "2026-12-11",
+     "repo_checked": "git ls-remote HEAD ok 2026-12-11",
+     "product": "localstack",
+     "notes": "GitHub repository advisories for the project's repo. Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it."
+    }
+   ]
+  },
+  {
+   "slug": "mailpit",
+   "name": "Mailpit",
+   "aliases": [],
+   "kind": "software",
+   "products": [
+    {
+     "slug": "mailpit",
+     "name": "Mailpit",
+     "aliases": [],
+     "images": [
+      "axllent/mailpit",
+      "ghcr.io/axllent/mailpit"
+     ],
+     "github_repo": "axllent/mailpit"
+    }
+   ],
+   "github_repo": "axllent/mailpit",
+   "images": [
+    "axllent/mailpit",
+    "ghcr.io/axllent/mailpit"
+   ],
+   "channels": [
+    {
+     "kind": "ghsa_repo",
+     "url": "https://api.github.com/repos/axllent/mailpit/security-advisories",
+     "auth": "none",
+     "verified": false,
+     "checked_at": "2026-12-11",
+     "repo_checked": "git ls-remote HEAD ok 2026-12-11",
+     "product": "mailpit",
+     "notes": "GitHub repository advisories for the project's repo. Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it."
+    }
+   ]
+  },
+  {
+   "slug": "mailhog",
+   "name": "MailHog",
+   "aliases": [],
+   "kind": "software",
+   "products": [
+    {
+     "slug": "mailhog",
+     "name": "MailHog",
+     "aliases": [],
+     "images": [
+      "mailhog/mailhog"
+     ],
+     "github_repo": "mailhog/MailHog"
+    }
+   ],
+   "github_repo": "mailhog/MailHog",
+   "images": [
+    "mailhog/mailhog"
+   ],
+   "channels": [
+    {
+     "kind": "ghsa_repo",
+     "url": "https://api.github.com/repos/mailhog/MailHog/security-advisories",
+     "auth": "none",
+     "verified": false,
+     "checked_at": "2026-12-11",
+     "repo_checked": "git ls-remote HEAD ok 2026-12-11",
+     "product": "mailhog",
+     "notes": "GitHub repository advisories for the project's repo. Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it."
+    }
+   ]
+  },
+  {
+   "slug": "inbucket",
+   "name": "Inbucket",
+   "aliases": [],
+   "kind": "software",
+   "products": [
+    {
+     "slug": "inbucket",
+     "name": "Inbucket",
+     "aliases": [],
+     "images": [
+      "inbucket/inbucket"
+     ],
+     "github_repo": "inbucket/inbucket"
+    }
+   ],
+   "github_repo": "inbucket/inbucket",
+   "images": [
+    "inbucket/inbucket"
+   ],
+   "channels": [
+    {
+     "kind": "ghsa_repo",
+     "url": "https://api.github.com/repos/inbucket/inbucket/security-advisories",
+     "auth": "none",
+     "verified": false,
+     "checked_at": "2026-12-11",
+     "repo_checked": "git ls-remote HEAD ok 2026-12-11",
+     "product": "inbucket",
+     "notes": "GitHub repository advisories for the project's repo. Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it."
+    }
+   ]
+  },
+  {
+   "slug": "gotenberg",
+   "name": "Gotenberg",
+   "aliases": [],
+   "kind": "software",
+   "products": [
+    {
+     "slug": "gotenberg",
+     "name": "Gotenberg",
+     "aliases": [],
+     "images": [
+      "gotenberg/gotenberg"
+     ],
+     "github_repo": "gotenberg/gotenberg",
+     "packages": [
+      "pkg:golang/github.com/gotenberg/gotenberg/*"
+     ]
+    }
+   ],
+   "github_repo": "gotenberg/gotenberg",
+   "images": [
+    "gotenberg/gotenberg"
+   ],
+   "channels": [
+    {
+     "kind": "ghsa_repo",
+     "url": "https://api.github.com/repos/gotenberg/gotenberg/security-advisories",
+     "auth": "none",
+     "verified": false,
+     "checked_at": "2026-12-11",
+     "repo_checked": "git ls-remote HEAD ok 2026-12-11",
+     "product": "gotenberg",
+     "notes": "GitHub repository advisories for the project's repo. Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it."
+    }
+   ]
+  },
+  {
+   "slug": "selenium",
+   "name": "Selenium Grid",
+   "aliases": [],
+   "kind": "software",
+   "products": [
+    {
+     "slug": "selenium",
+     "name": "Selenium Grid",
+     "aliases": [
+      "selenium standalone",
+      "docker-selenium"
+     ],
+     "images": [
+      "selenium/standalone-chrome",
+      "selenium/standalone-firefox",
+      "selenium/hub",
+      "selenium/node-chrome",
+      "selenium/standalone-chromium"
+     ],
+     "github_repo": "SeleniumHQ/selenium",
+     "packages": [
+      "pkg:maven/org.seleniumhq.selenium/*",
+      "pkg:npm/selenium-webdriver"
+     ]
+    }
+   ],
+   "github_repo": "SeleniumHQ/selenium",
+   "images": [
+    "selenium/standalone-chrome",
+    "selenium/standalone-firefox",
+    "selenium/hub",
+    "selenium/node-chrome",
+    "selenium/standalone-chromium"
+   ],
+   "channels": [
+    {
+     "kind": "ghsa_repo",
+     "url": "https://api.github.com/repos/SeleniumHQ/selenium/security-advisories",
+     "auth": "none",
+     "verified": false,
+     "checked_at": "2026-12-11",
+     "repo_checked": "git ls-remote HEAD ok 2026-12-11",
+     "product": "selenium",
+     "notes": "GitHub repository advisories for the project's repo. Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it."
+    }
+   ]
+  },
+  {
+   "slug": "playwright",
+   "name": "Playwright",
+   "aliases": [],
+   "kind": "software",
+   "products": [
+    {
+     "slug": "playwright",
+     "name": "Playwright",
+     "aliases": [
+      "playwright image"
+     ],
+     "images": [
+      "mcr.microsoft.com/playwright",
+      "mcr.microsoft.com/playwright/python",
+      "mcr.microsoft.com/playwright/java"
+     ],
+     "github_repo": "microsoft/playwright",
+     "packages": [
+      "pkg:npm/playwright",
+      "pkg:npm/playwright-core",
+      "pkg:npm/%40playwright/test",
+      "pkg:pypi/playwright"
+     ]
+    }
+   ],
+   "github_repo": "microsoft/playwright",
+   "images": [
+    "mcr.microsoft.com/playwright",
+    "mcr.microsoft.com/playwright/python",
+    "mcr.microsoft.com/playwright/java"
+   ],
+   "channels": [
+    {
+     "kind": "ghsa_repo",
+     "url": "https://api.github.com/repos/microsoft/playwright/security-advisories",
+     "auth": "none",
+     "verified": false,
+     "checked_at": "2026-12-11",
+     "repo_checked": "git ls-remote HEAD ok 2026-12-11",
+     "product": "playwright",
+     "notes": "GitHub repository advisories for the project's repo. Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it."
+    }
+   ]
+  },
+  {
+   "slug": "azurite",
+   "name": "Azurite",
+   "aliases": [],
+   "kind": "software",
+   "products": [
+    {
+     "slug": "azurite",
+     "name": "Azurite",
+     "aliases": [
+      "azure storage emulator"
+     ],
+     "images": [
+      "mcr.microsoft.com/azure-storage/azurite"
+     ],
+     "github_repo": "Azure/Azurite",
+     "packages": [
+      "pkg:npm/azurite"
+     ]
+    }
+   ],
+   "github_repo": "Azure/Azurite",
+   "images": [
+    "mcr.microsoft.com/azure-storage/azurite"
+   ],
+   "channels": [
+    {
+     "kind": "ghsa_repo",
+     "url": "https://api.github.com/repos/Azure/Azurite/security-advisories",
+     "auth": "none",
+     "verified": false,
+     "checked_at": "2026-12-11",
+     "repo_checked": "git ls-remote HEAD ok 2026-12-11",
+     "product": "azurite",
+     "notes": "GitHub repository advisories for the project's repo. Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it."
+    }
+   ]
+  },
+  {
+   "slug": "mssql-server",
+   "name": "SQL Server on Linux",
+   "aliases": [],
+   "kind": "software",
+   "products": [
+    {
+     "slug": "mssql-server",
+     "name": "SQL Server on Linux",
+     "aliases": [
+      "mssql",
+      "mcr.microsoft.com/mssql/server"
+     ],
+     "images": [
+      "mcr.microsoft.com/mssql/server",
+      "mcr.microsoft.com/azure-sql-edge"
+     ]
+    }
+   ],
+   "images": [
+    "mcr.microsoft.com/mssql/server",
+    "mcr.microsoft.com/azure-sql-edge"
+   ],
+   "channels": []
+  },
+  {
+   "slug": "renovate",
+   "name": "Renovate",
+   "aliases": [],
+   "kind": "software",
+   "products": [
+    {
+     "slug": "renovate",
+     "name": "Renovate",
+     "aliases": [
+      "renovatebot"
+     ],
+     "images": [
+      "renovate/renovate",
+      "ghcr.io/renovatebot/renovate"
+     ],
+     "github_repo": "renovatebot/renovate",
+     "packages": [
+      "pkg:npm/renovate"
+     ]
+    }
+   ],
+   "github_repo": "renovatebot/renovate",
+   "images": [
+    "renovate/renovate",
+    "ghcr.io/renovatebot/renovate"
+   ],
+   "channels": [
+    {
+     "kind": "ghsa_repo",
+     "url": "https://api.github.com/repos/renovatebot/renovate/security-advisories",
+     "auth": "none",
+     "verified": false,
+     "checked_at": "2026-12-11",
+     "repo_checked": "git ls-remote HEAD ok 2026-12-11",
+     "product": "renovate",
+     "notes": "GitHub repository advisories for the project's repo. Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it."
+    }
+   ]
+  },
+  {
+   "slug": "unleash",
+   "name": "Unleash",
+   "aliases": [],
+   "kind": "software",
+   "products": [
+    {
+     "slug": "unleash",
+     "name": "Unleash",
+     "aliases": [],
+     "images": [
+      "unleashorg/unleash-server",
+      "unleashorg/unleash-edge"
+     ],
+     "github_repo": "Unleash/unleash",
+     "packages": [
+      "pkg:npm/unleash-server"
+     ]
+    }
+   ],
+   "github_repo": "Unleash/unleash",
+   "images": [
+    "unleashorg/unleash-server",
+    "unleashorg/unleash-edge"
+   ],
+   "channels": [
+    {
+     "kind": "ghsa_repo",
+     "url": "https://api.github.com/repos/Unleash/unleash/security-advisories",
+     "auth": "none",
+     "verified": false,
+     "checked_at": "2026-12-11",
+     "repo_checked": "git ls-remote HEAD ok 2026-12-11",
+     "product": "unleash",
+     "notes": "GitHub repository advisories for the project's repo. Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it."
+    }
+   ]
+  },
+  {
+   "slug": "growthbook",
+   "name": "GrowthBook",
+   "aliases": [],
+   "kind": "software",
+   "products": [
+    {
+     "slug": "growthbook",
+     "name": "GrowthBook",
+     "aliases": [],
+     "images": [
+      "growthbook/growthbook"
+     ],
+     "github_repo": "growthbook/growthbook"
+    }
+   ],
+   "github_repo": "growthbook/growthbook",
+   "images": [
+    "growthbook/growthbook"
+   ],
+   "channels": [
+    {
+     "kind": "ghsa_repo",
+     "url": "https://api.github.com/repos/growthbook/growthbook/security-advisories",
+     "auth": "none",
+     "verified": false,
+     "checked_at": "2026-12-11",
+     "repo_checked": "git ls-remote HEAD ok 2026-12-11",
+     "product": "growthbook",
+     "notes": "GitHub repository advisories for the project's repo. Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it."
+    }
+   ]
+  },
+  {
+   "slug": "flagsmith",
+   "name": "Flagsmith",
+   "aliases": [],
+   "kind": "software",
+   "products": [
+    {
+     "slug": "flagsmith",
+     "name": "Flagsmith",
+     "aliases": [],
+     "images": [
+      "flagsmith/flagsmith",
+      "flagsmith/flagsmith-api",
+      "flagsmith/flagsmith-frontend"
+     ],
+     "github_repo": "Flagsmith/flagsmith"
+    }
+   ],
+   "github_repo": "Flagsmith/flagsmith",
+   "images": [
+    "flagsmith/flagsmith",
+    "flagsmith/flagsmith-api",
+    "flagsmith/flagsmith-frontend"
+   ],
+   "channels": [
+    {
+     "kind": "ghsa_repo",
+     "url": "https://api.github.com/repos/Flagsmith/flagsmith/security-advisories",
+     "auth": "none",
+     "verified": false,
+     "checked_at": "2026-12-11",
+     "repo_checked": "git ls-remote HEAD ok 2026-12-11",
+     "product": "flagsmith",
+     "notes": "GitHub repository advisories for the project's repo. Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it."
+    }
+   ]
+  },
+  {
+   "slug": "dependency-track",
+   "name": "Dependency-Track",
+   "aliases": [],
+   "kind": "software",
+   "products": [
+    {
+     "slug": "dependency-track",
+     "name": "Dependency-Track",
+     "aliases": [],
+     "images": [
+      "dependencytrack/apiserver",
+      "dependencytrack/bundled",
+      "dependencytrack/frontend"
+     ],
+     "github_repo": "DependencyTrack/dependency-track"
+    }
+   ],
+   "github_repo": "DependencyTrack/dependency-track",
+   "images": [
+    "dependencytrack/apiserver",
+    "dependencytrack/bundled",
+    "dependencytrack/frontend"
+   ],
+   "channels": [
+    {
+     "kind": "ghsa_repo",
+     "url": "https://api.github.com/repos/DependencyTrack/dependency-track/security-advisories",
+     "auth": "none",
+     "verified": false,
+     "checked_at": "2026-12-11",
+     "repo_checked": "git ls-remote HEAD ok 2026-12-11",
+     "product": "dependency-track",
+     "notes": "GitHub repository advisories for the project's repo. Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it."
+    }
+   ]
+  },
+  {
+   "slug": "boundary",
+   "name": "HashiCorp Boundary",
+   "aliases": [],
+   "kind": "software",
+   "products": [
+    {
+     "slug": "boundary",
+     "name": "HashiCorp Boundary",
+     "aliases": [],
+     "images": [
+      "hashicorp/boundary"
+     ],
+     "github_repo": "hashicorp/boundary"
+    }
+   ],
+   "github_repo": "hashicorp/boundary",
+   "images": [
+    "hashicorp/boundary"
+   ],
+   "channels": [
+    {
+     "kind": "ghsa_repo",
+     "url": "https://api.github.com/repos/hashicorp/boundary/security-advisories",
+     "auth": "none",
+     "verified": false,
+     "checked_at": "2026-12-11",
+     "repo_checked": "git ls-remote HEAD ok 2026-12-11",
+     "product": "boundary",
+     "notes": "GitHub repository advisories for the project's repo. Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it."
+    }
+   ]
+  },
+  {
+   "slug": "packer",
+   "name": "HashiCorp Packer",
+   "aliases": [],
+   "kind": "software",
+   "products": [
+    {
+     "slug": "packer",
+     "name": "HashiCorp Packer",
+     "aliases": [],
+     "images": [
+      "hashicorp/packer"
+     ],
+     "github_repo": "hashicorp/packer"
+    }
+   ],
+   "github_repo": "hashicorp/packer",
+   "images": [
+    "hashicorp/packer"
+   ],
+   "channels": [
+    {
+     "kind": "ghsa_repo",
+     "url": "https://api.github.com/repos/hashicorp/packer/security-advisories",
+     "auth": "none",
+     "verified": false,
+     "checked_at": "2026-12-11",
+     "repo_checked": "git ls-remote HEAD ok 2026-12-11",
+     "product": "packer",
+     "notes": "GitHub repository advisories for the project's repo. Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it."
+    }
+   ]
+  },
+  {
+   "slug": "consul-k8s",
+   "name": "Consul on Kubernetes",
+   "aliases": [],
+   "kind": "software",
+   "products": [
+    {
+     "slug": "consul-k8s",
+     "name": "Consul on Kubernetes",
+     "aliases": [
+      "consul-k8s-control-plane"
+     ],
+     "images": [
+      "hashicorp/consul-k8s-control-plane",
+      "hashicorp/consul-dataplane"
+     ],
+     "github_repo": "hashicorp/consul-k8s"
+    }
+   ],
+   "github_repo": "hashicorp/consul-k8s",
+   "images": [
+    "hashicorp/consul-k8s-control-plane",
+    "hashicorp/consul-dataplane"
+   ],
+   "channels": [
+    {
+     "kind": "ghsa_repo",
+     "url": "https://api.github.com/repos/hashicorp/consul-k8s/security-advisories",
+     "auth": "none",
+     "verified": false,
+     "checked_at": "2026-12-11",
+     "repo_checked": "git ls-remote HEAD ok 2026-12-11",
+     "product": "consul-k8s",
+     "notes": "GitHub repository advisories for the project's repo. Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it."
+    }
+   ]
+  },
+  {
+   "slug": "vault-secrets-operator",
+   "name": "Vault Secrets Operator",
+   "aliases": [],
+   "kind": "software",
+   "products": [
+    {
+     "slug": "vault-secrets-operator",
+     "name": "Vault Secrets Operator",
+     "aliases": [],
+     "images": [
+      "hashicorp/vault-secrets-operator",
+      "hashicorp/vault-k8s"
+     ],
+     "github_repo": "hashicorp/vault-secrets-operator"
+    }
+   ],
+   "github_repo": "hashicorp/vault-secrets-operator",
+   "images": [
+    "hashicorp/vault-secrets-operator",
+    "hashicorp/vault-k8s"
+   ],
+   "channels": [
+    {
+     "kind": "ghsa_repo",
+     "url": "https://api.github.com/repos/hashicorp/vault-secrets-operator/security-advisories",
+     "auth": "none",
+     "verified": false,
+     "checked_at": "2026-12-11",
+     "repo_checked": "git ls-remote HEAD ok 2026-12-11",
+     "product": "vault-secrets-operator",
+     "notes": "GitHub repository advisories for the project's repo. Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it."
+    }
+   ]
+  },
+  {
+   "slug": "opentofu",
+   "name": "OpenTofu",
+   "aliases": [],
+   "kind": "software",
+   "products": [
+    {
+     "slug": "opentofu",
+     "name": "OpenTofu",
+     "aliases": [
+      "tofu"
+     ],
+     "images": [
+      "ghcr.io/opentofu/opentofu"
+     ],
+     "github_repo": "opentofu/opentofu"
+    }
+   ],
+   "github_repo": "opentofu/opentofu",
+   "images": [
+    "ghcr.io/opentofu/opentofu"
+   ],
+   "channels": [
+    {
+     "kind": "ghsa_repo",
+     "url": "https://api.github.com/repos/opentofu/opentofu/security-advisories",
+     "auth": "none",
+     "verified": false,
+     "checked_at": "2026-12-11",
+     "repo_checked": "git ls-remote HEAD ok 2026-12-11",
+     "product": "opentofu",
+     "notes": "GitHub repository advisories for the project's repo. Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it."
+    }
+   ]
+  },
+  {
+   "slug": "pulumi",
+   "name": "Pulumi",
+   "aliases": [],
+   "kind": "software",
+   "products": [
+    {
+     "slug": "pulumi",
+     "name": "Pulumi",
+     "aliases": [],
+     "images": [
+      "pulumi/pulumi",
+      "pulumi/pulumi-nodejs"
+     ],
+     "github_repo": "pulumi/pulumi",
+     "packages": [
+      "pkg:npm/%40pulumi/pulumi",
+      "pkg:pypi/pulumi",
+      "pkg:golang/github.com/pulumi/pulumi/*"
+     ]
+    }
+   ],
+   "github_repo": "pulumi/pulumi",
+   "images": [
+    "pulumi/pulumi",
+    "pulumi/pulumi-nodejs"
+   ],
+   "channels": [
+    {
+     "kind": "ghsa_repo",
+     "url": "https://api.github.com/repos/pulumi/pulumi/security-advisories",
+     "auth": "none",
+     "verified": false,
+     "checked_at": "2026-12-11",
+     "repo_checked": "git ls-remote HEAD ok 2026-12-11",
+     "product": "pulumi",
+     "notes": "GitHub repository advisories for the project's repo. Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it."
+    }
+   ]
+  },
+  {
+   "slug": "crossplane",
+   "name": "Crossplane",
+   "aliases": [],
+   "kind": "software",
+   "products": [
+    {
+     "slug": "crossplane",
+     "name": "Crossplane",
+     "aliases": [],
+     "images": [
+      "xpkg.crossplane.io/crossplane/crossplane",
+      "crossplane/crossplane"
+     ],
+     "github_repo": "crossplane/crossplane",
+     "packages": [
+      "pkg:golang/github.com/crossplane/crossplane/*"
+     ]
+    }
+   ],
+   "github_repo": "crossplane/crossplane",
+   "images": [
+    "xpkg.crossplane.io/crossplane/crossplane",
+    "crossplane/crossplane"
+   ],
+   "channels": [
+    {
+     "kind": "ghsa_repo",
+     "url": "https://api.github.com/repos/crossplane/crossplane/security-advisories",
+     "auth": "none",
+     "verified": false,
+     "checked_at": "2026-12-11",
+     "repo_checked": "git ls-remote HEAD ok 2026-12-11",
+     "product": "crossplane",
+     "notes": "GitHub repository advisories for the project's repo. Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it."
+    }
+   ]
+  },
+  {
+   "slug": "kubernetes-ingress-haproxy",
+   "name": "HAProxy Kubernetes Ingress Controller",
+   "aliases": [],
+   "kind": "software",
+   "products": [
+    {
+     "slug": "kubernetes-ingress-haproxy",
+     "name": "HAProxy Kubernetes Ingress Controller",
+     "aliases": [],
+     "images": [
+      "haproxytech/kubernetes-ingress"
+     ],
+     "github_repo": "haproxytech/kubernetes-ingress"
+    }
+   ],
+   "github_repo": "haproxytech/kubernetes-ingress",
+   "images": [
+    "haproxytech/kubernetes-ingress"
+   ],
+   "channels": [
+    {
+     "kind": "ghsa_repo",
+     "url": "https://api.github.com/repos/haproxytech/kubernetes-ingress/security-advisories",
+     "auth": "none",
+     "verified": false,
+     "checked_at": "2026-12-11",
+     "repo_checked": "git ls-remote HEAD ok 2026-12-11",
+     "product": "kubernetes-ingress-haproxy",
+     "notes": "GitHub repository advisories for the project's repo. Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it."
+    }
+   ]
+  },
+  {
+   "slug": "nginx-unprivileged",
+   "name": "nginx unprivileged",
+   "aliases": [],
+   "kind": "software",
+   "products": [
+    {
+     "slug": "nginx-unprivileged",
+     "name": "nginx unprivileged",
+     "aliases": [
+      "nginxinc/nginx-unprivileged"
+     ],
+     "images": [
+      "nginxinc/nginx-unprivileged"
+     ],
+     "github_repo": "nginx/nginx"
+    }
+   ],
+   "github_repo": "nginx/nginx",
+   "images": [
+    "nginxinc/nginx-unprivileged"
+   ],
+   "channels": [
+    {
+     "kind": "ghsa_repo",
+     "url": "https://api.github.com/repos/nginx/nginx/security-advisories",
+     "auth": "none",
+     "verified": false,
+     "checked_at": "2026-12-11",
+     "repo_checked": "git ls-remote HEAD ok 2026-12-11",
+     "product": "nginx-unprivileged",
+     "notes": "GitHub repository advisories for the project's repo. Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it."
+    }
+   ]
+  },
+  {
+   "slug": "sops",
+   "name": "SOPS",
+   "aliases": [],
+   "kind": "software",
+   "products": [
+    {
+     "slug": "sops",
+     "name": "SOPS",
+     "aliases": [],
+     "images": [
+      "ghcr.io/getsops/sops"
+     ],
+     "github_repo": "getsops/sops",
+     "packages": [
+      "pkg:golang/github.com/getsops/sops/*"
+     ]
+    }
+   ],
+   "github_repo": "getsops/sops",
+   "images": [
+    "ghcr.io/getsops/sops"
+   ],
+   "channels": [
+    {
+     "kind": "ghsa_repo",
+     "url": "https://api.github.com/repos/getsops/sops/security-advisories",
+     "auth": "none",
+     "verified": false,
+     "checked_at": "2026-12-11",
+     "repo_checked": "git ls-remote HEAD ok 2026-12-11",
+     "product": "sops",
+     "notes": "GitHub repository advisories for the project's repo. Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it."
+    }
+   ]
+  },
+  {
+   "slug": "cosign",
+   "name": "Sigstore Cosign",
+   "aliases": [],
+   "kind": "software",
+   "products": [
+    {
+     "slug": "cosign",
+     "name": "Sigstore Cosign",
+     "aliases": [
+      "sigstore"
+     ],
+     "images": [
+      "gcr.io/projectsigstore/cosign",
+      "ghcr.io/sigstore/cosign/cosign"
+     ],
+     "github_repo": "sigstore/cosign",
+     "packages": [
+      "pkg:golang/github.com/sigstore/cosign/*"
+     ]
+    }
+   ],
+   "github_repo": "sigstore/cosign",
+   "images": [
+    "gcr.io/projectsigstore/cosign",
+    "ghcr.io/sigstore/cosign/cosign"
+   ],
+   "channels": [
+    {
+     "kind": "ghsa_repo",
+     "url": "https://api.github.com/repos/sigstore/cosign/security-advisories",
+     "auth": "none",
+     "verified": false,
+     "checked_at": "2026-12-11",
+     "repo_checked": "git ls-remote HEAD ok 2026-12-11",
+     "product": "cosign",
+     "notes": "GitHub repository advisories for the project's repo. Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it."
+    }
+   ]
+  },
+  {
+   "slug": "syft",
+   "name": "Syft",
+   "aliases": [],
+   "kind": "software",
+   "products": [
+    {
+     "slug": "syft",
+     "name": "Syft",
+     "aliases": [
+      "grype"
+     ],
+     "images": [
+      "anchore/syft",
+      "anchore/grype"
+     ],
+     "github_repo": "anchore/syft",
+     "packages": [
+      "pkg:golang/github.com/anchore/syft/*"
+     ]
+    }
+   ],
+   "github_repo": "anchore/syft",
+   "images": [
+    "anchore/syft",
+    "anchore/grype"
+   ],
+   "channels": [
+    {
+     "kind": "ghsa_repo",
+     "url": "https://api.github.com/repos/anchore/syft/security-advisories",
+     "auth": "none",
+     "verified": false,
+     "checked_at": "2026-12-11",
+     "repo_checked": "git ls-remote HEAD ok 2026-12-11",
+     "product": "syft",
+     "notes": "GitHub repository advisories for the project's repo. Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it."
+    }
+   ]
+  },
+  {
+   "slug": "minio-client",
+   "name": "MinIO Client",
+   "aliases": [],
+   "kind": "software",
+   "products": [
+    {
+     "slug": "minio-client",
+     "name": "MinIO Client",
+     "aliases": [],
+     "images": [
+      "minio/mc",
+      "quay.io/minio/mc"
+     ],
+     "github_repo": "minio/mc"
+    }
+   ],
+   "github_repo": "minio/mc",
+   "images": [
+    "minio/mc",
+    "quay.io/minio/mc"
+   ],
+   "channels": [
+    {
+     "kind": "ghsa_repo",
+     "url": "https://api.github.com/repos/minio/mc/security-advisories",
+     "auth": "none",
+     "verified": false,
+     "checked_at": "2026-12-11",
+     "repo_checked": "git ls-remote HEAD ok 2026-12-11",
+     "product": "minio-client",
+     "notes": "GitHub repository advisories for the project's repo. Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it."
+    }
+   ]
+  },
+  {
+   "slug": "garage",
+   "name": "Garage",
+   "aliases": [],
+   "kind": "software",
+   "products": [
+    {
+     "slug": "garage",
+     "name": "Garage",
+     "aliases": [],
+     "images": [
+      "dxflrs/garage"
+     ],
+     "github_repo": "deuxfleurs-org/garage"
+    }
+   ],
+   "github_repo": "deuxfleurs-org/garage",
+   "images": [
+    "dxflrs/garage"
+   ],
+   "channels": [
+    {
+     "kind": "ghsa_repo",
+     "url": "https://api.github.com/repos/deuxfleurs-org/garage/security-advisories",
+     "auth": "none",
+     "verified": false,
+     "checked_at": "2026-12-11",
+     "repo_checked": "git ls-remote HEAD ok 2026-12-11",
+     "product": "garage",
+     "notes": "GitHub repository advisories for the project's repo. Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it."
+    }
+   ]
+  },
+  {
+   "slug": "rclone",
+   "name": "rclone",
+   "aliases": [],
+   "kind": "software",
+   "products": [
+    {
+     "slug": "rclone",
+     "name": "rclone",
+     "aliases": [],
+     "images": [
+      "rclone/rclone"
+     ],
+     "github_repo": "rclone/rclone"
+    }
+   ],
+   "github_repo": "rclone/rclone",
+   "images": [
+    "rclone/rclone"
+   ],
+   "channels": [
+    {
+     "kind": "ghsa_repo",
+     "url": "https://api.github.com/repos/rclone/rclone/security-advisories",
+     "auth": "none",
+     "verified": false,
+     "checked_at": "2026-12-11",
+     "repo_checked": "git ls-remote HEAD ok 2026-12-11",
+     "product": "rclone",
+     "notes": "GitHub repository advisories for the project's repo. Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it."
+    }
+   ]
+  },
+  {
+   "slug": "restic",
+   "name": "restic",
+   "aliases": [],
+   "kind": "software",
+   "products": [
+    {
+     "slug": "restic",
+     "name": "restic",
+     "aliases": [],
+     "images": [
+      "restic/restic"
+     ],
+     "github_repo": "restic/restic",
+     "packages": [
+      "pkg:golang/github.com/restic/restic/*"
+     ]
+    }
+   ],
+   "github_repo": "restic/restic",
+   "images": [
+    "restic/restic"
+   ],
+   "channels": [
+    {
+     "kind": "ghsa_repo",
+     "url": "https://api.github.com/repos/restic/restic/security-advisories",
+     "auth": "none",
+     "verified": false,
+     "checked_at": "2026-12-11",
+     "repo_checked": "git ls-remote HEAD ok 2026-12-11",
+     "product": "restic",
+     "notes": "GitHub repository advisories for the project's repo. Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it."
+    }
+   ]
+  },
+  {
+   "slug": "borgmatic",
+   "name": "borgmatic",
+   "aliases": [],
+   "kind": "software",
+   "products": [
+    {
+     "slug": "borgmatic",
+     "name": "borgmatic",
+     "aliases": [],
+     "images": [
+      "ghcr.io/borgmatic-collective/borgmatic"
+     ],
+     "github_repo": "borgmatic-collective/borgmatic"
+    }
+   ],
+   "github_repo": "borgmatic-collective/borgmatic",
+   "images": [
+    "ghcr.io/borgmatic-collective/borgmatic"
+   ],
+   "channels": [
+    {
+     "kind": "ghsa_repo",
+     "url": "https://api.github.com/repos/borgmatic-collective/borgmatic/security-advisories",
+     "auth": "none",
+     "verified": false,
+     "checked_at": "2026-12-11",
+     "repo_checked": "git ls-remote HEAD ok 2026-12-11",
+     "product": "borgmatic",
+     "notes": "GitHub repository advisories for the project's repo. Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it."
+    }
+   ]
+  },
+  {
+   "slug": "gitlab-runner",
+   "name": "GitLab Runner",
+   "aliases": [],
+   "kind": "software",
+   "products": [
+    {
+     "slug": "gitlab-runner",
+     "name": "GitLab Runner",
+     "aliases": [],
+     "images": [
+      "gitlab/gitlab-runner"
+     ],
+     "packages": [
+      "pkg:golang/gitlab.com/gitlab-org/gitlab-runner/*"
+     ]
+    }
+   ],
+   "images": [
+    "gitlab/gitlab-runner"
+   ],
+   "channels": []
+  },
+  {
+   "slug": "bazel",
+   "name": "Bazel",
+   "aliases": [],
+   "kind": "software",
+   "products": [
+    {
+     "slug": "bazel",
+     "name": "Bazel",
+     "aliases": [
+      "bazelisk"
+     ],
+     "images": [
+      "gcr.io/bazel-public/bazel"
+     ],
+     "github_repo": "bazelbuild/bazel"
+    }
+   ],
+   "github_repo": "bazelbuild/bazel",
+   "images": [
+    "gcr.io/bazel-public/bazel"
+   ],
+   "channels": [
+    {
+     "kind": "ghsa_repo",
+     "url": "https://api.github.com/repos/bazelbuild/bazel/security-advisories",
+     "auth": "none",
+     "verified": false,
+     "checked_at": "2026-12-11",
+     "repo_checked": "git ls-remote HEAD ok 2026-12-11",
+     "product": "bazel",
      "notes": "GitHub repository advisories for the project's repo. Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it."
     }
    ]

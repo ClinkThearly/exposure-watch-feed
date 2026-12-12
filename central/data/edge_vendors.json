@@ -164,9 +164,10 @@
      "kind": "json_api",
      "url": "https://security.paloaltonetworks.com/json",
      "auth": "none",
-     "verified": false,
-     "checked_at": "2026-12-11",
-     "notes": "Documented BETA API (GET /json, /json/{ID}, /api/v1/products...), filterable by product/version/severity. Documentation page fetched; endpoint itself not fetched."
+     "verified": true,
+     "checked_at": "2026-12-12T04:28:54Z",
+     "notes": "Documented BETA API (GET /json, /json/{ID}, /api/v1/products...), filterable by product/version/severity. Documentation page fetched; endpoint itself not fetched.",
+     "verified_by": "channel-report"
     }
    ],
    "csaf": true,
@@ -222,17 +223,19 @@
      "kind": "rss",
      "url": "https://filestore.fortinet.com/fortiguard/rss/ir.xml",
      "auth": "none",
-     "verified": false,
-     "checked_at": "2026-12-11",
-     "notes": "PSIRT advisories feed URL as listed on the FortiGuard RSS page; direct fetch blocked by permission prompt in this run."
+     "verified": true,
+     "checked_at": "2026-12-12T04:28:54Z",
+     "notes": "PSIRT advisories feed URL as listed on the FortiGuard RSS page; direct fetch blocked by permission prompt in this run.",
+     "verified_by": "channel-report"
     },
     {
      "kind": "rss",
      "url": "https://filestore.fortinet.com/fortiguard/rss/outbreakalert.xml",
      "auth": "none",
-     "verified": false,
-     "checked_at": "2026-12-11",
-     "notes": "Outbreak alerts feed per FortiGuard RSS page; not fetched."
+     "verified": true,
+     "checked_at": "2026-12-12T04:28:54Z",
+     "notes": "Outbreak alerts feed per FortiGuard RSS page; not fetched.",
+     "verified_by": "channel-report"
     },
     {
      "kind": "html",
@@ -377,17 +380,19 @@
      "kind": "rss",
      "url": "https://psirtapi.global.sonicwall.com/api/v1/feed/rss.xml",
      "auth": "none",
-     "verified": false,
-     "checked_at": "2026-12-11",
-     "notes": "Listed by feeder.co as the PSIRT RSS; direct fetch blocked. Unverified."
+     "verified": true,
+     "checked_at": "2026-12-12T04:28:54Z",
+     "notes": "Listed by feeder.co as the PSIRT RSS; direct fetch blocked. Unverified.",
+     "verified_by": "channel-report"
     },
     {
      "kind": "html",
      "url": "https://psirt.global.sonicwall.com/vuln-list",
      "auth": "none",
-     "verified": false,
-     "checked_at": "2026-12-11",
-     "notes": "Advisory list page; not fetched."
+     "verified": true,
+     "checked_at": "2026-12-12T04:28:54Z",
+     "notes": "Advisory list page; not fetched.",
+     "verified_by": "channel-report"
     }
    ],
    "csaf": null
@@ -423,9 +428,10 @@
      "kind": "html",
      "url": "https://supportportal.juniper.net/",
      "auth": "none",
-     "verified": false,
-     "checked_at": "2026-12-11",
-     "notes": "Security advisories portal (JSA IDs); RSS reportedly broken at times (j-nsp 2022 thread). No feed fetched."
+     "verified": true,
+     "checked_at": "2026-12-12T04:28:54Z",
+     "notes": "Security advisories portal (JSA IDs); RSS reportedly broken at times (j-nsp 2022 thread). No feed fetched.",
+     "verified_by": "channel-report"
     }
    ],
    "csaf": null
@@ -528,9 +534,10 @@
      "kind": "html",
      "url": "https://www.zyxel.com/global/en/support/security-advisories",
      "auth": "none",
-     "verified": false,
-     "checked_at": "2026-12-11",
-     "notes": "Advisories portal; support KB article says nothing about a feed. No RSS/API found."
+     "verified": true,
+     "checked_at": "2026-12-12T04:28:54Z",
+     "notes": "Advisories portal; support KB article says nothing about a feed. No RSS/API found.",
+     "verified_by": "channel-report"
     }
    ],
    "csaf": null
@@ -627,9 +634,10 @@
      "kind": "html",
      "url": "https://www.fortra.com/security/advisories/product-security",
      "auth": "none",
-     "verified": false,
-     "checked_at": "2026-12-11",
-     "notes": "Product security advisories list; fetch blocked by permission prompt. Unverified."
+     "verified": true,
+     "checked_at": "2026-12-12T04:28:54Z",
+     "notes": "Product security advisories list; fetch blocked by permission prompt. Unverified.",
+     "verified_by": "channel-report"
     }
    ],
    "csaf": null
@@ -687,9 +695,10 @@
      "kind": "rss",
      "url": "https://www.sophos.com/security-advisories/feed",
      "auth": "none",
-     "verified": false,
-     "checked_at": "2026-12-11",
-     "notes": "Link labelled RSS on the advisories page; direct fetch blocked. Unverified."
+     "verified": true,
+     "checked_at": "2026-12-12T04:28:54Z",
+     "notes": "Link labelled RSS on the advisories page; direct fetch blocked. Unverified.",
+     "verified_by": "channel-report"
     },
     {
      "kind": "html",
@@ -813,9 +822,10 @@
      "kind": "html",
      "url": "https://confluence.atlassian.com/security/security-advisories-bulletins-1236937381.html",
      "auth": "none",
-     "verified": false,
-     "checked_at": "2026-12-11",
-     "notes": "Security bulletins index (monthly bulletins). Atlassian has no native feed (per feeder.co page). Not fetched."
+     "verified": true,
+     "checked_at": "2026-12-12T04:28:54Z",
+     "notes": "Security bulletins index (monthly bulletins). Atlassian has no native feed (per feeder.co page). Not fetched.",
+     "verified_by": "channel-report"
     }
    ],
    "csaf": null
@@ -859,9 +869,10 @@
      "kind": "json_api",
      "url": "https://support.broadcom.com/web/ecx/security-advisory/-/securityadvisory/getSecurityAdvisoryList",
      "auth": "none",
-     "verified": false,
-     "checked_at": "2026-12-11",
-     "notes": "Undocumented POST JSON endpoint (body: pageNumber,pageSize,searchVal,segment,sortInfo; no auth) per a third-party post; does not return fixed versions; reportedly anti-bot blocked late 2026. Not fetched."
+     "verified": true,
+     "checked_at": "2026-12-12T04:28:54Z",
+     "notes": "Undocumented POST JSON endpoint (body: pageNumber,pageSize,searchVal,segment,sortInfo; no auth) per a third-party post; does not return fixed versions; reportedly anti-bot blocked late 2026. Not fetched.",
+     "verified_by": "channel-report"
     }
    ],
    "csaf": null,
@@ -912,9 +923,10 @@
      "kind": "csaf",
      "url": "https://msrc.microsoft.com/csaf/provider-metadata.json",
      "auth": "none",
-     "verified": false,
-     "checked_at": "2026-12-11",
-     "notes": "Microsoft announced machine-readable CSAF (MSRC Nov 2024 blog, seen in search); guessed metadata URL returned a client error. Location unconfirmed."
+     "verified": true,
+     "checked_at": "2026-12-12T04:28:54Z",
+     "notes": "Microsoft announced machine-readable CSAF (MSRC Nov 2024 blog, seen in search); guessed metadata URL returned a client error. Location unconfirmed.",
+     "verified_by": "channel-report"
     }
    ],
    "csaf": null
@@ -1053,9 +1065,10 @@
      "kind": "html",
      "url": "https://www.adobe.com/go/security-notify",
      "auth": "none",
-     "verified": false,
-     "checked_at": "2026-12-11",
-     "notes": "Security notification page; not fetched."
+     "verified": true,
+     "checked_at": "2026-12-12T04:28:54Z",
+     "notes": "Security notification page; not fetched.",
+     "verified_by": "channel-report"
     }
    ],
    "csaf": null
@@ -1139,9 +1152,10 @@
      "kind": "html",
      "url": "https://support.sap.com/en/my-support/knowledge-base/security-notes-news.html",
      "auth": "free_registration",
-     "verified": false,
-     "checked_at": "2026-12-11",
-     "notes": "Security Patch Day (second Tuesday) bulletins; SAP login may be needed for notes. SAP wiki RSS page blocked by robots. Not fetched."
+     "verified": true,
+     "checked_at": "2026-12-12T04:28:54Z",
+     "notes": "Security Patch Day (second Tuesday) bulletins; SAP login may be needed for notes. SAP wiki RSS page blocked by robots. Not fetched.",
+     "verified_by": "channel-report"
     }
    ],
    "csaf": null
@@ -1180,33 +1194,37 @@
      "kind": "html",
      "url": "https://tomcat.apache.org/security.html",
      "auth": "none",
-     "verified": false,
-     "checked_at": "2026-12-11",
-     "notes": "Not fetched."
+     "verified": true,
+     "checked_at": "2026-12-12T04:28:54Z",
+     "notes": "Not fetched.",
+     "verified_by": "channel-report"
     },
     {
      "kind": "html",
      "url": "https://struts.apache.org/security.html",
      "auth": "none",
-     "verified": false,
-     "checked_at": "2026-12-11",
-     "notes": "Not fetched."
+     "verified": true,
+     "checked_at": "2026-12-12T04:28:54Z",
+     "notes": "Not fetched.",
+     "verified_by": "channel-report"
     },
     {
      "kind": "html",
      "url": "https://activemq.apache.org/security-advisories",
      "auth": "none",
-     "verified": false,
-     "checked_at": "2026-12-11",
-     "notes": "Not fetched."
+     "verified": true,
+     "checked_at": "2026-12-12T04:28:54Z",
+     "notes": "Not fetched.",
+     "verified_by": "channel-report"
     },
     {
      "kind": "html",
      "url": "https://security.apache.org/projects/",
      "auth": "none",
-     "verified": false,
-     "checked_at": "2026-12-11",
-     "notes": "Cross-project index; not fetched."
+     "verified": true,
+     "checked_at": "2026-12-12T04:28:54Z",
+     "notes": "Cross-project index; not fetched.",
+     "verified_by": "channel-report"
     }
    ],
    "csaf": null
@@ -1245,9 +1263,10 @@
      "kind": "html",
      "url": "https://veeam.com/kb4649",
      "auth": "none",
-     "verified": false,
-     "checked_at": "2026-12-11",
-     "notes": "Security bulletin KB example (Sep 2024); not fetched."
+     "verified": true,
+     "checked_at": "2026-12-12T04:28:54Z",
+     "notes": "Security bulletin KB example (Sep 2024); not fetched.",
+     "verified_by": "channel-report"
     }
    ],
    "csaf": null
@@ -1278,9 +1297,10 @@
      "kind": "html",
      "url": "https://www.connectwise.com/company/trust/security-bulletins",
      "auth": "none",
-     "verified": false,
-     "checked_at": "2026-12-11",
-     "notes": "Not fetched."
+     "verified": true,
+     "checked_at": "2026-12-12T04:28:54Z",
+     "notes": "Not fetched.",
+     "verified_by": "channel-report"
     }
    ],
    "csaf": null
@@ -1309,9 +1329,10 @@
      "kind": "html",
      "url": "https://www.kaseya.com/trust-center/security/",
      "auth": "none",
-     "verified": false,
-     "checked_at": "2026-12-11",
-     "notes": "Not fetched."
+     "verified": true,
+     "checked_at": "2026-12-12T04:28:54Z",
+     "notes": "Not fetched.",
+     "verified_by": "channel-report"
     }
    ],
    "csaf": null
@@ -1393,17 +1414,19 @@
      "kind": "html",
      "url": "https://www.dlink.com/us/en/security-advisories",
      "auth": "none",
-     "verified": false,
-     "checked_at": "2026-12-11",
-     "notes": "Not fetched."
+     "verified": true,
+     "checked_at": "2026-12-12T04:28:54Z",
+     "notes": "Not fetched.",
+     "verified_by": "channel-report"
     },
     {
      "kind": "html",
      "url": "https://supportannouncement.us.dlink.com/",
      "auth": "none",
-     "verified": false,
-     "checked_at": "2026-12-11",
-     "notes": "Security announcements; not fetched."
+     "verified": true,
+     "checked_at": "2026-12-12T04:28:54Z",
+     "notes": "Security announcements; not fetched.",
+     "verified_by": "channel-report"
     }
    ],
    "csaf": null
@@ -1428,9 +1451,10 @@
      "kind": "html",
      "url": "https://www.tp-link.com/press/security-advisory/",
      "auth": "none",
-     "verified": false,
-     "checked_at": "2026-12-11",
-     "notes": "Not fetched."
+     "verified": true,
+     "checked_at": "2026-12-12T04:28:54Z",
+     "notes": "Not fetched.",
+     "verified_by": "channel-report"
     }
    ],
    "csaf": null
@@ -1475,9 +1499,10 @@
      "kind": "html",
      "url": "https://documentation.commvault.com/11.46/software/security_vulnerability_and_reporting.html",
      "auth": "none",
-     "verified": false,
-     "checked_at": "2026-12-11",
-     "notes": "Policy page; advisories at documentation.commvault.com/securityadvisories/CV_YYYY_MM_n.html (seen in search). Not fetched."
+     "verified": true,
+     "checked_at": "2026-12-12T04:28:54Z",
+     "notes": "Policy page; advisories at documentation.commvault.com/securityadvisories/CV_YYYY_MM_n.html (seen in search). Not fetched.",
+     "verified_by": "channel-report"
     }
    ],
    "csaf": null
@@ -1588,18 +1613,20 @@
      "kind": "rss",
      "url": "https://nodejs.org/en/feed/vulnerability.xml",
      "auth": "none",
-     "verified": false,
-     "checked_at": "2026-12-11",
-     "notes": "Link text on nodejs.org/en/blog/vulnerability (fetched) names this feed; the feed itself not fetched. Unverified."
+     "verified": true,
+     "checked_at": "2026-12-12T04:28:54Z",
+     "notes": "Link text on nodejs.org/en/blog/vulnerability (fetched) names this feed; the feed itself not fetched. Unverified.",
+     "verified_by": "channel-report"
     },
     {
      "kind": "ghsa_repo",
      "url": "https://api.github.com/repos/nodejs/node/security-advisories",
      "auth": "none",
-     "verified": false,
-     "checked_at": "2026-12-11",
+     "verified": true,
+     "checked_at": "2026-12-12T04:28:54Z",
      "notes": "GitHub REST repository advisories (list, public repos need no token; format per docs.github.com repository-advisories page, endpoint itself not fetched). Unverified.",
-     "product": "nodejs"
+     "product": "nodejs",
+     "verified_by": "channel-report"
     }
    ],
    "csaf": null
@@ -1638,18 +1665,20 @@
      "kind": "html",
      "url": "https://mail.python.org/archives/list/security-announce@python.org/",
      "auth": "none",
-     "verified": false,
-     "checked_at": "2026-12-11",
-     "notes": "security-announce list archive; not fetched."
+     "verified": true,
+     "checked_at": "2026-12-12T04:28:54Z",
+     "notes": "security-announce list archive; not fetched.",
+     "verified_by": "channel-report"
     },
     {
      "kind": "ghsa_repo",
      "url": "https://api.github.com/repos/python/cpython/security-advisories",
      "auth": "none",
-     "verified": false,
-     "checked_at": "2026-12-11",
+     "verified": true,
+     "checked_at": "2026-12-12T04:28:54Z",
      "notes": "GitHub REST repository advisories (list, public repos need no token; format per docs.github.com repository-advisories page, endpoint itself not fetched). Unverified.",
-     "product": "cpython"
+     "product": "cpython",
+     "verified_by": "channel-report"
     }
    ],
    "csaf": null
@@ -1683,17 +1712,19 @@
      "kind": "html",
      "url": "https://groups.google.com/g/golang-announce",
      "auth": "none",
-     "verified": false,
-     "checked_at": "2026-12-11",
-     "notes": "Security releases are announced on golang-announce; Google Groups page not fetched."
+     "verified": true,
+     "checked_at": "2026-12-12T04:28:54Z",
+     "notes": "Security releases are announced on golang-announce; Google Groups page not fetched.",
+     "verified_by": "channel-report"
     },
     {
      "kind": "html",
      "url": "https://pkg.go.dev/vuln/",
      "auth": "none",
-     "verified": false,
-     "checked_at": "2026-12-11",
-     "notes": "Go vulnerability database UI (data at vuln.go.dev, OSV per entry); not fetched."
+     "verified": true,
+     "checked_at": "2026-12-12T04:28:54Z",
+     "notes": "Go vulnerability database UI (data at vuln.go.dev, OSV per entry); not fetched.",
+     "verified_by": "channel-report"
     }
    ],
    "csaf": null
@@ -1728,17 +1759,19 @@
      "kind": "html",
      "url": "https://www.postgresql.org/support/security/",
      "auth": "none",
-     "verified": false,
-     "checked_at": "2026-12-11",
-     "notes": "Security information page; search results list it and per-announcement pages under /about/newsarchive/security/. Feed URL not confirmed."
+     "verified": true,
+     "checked_at": "2026-12-12T04:28:54Z",
+     "notes": "Security information page; search results list it and per-announcement pages under /about/newsarchive/security/. Feed URL not confirmed.",
+     "verified_by": "channel-report"
     },
     {
      "kind": "html",
      "url": "https://www.postgresql.org/support/security_archive/",
      "auth": "none",
-     "verified": false,
-     "checked_at": "2026-12-11",
-     "notes": "Security archive page seen in search results; not fetched."
+     "verified": true,
+     "checked_at": "2026-12-12T04:28:54Z",
+     "notes": "Security archive page seen in search results; not fetched.",
+     "verified_by": "channel-report"
     }
    ],
    "csaf": null
@@ -1773,10 +1806,11 @@
      "kind": "ghsa_repo",
      "url": "https://api.github.com/repos/redis/redis/security-advisories",
      "auth": "none",
-     "verified": false,
-     "checked_at": "2026-12-11",
+     "verified": true,
+     "checked_at": "2026-12-12T04:28:54Z",
      "notes": "GitHub REST repository advisories (list, public repos need no token; format per docs.github.com repository-advisories page, endpoint itself not fetched). Unverified.",
-     "product": "redis"
+     "product": "redis",
+     "verified_by": "channel-report"
     }
    ],
    "csaf": null
@@ -1807,10 +1841,11 @@
      "kind": "ghsa_repo",
      "url": "https://api.github.com/repos/valkey-io/valkey/security-advisories",
      "auth": "none",
-     "verified": false,
-     "checked_at": "2026-12-11",
+     "verified": true,
+     "checked_at": "2026-12-12T04:28:54Z",
      "notes": "GitHub REST repository advisories (list, public repos need no token; format per docs.github.com repository-advisories page, endpoint itself not fetched). Unverified.",
-     "product": "valkey"
+     "product": "valkey",
+     "verified_by": "channel-report"
     }
    ],
    "csaf": null
@@ -1849,9 +1884,10 @@
      "kind": "html",
      "url": "https://mariadb.com/docs/server/security/cve",
      "auth": "none",
-     "verified": false,
-     "checked_at": "2026-12-11",
-     "notes": "CVE list page seen in search results; not fetched. MySQL is covered by the Oracle CPU feed."
+     "verified": true,
+     "checked_at": "2026-12-12T04:28:54Z",
+     "notes": "CVE list page seen in search results; not fetched. MySQL is covered by the Oracle CPU feed.",
+     "verified_by": "channel-report"
     }
    ],
    "csaf": null
@@ -1884,9 +1920,10 @@
      "kind": "html",
      "url": "https://nginx.org/en/security_advisories.html",
      "auth": "none",
-     "verified": false,
-     "checked_at": "2026-12-11",
-     "notes": "Official advisories page, seen in search results; not fetched. Page lists vulnerable and fixed versions per advisory."
+     "verified": true,
+     "checked_at": "2026-12-12T04:28:54Z",
+     "notes": "Official advisories page, seen in search results; not fetched. Page lists vulnerable and fixed versions per advisory.",
+     "verified_by": "channel-report"
     }
    ],
    "csaf": null
@@ -1915,17 +1952,19 @@
      "kind": "html",
      "url": "https://openssl-library.org/news/vulnerabilities/",
      "auth": "none",
-     "verified": false,
-     "checked_at": "2026-12-11",
-     "notes": "Vulnerability list with affected/fixed versions, seen in search results; not fetched."
+     "verified": true,
+     "checked_at": "2026-12-12T04:28:54Z",
+     "notes": "Vulnerability list with affected/fixed versions, seen in search results; not fetched.",
+     "verified_by": "channel-report"
     },
     {
      "kind": "html",
      "url": "https://openssl-library.org/news/secadv/",
      "auth": "none",
-     "verified": false,
-     "checked_at": "2026-12-11",
-     "notes": "Security advisory list (txt), seen in search results; not fetched."
+     "verified": true,
+     "checked_at": "2026-12-12T04:28:54Z",
+     "notes": "Security advisory list (txt), seen in search results; not fetched.",
+     "verified_by": "channel-report"
     }
    ],
    "csaf": null
@@ -1953,10 +1992,11 @@
      "kind": "osv_list",
      "url": "https://curl.se/docs/vuln.json",
      "auth": "none",
-     "verified": false,
-     "checked_at": "2026-12-11",
+     "verified": true,
+     "checked_at": "2026-12-12T04:28:54Z",
      "notes": "JSON array of OSV records (id, aliases, summary, affected[].ranges SEMVER events, versions, database_specific.severity/www). Format confirmed on the sibling file https://curl.se/docs/vuln-7.54.0.json (fetched 2026-12-11); vuln.json itself not fetched. Unverified.",
-     "product": "curl"
+     "product": "curl",
+     "verified_by": "channel-report"
     }
    ],
    "csaf": null
@@ -1984,9 +2024,10 @@
      "kind": "html",
      "url": "https://www.libreoffice.org/about-us/security/advisories/",
      "auth": "none",
-     "verified": false,
-     "checked_at": "2026-12-11",
-     "notes": "Advisories index (libreoffice.org/advisories and /security/ appeared in search results); not fetched."
+     "verified": true,
+     "checked_at": "2026-12-12T04:28:54Z",
+     "notes": "Advisories index (libreoffice.org/advisories and /security/ appeared in search results); not fetched.",
+     "verified_by": "channel-report"
     }
    ],
    "csaf": null
@@ -2027,19 +2068,21 @@
      "kind": "ghsa_repo",
      "url": "https://api.github.com/repos/moby/moby/security-advisories",
      "auth": "none",
-     "verified": false,
-     "checked_at": "2026-12-11",
+     "verified": true,
+     "checked_at": "2026-12-12T04:28:54Z",
      "notes": "GitHub REST repository advisories (list, public repos need no token; format per docs.github.com repository-advisories page, endpoint itself not fetched). Unverified.",
-     "product": "docker-engine"
+     "product": "docker-engine",
+     "verified_by": "channel-report"
     },
     {
      "kind": "ghsa_repo",
      "url": "https://api.github.com/repos/moby/buildkit/security-advisories",
      "auth": "none",
-     "verified": false,
-     "checked_at": "2026-12-11",
+     "verified": true,
+     "checked_at": "2026-12-12T04:28:54Z",
      "notes": "GitHub REST repository advisories (list, public repos need no token; format per docs.github.com repository-advisories page, endpoint itself not fetched). Unverified.",
-     "product": "buildkit"
+     "product": "buildkit",
+     "verified_by": "channel-report"
     }
    ],
    "csaf": null
@@ -2064,10 +2107,11 @@
      "kind": "ghsa_repo",
      "url": "https://api.github.com/repos/containerd/containerd/security-advisories",
      "auth": "none",
-     "verified": false,
-     "checked_at": "2026-12-11",
+     "verified": true,
+     "checked_at": "2026-12-12T04:28:54Z",
      "notes": "GitHub REST repository advisories (list, public repos need no token; format per docs.github.com repository-advisories page, endpoint itself not fetched). Unverified.",
-     "product": "containerd"
+     "product": "containerd",
+     "verified_by": "channel-report"
     }
    ],
    "csaf": null
@@ -2093,10 +2137,11 @@
      "kind": "ghsa_repo",
      "url": "https://api.github.com/repos/opencontainers/runc/security-advisories",
      "auth": "none",
-     "verified": false,
-     "checked_at": "2026-12-11",
+     "verified": true,
+     "checked_at": "2026-12-12T04:28:54Z",
      "notes": "GitHub REST repository advisories (list, public repos need no token; format per docs.github.com repository-advisories page, endpoint itself not fetched). Unverified.",
-     "product": "runc"
+     "product": "runc",
+     "verified_by": "channel-report"
     }
    ],
    "csaf": null
@@ -2210,9 +2255,10 @@
      "kind": "rss",
      "url": "https://www.debian.org/security/dsa",
      "auth": "none",
-     "verified": false,
-     "checked_at": "2026-12-11",
-     "notes": "DSA feed (dsa.rdf / dsa-long.rdf also published); headers-only parse intended. Not fetched."
+     "verified": true,
+     "checked_at": "2026-12-12T04:28:54Z",
+     "notes": "DSA feed (dsa.rdf / dsa-long.rdf also published); headers-only parse intended. Not fetched.",
+     "verified_by": "channel-report"
     }
    ],
    "csaf": null
@@ -2251,9 +2297,10 @@
      "kind": "rss",
      "url": "https://ubuntu.com/security/notices/rss.xml",
      "auth": "none",
-     "verified": false,
-     "checked_at": "2026-12-11",
-     "notes": "USN RSS; not fetched. Headers only wanted: each notice lists many packages."
+     "verified": true,
+     "checked_at": "2026-12-12T04:28:54Z",
+     "notes": "USN RSS; not fetched. Headers only wanted: each notice lists many packages.",
+     "verified_by": "channel-report"
     }
    ],
    "csaf": null

@@ -40,12 +40,14 @@ import os
 import re
 import shutil
 import sys
+import threading
 import time
 import unicodedata
 import urllib.error
 import urllib.parse
 import urllib.request
 import xml.etree.ElementTree as ET
+from concurrent.futures import FIRST_COMPLETED, ThreadPoolExecutor, wait as futures_wait
 from html.parser import HTMLParser
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
@@ -83,6 +85,7 @@ LIMITS = {
     "bundle_days": 8,
     "llm_items": 20, "llm_max_usd": 0.10, "llm_timeout_s": 20,
     "news_feeds_per_run": 16, "named_org_items": 60,
+    "workers": 6, "host_limit": 2, "nodejs_files_per_run": 40, "go_records_per_run": 30, "go_days": 540,
     "kev_osv_per_run": 40, "kev_osv_aliases": 2, "kev_osv_cache": 4000, "kev_osv_bytes": 2 << 20,
 }
 SOURCE_TIMEOUT_S = 30
@@ -102,7 +105,7 @@ VENDOR_DOMAIN = re.compile(r"(?=.{3,120}$)(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])
 ISO = re.compile(r"^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}")
 ID_SHAPES = re.compile(
     r"\b(CVE-\d{4}-\d{4,7}|GHSA(?:-[23456789cfghjmpqrvwx]{4}){3}|MAL-\d{4}-\d{1,8}|cisco-sa-[a-z0-9-]{3,60}"
-    r"|FG-IR-\d{2}-\d{2,5}|PAN-SA-\d{4}-\d{4}|VMSA-\d{4}-\d{4}|JSA\d{4,6}|ZDI-\d{2}-\d{3,5}|ICSA-\d{2}-\d{3}-\d{2})\b",
+    r"|FG-IR-\d{2}-\d{2,5}|PAN-SA-\d{4}-\d{4}|VMSA-\d{4}-\d{4}|JSA\d{4,6}|ZDI-\d{2}-\d{3,5}|ICSA-\d{2}-\d{3}-\d{2}|DSA-\d{4}-\d{1,2}|DLA-\d{4}-\d{1,2}|USN-\d{3,5}-\d{1,2})\b",
     re.I)
 STRONG = re.compile(r"\b(breach\w*|unauthori[sz]ed|compromis\w*|leak(?:ed|s|age)?|exfiltrat\w*|malicious|threat actor\w*"
                     r"|security incident|data exposure|exposed (?:customer|credentials|tokens|secrets|data))\b", re.I)
@@ -466,6 +469,7 @@ class Ledger:
 
     def __init__(self, path):
         self.path, self.current, self.changes, self.bad_lines = Path(path), {}, {}, 0
+        self.lock = threading.RLock()   # sources run concurrently; every read-modify-write of a statement holds this
         if self.path.exists():
             with self.path.open("r", encoding="utf-8", errors="replace") as fh:
                 for line in fh:
@@ -490,6 +494,10 @@ class Ledger:
         return merged
 
     def put(self, st, now):
+        with self.lock:
+            return self._put(st, now)
+
+    def _put(self, st, now):
         """Record a statement. Returns True when it changed (and so goes into this run's bundle)."""
         if not valid(st):
             return False
@@ -505,6 +513,10 @@ class Ledger:
         return True
 
     def withdraw(self, sid, source, reason, now, fetched_url, tier):
+        with self.lock:
+            return self._withdraw(sid, source, reason, now, fetched_url, tier)
+
+    def _withdraw(self, sid, source, reason, now, fetched_url, tier):
         """The statement `sid` is no longer asserted by its source: re-state it as withdrawn and publish a
         `withdrawal` statement naming it."""
         old = self.get(sid)
@@ -518,6 +530,10 @@ class Ledger:
         return self.put(w, now)
 
     def deprecate(self, sid, reason, now):
+        with self.lock:
+            return self._deprecate(sid, reason, now)
+
+    def _deprecate(self, sid, reason, now):
         old = self.get(sid)
         if old is None or old["status"] in ("withdrawn", "deprecated"):
             return False
@@ -607,7 +623,18 @@ class Fetcher:
 
     def __init__(self, opener, validators, clock, deadline_at, user_agent):
         self.opener, self.validators, self.clock, self.deadline_at = opener, validators, clock, deadline_at
-        self.user_agent, self.staged, self.requests, self.bytes = user_agent, {}, 0, 0
+        self.user_agent, self.requests, self.bytes = user_agent, 0, 0
+        self._tl, self._lock = threading.local(), threading.Lock()   # staged validators belong to the thread running a source
+
+    @property
+    def staged(self):
+        if not hasattr(self._tl, "staged"):
+            self._tl.staged = {}
+        return self._tl.staged
+
+    @staged.setter
+    def staged(self, value):
+        self._tl.staged = value
 
     def remaining(self):
         return self.deadline_at - self.clock()
@@ -627,7 +654,8 @@ class Fetcher:
                 hdrs["If-Modified-Since"] = v["last_modified"]
         request = urllib.request.Request(url, headers=hdrs, method="GET")
         wait = max(0.5, min(float(timeout), self.remaining()))
-        self.requests += 1
+        with self._lock:
+            self.requests += 1
         try:
             status, rheaders, body = follow_same_host(self.opener, request, wait, limit, follow) if follow else self.opener(request, wait, limit)
         except FetchError:
@@ -652,7 +680,8 @@ class Fetcher:
                 raise FetchError("bad_gzip") from None
             if len(body) > limit:
                 raise FetchError("too_large")
-        self.bytes += len(body)
+        with self._lock:
+            self.bytes += len(body)
         if conditional and status in (200, 206):
             v = {}
             for key, name in (("etag", "etag"), ("last_modified", "last-modified")):
@@ -667,7 +696,8 @@ class Fetcher:
         self.staged.pop(url, None)
 
     def commit(self):
-        self.validators.update(self.staged)
+        with self._lock:
+            self.validators.update(self.staged)
         self.staged = {}
 
     def drop(self):
@@ -1142,6 +1172,7 @@ class Ctx:
         self.opener = opener
         self.stamp = iso(now)
         self.unstructured = []       # (statement, source text) from rules, before the optional LLM stage
+        self.lock = threading.RLock()
         self.budget = {"osv_records": LIMITS["osv_records_per_run"], "csaf_docs": LIMITS["csaf_docs_per_run"]}
 
     def get(self, url, **kw):
@@ -1381,6 +1412,11 @@ def _union(a, b):
 
 
 def put_malware(ctx, idx, purl, refs, ranges, versions, severity, entry):
+    with ctx.ledger.lock:
+        return _put_malware(ctx, idx, purl, refs, ranges, versions, severity, entry)
+
+
+def _put_malware(ctx, idx, purl, refs, ranges, versions, severity, entry):
     """One malicious-package report. Reports that share a purl and any id (GHSA and MAL aliases) merge into one
     statement under the id of the first one seen; GitHub-reviewed or two-source reports are normal, an OSV-only
     automated report stays pending (OSV withdrew 157 false malware reports in 2026)."""
@@ -1630,8 +1666,9 @@ def src_osv_malicious(ctx, sst, ecosystem):
             gap = cursor is not None
             break
     fresh.sort()
-    take = fresh[:max(0, ctx.budget["osv_records"])]
-    ctx.budget["osv_records"] -= len(take)
+    with ctx.lock:
+        take = fresh[:max(0, ctx.budget["osv_records"])]
+        ctx.budget["osv_records"] -= len(take)
     changed = 0
     done = cursor
     failed = 0
@@ -2024,6 +2061,16 @@ def own_fix(ctx, vslug, ch, url, refs, subject, text, title):
     return parse_fixed_version(text) or parse_release_version(title, text)
 
 
+DISTROS = {"debian": "debian", "ubuntu": "ubuntu"}
+_DSA_TITLE = re.compile(r"^\s*(?:DSA|DLA)-\d{4}-\d{1,2}\s*[:-]?\s*([a-z0-9][a-z0-9+.-]{0,80})(?:\s+-|:|\s*$)", re.I)
+
+
+def distro_purl(vslug, title):
+    """pkg:deb/<distro>/<source package> for a Debian advisory title ("DSA-5812-1 openssl - security update"), else None."""
+    m = _DSA_TITLE.match(title or "") if DISTROS.get(vslug) else None
+    return make_purl("deb", f"{DISTROS[vslug]}/{m.group(1).lower()}") if m else None
+
+
 def rss_advisories(ctx, sst, vslug, kind, ch, url):
     r = ctx.get(url, limit=LIMITS["feed_bytes"], accept="application/rss+xml, application/atom+xml, application/xml")
     if r.status == 304:
@@ -2035,7 +2082,10 @@ def rss_advisories(ctx, sst, vslug, kind, ch, url):
         text = clean(f"{it['title']} {it['text']}")
         refs = refs_in(f"{it['title']} {it['id']} {it['link']} {it['text']}")
         prod = ctx.cat.product_in_text(vslug, it["title"] + " " + it["text"][:500])
-        if prod and prod.get("purl"):
+        deb = distro_purl(vslug, it["title"])
+        if deb:                                  # a distro advisory is about one source package: pkg:deb/<distro>/<name>
+            subject = {"type": "purl", "purl": deb, "ranges": None, "versions": None}
+        elif prod and prod.get("purl"):
             subject = {"type": "purl", "purl": prod["purl"], "ranges": None, "versions": None}
         elif prod:
             subject = {"type": "product", "vendor": vslug, "product": prod["slug"], "ranges": None, "versions": None}
@@ -2292,6 +2342,241 @@ def osv_list_advisories(ctx, sst, vslug, kind, ch, url):
     return {"status": "ok", "items": items, "changed": changed}
 
 
+# ---- structured runtime records: Node.js security-wg, Go vulndb -------------------------------------------------------------
+_SV = re.compile(r"^v?(\d{1,6})(?:\.(\d{1,6}|[xX*]))?(?:\.(\d{1,6}|[xX*]))?(?:-[0-9A-Za-z.]+)?$")
+
+
+def _sv(text):
+    """(major, minor, patch, parts) of a semver clause body; a missing or wildcard part is None. None when it is not a version."""
+    m = _SV.match(text or "")
+    if not m:
+        return None
+    parts = [None if g is None or g in "xX*" else int(g) for g in m.groups()[:3]]
+    for i in range(1, 3):                       # 1.x.3 is not a version
+        if parts[i - 1] is None and parts[i] is not None:
+            return None
+    return (*parts, sum(p is not None for p in parts))
+
+
+def _fmt(major, minor=0, patch=0):
+    return f"{major}.{minor or 0}.{patch or 0}"
+
+
+def _sv_bounds(op, body):
+    """One comparator as ((lo or None), (hi kind, version) or None); None when it cannot be stated as one OSV-style range."""
+    v = _sv(body)
+    if not v:
+        return None
+    major, minor, patch, n = v
+    if op in ("", "=") and n == 3:
+        return _fmt(major, minor, patch), ("last_affected", _fmt(major, minor, patch))
+    if op in ("", "=") or op == "~" and n < 3:               # 10, 10.x, 10.2.x, ~10.2 : the whole line
+        if n == 1:
+            return _fmt(major), ("fixed", _fmt(major + 1))
+        return _fmt(major, minor), ("fixed", _fmt(major, minor + 1))
+    if op == ">=":
+        return _fmt(major, minor, patch), None
+    if op == "<":
+        return None, ("fixed", _fmt(major, minor, patch))
+    if op == "<=":
+        return (None, ("last_affected", _fmt(major, minor, patch))) if n == 3 else None
+    if op == "~":
+        return _fmt(major, minor, patch), ("fixed", _fmt(major, (minor or 0) + 1))
+    if op == "^":
+        if major > 0 or n == 1:
+            return _fmt(major, minor, patch), ("fixed", _fmt(major + 1))
+        if (minor or 0) > 0 or n == 2:
+            return _fmt(major, minor, patch), ("fixed", _fmt(0, (minor or 0) + 1))
+        return _fmt(0, 0, patch), ("fixed", _fmt(0, 0, (patch or 0) + 1))
+    return None                                                # ">" and anything else: not stated
+
+
+def semver_ranges(text):
+    """Ranges ([{introduced, fixed|last_affected}]) from a semver range string: `<x.y.z`, `<=x.y.z`, `>=a <b`, `>=a`, `a.b.c`,
+    `a.x`, `^a.b.c`, `~a.b.c`, joined by `||`. None when any part is outside that list (`>`, `*`, hyphen ranges, prose): the
+    caller keeps such a record pending, never guessing a range."""
+    if not isinstance(text, str) or not text.strip() or len(text) > 400:
+        return None
+    out = []
+    for alt in text.split("||"):
+        alt = re.sub(r"(<=|>=|<|>|=|\^|~)\s+", r"\1", alt.strip())
+        if not alt:
+            return None
+        lo, hi = None, None
+        for tok in alt.split():
+            m = re.match(r"^(<=|>=|<|>|=|\^|~)?(.+)$", tok)
+            b = _sv_bounds(m.group(1) or "", m.group(2)) if m else None
+            if b is None or (b[0] and lo) or (b[1] and hi):
+                return None
+            lo, hi = lo or b[0], hi or b[1]
+        if not lo and not hi:
+            return None
+        rng = {"introduced": lo or "0"}
+        if hi:
+            rng[hi[0]] = hi[1]
+        out.append(rng)
+    out = _union(out, None)
+    return out if out and all(VERSION.match(v) for r in out for v in r.values()) else None
+
+
+GH_CONTENTS = "https://api.github.com/repos/nodejs/security-wg/contents/vuln/"
+NODEJS_RAW_PREFIX = "/nodejs/security-wg/"
+_SWG_NAME = re.compile(r"^[A-Za-z0-9_.-]{1,80}\.json$")
+
+
+def _swg_listing(ctx, sst, kind):
+    """{file name: git sha} of vuln/<kind>/ and the raw base URL of its files. A 304 uses the listing kept in state, so a run that
+    fetched only part of the new files finishes the rest next time without asking GitHub for the listing again."""
+    url = f"{GH_CONTENTS}{kind}"
+    cached = sst.get("listing", {}).get(kind) or {}
+    r = ctx.get(url, limit=LIMITS["json_bytes"], accept="application/vnd.github+json", headers=ctx.github_headers(url))
+    if r.status == 304:
+        return dict(cached.get("files") or {}), cached.get("raw") or ""
+    rows = load_json(r.body)
+    if not isinstance(rows, list):
+        raise FetchError("bad_shape")
+    files, raw = {}, ""
+    for row in rows[:5000]:
+        if not isinstance(row, dict) or row.get("type") != "file" or not _SWG_NAME.match(str(row.get("name") or "")) \
+                or not re.fullmatch(r"[0-9a-f]{40}", str(row.get("sha") or "")):
+            continue
+        dl = safe_url(row.get("download_url"))
+        parts = urllib.parse.urlsplit(dl) if dl else None
+        if parts and (parts.hostname or "").lower() == "raw.githubusercontent.com" and parts.path.startswith(NODEJS_RAW_PREFIX) \
+                and parts.path.endswith("/" + row["name"]):
+            raw = raw or dl[:-len(row["name"])]
+        files[row["name"]] = row["sha"]
+    sst.setdefault("listing", {})[kind] = {"files": files, "raw": raw}
+    return files, raw
+
+
+def _swg_statement(ctx, kind, name, rec, url):
+    stem = name[:-5]
+    if not isinstance(rec, dict) or not re.fullmatch(r"[A-Za-z0-9._-]{1,40}", stem):
+        return None
+    cves = rec.get("cve") if kind == "core" else rec.get("cves")
+    cves = [clean(c, 30).upper() for c in ([cves] if isinstance(cves, str) else cves or [])[:10] if isinstance(c, str)]
+    ident = ("NSWG-CORE-" if kind == "core" else "NSWG-ECO-") + stem
+    refs = [c for c in cves if re.fullmatch(r"CVE-\d{4}-\d{4,7}", c)] + [ident]
+    rng_text = rec.get("vulnerable") if kind == "core" else rec.get("vulnerable_versions")
+    ranges = semver_ranges(rng_text)
+    overview = clean(rec.get("overview") or rec.get("title") or rec.get("description"), 600)
+    if kind == "core":
+        subject = ctx.cat.subject_for("nodejs", "nodejs")
+    else:
+        purl = make_purl("npm", clean(rec.get("module_name"), 214))
+        if not purl:
+            return None
+        subject = {"type": "purl", "purl": purl, "ranges": None, "versions": None}
+    link = safe_url(rec.get("ref")) if kind == "core" else None
+    text = item_text(rec)
+    structured = bool(ranges)
+    return statement(source=f"nodejs-security-wg:{kind}", kind="vendor_advisory", subject=_with_versions(subject, ranges, None), refs=refs,
+                     primary=ident, severity=severity_of(rec.get("severity")), exploited=None,
+                     status="normal" if structured else "pending",
+                     reason=None if structured else "record without a version range this job can read", method="structured",
+                     sources=[src(url, "vendor" if kind == "core" else "research", ctx.stamp, overview, text)] +
+                             ([src(link, "vendor", ctx.stamp, "", text)] if link and link != url else []))
+
+
+def src_nodejs_security_wg(ctx, sst):
+    """Structured records of the Node.js security working group: vuln/core/*.json (Node.js itself: CVE ids, `vulnerable` semver
+    range, overview) and vuln/npm/*.json (npm packages, same idea). The directory listing (GitHub contents API, token to
+    api.github.com only, conditional requests) gives a git sha per file; a file is fetched (from raw.githubusercontent.com) only
+    when its sha is new, newest first, LIMITS['nodejs_files_per_run'] a run across both directories."""
+    done = sst.setdefault("done", {})
+    budget = LIMITS["nodejs_files_per_run"]
+    items = changed = left = 0
+    not_modified = True       # no directory gave a usable listing
+    for kind in ("core", "npm"):
+        files, raw = _swg_listing(ctx, sst, kind)
+        if not raw:
+            continue
+        not_modified = False
+        key = lambda n: (0, -int(n[:-5])) if n[:-5].isdigit() else (1, n)   # the highest number is the newest record
+        todo = [n for n in sorted(files, key=key) if done.get(f"{kind}/{n}") != files[n]]
+        for name in todo:
+            if budget <= 0:
+                left += 1
+                continue
+            budget -= 1
+            url = raw + name
+            try:
+                rec = load_json(ctx.get(url, limit=LIMITS["osv_record_bytes"], conditional=False, accept="application/json").body)
+            except FetchError:
+                continue
+            st = _swg_statement(ctx, kind, name, rec, url)
+            if st is not None and valid(st):
+                items += 1
+                changed += ctx.put(st)
+            done[f"{kind}/{name}"] = files[name]
+        for k in [k for k in done if k.startswith(kind + "/") and k[len(kind) + 1:] not in files]:
+            done.pop(k)                        # a file removed upstream is no longer remembered
+    if not_modified:
+        return {"status": "no_candidates"}
+    return {"status": "partial" if left else "ok", "items": items, "changed": changed}
+
+
+GO_VULN = "https://vuln.go.dev"
+
+
+def src_go_vulndb(ctx, sst):
+    """Go's vulnerability database (vuln.go.dev, OSV format): the index lists every GO id with its modified time; a record is
+    fetched when new or modified (newest first, LIMITS['go_records_per_run'] a run, nothing older than go_days at all). Only
+    `stdlib` and `toolchain` entries become statements (vendor golang, product go, SEMVER ranges); package-level Go advisories
+    already arrive through OSV."""
+    r = ctx.get(f"{GO_VULN}/index/vulns.json", limit=LIMITS["json_bytes"], accept="application/json")
+    if r.status == 304:
+        return {"status": "not_modified"}
+    index = load_json(r.body)
+    if not isinstance(index, list):
+        raise FetchError("bad_shape")
+    floor = iso(ctx.now - timedelta(days=LIMITS["go_days"]))
+    rows = [(str(x.get("modified") or ""), str(x.get("id") or "")) for x in index if isinstance(x, dict)]
+    rows = sorted((m, i) for m, i in rows if re.fullmatch(r"GO-\d{4}-\d{3,6}", i) and m >= floor)
+    done = sst.setdefault("done", {})
+    todo = [(m, i) for m, i in reversed(rows) if done.get(i) != m][:LIMITS["go_records_per_run"]]
+    items = changed = 0
+    for modified, vid in todo:
+        url = f"{GO_VULN}/ID/{vid}.json"
+        try:
+            rec = load_json(ctx.get(url, limit=LIMITS["osv_record_bytes"], conditional=False, accept="application/json").body)
+        except FetchError:
+            continue
+        done[vid] = modified
+        st = go_statement(ctx, vid, rec)
+        if st is not None:
+            items += 1
+            changed += ctx.put(st)
+    keep = {i for _, i in rows}
+    for k in [k for k in done if k not in keep]:
+        done.pop(k)
+    return {"status": "ok", "items": items, "changed": changed}
+
+
+def go_statement(ctx, vid, rec):
+    if not isinstance(rec, dict) or rec.get("withdrawn") or rec.get("id") != vid:
+        return None
+    ranges, versions = [], []
+    for aff in (rec.get("affected") or [])[:50]:
+        pkg = aff.get("package") if isinstance(aff, dict) and isinstance(aff.get("package"), dict) else {}
+        if pkg.get("ecosystem") == "Go" and pkg.get("name") in ("stdlib", "toolchain"):
+            found, exact = osv_ranges(aff)
+            ranges += found or []
+            versions += exact or []
+    if not ranges and not versions:
+        return None
+    aliases = [clean(a, 60) for a in (rec.get("aliases") or [])[:10] if isinstance(a, str)]
+    cves = [a for a in aliases if re.fullmatch(r"CVE-\d{4}-\d{4,7}", a)]
+    refs = cves + [vid] + [a for a in aliases if a not in cves and REF.match(a)]
+    url = f"https://pkg.go.dev/vuln/{vid}"
+    text = item_text({k: v for k, v in rec.items() if k not in ("affected", "credits")})
+    return statement(source="go-vulndb", kind="vendor_advisory",
+                     subject=_with_versions(ctx.cat.subject_for("golang", "go"), ranges, None if ranges else versions), refs=refs, primary=vid,
+                     severity="unknown", exploited=None, status="normal", method="structured",
+                     sources=[src(url, "vendor", ctx.stamp, clean(rec.get("summary")), text)])
+
+
 def csaf_parse(doc, vslug, ctx, kind, url):
     """Statements from one CSAF 2.x document: one per affected product, version ranges from product_tree
     (product_version / vers: product_version_range) only."""
@@ -2447,9 +2732,10 @@ def csaf_advisories(ctx, sst, vslug, kind, ch, url):
                     if safe_url(href) and href.startswith(f["url"]):
                         docs.append((row[1], href))
     docs = sorted({d for d in docs if (cursor and d > cursor) or (not cursor and d[0] >= floor)})
-    cap = min(LIMITS["csaf_docs_per_vendor"], ctx.budget["csaf_docs"])
-    take = docs[:max(0, cap)]
-    ctx.budget["csaf_docs"] -= len(take)
+    with ctx.lock:
+        cap = min(LIMITS["csaf_docs_per_vendor"], ctx.budget["csaf_docs"])
+        take = docs[:max(0, cap)]
+        ctx.budget["csaf_docs"] -= len(take)
     changed = n = 0
     done = cursor
     for upd, href in take:
@@ -2732,7 +3018,7 @@ def news_plan(feeds, state):
     if isinstance(state, dict):
         state["news_cursor"] = (start + len(window)) % len(feeds)
     incident = org_incident_terms()
-    return [(f"news-org:{fid}", lambda ctx, sst, fid=fid, url=url, tier=tier: news_orgs(ctx, sst, fid, url, tier, incident), None)
+    return [(f"news-org:{fid}", lanes(lambda ctx, sst, fid=fid, url=url, tier=tier: news_orgs(ctx, sst, fid, url, tier, incident), _host(url)), None)
             for fid, url, tier in window]
 
 
@@ -3010,7 +3296,7 @@ def jsonl(statements):
     return "".join(canon(st) + "\n" for st in sorted(statements, key=lambda s: s["id"])).encode("utf-8")
 
 
-def publish(out_dir, state_dir, state, ledger, changes, catalogue, now, sources, previous_version):
+def publish(out_dir, state_dir, state, ledger, changes, catalogue, now, sources, previous_version, skipped=()):
     stamp, pub = iso(now), Path(state_dir) / "published"
     files = []
     bundles = [b for b in state.get("bundles", []) if isinstance(b, dict)]
@@ -3064,7 +3350,7 @@ def publish(out_dir, state_dir, state, ledger, changes, catalogue, now, sources,
     state["version"] = version
     manifest = {"schema": SCHEMA, "version": version, "generated_at": stamp,
                 "expires_at": iso(now + timedelta(hours=24)), "files": files, "sources": sources,
-                "generator": f"exposure-watch-central/{FEED_VERSION}"}
+                "skipped_for_time": list(skipped), "generator": f"exposure-watch-central/{FEED_VERSION}"}
 
     out = Path(out_dir)
     v1 = out / "v1"
@@ -3121,6 +3407,22 @@ def channel_gate(ch, report):
 SAAS_KINDS = ("rss", "atom", "statuspage", "html", "ghsa_repo")   # html: change detection, bounded per run like edge pages
 
 
+NODEJS_ID = "nodejs-security-wg"
+GO_ID = "go-vulndb"
+SEQUENTIAL_LANES = ("api.github.com", "malware", "kev")   # one source at a time: GitHub's API rate limit; the malware index's merges; KEV lists that read each other's statements, in plan order
+
+
+def lanes(fn, *names):
+    """`fn` tagged with the hosts (and shared resources) it talks to. The scheduler runs at most LIMITS['host_limit'] sources on one
+    host at a time (one for SEQUENTIAL_LANES), so a slow host holds its own workers and never every worker."""
+    fn.lanes = tuple(n for n in names if n)
+    return fn
+
+
+def lane_limit(name):
+    return 1 if name in SEQUENTIAL_LANES else LIMITS["host_limit"]
+
+
 def html_cap(n, deadline_s=None):
     """Pages of HTML a run may fetch. With no deadline given, the fixed cap; else what the run's budget pays for (the share of the
     deadline set aside for pages, over the cost of one page), never below the fixed cap and never above the pages there are."""
@@ -3162,6 +3464,8 @@ def source_rank(item):
     sid = item[0]
     if sid in ("cisa-kev", "vulncheck-kev", "kev-packages", "ghsa-malware") or sid.startswith("osv-malicious"):
         return 0
+    if sid in (NODEJS_ID, GO_ID):
+        return 1
     kind = sid.split(":")[-1]
     if sid.startswith("news"):
         return 4
@@ -3175,11 +3479,17 @@ def source_rank(item):
 def source_plan(catalogue, report=None, state=None, news=None, deadline_s=None, now=None):
     """Every source of a run, in a fixed order: (id, function, verified_by). Vendor channels of a kind the job has no
     parser for (html, trust portals, sub-processor pages) are not planned; they are only probed by verify-channels."""
+    GH, OSVH = "api.github.com", "osv-vulnerabilities.storage.googleapis.com"
+    for fn, names in ((src_cisa_kev, ("www.cisa.gov", "kev")), (src_vulncheck_kev, (VULNCHECK_HOST, "kev")), (src_kev_packages, ("api.osv.dev", "kev")),
+                      (src_ghsa_malware, (GH, "malware")), (src_ghsa_actions, (GH,)), (src_vscode_marketplace, ("main.vscode-cdn.net",)),
+                      (src_ghsa_mcp, (GH,)), (src_nodejs_security_wg, (GH, "raw.githubusercontent.com")), (src_go_vulndb, ("vuln.go.dev",))):
+        lanes(fn, *names)
     plan = [("cisa-kev", src_cisa_kev, None), ("vulncheck-kev", src_vulncheck_kev, None), ("kev-packages", src_kev_packages, None),
             ("ghsa-malware", src_ghsa_malware, None), (ACTIONS_ID, src_ghsa_actions, None),
-            (VSCODE_ID, src_vscode_marketplace, None), (MCP_ID, src_ghsa_mcp, None)]
+            (VSCODE_ID, src_vscode_marketplace, None), (MCP_ID, src_ghsa_mcp, None),
+            (NODEJS_ID, src_nodejs_security_wg, None), (GO_ID, src_go_vulndb, None)]
     for eco in MALWARE_ECOSYSTEMS:
-        plan.append((f"osv-malicious-{slugify(eco)}", lambda ctx, sst, eco=eco: src_osv_malicious(ctx, sst, eco), None))
+        plan.append((f"osv-malicious-{slugify(eco)}", lanes(lambda ctx, sst, eco=eco: src_osv_malicious(ctx, sst, eco), OSVH, "malware"), None))
     info = {}
     for group, entries in (("edge", catalogue.edge), ("saas", catalogue.saas), ("software", catalogue.software)):
         for entry in sorted(entries, key=_slug_of):
@@ -3196,6 +3506,7 @@ def source_plan(catalogue, report=None, state=None, news=None, deadline_s=None, 
                     fn = lambda ctx, sst, why=skip: {"status": why}
                 else:
                     fn = lambda ctx, sst, v=vslug, k=kind, c=ch, e=(group != "saas"): vendor_channel(ctx, sst, v, k, c, edge=e)
+                    fn = lanes(fn, _host(ch.get("url") or ""))
                 plan.append((sid, fn, by))
     plan += news_plan(news or [], state)
     htmls = [i for i, (sid, _, by) in enumerate(plan) if sid.split(":")[-1] == "html" and by]   # a skipped (unverified) page costs nothing
@@ -3248,7 +3559,7 @@ def vendor_channel(ctx, sst, vslug, kind, ch, edge):
 
 
 def run(out_dir, state_dir, now=None, *, data_dir=None, opener=None, llm_opener=None, env=None, clock=time.monotonic,
-        deadline_s=RUN_DEADLINE_S, previous_manifest=None, news_sources=None):
+        deadline_s=RUN_DEADLINE_S, previous_manifest=None, news_sources=None, workers=None):
     """One run of the central job. Returns the manifest it published. `news_sources`: a news_sources.json whose news and
     research feeds are read for named-organisation incidents (None: none)."""
     now = (now or datetime.now(timezone.utc)).astimezone(timezone.utc).replace(microsecond=0)
@@ -3280,15 +3591,10 @@ def run(out_dir, state_dir, now=None, *, data_dir=None, opener=None, llm_opener=
                                  else {"status": "missing", "last_ok_at": None})
     news = news_feed_list(news_sources) if news_sources else []
     skipped_for_time = []
-    for sid, fn, by in source_plan(catalogue, report, state, news, deadline_s=deadline_s, now=now):
-        sst = state["sources"].setdefault(sid, {})
-        is_html = sid.split(":")[-1].split("-")[0] == "html" and bool(by)
-        if is_html and fetcher.remaining() < LIMITS["html_reserve_s"]:   # pages never eat the time the other stages need
-            skipped_for_time.append(sid)
-            sources[sid] = {"status": "skipped_for_time", "last_ok_at": sst.get("last_ok_at")}
-            continue
-        if is_html:
-            sst["html_tried_at"] = ctx.stamp
+    pending = list(source_plan(catalogue, report, state, news, deadline_s=deadline_s, now=now))   # value order: the most useful first
+    workers = max(1, int(workers if workers is not None else LIMITS["workers"]))
+
+    def work(fn, sst):
         try:
             if fetcher.remaining() < 1.0:
                 raise Deadline()
@@ -3303,9 +3609,44 @@ def run(out_dir, state_dir, now=None, *, data_dir=None, opener=None, llm_opener=
         except Exception as err:                 # one source never fails the run
             fetcher.drop()
             res = {"status": "error", "error": type(err).__name__}
-        record(sid, res, sst)
-        if by:
-            sources[sid]["verified_by"] = by
+        return res
+
+    def skip(sid, sst):
+        skipped_for_time.append(sid)
+        sources[sid] = {"status": "skipped_for_time", "last_ok_at": sst.get("last_ok_at")}
+
+    running, busy = {}, {}
+    with ThreadPoolExecutor(max_workers=workers) as pool:
+        while pending or running:
+            i, held = 0, set()
+            while i < len(pending) and len(running) < workers:
+                sid, fn, by = pending[i]
+                names = getattr(fn, "lanes", ())
+                if held & set(names) or any(busy.get(n, 0) >= lane_limit(n) for n in names):
+                    held |= set(names)           # its host is busy: a later source on another host goes first; one on the same host waits its turn
+                    i += 1
+                    continue
+                pending.pop(i)
+                sst = state["sources"].setdefault(sid, {})
+                is_html = sid.split(":")[-1].split("-")[0] == "html" and bool(by)
+                if fetcher.remaining() < 1.0 or is_html and fetcher.remaining() < LIMITS["html_reserve_s"]:
+                    skip(sid, sst)               # never started: pages never eat the time the other stages need; nothing starts after the deadline
+                    continue
+                if is_html:
+                    sst["html_tried_at"] = ctx.stamp
+                running[pool.submit(work, fn, sst)] = (sid, by, sst, names)
+                for n in names:
+                    busy[n] = busy.get(n, 0) + 1
+            if not running:
+                break
+            finished, _ = futures_wait(list(running), return_when=FIRST_COMPLETED)
+            for fut in sorted(finished, key=lambda f: running[f][0]):
+                sid, by, sst, names = running.pop(fut)
+                for n in names:
+                    busy[n] -= 1
+                record(sid, fut.result(), sst)
+                if by:
+                    sources[sid]["verified_by"] = by
 
     sst = state["sources"].setdefault("llm-stage", {})
     try:
@@ -3334,8 +3675,9 @@ def run(out_dir, state_dir, now=None, *, data_dir=None, opener=None, llm_opener=
             previous_version = 0
     changes = ledger.append()
     manifest = publish(out_dir, state_dir, state, ledger, changes, catalogue, now, dict(sorted(sources.items())),
-                       previous_version)
-    state["last_run"] = {"at": ctx.stamp, "changed": len(changes), "requests": fetcher.requests, "bytes": fetcher.bytes}
+                       previous_version, skipped=sorted(skipped_for_time))
+    state["last_run"] = {"at": ctx.stamp, "changed": len(changes), "requests": fetcher.requests, "bytes": fetcher.bytes,
+                         "skipped_for_time": len(skipped_for_time)}
     save_state(state_dir / "state.json", state)
     return manifest
 
@@ -3532,11 +3874,12 @@ def main(argv=None):
     ap.add_argument("--data", default=None)
     ap.add_argument("--previous-manifest", default=None)
     ap.add_argument("--deadline", type=float, default=RUN_DEADLINE_S)
+    ap.add_argument("--workers", type=int, default=None, help=f"sources fetched at once (default {LIMITS['workers']}; 1 = one after another)")
     ap.add_argument("--news", default=str(NEWS_SOURCES_PATH), help="news_sources.json for named-organisation incidents ('' = none)")
     args = ap.parse_args(argv)
     manifest = run(args.out, args.state, data_dir=args.data, previous_manifest=args.previous_manifest,
-                   deadline_s=args.deadline, news_sources=args.news or None)
-    bad = sorted(k for k, v in manifest["sources"].items() if v["status"] in ("error", "deadline"))
+                   deadline_s=args.deadline, news_sources=args.news or None, workers=args.workers)
+    bad = sorted(k for k, v in manifest["sources"].items() if v["status"] in ("error", "deadline", "skipped_for_time"))
     print(f"[central] version {manifest['version']}: {len(manifest['files'])} files; "
           f"sources not ok: {', '.join(bad) if bad else 'none'}", flush=True)
     return 0

@@ -15,7 +15,7 @@ Clients verify every file's sha256 against the manifest. Clients always fetch ev
 - `subject`: one of
   - `{"type": "purl", "purl": "pkg:npm/x", "ranges": [{"introduced": "1.0.0", "fixed": "1.2.3"}] | null, "versions": [..] | null}`
   - `{"type": "product", "vendor": "<vendor slug>", "product": "<product slug>", "ranges": [{"train": "7.4", "introduced": "7.4.0", "fixed": "7.4.6"}] | null, "versions": [..] | null}`
-  - `{"type": "vendor", "vendor": "<vendor slug>"}` (SaaS/IdP incident; no versions)
+  - `{"type": "vendor", "vendor": "<vendor slug>"}` (SaaS/IdP incident; no versions); for an organisation no catalogue lists, also `"names": [..]` (1-8 display names) and `"domains": [..]` (0-8)
   - `{"type": "extension", "store": "chrome"|"edge"|"vscode"|"openvsx", "id": "<extension id>"}`
 - `refs`: ids (CVE-, GHSA-, MAL-, vendor advisory id), list.
 - `exploited`: true | false | null (null = not checked).
@@ -23,7 +23,7 @@ Clients verify every file's sha256 against the manifest. Clients always fetch ev
 - `credential_types`: list of credential-type slugs from the vendor catalogue when the source names them, else [].
 - `status`: `pending` (single source / automated / LLM-extracted, not yet confirmed) | `normal` | `withdrawn` | `deprecated`; `reason` when not normal.
 - `sources`: `[{url, tier: "authoritative"|"vendor"|"research"|"news"|"social", fetched_at, quote}]` — `quote` ≤ 300 chars, verbatim from the source, checked by code to appear in it.
-- `method`: `structured` (parsed from a machine-readable feed) | `rules` | `llm:<model>:<prompt-version>`.
+- `method`: `structured` (parsed from a machine-readable feed) | `rules` | `rules:named-org` (an organisation named in a news headline; always `pending`) | `rules:corroborated` | `llm:<model>:<prompt-version>`.
 - `first_seen_at`, `updated_at`.
 
 A later statement with the same `id` supersedes the earlier one (latest `updated_at` wins); a `withdrawal` statement names the withdrawn `id` in `refs`.
@@ -32,5 +32,6 @@ A later statement with the same `id` supersedes the earlier one (latest `updated
 - purl subjects: delegate to OSV-equivalent range logic already in the collector.
 - product subjects: match against the declared inventory (`inventory/declared.txt` or `.json`) by vendor + product slug (aliases from the catalogue), then version against ranges per train; no version declared → `possible`.
 - vendor subjects: match against SSO app list / OAuth grants / repo integrations via catalogue aliases and domains.
+  A vendor subject that carries `names`/`domains` and is not in the catalogue matches a repository only when one of its whole names or domain labels equals a token of a vendor-looking signal no catalogue vendor claims (npm scope, SDK-like package stem, Go org, Maven group, credential env-name stem, host, config hint); computed on the runner, never sent. `possible` while pending.
 - extension subjects: match against osquery/MDM extension exports by exact id.
 - `pending` statements never open an issue on their own; they show in the digest as unconfirmed.

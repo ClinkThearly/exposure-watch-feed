@@ -1,0 +1,1002 @@
+{
+  "apify": {
+    "actor": "kaitoeasyapi~twitter-x-data-tweet-scraper-pay-per-result-cheapest",
+    "enabled": true,
+    "max_charge_usd": 0.05,
+    "max_items": 20,
+    "min_interval_minutes": 25,
+    "prior": 0.5,
+    "timeout_seconds": 45
+  },
+  "blocked_hosts": [],
+  "note": "Plain RSS, Atom and RDF feeds. No row has been fetched yet (verified is false on every row): the first live run records which ones answer, in news/state.json. tier is authoritative, research, news, status, social (a person's posts) or community; unverified marks a URL nobody has opened yet. Only ecosystems the inventory holds (npm, PyPI, Actions) and vendors a profile or the owner uses are kept; GitHub issues on upstream repositories are read separately (criteria upstream_issues), not from this table. prior is added to the score of a story that already matched. pin lets a source's stories into the pool whatever they score, up to pin_limit a run. vendor names the vendor a status feed speaks for. social_x: X handles read through Apify when APIFY_TOKEN is set (apify: actor, max_items, max_charge_usd, the spend cap per run); social_linkedin stays off.",
+  "schema": 1,
+  "social_linkedin": {
+    "actor": "harvestapi~linkedin-profile-posts",
+    "enabled": false,
+    "profiles": []
+  },
+  "social_x": [
+    {
+      "handle": "feross",
+      "name": "Feross Aboukhadijeh"
+    },
+    {
+      "handle": "CharlieEriksen",
+      "name": "Charlie Eriksen"
+    }
+  ],
+  "sources": [
+    {
+      "enabled": true,
+      "id": "cisa-advisories",
+      "name": "CISA Cybersecurity Advisories",
+      "pin": false,
+      "prior": 2.0,
+      "tier": "authoritative",
+      "url": "https://www.cisa.gov/cybersecurity-advisories/all.xml",
+      "verified": false
+    },
+    {
+      "enabled": true,
+      "id": "ncsc-uk",
+      "name": "NCSC UK",
+      "pin": false,
+      "prior": 2.0,
+      "tier": "authoritative",
+      "url": "https://www.ncsc.gov.uk/api/1/services/v1/all-rss-feed.xml",
+      "verified": false
+    },
+    {
+      "enabled": true,
+      "id": "certcc-vuls",
+      "name": "CERT/CC Vulnerability Notes",
+      "pin": false,
+      "prior": 2.0,
+      "tier": "authoritative",
+      "url": "https://www.kb.cert.org/vuls/atomfeed/",
+      "verified": false
+    },
+    {
+      "enabled": true,
+      "id": "jpcert",
+      "name": "JPCERT/CC",
+      "pin": false,
+      "prior": 2.0,
+      "tier": "authoritative",
+      "url": "https://www.jpcert.or.jp/english/rss/jpcert-en.rdf",
+      "verified": false
+    },
+    {
+      "enabled": true,
+      "id": "github-security-blog",
+      "name": "GitHub Blog: Security",
+      "pin": true,
+      "prior": 2.0,
+      "tier": "authoritative",
+      "url": "https://github.blog/security/feed/",
+      "verified": false
+    },
+    {
+      "enabled": true,
+      "id": "github-changelog",
+      "name": "GitHub Changelog",
+      "pin": false,
+      "prior": 1.0,
+      "tier": "authoritative",
+      "url": "https://github.blog/changelog/feed/",
+      "verified": false
+    },
+    {
+      "enabled": true,
+      "id": "pypi-blog",
+      "name": "PyPI Blog",
+      "pin": true,
+      "prior": 2.0,
+      "tier": "authoritative",
+      "url": "https://blog.pypi.org/feed_rss_created.xml",
+      "verified": false
+    },
+    {
+      "enabled": true,
+      "id": "python-security-announce",
+      "name": "Python security-announce",
+      "pin": true,
+      "prior": 2.0,
+      "tier": "authoritative",
+      "url": "https://mail.python.org/archives/list/security-announce@python.org/feed/",
+      "verified": false
+    },
+    {
+      "enabled": true,
+      "id": "python-insider",
+      "name": "Python Insider",
+      "pin": false,
+      "prior": 1.0,
+      "tier": "authoritative",
+      "url": "https://blog.python.org/feeds/posts/default",
+      "verified": false
+    },
+    {
+      "enabled": true,
+      "id": "nodejs-vulnerability",
+      "name": "Node.js Security Releases",
+      "pin": true,
+      "prior": 2.0,
+      "tier": "authoritative",
+      "url": "https://nodejs.org/en/feed/vulnerability.xml",
+      "verified": false
+    },
+    {
+      "enabled": true,
+      "id": "nodejs-blog",
+      "name": "Node.js Blog",
+      "pin": false,
+      "prior": 1.0,
+      "tier": "authoritative",
+      "url": "https://nodejs.org/en/feed/blog.xml",
+      "verified": false
+    },
+    {
+      "enabled": true,
+      "id": "django-weblog",
+      "name": "Django Weblog",
+      "pin": false,
+      "prior": 1.0,
+      "tier": "authoritative",
+      "url": "https://www.djangoproject.com/rss/weblog/",
+      "verified": false
+    },
+    {
+      "enabled": true,
+      "id": "nextjs-blog",
+      "name": "Next.js Blog",
+      "pin": false,
+      "prior": 1.0,
+      "tier": "authoritative",
+      "url": "https://nextjs.org/feed.xml",
+      "verified": false
+    },
+    {
+      "enabled": true,
+      "id": "react-blog",
+      "name": "React Blog",
+      "pin": false,
+      "prior": 1.0,
+      "tier": "authoritative",
+      "url": "https://react.dev/rss.xml",
+      "verified": false
+    },
+    {
+      "enabled": true,
+      "id": "vercel-blog",
+      "name": "Vercel Blog",
+      "pin": false,
+      "prior": 1.0,
+      "tier": "authoritative",
+      "url": "https://vercel.com/atom",
+      "verified": false
+    },
+    {
+      "enabled": true,
+      "id": "openssf-blog",
+      "name": "OpenSSF Blog",
+      "pin": false,
+      "prior": 1.0,
+      "tier": "authoritative",
+      "url": "https://openssf.org/feed/",
+      "verified": false
+    },
+    {
+      "enabled": true,
+      "id": "google-security-blog",
+      "name": "Google Security Blog",
+      "pin": false,
+      "prior": 2.0,
+      "tier": "authoritative",
+      "url": "https://security.googleblog.com/feeds/posts/default",
+      "verified": false
+    },
+    {
+      "enabled": true,
+      "id": "msrc-blog",
+      "name": "Microsoft Security Response Center",
+      "pin": false,
+      "prior": 2.0,
+      "tier": "authoritative",
+      "url": "https://msrc.microsoft.com/blog/feed",
+      "verified": false
+    },
+    {
+      "enabled": true,
+      "id": "aws-security-bulletins",
+      "name": "AWS Security Bulletins",
+      "pin": false,
+      "prior": 2.0,
+      "tier": "authoritative",
+      "url": "https://aws.amazon.com/security/security-bulletins/rss/feed/",
+      "verified": false
+    },
+    {
+      "enabled": true,
+      "id": "aws-security-blog",
+      "name": "AWS Security Blog",
+      "pin": false,
+      "prior": 1.0,
+      "tier": "authoritative",
+      "url": "https://aws.amazon.com/blogs/security/feed/",
+      "verified": false
+    },
+    {
+      "enabled": true,
+      "id": "docker-blog",
+      "name": "Docker Blog",
+      "pin": false,
+      "prior": 1.0,
+      "tier": "authoritative",
+      "url": "https://www.docker.com/blog/feed/",
+      "verified": false
+    },
+    {
+      "enabled": true,
+      "id": "ubuntu-security",
+      "name": "Ubuntu Security Notices",
+      "pin": false,
+      "prior": 2.0,
+      "tier": "authoritative",
+      "url": "https://ubuntu.com/security/notices/rss.xml",
+      "verified": false
+    },
+    {
+      "enabled": true,
+      "id": "oss-security",
+      "name": "oss-security mailing list",
+      "pin": false,
+      "prior": 2.0,
+      "tier": "authoritative",
+      "url": "https://seclists.org/rss/oss-sec.rss",
+      "verified": false
+    },
+    {
+      "enabled": true,
+      "id": "cloudflare-blog",
+      "name": "The Cloudflare Blog",
+      "pin": false,
+      "prior": 1.0,
+      "tier": "authoritative",
+      "url": "https://blog.cloudflare.com/rss/",
+      "verified": false
+    },
+    {
+      "enabled": true,
+      "id": "mozilla-security-blog",
+      "name": "Mozilla Security Blog",
+      "pin": false,
+      "prior": 2.0,
+      "tier": "authoritative",
+      "url": "https://blog.mozilla.org/security/feed/",
+      "verified": false
+    },
+    {
+      "enabled": true,
+      "id": "socket",
+      "name": "Socket",
+      "pin": false,
+      "prior": 1.5,
+      "tier": "research",
+      "url": "https://socket.dev/api/blog/feed.atom",
+      "verified": false
+    },
+    {
+      "enabled": true,
+      "id": "stepsecurity",
+      "name": "StepSecurity",
+      "pin": false,
+      "prior": 1.5,
+      "tier": "research",
+      "url": "https://www.stepsecurity.io/blog/rss.xml",
+      "verified": false
+    },
+    {
+      "enabled": true,
+      "id": "snyk-blog",
+      "name": "Snyk Blog",
+      "pin": false,
+      "prior": 1.5,
+      "tier": "research",
+      "url": "https://snyk.io/blog/feed/",
+      "verified": false
+    },
+    {
+      "enabled": true,
+      "id": "checkmarx",
+      "name": "Checkmarx Blog",
+      "pin": false,
+      "prior": 1.5,
+      "tier": "research",
+      "url": "https://checkmarx.com/feed/",
+      "verified": false
+    },
+    {
+      "enabled": true,
+      "id": "sonatype",
+      "name": "Sonatype Blog",
+      "pin": false,
+      "prior": 1.5,
+      "tier": "research",
+      "url": "https://www.sonatype.com/blog/rss.xml",
+      "verified": false
+    },
+    {
+      "enabled": true,
+      "id": "reversinglabs",
+      "name": "ReversingLabs Blog",
+      "pin": false,
+      "prior": 1.5,
+      "tier": "research",
+      "url": "https://www.reversinglabs.com/blog/rss.xml",
+      "verified": false
+    },
+    {
+      "enabled": true,
+      "id": "jfrog",
+      "name": "JFrog Blog",
+      "pin": false,
+      "prior": 1.5,
+      "tier": "research",
+      "url": "https://jfrog.com/blog/feed/",
+      "verified": false
+    },
+    {
+      "enabled": true,
+      "id": "wiz-blog",
+      "name": "Wiz Blog",
+      "pin": false,
+      "prior": 1.5,
+      "tier": "research",
+      "url": "https://www.wiz.io/feed/rss.xml",
+      "verified": false
+    },
+    {
+      "enabled": true,
+      "id": "aikido",
+      "name": "Aikido Security Blog",
+      "pin": false,
+      "prior": 1.5,
+      "tier": "research",
+      "url": "https://www.aikido.dev/blog/rss.xml",
+      "verified": false
+    },
+    {
+      "enabled": true,
+      "id": "datadog-security-labs",
+      "name": "Datadog Security Labs",
+      "pin": false,
+      "prior": 1.5,
+      "tier": "research",
+      "url": "https://securitylabs.datadoghq.com/rss/feed.xml",
+      "verified": false
+    },
+    {
+      "enabled": true,
+      "id": "trailofbits",
+      "name": "Trail of Bits Blog",
+      "pin": false,
+      "prior": 1.5,
+      "tier": "research",
+      "url": "https://blog.trailofbits.com/feed/",
+      "verified": false
+    },
+    {
+      "enabled": true,
+      "id": "project-zero",
+      "name": "Google Project Zero",
+      "pin": false,
+      "prior": 1.5,
+      "tier": "research",
+      "url": "https://googleprojectzero.blogspot.com/feeds/posts/default",
+      "verified": false
+    },
+    {
+      "enabled": true,
+      "id": "unit42",
+      "name": "Palo Alto Unit 42",
+      "pin": false,
+      "prior": 1.5,
+      "tier": "research",
+      "url": "https://unit42.paloaltonetworks.com/feed/",
+      "verified": false
+    },
+    {
+      "enabled": true,
+      "id": "microsoft-security-blog",
+      "name": "Microsoft Security Blog",
+      "pin": false,
+      "prior": 1.5,
+      "tier": "research",
+      "url": "https://www.microsoft.com/en-us/security/blog/feed/",
+      "verified": false
+    },
+    {
+      "enabled": true,
+      "id": "rapid7",
+      "name": "Rapid7 Blog",
+      "pin": false,
+      "prior": 1.5,
+      "tier": "research",
+      "url": "https://blog.rapid7.com/rss/",
+      "verified": false
+    },
+    {
+      "enabled": true,
+      "id": "portswigger-research",
+      "name": "PortSwigger Research",
+      "pin": false,
+      "prior": 1.5,
+      "tier": "research",
+      "url": "https://portswigger.net/research/rss",
+      "verified": false
+    },
+    {
+      "enabled": true,
+      "id": "gitguardian",
+      "name": "GitGuardian Blog",
+      "pin": false,
+      "prior": 1.5,
+      "tier": "research",
+      "url": "https://blog.gitguardian.com/rss/",
+      "verified": false
+    },
+    {
+      "enabled": true,
+      "id": "sysdig",
+      "name": "Sysdig Blog",
+      "pin": false,
+      "prior": 1.5,
+      "tier": "research",
+      "url": "https://sysdig.com/blog/feed/",
+      "verified": false
+    },
+    {
+      "enabled": true,
+      "id": "orca",
+      "name": "Orca Security Blog",
+      "pin": false,
+      "prior": 1.5,
+      "tier": "research",
+      "url": "https://orca.security/resources/blog/feed/",
+      "verified": false
+    },
+    {
+      "enabled": true,
+      "id": "ox-security",
+      "name": "OX Security Blog",
+      "pin": false,
+      "prior": 1.5,
+      "tier": "research",
+      "url": "https://www.ox.security/feed/",
+      "verified": false
+    },
+    {
+      "enabled": true,
+      "id": "legit-security",
+      "name": "Legit Security Blog",
+      "pin": false,
+      "prior": 1.5,
+      "tier": "research",
+      "url": "https://www.legitsecurity.com/blog/rss.xml",
+      "verified": false
+    },
+    {
+      "enabled": true,
+      "id": "mend",
+      "name": "Mend.io Blog",
+      "pin": false,
+      "prior": 1.5,
+      "tier": "research",
+      "url": "https://www.mend.io/feed/",
+      "verified": false
+    },
+    {
+      "enabled": true,
+      "id": "hiddenlayer",
+      "name": "HiddenLayer",
+      "pin": false,
+      "prior": 1.5,
+      "tier": "research",
+      "url": "https://hiddenlayer.com/feed/",
+      "verified": false
+    },
+    {
+      "enabled": true,
+      "id": "embracethered",
+      "name": "Embrace The Red",
+      "pin": false,
+      "prior": 1.5,
+      "tier": "research",
+      "url": "https://embracethered.com/blog/index.xml",
+      "verified": false
+    },
+    {
+      "enabled": true,
+      "id": "opensourcemalware",
+      "name": "OpenSourceMalware",
+      "pin": false,
+      "prior": 1.5,
+      "tier": "research",
+      "unverified": true,
+      "url": "https://opensourcemalware.com/rss.xml",
+      "verified": false
+    },
+    {
+      "enabled": true,
+      "id": "koi-security",
+      "name": "Koi Security",
+      "pin": false,
+      "prior": 1.5,
+      "tier": "research",
+      "unverified": true,
+      "url": "https://www.koi.ai/blog/rss.xml",
+      "verified": false
+    },
+    {
+      "enabled": true,
+      "id": "endor-labs",
+      "name": "Endor Labs",
+      "pin": false,
+      "prior": 1.5,
+      "tier": "research",
+      "unverified": true,
+      "url": "https://www.endorlabs.com/learn/rss.xml",
+      "verified": false
+    },
+    {
+      "enabled": true,
+      "id": "zdi-blog",
+      "name": "Zero Day Initiative Blog",
+      "pin": false,
+      "prior": 1.5,
+      "tier": "research",
+      "url": "https://www.zerodayinitiative.com/blog?format=rss",
+      "verified": false
+    },
+    {
+      "enabled": true,
+      "id": "sans-isc",
+      "name": "SANS Internet Storm Center",
+      "pin": false,
+      "prior": 1.5,
+      "tier": "research",
+      "url": "https://isc.sans.edu/rssfeed_full.xml",
+      "verified": false
+    },
+    {
+      "enabled": true,
+      "id": "github-security-lab",
+      "name": "GitHub Security Lab",
+      "pin": false,
+      "prior": 1.5,
+      "tier": "research",
+      "url": "https://github.blog/tag/github-security-lab/feed/",
+      "verified": false
+    },
+    {
+      "enabled": true,
+      "id": "bleepingcomputer",
+      "name": "BleepingComputer",
+      "pin": false,
+      "prior": 1.0,
+      "tier": "news",
+      "url": "https://www.bleepingcomputer.com/feed/",
+      "verified": false
+    },
+    {
+      "enabled": true,
+      "id": "thehackernews",
+      "name": "The Hacker News",
+      "pin": false,
+      "prior": 1.0,
+      "tier": "news",
+      "url": "https://feeds.feedburner.com/TheHackersNews",
+      "verified": false
+    },
+    {
+      "enabled": true,
+      "id": "securityweek",
+      "name": "SecurityWeek",
+      "pin": false,
+      "prior": 1.0,
+      "tier": "news",
+      "url": "https://www.securityweek.com/feed/",
+      "verified": false
+    },
+    {
+      "enabled": true,
+      "id": "darkreading",
+      "name": "Dark Reading",
+      "pin": false,
+      "prior": 1.0,
+      "tier": "news",
+      "url": "https://www.darkreading.com/rss.xml",
+      "verified": false
+    },
+    {
+      "enabled": true,
+      "id": "therecord",
+      "name": "The Record",
+      "pin": false,
+      "prior": 1.0,
+      "tier": "news",
+      "url": "https://therecord.media/feed",
+      "verified": false
+    },
+    {
+      "enabled": true,
+      "id": "theregister-security",
+      "name": "The Register: Security",
+      "pin": false,
+      "prior": 1.0,
+      "tier": "news",
+      "url": "https://www.theregister.com/security/headlines.atom",
+      "verified": false
+    },
+    {
+      "enabled": true,
+      "id": "arstechnica-security",
+      "name": "Ars Technica: Security",
+      "pin": false,
+      "prior": 1.0,
+      "tier": "news",
+      "url": "https://arstechnica.com/security/feed/",
+      "verified": false
+    },
+    {
+      "enabled": true,
+      "id": "helpnetsecurity",
+      "name": "Help Net Security",
+      "pin": false,
+      "prior": 1.0,
+      "tier": "news",
+      "url": "https://www.helpnetsecurity.com/feed/",
+      "verified": false
+    },
+    {
+      "enabled": true,
+      "id": "cyberscoop",
+      "name": "CyberScoop",
+      "pin": false,
+      "prior": 1.0,
+      "tier": "news",
+      "url": "https://cyberscoop.com/feed/",
+      "verified": false
+    },
+    {
+      "enabled": true,
+      "id": "securityaffairs",
+      "name": "Security Affairs",
+      "pin": false,
+      "prior": 1.0,
+      "tier": "news",
+      "url": "https://securityaffairs.com/feed",
+      "verified": false
+    },
+    {
+      "enabled": true,
+      "id": "techcrunch-security",
+      "name": "TechCrunch: Security",
+      "pin": false,
+      "prior": 1.0,
+      "tier": "news",
+      "url": "https://techcrunch.com/category/security/feed/",
+      "verified": false
+    },
+    {
+      "enabled": true,
+      "id": "krebsonsecurity",
+      "name": "Krebs on Security",
+      "pin": false,
+      "prior": 1.0,
+      "tier": "news",
+      "url": "https://krebsonsecurity.com/feed/",
+      "verified": false
+    },
+    {
+      "enabled": true,
+      "id": "malwarebytes",
+      "name": "Malwarebytes Labs",
+      "pin": false,
+      "prior": 1.0,
+      "tier": "news",
+      "url": "https://www.malwarebytes.com/blog/feed/index.xml",
+      "verified": false
+    },
+    {
+      "enabled": true,
+      "id": "lwn",
+      "name": "LWN.net",
+      "pin": false,
+      "prior": 1.0,
+      "tier": "news",
+      "url": "https://lwn.net/headlines/rss",
+      "verified": false
+    },
+    {
+      "enabled": true,
+      "id": "risky-bulletin",
+      "name": "Risky Bulletin",
+      "pin": false,
+      "prior": 1.0,
+      "tier": "news",
+      "url": "https://news.risky.biz/rss/",
+      "verified": false
+    },
+    {
+      "enabled": true,
+      "id": "gbhackers",
+      "name": "GBHackers",
+      "pin": false,
+      "prior": 1.0,
+      "tier": "news",
+      "url": "https://gbhackers.com/feed/",
+      "verified": false
+    },
+    {
+      "enabled": true,
+      "id": "cybersecuritynews",
+      "name": "Cyber Security News",
+      "pin": false,
+      "prior": 1.0,
+      "tier": "news",
+      "url": "https://cybersecuritynews.com/feed/",
+      "verified": false
+    },
+    {
+      "enabled": true,
+      "id": "github-status",
+      "name": "GitHub Status",
+      "pin": false,
+      "prior": 0.5,
+      "tier": "status",
+      "url": "https://www.githubstatus.com/history.atom",
+      "vendor": "GitHub",
+      "verified": false
+    },
+    {
+      "enabled": true,
+      "id": "npm-status",
+      "name": "npm Status",
+      "pin": false,
+      "prior": 0.5,
+      "tier": "status",
+      "url": "https://status.npmjs.org/history.atom",
+      "vendor": "npm",
+      "verified": false
+    },
+    {
+      "enabled": true,
+      "id": "pypi-status",
+      "name": "PyPI Status",
+      "pin": false,
+      "prior": 0.5,
+      "tier": "status",
+      "url": "https://status.python.org/history.atom",
+      "vendor": "PyPI",
+      "verified": false
+    },
+    {
+      "enabled": true,
+      "id": "vercel-status",
+      "name": "Vercel Status",
+      "pin": false,
+      "prior": 0.5,
+      "tier": "status",
+      "url": "https://www.vercel-status.com/history.atom",
+      "vendor": "Vercel",
+      "verified": false
+    },
+    {
+      "enabled": true,
+      "id": "cloudflare-status",
+      "name": "Cloudflare Status",
+      "pin": false,
+      "prior": 0.5,
+      "tier": "status",
+      "url": "https://www.cloudflarestatus.com/history.atom",
+      "vendor": "Cloudflare",
+      "verified": false
+    },
+    {
+      "enabled": true,
+      "id": "openai-status",
+      "name": "OpenAI Status",
+      "pin": false,
+      "prior": 0.5,
+      "tier": "status",
+      "url": "https://status.openai.com/history.atom",
+      "vendor": "OpenAI",
+      "verified": false
+    },
+    {
+      "enabled": true,
+      "id": "anthropic-status",
+      "name": "Anthropic Status",
+      "pin": false,
+      "prior": 0.5,
+      "tier": "status",
+      "url": "https://status.anthropic.com/history.atom",
+      "vendor": "Anthropic",
+      "verified": false
+    },
+    {
+      "enabled": true,
+      "id": "render-status",
+      "name": "Render Status",
+      "pin": false,
+      "prior": 0.5,
+      "tier": "status",
+      "url": "https://status.render.com/history.atom",
+      "vendor": "Render",
+      "verified": false
+    },
+    {
+      "enabled": true,
+      "id": "snowflake-status",
+      "name": "Snowflake Status",
+      "pin": false,
+      "prior": 0.5,
+      "tier": "status",
+      "url": "https://status.snowflake.com/history.atom",
+      "vendor": "Snowflake",
+      "verified": false
+    },
+    {
+      "enabled": true,
+      "id": "mongodb-status",
+      "name": "MongoDB Cloud Status",
+      "pin": false,
+      "prior": 0.5,
+      "tier": "status",
+      "url": "https://status.mongodb.com/history.atom",
+      "vendor": "MongoDB",
+      "verified": false
+    },
+    {
+      "enabled": true,
+      "id": "aws-status",
+      "name": "AWS Health Dashboard",
+      "pin": false,
+      "prior": 0.5,
+      "tier": "status",
+      "url": "https://status.aws.amazon.com/rss/all.rss",
+      "vendor": "AWS",
+      "verified": false
+    },
+    {
+      "enabled": true,
+      "id": "gcp-status",
+      "name": "Google Cloud Status",
+      "pin": false,
+      "prior": 0.5,
+      "tier": "status",
+      "url": "https://status.cloud.google.com/en/feed.atom",
+      "vendor": "Google Cloud",
+      "verified": false
+    },
+    {
+      "enabled": true,
+      "id": "azure-status",
+      "name": "Azure Status",
+      "pin": false,
+      "prior": 0.5,
+      "tier": "status",
+      "url": "https://azure.status.microsoft/en-us/status/feed/",
+      "vendor": "Microsoft Azure",
+      "verified": false
+    },
+    {
+      "enabled": true,
+      "id": "simonwillison-security",
+      "name": "Simon Willison: security",
+      "pin": false,
+      "prior": 0.5,
+      "tier": "community",
+      "url": "https://simonwillison.net/tags/security.atom",
+      "verified": false
+    },
+    {
+      "enabled": true,
+      "id": "schneier",
+      "name": "Schneier on Security",
+      "pin": false,
+      "prior": 0.5,
+      "tier": "community",
+      "url": "https://www.schneier.com/feed/atom/",
+      "verified": false
+    },
+    {
+      "enabled": true,
+      "id": "troyhunt",
+      "name": "Troy Hunt",
+      "pin": false,
+      "prior": 0.5,
+      "tier": "community",
+      "url": "https://www.troyhunt.com/rss/",
+      "verified": false
+    },
+    {
+      "enabled": true,
+      "id": "hibp-breaches",
+      "name": "Have I Been Pwned: latest breaches",
+      "pin": false,
+      "prior": 0.5,
+      "tier": "community",
+      "url": "https://feeds.feedburner.com/HaveIBeenPwnedLatestBreaches",
+      "verified": false
+    },
+    {
+      "enabled": true,
+      "id": "lobsters-security",
+      "name": "Lobsters: security",
+      "pin": false,
+      "prior": 0.5,
+      "tier": "community",
+      "url": "https://lobste.rs/t/security.rss",
+      "verified": false
+    },
+    {
+      "enabled": true,
+      "id": "reddit-netsec",
+      "name": "Reddit r/netsec",
+      "pin": false,
+      "prior": 0.5,
+      "tier": "community",
+      "url": "https://www.reddit.com/r/netsec/.rss",
+      "verified": false
+    },
+    {
+      "enabled": true,
+      "id": "bsky-6mile",
+      "name": "Paul McCarty (Bluesky)",
+      "pin": false,
+      "prior": 0.5,
+      "tier": "social",
+      "unverified": true,
+      "url": "https://bsky.app/profile/6mile.githax.com/rss",
+      "verified": false
+    },
+    {
+      "enabled": true,
+      "id": "bsky-doublepulsar",
+      "name": "Kevin Beaumont (Bluesky)",
+      "pin": false,
+      "prior": 0.5,
+      "tier": "social",
+      "unverified": true,
+      "url": "https://bsky.app/profile/doublepulsar.com/rss",
+      "verified": false
+    },
+    {
+      "enabled": true,
+      "id": "bsky-simonwillison",
+      "name": "Simon Willison (Bluesky)",
+      "pin": false,
+      "prior": 0.5,
+      "tier": "social",
+      "unverified": true,
+      "url": "https://bsky.app/profile/simonwillison.net/rss",
+      "verified": false
+    },
+    {
+      "enabled": true,
+      "id": "mastodon-gossithedog",
+      "name": "Kevin Beaumont (Mastodon)",
+      "pin": false,
+      "prior": 0.5,
+      "tier": "social",
+      "unverified": true,
+      "url": "https://cyberplace.social/@GossiTheDog.rss",
+      "verified": false
+    }
+  ],
+  "version": "2026-12-11.3"
+}

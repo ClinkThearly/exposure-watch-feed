@@ -82,6 +82,7 @@ LIMITS = {
     "shrink_guard": 0.5,          # a full-list source shrinking below half its last size withdraws nothing
     "bundle_days": 8,
     "llm_items": 20, "llm_max_usd": 0.10, "llm_timeout_s": 20,
+    "news_feeds_per_run": 16, "named_org_items": 60,
 }
 SOURCE_TIMEOUT_S = 30
 RUN_DEADLINE_S = 540             # the job has 12 minutes; setup, cache and deploy need the rest
@@ -95,7 +96,8 @@ SLUG = re.compile(r"^[a-z0-9](?:[a-z0-9-]{0,62}[a-z0-9])?$")
 REF = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._:/-]{1,79}$")
 PURL = re.compile(r"^pkg:[a-z][a-z0-9.+-]{0,30}/[A-Za-z0-9%._~/+@-]{1,300}$")
 VERSION = re.compile(r"^[A-Za-z0-9][A-Za-z0-9.+_~:-]{0,63}$")
-METHOD = re.compile(r"^(structured|rules(?::corroborated)?|llm:[A-Za-z0-9._-]{1,64}:[A-Za-z0-9._-]{1,32})$")
+METHOD = re.compile(r"^(structured|rules(?::corroborated|:named-org)?|llm:[A-Za-z0-9._-]{1,64}:[A-Za-z0-9._-]{1,32})$")
+VENDOR_DOMAIN = re.compile(r"(?=.{3,120}$)(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,24}")
 ISO = re.compile(r"^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}")
 ID_SHAPES = re.compile(
     r"\b(CVE-\d{4}-\d{4,7}|GHSA(?:-[23456789cfghjmpqrvwx]{4}){3}|MAL-\d{4}-\d{1,8}|cisco-sa-[a-z0-9-]{3,60}"
@@ -408,7 +410,14 @@ def valid(st):
             if set(s) - {"type", "vendor", "product", "ranges", "versions"}:
                 return False
         elif t == "vendor":
-            if not SLUG.match(s.get("vendor", "")) or set(s) != {"type", "vendor"}:
+            if not SLUG.match(s.get("vendor", "")) or not {"type", "vendor"} <= set(s) <= {"type", "vendor", "names", "domains"}:
+                return False
+            names, domains = s.get("names", []), s.get("domains", [])   # a vendor no catalogue lists carries its own names
+            if not isinstance(names, list) or len(names) > 8 or ("names" in s and not names):
+                return False
+            if not all(isinstance(n, str) and 0 < len(n) <= 80 and clean(n, 80) == n for n in names):
+                return False
+            if not isinstance(domains, list) or len(domains) > 8 or not all(isinstance(d, str) and VENDOR_DOMAIN.fullmatch(d) for d in domains):
                 return False
         elif t == "extension":
             if s.get("store") not in ("chrome", "edge", "vscode", "openvsx") or not REF.match(s.get("id", "")):
@@ -2327,6 +2336,158 @@ def saas_items(ctx, sst, vslug, ch, url):
 
 
 
+# ---- named organisations in security news: the catch-all for vendors no catalogue lists ----------------------------------
+# Headlines of the news and research feeds the collector's news watch reads (news_sources.json). When one reports a breach,
+# compromise, unauthorized access or leaked tokens AT an organisation, the organisation's name is taken by a few conservative
+# patterns and published as a pending saas_incident about {type: vendor, vendor, names, domains}; only corroborate() makes it
+# normal (a second independent source within 72 hours, or the organisation's own domain). Nothing about any user is involved.
+NEWS_SOURCES_PATH = HERE.parent / "skills" / "exposure-setup" / "assets" / "collector" / "news_sources.json"
+NEWS_CRITERIA_PATH = NEWS_SOURCES_PATH.with_name("news_criteria.json")
+NEWS_TIERS = ("news", "research")
+NAMED_ORG_METHOD = "rules:named-org"
+# The incident terms (from news_criteria.json incident_terms) that say something happened AT an organisation; malware, exploit
+# and supply-chain words describe other things and are left to the other sources.
+ORG_INCIDENT_TERMS = ("breach", "breached", "compromise", "compromised", "unauthorized access", "unauthorised access", "leak", "leaked",
+                      "stolen", "stole", "theft", "hack", "hacked", "intrusion", "security incident")
+_ORG_WORD = r"(?:[A-Z][A-Za-z0-9&'+-]*\.?|[a-z][a-z0-9-]{1,40}\.(?:com|io|ai|dev|co|app|net|so|sh|cloud|tech|org))"
+_ORG = rf"(?P<org>{_ORG_WORD}(?: {_ORG_WORD}){{0,2}}?)"
+ORG_PATTERNS = (
+    re.compile(rf"^{_ORG}(?:'s?)? (?i:discloses|disclosed|confirms|confirmed|reports|reported|says|said|warns(?: of)?|notifies|notified|admits|"
+               rf"reveals|revealed|investigat\w+|suffers|suffered|is investigating|hit by|hit with|hacked|breached|probes|blames)\b"),
+    re.compile(rf"\b(?i:data breach|breach|hack|compromise|cyberattack|cyber attack|security incident|data leak|intrusion)(?:es)? "
+               rf"(?:at|of|on|against|hits?|affecting|impacts?) {_ORG}(?=$|[\s,:;.!?])"),
+    re.compile(rf"^{_ORG}(?:'s?)? (?i:(?:data )?(?:breach|hack|security incident))\b"),
+    re.compile(rf"\b(?i:hackers|attackers|threat actors?|cybercriminals) (?i:breach(?:ed)?|hack(?:ed)?|compromised?|hit|targeted|infiltrated) {_ORG}(?=$|[\s,:;.!?])"),
+)
+HEADLINE_DOMAIN = re.compile(r"(?<![\w.@/-])([a-z0-9][a-z0-9-]{1,40}\.(?:com|io|ai|dev|co|app|net|so|sh|cloud|tech))(?![\w.-])", re.I)
+# Words that are not an organisation a repository could integrate with: who did it, generic subjects, places and the public sector.
+ORG_STOP = frozenset("""a an the this that these those new how why what when who which hackers hacker attackers attacker researchers
+    researcher police threat threats cybercriminals criminals ransomware gang gangs report reports study survey data customer customers
+    users user millions thousands us usa uk eu un fbi cisa nsa doj sec ftc ncsc europol interpol china chinese russia russian iran
+    iranian north korea korean israel israeli ukraine federal state government ministry department agency council county city
+    court judge senate congress parliament army navy military police nhs hospital hospitals health school schools university
+    universities college week weekly today breaking update updates exclusive opinion analysis podcast video webinar cloud data
+    auth api app apps core node react open next base link labs security cyber cybersecurity company companies firm firms
+    vendor vendors provider providers startup startups major top big global""".split())
+PUBLIC_SECTOR = re.compile(r"\b(department|ministry|agency|council|county|city of|police|government|federal|bureau|commission|"
+                           r"parliament|senate|congress|army|navy|air force|nhs|municipal|state of|office of|university|school|college|"
+                           r"hospital|health system|court)\b", re.I)
+PERSON_STORY = re.compile(r"\b(arrested|arrest|charged|sentenced|pleads?(?: guilty)?|pleaded|indicted|extradited|convicted|jailed|"
+                          r"prison|lawsuit|sues|sued|ceo|founder|teen(?:ager)?|man|woman|mr|ms|mrs|dr|his|her|himself|herself)\b", re.I)
+FEATURE_STORY = re.compile(r"\b(launch(?:es|ed)?|introduc\w+|unveil\w*|adds?|rolls? out|announces?|new feature|now supports|integrat\w+ with|"
+                           r"partners? with|acquires?|raises|funding|how to|guide|tips|best practices|webinar|prevent\w*|protect\w* against|"
+                           r"detect\w*|report finds|survey|predictions?)\b", re.I)
+CORPORATE_SUFFIX = re.compile(r"(?:[\s,]+(?:inc|corp|corporation|ltd|llc|plc|gmbh|co))\.?$", re.I)
+
+
+def news_feed_list(path):
+    """[(id, url, tier)] of the enabled news and research feeds in news_sources.json; [] when it cannot be read."""
+    try:
+        data = json.loads(Path(path).read_text(encoding="utf-8"))
+    except (OSError, ValueError, TypeError):
+        return []
+    out = []
+    for entry in (data.get("sources") if isinstance(data, dict) and isinstance(data.get("sources"), list) else [])[:500]:
+        if not isinstance(entry, dict) or entry.get("enabled") is False or entry.get("tier") not in NEWS_TIERS:
+            continue
+        sid, url = slugify(entry.get("id")), safe_url(entry.get("url"))
+        if url and sid != "unknown":
+            out.append((sid, url, entry["tier"]))
+    return sorted(set(out))[:200]
+
+
+def org_incident_terms(path=None):
+    """The org-incident words the news criteria list (news_criteria.json incident_terms), as one pattern."""
+    terms = []
+    try:
+        data = json.loads(Path(path or NEWS_CRITERIA_PATH).read_text(encoding="utf-8"))
+        terms = [t.lower() for t in data.get("incident_terms") or [] if isinstance(t, str) and t.lower() in ORG_INCIDENT_TERMS]
+    except (OSError, ValueError, TypeError, AttributeError):
+        terms = []
+    terms = terms or list(ORG_INCIDENT_TERMS)
+    return re.compile(r"\b(?:" + "|".join(re.escape(t) for t in sorted(set(terms), key=len, reverse=True)) + r")(?:es|ed|d|s)?\b", re.I)
+
+
+def named_org(title, incident=None):
+    """{"name", "slug", "domains"} of the organisation a headline says had a breach, or None. Conservative by design: the
+    headline must carry an org-incident word, must not read as a product feature, a how-to, a person's story (arrests,
+    lawsuits, executives) or a public body, and the name must come from one of ORG_PATTERNS (or be a domain in the headline)."""
+    text = clean(title, 300)
+    incident = incident or org_incident_terms()
+    if not text or not incident.search(text) or PROMO_LEAD.search(text) or FEATURE_STORY.search(text) or PERSON_STORY.search(text):
+        return None
+    if PUBLIC_SECTOR.search(text):
+        return None
+    name = None
+    for pattern in ORG_PATTERNS:   # the first pattern whose name is not a stop word ("Hackers breached Acme" is Acme)
+        hit = pattern.search(text)
+        found = CORPORATE_SUFFIX.sub("", hit.group("org").strip(" '’,.:;")).strip() if hit else ""
+        words = [w.lower().strip("'’") for w in found.split()]
+        if words and words[0] not in ORG_STOP and not all(w in ORG_STOP for w in words) and len(found) <= 60:
+            name = found
+            break
+    domains = sorted({d.lower() for d in HEADLINE_DOMAIN.findall(text)})[:2]
+    if name is None and len(domains) == 1:
+        name = domains[0]
+    if not name:
+        return None
+    if "." in name:   # the organisation is named by its domain: acme.io
+        dom = name.lower()
+        label = dom.split(".")[-2]
+        if label in ORG_STOP or len(label) < 2:
+            return None
+        return {"name": name, "slug": slugify(label), "domains": sorted({dom} | set(domains))[:2]}
+    return {"name": name, "slug": slugify(name), "domains": domains}
+
+
+def news_orgs(ctx, sst, feed_id, url, tier, incident=None):
+    """One news or research feed: a pending saas_incident for every headline that names an organisation it says was breached."""
+    r = ctx.get(url, limit=LIMITS["feed_bytes"], accept="application/rss+xml, application/atom+xml, application/xml")
+    if r.status == 304:
+        return {"status": "not_modified"}
+    incident = incident or org_incident_terms()
+    kept = seen = 0
+    for it in parse_feed(r.body)[:LIMITS["named_org_items"]]:
+        seen += 1
+        link = safe_url(it["link"])
+        org = named_org(it["title"], incident) if link else None
+        if not org:
+            continue
+        vslug = ctx.cat.alias.get(norm_name(org["name"])) or ctx.cat.alias.get(norm_name(org["slug"]))
+        if vslug:
+            subject = {"type": "vendor", "vendor": vslug}   # a catalogue vendor: the usual shape, and corroboration as usual
+        else:
+            vslug = org["slug"]
+            if not SLUG.match(vslug):
+                continue
+            subject = {"type": "vendor", "vendor": vslug, "names": [org["name"]][:8], "domains": org["domains"]}
+        title = clean(it["title"], 300)
+        text = clean(f"{it['title']} {it['text']}")
+        st = statement(source=f"news-org:{feed_id}", kind="saas_incident", subject=subject,
+                       refs=refs_in(text), primary="link:" + sha256(link.encode())[:16], exploited=None, severity="unknown",
+                       credential_types=ctx.cat.credential_types_in(vslug, text) if vslug in ctx.cat.vendors else (),
+                       status="pending", reason="named in a news headline; not confirmed by the organisation or a second source",
+                       method=NAMED_ORG_METHOD, sources=[src(link, tier, ctx.stamp, title, text)])
+        if valid(st) and ctx.put(st):
+            kept += 1
+    return {"status": "ok", "items": kept, "seen": seen}
+
+
+def news_plan(feeds, state):
+    """This run's window of news feeds (round-robin, LIMITS['news_feeds_per_run'] a run): [(id, function, None)]."""
+    if not feeds:
+        return []
+    cap = LIMITS["news_feeds_per_run"]
+    st = state if isinstance(state, dict) else {}
+    start = int(st.get("news_cursor") or 0) % len(feeds)
+    window = [feeds[(start + k) % len(feeds)] for k in range(min(cap, len(feeds)))]
+    if isinstance(state, dict):
+        state["news_cursor"] = (start + len(window)) % len(feeds)
+    incident = org_incident_terms()
+    return [(f"news-org:{fid}", lambda ctx, sst, fid=fid, url=url, tier=tier: news_orgs(ctx, sst, fid, url, tier, incident), None)
+            for fid, url, tier in window]
+
+
 # ---- corroboration: a pending vendor statement the vendor itself, or a second independent source, backs -------------------
 INCIDENT_WORDS = re.compile(
     r"\b(breach(?:ed|es)?|unauthori[sz]ed (?:access|party|actor|user|activity)|compromis(?:e|ed|ing)|security incident|"
@@ -2373,6 +2534,8 @@ def corroborate(ctx):
         if st["status"] != "pending" or st["kind"] not in CORROBORATED_KINDS or st["subject"].get("type") != "vendor":
             continue
         v = ctx.cat.vendors.get(st["subject"]["vendor"])
+        if not v and st["subject"].get("names"):   # a vendor no catalogue lists: the names and domains the statement carries
+            v = {"names": {norm_name(n) for n in st["subject"]["names"]} - {""}, "domains": set(st["subject"].get("domains") or [])}
         if not v:
             continue
         mine = [e for e in quotes(st) if _incident_text(e["quote"])]
@@ -2634,7 +2797,7 @@ def channel_gate(ch, report):
     return None, ("unreachable" if probe else "unverified")
 
 
-def source_plan(catalogue, report=None, state=None):
+def source_plan(catalogue, report=None, state=None, news=None):
     """Every source of a run, in a fixed order: (id, function, verified_by). Vendor channels of a kind the job has no
     parser for (html, trust portals, sub-processor pages) are not planned; they are only probed by verify-channels."""
     plan = [("cisa-kev", src_cisa_kev, None), ("vulncheck-kev", src_vulncheck_kev, None),
@@ -2656,6 +2819,7 @@ def source_plan(catalogue, report=None, state=None):
                 else:
                     fn = lambda ctx, sst, v=vslug, k=kind, c=ch, e=(group != "saas"): vendor_channel(ctx, sst, v, k, c, edge=e)
                 plan.append((sid, fn, by))
+    plan += news_plan(news or [], state)
     htmls = [i for i, (sid, _, _) in enumerate(plan) if sid.split(":")[-1] == "html"]
     cap = LIMITS["html_pages_per_run"]
     if len(htmls) > cap:                      # round-robin: this run's window of pages, the next run takes the next
@@ -2700,8 +2864,9 @@ def vendor_channel(ctx, sst, vslug, kind, ch, edge):
 
 
 def run(out_dir, state_dir, now=None, *, data_dir=None, opener=None, llm_opener=None, env=None, clock=time.monotonic,
-        deadline_s=RUN_DEADLINE_S, previous_manifest=None):
-    """One run of the central job. Returns the manifest it published."""
+        deadline_s=RUN_DEADLINE_S, previous_manifest=None, news_sources=None):
+    """One run of the central job. Returns the manifest it published. `news_sources`: a news_sources.json whose news and
+    research feeds are read for named-organisation incidents (None: none)."""
     now = (now or datetime.now(timezone.utc)).astimezone(timezone.utc).replace(microsecond=0)
     env = os.environ if env is None else env
     state_dir = Path(state_dir)
@@ -2729,7 +2894,8 @@ def run(out_dir, state_dir, now=None, *, data_dir=None, opener=None, llm_opener=
     report, report_at = load_report(state_dir / REPORT_NAME)
     sources["channel-report"] = ({"status": "ok", "last_ok_at": report_at} if report is not None
                                  else {"status": "missing", "last_ok_at": None})
-    for sid, fn, by in source_plan(catalogue, report, state):
+    news = news_feed_list(news_sources) if news_sources else []
+    for sid, fn, by in source_plan(catalogue, report, state, news):
         sst = state["sources"].setdefault(sid, {})
         try:
             if fetcher.remaining() < 1.0:
@@ -2974,9 +3140,10 @@ def main(argv=None):
     ap.add_argument("--data", default=None)
     ap.add_argument("--previous-manifest", default=None)
     ap.add_argument("--deadline", type=float, default=RUN_DEADLINE_S)
+    ap.add_argument("--news", default=str(NEWS_SOURCES_PATH), help="news_sources.json for named-organisation incidents ('' = none)")
     args = ap.parse_args(argv)
     manifest = run(args.out, args.state, data_dir=args.data, previous_manifest=args.previous_manifest,
-                   deadline_s=args.deadline)
+                   deadline_s=args.deadline, news_sources=args.news or None)
     bad = sorted(k for k, v in manifest["sources"].items() if v["status"] in ("error", "deadline"))
     print(f"[central] version {manifest['version']}: {len(manifest['files'])} files; "
           f"sources not ok: {', '.join(bad) if bad else 'none'}", flush=True)

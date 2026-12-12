@@ -9617,7 +9617,7 @@
      "kind": "subprocessors_page",
      "url": "https://cloud.google.com/terms/subprocessors",
      "verified": false,
-     "checked_at": "2026-12-12T05:36:24Z",
+     "checked_at": "2026-12-12T06:48:39Z",
      "origin": "draft-cycle-16",
      "note": "subprocessor_list",
      "verified_by": "channel-report"
@@ -20567,8 +20567,8 @@
     {
      "kind": "html",
      "url": "https://status.meilisearch.com",
-     "verified": true,
-     "checked_at": "2026-12-12T04:28:54Z",
+     "verified": false,
+     "checked_at": "2026-12-12T06:48:39Z",
      "origin": "recalled-candidate",
      "note": "status page (candidate)",
      "verified_by": "channel-report"
@@ -20651,8 +20651,8 @@
     {
      "kind": "html",
      "url": "https://status.together.ai",
-     "verified": false,
-     "checked_at": "2026-12-12T05:36:24Z",
+     "verified": true,
+     "checked_at": "2026-12-12T06:48:39Z",
      "origin": "recalled-candidate",
      "note": "status page (candidate)",
      "verified_by": "channel-report"
@@ -27015,16 +27015,20 @@
     {
      "kind": "html",
      "url": "https://status.bandwidth.com/",
-     "verified": false,
+     "verified": true,
      "origin": "recalled-candidate",
-     "note": "vendor status or security page recalled, not fetched (host blocked in this session); verify-channels probes it weekly"
+     "note": "vendor status or security page recalled, not fetched (host blocked in this session); verify-channels probes it weekly",
+     "checked_at": "2026-12-12T06:48:39Z",
+     "verified_by": "channel-report"
     },
     {
      "kind": "html",
      "url": "https://www.bandwidth.com/security/",
-     "verified": false,
+     "verified": true,
      "origin": "recalled-candidate",
-     "note": "vendor status or security page recalled, not fetched (host blocked in this session); verify-channels probes it weekly"
+     "note": "vendor status or security page recalled, not fetched (host blocked in this session); verify-channels probes it weekly",
+     "checked_at": "2026-12-12T06:48:39Z",
+     "verified_by": "channel-report"
     }
    ],
    "notes": "batch K 2026-12-12: provider SDK vendor of notification/messaging stacks; npm/pypi names fetched from the registries (repository field read); other ecosystems recalled, unchecked."
@@ -27096,9 +27100,11 @@
     {
      "kind": "html",
      "url": "https://status.infobip.com/",
-     "verified": false,
+     "verified": true,
      "origin": "recalled-candidate",
-     "note": "vendor status or security page recalled, not fetched (host blocked in this session); verify-channels probes it weekly"
+     "note": "vendor status or security page recalled, not fetched (host blocked in this session); verify-channels probes it weekly",
+     "checked_at": "2026-12-12T06:48:39Z",
+     "verified_by": "channel-report"
     },
     {
      "kind": "html",
@@ -27194,16 +27200,20 @@
     {
      "kind": "html",
      "url": "https://status.ringcentral.com/",
-     "verified": false,
+     "verified": true,
      "origin": "recalled-candidate",
-     "note": "vendor status or security page recalled, not fetched (host blocked in this session); verify-channels probes it weekly"
+     "note": "vendor status or security page recalled, not fetched (host blocked in this session); verify-channels probes it weekly",
+     "checked_at": "2026-12-12T06:48:39Z",
+     "verified_by": "channel-report"
     },
     {
      "kind": "html",
      "url": "https://www.ringcentral.com/trust-center.html",
-     "verified": false,
+     "verified": true,
      "origin": "recalled-candidate",
-     "note": "vendor status or security page recalled, not fetched (host blocked in this session); verify-channels probes it weekly"
+     "note": "vendor status or security page recalled, not fetched (host blocked in this session); verify-channels probes it weekly",
+     "checked_at": "2026-12-12T06:48:39Z",
+     "verified_by": "channel-report"
     }
    ],
    "notes": "batch K 2026-12-12: provider SDK vendor of notification/messaging stacks; npm/pypi names fetched from the registries (repository field read); other ecosystems recalled, unchecked."
@@ -27287,16 +27297,20 @@
     {
      "kind": "html",
      "url": "https://status.plivo.com/",
-     "verified": false,
+     "verified": true,
      "origin": "recalled-candidate",
-     "note": "vendor status or security page recalled, not fetched (host blocked in this session); verify-channels probes it weekly"
+     "note": "vendor status or security page recalled, not fetched (host blocked in this session); verify-channels probes it weekly",
+     "checked_at": "2026-12-12T06:48:39Z",
+     "verified_by": "channel-report"
     },
     {
      "kind": "html",
      "url": "https://www.plivo.com/security/",
-     "verified": false,
+     "verified": true,
      "origin": "recalled-candidate",
-     "note": "vendor status or security page recalled, not fetched (host blocked in this session); verify-channels probes it weekly"
+     "note": "vendor status or security page recalled, not fetched (host blocked in this session); verify-channels probes it weekly",
+     "checked_at": "2026-12-12T06:48:39Z",
+     "verified_by": "channel-report"
     }
    ],
    "notes": "batch K 2026-12-12: provider SDK vendor of notification/messaging stacks; npm/pypi names fetched from the registries (repository field read); other ecosystems recalled, unchecked."
@@ -27381,16 +27395,20 @@
     {
      "kind": "html",
      "url": "https://status.telnyx.com/",
-     "verified": false,
+     "verified": true,
      "origin": "recalled-candidate",
-     "note": "vendor status or security page recalled, not fetched (host blocked in this session); verify-channels probes it weekly"
+     "note": "vendor status or security page recalled, not fetched (host blocked in this session); verify-channels probes it weekly",
+     "checked_at": "2026-12-12T06:48:39Z",
+     "verified_by": "channel-report"
     },
     {
      "kind": "html",
      "url": "https://telnyx.com/security",
-     "verified": false,
+     "verified": true,
      "origin": "recalled-candidate",
-     "note": "vendor status or security page recalled, not fetched (host blocked in this session); verify-channels probes it weekly"
+     "note": "vendor status or security page recalled, not fetched (host blocked in this session); verify-channels probes it weekly",
+     "checked_at": "2026-12-12T06:48:39Z",
+     "verified_by": "channel-report"
     }
    ],
    "notes": "batch K 2026-12-12: provider SDK vendor of notification/messaging stacks; npm/pypi names fetched from the registries (repository field read); other ecosystems recalled, unchecked."
@@ -27479,9 +27497,11 @@
     {
      "kind": "html",
      "url": "https://status.braze.com/",
-     "verified": false,
+     "verified": true,
      "origin": "recalled-candidate",
-     "note": "vendor status or security page recalled, not fetched (host blocked in this session); verify-channels probes it weekly"
+     "note": "vendor status or security page recalled, not fetched (host blocked in this session); verify-channels probes it weekly",
+     "checked_at": "2026-12-12T06:48:39Z",
+     "verified_by": "channel-report"
     },
     {
      "kind": "html",
@@ -27660,16 +27680,20 @@
     {
      "kind": "html",
      "url": "https://status.mailjet.com/",
-     "verified": false,
+     "verified": true,
      "origin": "recalled-candidate",
-     "note": "vendor status or security page recalled, not fetched (host blocked in this session); verify-channels probes it weekly"
+     "note": "vendor status or security page recalled, not fetched (host blocked in this session); verify-channels probes it weekly",
+     "checked_at": "2026-12-12T06:48:39Z",
+     "verified_by": "channel-report"
     },
     {
      "kind": "html",
      "url": "https://www.mailjet.com/security/",
-     "verified": false,
+     "verified": true,
      "origin": "recalled-candidate",
-     "note": "vendor status or security page recalled, not fetched (host blocked in this session); verify-channels probes it weekly"
+     "note": "vendor status or security page recalled, not fetched (host blocked in this session); verify-channels probes it weekly",
+     "checked_at": "2026-12-12T06:48:39Z",
+     "verified_by": "channel-report"
     }
    ],
    "notes": "batch K 2026-12-12: provider SDK vendor of notification/messaging stacks; npm/pypi names fetched from the registries (repository field read); other ecosystems recalled, unchecked."
@@ -27759,16 +27783,20 @@
     {
      "kind": "html",
      "url": "https://status.svix.com/",
-     "verified": false,
+     "verified": true,
      "origin": "recalled-candidate",
-     "note": "vendor status or security page recalled, not fetched (host blocked in this session); verify-channels probes it weekly"
+     "note": "vendor status or security page recalled, not fetched (host blocked in this session); verify-channels probes it weekly",
+     "checked_at": "2026-12-12T06:48:39Z",
+     "verified_by": "channel-report"
     },
     {
      "kind": "html",
      "url": "https://www.svix.com/security/",
-     "verified": false,
+     "verified": true,
      "origin": "recalled-candidate",
-     "note": "vendor status or security page recalled, not fetched (host blocked in this session); verify-channels probes it weekly"
+     "note": "vendor status or security page recalled, not fetched (host blocked in this session); verify-channels probes it weekly",
+     "checked_at": "2026-12-12T06:48:39Z",
+     "verified_by": "channel-report"
     }
    ],
    "notes": "batch K 2026-12-12: provider SDK vendor of notification/messaging stacks; npm/pypi names fetched from the registries (repository field read); other ecosystems recalled, unchecked."
@@ -27860,16 +27888,20 @@
     {
      "kind": "html",
      "url": "https://developer.apple.com/system-status/",
-     "verified": false,
+     "verified": true,
      "origin": "recalled-candidate",
-     "note": "vendor status or security page recalled, not fetched (host blocked in this session); verify-channels probes it weekly"
+     "note": "vendor status or security page recalled, not fetched (host blocked in this session); verify-channels probes it weekly",
+     "checked_at": "2026-12-12T06:48:39Z",
+     "verified_by": "channel-report"
     },
     {
      "kind": "html",
      "url": "https://support.apple.com/en-us/100100",
-     "verified": false,
+     "verified": true,
      "origin": "recalled-candidate",
-     "note": "vendor status or security page recalled, not fetched (host blocked in this session); verify-channels probes it weekly"
+     "note": "vendor status or security page recalled, not fetched (host blocked in this session); verify-channels probes it weekly",
+     "checked_at": "2026-12-12T06:48:39Z",
+     "verified_by": "channel-report"
     }
    ],
    "notes": "batch K 2026-12-12: provider SDK vendor of notification/messaging stacks; npm/pypi names fetched from the registries (repository field read); other ecosystems recalled, unchecked."
@@ -27962,16 +27994,20 @@
     {
      "kind": "html",
      "url": "https://core.telegram.org/bots/api-changelog",
-     "verified": false,
+     "verified": true,
      "origin": "recalled-candidate",
-     "note": "vendor status or security page recalled, not fetched (host blocked in this session); verify-channels probes it weekly"
+     "note": "vendor status or security page recalled, not fetched (host blocked in this session); verify-channels probes it weekly",
+     "checked_at": "2026-12-12T06:48:39Z",
+     "verified_by": "channel-report"
     },
     {
      "kind": "html",
      "url": "https://telegram.org/blog",
-     "verified": false,
+     "verified": true,
      "origin": "recalled-candidate",
-     "note": "vendor status or security page recalled, not fetched (host blocked in this session); verify-channels probes it weekly"
+     "note": "vendor status or security page recalled, not fetched (host blocked in this session); verify-channels probes it weekly",
+     "checked_at": "2026-12-12T06:48:39Z",
+     "verified_by": "channel-report"
     }
    ],
    "notes": "batch K 2026-12-12: provider SDK vendor of notification/messaging stacks; npm/pypi names fetched from the registries (repository field read); other ecosystems recalled, unchecked."
@@ -28064,16 +28100,20 @@
     {
      "kind": "html",
      "url": "https://metastatus.com/",
-     "verified": false,
+     "verified": true,
      "origin": "recalled-candidate",
-     "note": "vendor status or security page recalled, not fetched (host blocked in this session); verify-channels probes it weekly"
+     "note": "vendor status or security page recalled, not fetched (host blocked in this session); verify-channels probes it weekly",
+     "checked_at": "2026-12-12T06:48:39Z",
+     "verified_by": "channel-report"
     },
     {
      "kind": "html",
      "url": "https://developers.facebook.com/docs/whatsapp/overview",
-     "verified": false,
+     "verified": true,
      "origin": "recalled-candidate",
-     "note": "vendor status or security page recalled, not fetched (host blocked in this session); verify-channels probes it weekly"
+     "note": "vendor status or security page recalled, not fetched (host blocked in this session); verify-channels probes it weekly",
+     "checked_at": "2026-12-12T06:48:39Z",
+     "verified_by": "channel-report"
     }
    ],
    "notes": "batch K 2026-12-12: provider SDK vendor of notification/messaging stacks; npm/pypi names fetched from the registries (repository field read); other ecosystems recalled, unchecked."
@@ -28239,9 +28279,11 @@
     {
      "kind": "html",
      "url": "https://status.mend.io/",
-     "verified": false,
+     "verified": true,
      "origin": "recalled-candidate",
-     "note": "vendor status or security page recalled, not fetched (host blocked in this session); verify-channels probes it weekly"
+     "note": "vendor status or security page recalled, not fetched (host blocked in this session); verify-channels probes it weekly",
+     "checked_at": "2026-12-12T06:48:39Z",
+     "verified_by": "channel-report"
     },
     {
      "kind": "html",

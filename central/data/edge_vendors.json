@@ -3187,6 +3187,14 @@
  ],
  "kev_names": [
   {
+   "vendor": "Grafana Labs",
+   "product": "Grafana",
+   "to": {
+    "vendor": "grafana",
+    "product": "grafana"
+   }
+  },
+  {
    "vendor": "Google",
    "product": "Chromium V8",
    "to": {
@@ -3296,6 +3304,166 @@
    "to": {
     "vendor": "spring",
     "product": "spring-framework"
+   }
+  },
+  {
+   "vendor": "Apache",
+   "product": "APISIX",
+   "to": {
+    "vendor": "apisix",
+    "product": "apisix"
+   }
+  },
+  {
+   "vendor": "Apache",
+   "product": "Airflow",
+   "to": {
+    "vendor": "airflow",
+    "product": "airflow"
+   }
+  },
+  {
+   "vendor": "Apache",
+   "product": "Airflow's Experimental API",
+   "to": {
+    "vendor": "airflow",
+    "product": "airflow"
+   }
+  },
+  {
+   "vendor": "Apache",
+   "product": "CouchDB",
+   "to": {
+    "vendor": "couchdb",
+    "product": "couchdb"
+   }
+  },
+  {
+   "vendor": "Apache",
+   "product": "Solr",
+   "to": {
+    "vendor": "solr",
+    "product": "solr"
+   }
+  },
+  {
+   "vendor": "Apache",
+   "product": "Superset",
+   "to": {
+    "vendor": "superset",
+    "product": "superset"
+   }
+  },
+  {
+   "vendor": "Aquasecurity",
+   "product": "Trivy",
+   "to": {
+    "vendor": "trivy",
+    "product": "trivy"
+   }
+  },
+  {
+   "vendor": "Collabora",
+   "product": "Collabora Online – Built-in CODE Server",
+   "to": {
+    "vendor": "collabora-online",
+    "product": "collabora-online"
+   }
+  },
+  {
+   "vendor": "Elastic",
+   "product": "Elasticsearch",
+   "to": {
+    "vendor": "elasticsearch",
+    "product": "elasticsearch"
+   }
+  },
+  {
+   "vendor": "Elastic",
+   "product": "Kibana",
+   "to": {
+    "vendor": "kibana",
+    "product": "kibana"
+   }
+  },
+  {
+   "vendor": "IBM",
+   "product": "Langflow",
+   "to": {
+    "vendor": "langflow",
+    "product": "langflow"
+   }
+  },
+  {
+   "vendor": "MongoDB",
+   "product": "mongo-express",
+   "to": {
+    "vendor": "mongo-express",
+    "product": "mongo-express"
+   }
+  },
+  {
+   "vendor": "Sonatype",
+   "product": "Nexus Repository",
+   "to": {
+    "vendor": "nexus",
+    "product": "nexus"
+   }
+  },
+  {
+   "vendor": "Sonatype",
+   "product": "Nexus Repository Manager",
+   "to": {
+    "vendor": "nexus",
+    "product": "nexus"
+   }
+  },
+  {
+   "vendor": "Synacor",
+   "product": "Zimbra Collaborate Suite (ZCS)",
+   "to": {
+    "vendor": "zimbra",
+    "product": "zimbra-collaboration"
+   }
+  },
+  {
+   "vendor": "Synacor",
+   "product": "Zimbra Collaboration Suite",
+   "to": {
+    "vendor": "zimbra",
+    "product": "zimbra-collaboration"
+   }
+  },
+  {
+   "vendor": "Synacor",
+   "product": "Zimbra Collaboration Suite (ZCS)",
+   "to": {
+    "vendor": "zimbra",
+    "product": "zimbra-collaboration"
+   }
+  },
+  {
+   "vendor": "F5",
+   "product": "NGINX Plus",
+   "to": {
+    "vendor": "nginx",
+    "product": "nginx"
+   }
+  },
+  {
+   "vendor": "F5",
+   "product": "NGINX",
+   "to": {
+    "vendor": "nginx",
+    "product": "nginx"
+   }
+  },
+  {
+   "vendor": "OpenJS Foundation",
+   "product": "Node.js",
+   "to": {
+    "vendor": "nodejs",
+    "product": "nodejs"
    }
   }
  ],

@@ -985,6 +985,8 @@ class Catalogue:
                 pk = image_key(pre.rstrip("/") + "/x")
                 if pk and pk.endswith("/x") and len(self.image_prefixes) < 500:
                     self.image_prefixes.append((pk[:-1], slug, pslug))
+            if _strings(p.get("images")) and not prod["purl"] and not prod["packages"]:
+                prod["image_only"] = True               # a container image the vendor ships, not software KEV would name by vendor alone
             for img in _strings(p.get("images")):
                 key = image_key(img)
                 if key:
@@ -1098,6 +1100,15 @@ class Catalogue:
                 return self.alias[k]
         return None
 
+    def _vendor_agrees(self, kev_vendor, vslug):
+        """True when the KEV vendorProject names catalogue vendor `vslug`: its name or alias (with or without a corporate suffix),
+        or a `kev_names` row from that vendor spelling to the vendor (F5 -> nginx, Meta -> react)."""
+        vk = norm_name(kev_vendor)
+        for k in (vk, norm_name(_KEV_SUFFIX.sub(" ", vk))):
+            if k in self.vendors.get(vslug, {}).get("names", ()):
+                return True
+        return any(key[0] == vk and to[0] == vslug for key, to in self.kev_names.items())
+
     def _is_saas(self, vslug):
         return self.groups.get(vslug, set()) == {"saas_vendors"}
 
@@ -1146,9 +1157,13 @@ class Catalogue:
         if not found and vslug:
             prod = self._product_named(vslug, product_name, fuzzy=True)
             if not prod and len(self.vendors[vslug]["products"]) == 1:
-                prod = next(iter(self.vendors[vslug]["products"]))   # a one-product vendor: its product
+                only = next(iter(self.vendors[vslug]["products"].values()))
+                if not (only.get("image_only") and only["slug"] != vslug):   # Red Hat's only product is the UBI image: not JBoss, Polkit, Libuser
+                    prod = only["slug"]                      # a one-product vendor: its product
             if prod:
                 found = (vslug, prod)
+        if found and not self._vendor_agrees(vendor_name, found[0]):
+            return None                               # a product name alone is not enough: the KEV vendorProject must name that vendor too
         if onprem and found and not self._is_saas(found[0]):
             prods = self.vendors[found[0]]["products"]
             for suffix in ("dc", "server", "ce", "self-managed", "data-center"):   # Confluence (cloud) vs confluence-dc

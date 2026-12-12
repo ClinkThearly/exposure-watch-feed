@@ -109,7 +109,8 @@ ID_SHAPES = re.compile(
     r"|FG-IR-\d{2}-\d{2,5}|PAN-SA-\d{4}-\d{4}|VMSA-\d{4}-\d{4}|JSA\d{4,6}|ZDI-\d{2}-\d{3,5}|ICSA-\d{2}-\d{3}-\d{2}|DSA-\d{4}-\d{1,2}|DLA-\d{4}-\d{1,2}|USN-\d{3,5}-\d{1,2})\b",
     re.I)
 STRONG = re.compile(r"\b(breach\w*|unauthori[sz]ed|compromis\w*|leak(?:ed|s|age)?|exfiltrat\w*|malicious|threat actor\w*"
-                    r"|security incident|data exposure|exposed (?:customer|credentials|tokens|secrets|data))\b", re.I)
+                    r"|security (?:incident|event)|upstream security|suspicious activity|(?:credentials?|tokens?|secrets?|api keys?) exposure"
+                    r"|data exposure|exposed (?:customer|credentials|tokens|secrets|data))\b", re.I)
 WEAK = re.compile(r"\b(credentials?|tokens?|oauth|api keys?|passwords?|secrets?|session cookies?)\b", re.I)
 OUTAGE = re.compile(r"\b(outage|degraded|degradation|elevated error|error rates?|latency|unavailable|unable to|"
                     r"intermittent|delays?|delayed|failures?|failing|errors?|disruption|maintenance|issues? with|"
@@ -135,7 +136,7 @@ VSCODE_CONTROL_URL = "https://main.vscode-cdn.net/extensions/marketplace.json"
 ACTIONS_ID = "ghsa-actions"
 VSCODE_ID = "vscode-marketplace"
 CHANNEL_KINDS = {"status_rss": "rss", "security_bulletin_rss": "rss", "bulletin_rss": "rss",
-                 "status_statuspage_json": "statuspage", "statuspage_json": "statuspage", "atlassian": "statuspage",
+                 "security_release_rss": "rss", "status_statuspage_json": "statuspage", "statuspage_json": "statuspage", "atlassian": "statuspage",
                  "atlassian_statuspage": "statuspage", "status_page": "statuspage", "json_api": "cve5",
                  "paloalto_json": "cve5", "cve5_json": "cve5", "cve_json": "cve5",
                  "json_feed": "jsonfeed", "ghsa_repository_advisories": "ghsa_repo", "ghsa_repo_advisories": "ghsa_repo",
@@ -883,6 +884,7 @@ class Catalogue:
         self.files, self.vendors, self.alias, self.edge, self.saas, self.errors = {}, {}, {}, [], [], []
         self.credential_types = {}
         self.equiv, self.images, self.software, self.repo_images = {}, {}, [], {}
+        self.image_prefixes = []   # (registry-free path prefix, vendor, product): every image under a path is the product's
         data_dir = Path(data_dir) if data_dir else None
         if data_dir and data_dir.is_dir():
             for path in sorted(data_dir.glob("*.json")):
@@ -964,18 +966,25 @@ class Catalogue:
             pslug = _slug_of({k: p.get(k) for k in ("slug", "product_id", "id", "product", "name") if p.get(k)})
             if not pslug:
                 continue
-            prod = v["products"].setdefault(pslug, {"slug": pslug, "names": set(), "purl": None})
+            prod = v["products"].setdefault(pslug, {"slug": pslug, "names": set(), "purl": None, "packages": []})
             for n in [pslug, p.get("name"), p.get("product")] + _strings(p.get("aliases")):
                 key = norm_name(n)
                 if key:
                     prod["names"].add(key)
             if isinstance(p.get("purl"), str) and PURL.match(p["purl"]):
                 prod["purl"] = p["purl"]
+            for pk in _strings(p.get("packages"))[:40]:   # library packages of the product; a wildcard names no one package
+                if PURL.match(pk) and pk not in prod["packages"]:
+                    prod["packages"].append(pk)
             for alt in p.get("emitted_as") or []:        # another spelling of this product (the collector's)
                 av, ap = (alt.get("vendor"), alt.get("product")) if isinstance(alt, dict) else str(alt).partition("/")[::2]
                 av, ap = slugify(av), slugify(ap)
                 if SLUG.match(av) and SLUG.match(ap) and (av, ap) != (slug, pslug):
                     self.equiv.setdefault((av, ap), (slug, pslug))
+            for pre in _strings(p.get("image_prefixes"))[:10]:   # "gcr.io/distroless/": every image under it
+                pk = image_key(pre.rstrip("/") + "/x")
+                if pk and pk.endswith("/x") and len(self.image_prefixes) < 500:
+                    self.image_prefixes.append((pk[:-1], slug, pslug))
             for img in _strings(p.get("images")):
                 key = image_key(img)
                 if key:
@@ -1011,7 +1020,23 @@ class Catalogue:
         if key and not hit:   # <org>/<name> where github.com/<org>/<name> is a catalogued project repository
             tail = key.split("/", 1)[1] if key.count("/") == 2 and re.search(r"[.:]", key.split("/", 1)[0]) else key
             hit = self.repo_images.get(tail)
+        if key and not hit:   # a path a product declares as its own (gcr.io/distroless/<anything>)
+            full = key if "/" in key else ""
+            hit = next(((v, p) for pre, v, p in sorted(getattr(self, "image_prefixes", None) or [], key=lambda x: -len(x[0])) if full.startswith(pre)), None)
         return {"vendor": hit[0], "product": hit[1]} if hit else None
+
+    def packages_of(self, subject):
+        """Concrete package purls of the catalogue product a product or purl subject names (the subject's own purl left out),
+        e.g. React Server Components -> its npm packages. [] when there are none."""
+        if subject.get("type") == "product":
+            prod = (self.vendors.get(subject.get("vendor")) or {}).get("products", {}).get(subject.get("product"))
+            prods = [prod] if prod else []
+        elif subject.get("type") == "purl":
+            prods = [p for v in self.vendors.values() for p in v["products"].values() if p["purl"] == subject["purl"]]
+        else:
+            prods = []
+        own = subject.get("purl")
+        return list(dict.fromkeys(pk for p in prods for pk in p["packages"] if pk != own))
 
     def subject_for(self, vendor_name, product_name):
         vslug = self.vendor_slug(vendor_name)
@@ -1511,6 +1536,19 @@ def src_kev_packages(ctx, sst):
                            primary=cve, exploited=True, severity="unknown", status="normal", method="structured",
                            sources=[src(KEV_URL, "authoritative", ctx.stamp, quote, quote),
                                     src(OSV_API + cve, "authoritative", ctx.stamp, "", "")])
+            if valid(st):
+                asserted.append(st["id"])
+                changed += ctx.put(st)
+    for st0 in kev:                       # a product-level KEV entry reaches the packages the catalogue lists for the product
+        cve = st0["refs"][0]
+        have = {x[0] for x in (cache.get(cve) or {}).get("packages") or []}
+        for purl in ctx.cat.packages_of(st0["subject"]):
+            if purl in have:
+                continue                  # OSV's record for this package (with its ranges) wins; one statement per (CVE, package)
+            quote = quote_of.get(cve) or cve
+            st = statement(source="kev-osv", kind="exploited", subject={"type": "purl", "purl": purl, "ranges": None, "versions": None},
+                           refs=[cve] + list((cache.get(cve) or {}).get("ids") or []), primary=cve, exploited=True, severity="unknown",
+                           status="normal", method="structured", sources=[src(KEV_URL, "authoritative", ctx.stamp, quote, quote)])
             if valid(st):
                 asserted.append(st["id"])
                 changed += ctx.put(st)
@@ -2216,7 +2254,8 @@ def parse_release_version(title, text):
 
 _DATE_LIKE = re.compile(r"^(?:(?:19|20)\d{2}\.\d{1,2}\.\d{1,2}|\d{1,2}\.\d{1,2}\.(?:19|20)\d{2})$")
 _VNUM = r"v?\d+\.\d+(?:\.\d+){0,2}(?![\w]|\.\d)"
-_VSEP = r"(?:\s+(?:mainline|stable|lts|version|versions|release|releases))*\s*(?:,\s*(?:and\s+|&\s+)?|\s+(?:and|&)\s+)(?:[A-Za-z][A-Za-z0-9]*-)?"   # a list, not prose ("fixed in X and in Y")
+_QUAL = r"(?:\s*\([A-Za-z][A-Za-z0-9 ._/-]{0,24}\))?"   # "(Current)", "(LTS)", "(mainline)" after a version
+_VSEP = _QUAL + r"(?:\s+(?:mainline|stable|lts|version|versions|release|releases))*\s*(?:,\s*(?:and\s+|&\s+)?|\s+(?:and|&)\s+)(?:[A-Za-z][A-Za-z0-9]*-)?"   # a list, not prose ("fixed in X and in Y")
 _VLIST = re.compile(_VER + r"(?:" + _VSEP + _VNUM + r")+", re.I)   # "19.0.9, 18.11.12 and 18.10.15", "nginx-1.27.3 mainline and nginx-1.26.2"
 _RELEASE_WORDS = re.compile(r"\bsecurity\b|\bvulnerabilit(?:y|ies)\b|\bCVE-\d{4}-\d{4,7}\b", re.I)
 
@@ -2243,13 +2282,21 @@ def _train_ranges(versions):
     return out
 
 
-def parse_release_trains(title, text):
+def is_security_channel(ch, url):
+    """Is this channel a security-releases channel: declared `security_release_rss`, or a name or path with 'security' in it?"""
+    raw = str((ch or {}).get("raw_kind") or (ch or {}).get("type") or "")
+    path = urllib.parse.urlsplit(url or "").path.lower()
+    return raw == "security_release_rss" or "security" in raw.lower() or "security" in path or "security" in str((ch or {}).get("name") or "").lower()
+
+
+def parse_release_trains(title, text, security_channel=False):
     """(ranges, matched text) for a security release that lists fixed versions on several release trains ("19.0.9, 18.11.12
     and 18.10.15", "17.2, 16.6, 15.10, 14.15 and 13.18"): one range per listed train, introduced = the train's start, fixed =
     the listed version. Trains not listed are not claimed. Needs the word security, vulnerability or a CVE id in the title or
-    body; a list that holds a date-like token (2026.12.01) is not a version list. The title's list wins over the body's."""
+    body, or a channel that is a security-releases channel; qualifiers in parentheses ("v24.13.0 (LTS)") and trailing words
+    ("1.28.2 stable") are part of the list; a list that holds a date-like token (2026.12.01) is not a version list. The title's list wins over the body's."""
     hay_title, hay_text = title or "", text or ""
-    if not _RELEASE_WORDS.search(hay_title + " " + hay_text):
+    if not security_channel and not _RELEASE_WORDS.search(hay_title + " " + hay_text):
         return None
     for hay in (hay_title, hay_text[:2000]):
         m = _VLIST.search(hay)
@@ -2278,7 +2325,7 @@ def own_fix(ctx, vslug, ch, url, refs, subject, text, title):
     style text with exactly one version, or a security release announcement whose title names one version. Else None."""
     if not channel_authoritative(ctx, vslug, ch, url) or subject["type"] not in ("purl", "product"):
         return None
-    trains = parse_release_trains(title, text)   # several trains fixed at once: one range per listed train
+    trains = parse_release_trains(title, text, is_security_channel(ch, url))   # several trains fixed at once: one range per listed train
     if trains:
         return trains
     if not any(x.startswith("CVE-") for x in refs):

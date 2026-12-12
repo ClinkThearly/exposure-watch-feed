@@ -1265,9 +1265,15 @@
      "slug": "struts",
      "name": "Apache Struts",
      "aliases": [
+      "Apache Struts 2",
+      "Struts",
       "Struts2"
      ],
-     "version_scheme": "2.5.x/6.x/7.x"
+     "version_scheme": "2.5.x/6.x/7.x",
+     "packages": [
+      "pkg:maven/org.apache.struts/struts2-core"
+     ],
+     "github_repo": "apache/struts"
     },
     {
      "slug": "tomcat",
@@ -1280,6 +1286,34 @@
      "name": "Apache ActiveMQ",
      "aliases": [],
      "version_scheme": "5.x/6.x Classic; Artemis separate"
+    },
+    {
+     "slug": "log4j",
+     "name": "Apache Log4j",
+     "aliases": [
+      "Log4j2",
+      "Log4j",
+      "Log4j 2",
+      "Apache Log4j2",
+      "Log4Shell"
+     ],
+     "github_repo": "apache/logging-log4j2",
+     "packages": [
+      "pkg:maven/org.apache.logging.log4j/log4j-core",
+      "pkg:maven/org.apache.logging.log4j/log4j-api"
+     ]
+    },
+    {
+     "slug": "commons-text",
+     "name": "Apache Commons Text",
+     "aliases": [
+      "Commons Text",
+      "commons-text"
+     ],
+     "github_repo": "apache/commons-text",
+     "packages": [
+      "pkg:maven/org.apache.commons/commons-text"
+     ]
     }
    ],
    "channels": [
@@ -1318,13 +1352,41 @@
      "checked_at": "2026-12-12T04:28:54Z",
      "notes": "Cross-project index; not fetched.",
      "verified_by": "channel-report"
+    },
+    {
+     "kind": "ghsa_repo",
+     "url": "https://api.github.com/repos/apache/struts/security-advisories",
+     "auth": "none",
+     "verified": false,
+     "repo_checked": "git ls-remote HEAD ok 2026-12-12",
+     "product": "struts",
+     "notes": "GitHub repository advisories. Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it."
+    },
+    {
+     "kind": "ghsa_repo",
+     "url": "https://api.github.com/repos/apache/logging-log4j2/security-advisories",
+     "auth": "none",
+     "verified": false,
+     "repo_checked": "git ls-remote HEAD ok 2026-12-12",
+     "product": "log4j",
+     "notes": "GitHub repository advisories. Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it."
+    },
+    {
+     "kind": "ghsa_repo",
+     "url": "https://api.github.com/repos/apache/commons-text/security-advisories",
+     "auth": "none",
+     "verified": false,
+     "repo_checked": "git ls-remote HEAD ok 2026-12-12",
+     "product": "commons-text",
+     "notes": "GitHub repository advisories. Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it."
     }
    ],
    "csaf": null,
    "advisory_domains": [
     "apache.org"
    ],
-   "advisory_domains_basis": "registrable domain of the vendor's own advisory channel hosts (shared hosts excluded)"
+   "advisory_domains_basis": "registrable domain of the vendor's own advisory channel hosts (shared hosts excluded)",
+   "notes": "Fix S: struts, log4j, commons-text carry library packages and repository advisory channels. Repository checked with git ls-remote 2026-12-12 (fix S). npm and PyPI package names checked on the registries 2026-12-12; Maven Central, RubyGems, Packagist and the Go proxy were not reachable from the build host, so those purls are written from the project's published coordinates and not registry-checked."
   },
   {
    "slug": "veeam",
@@ -2492,7 +2554,12 @@
       "RSC",
       "react-server-dom-webpack"
      ],
-     "github_repo": "facebook/react"
+     "github_repo": "facebook/react",
+     "packages": [
+      "pkg:npm/react-server-dom-webpack",
+      "pkg:npm/react-server-dom-turbopack",
+      "pkg:npm/react-server-dom-parcel"
+     ]
     }
    ],
    "github_repo": "facebook/react",
@@ -2509,7 +2576,7 @@
      "verified_by": "channel-report"
     }
    ],
-   "notes": "Added in fix Q (coverage loop): repository checked with git ls-remote 2026-12-12; images recalled, not fetched.",
+   "notes": "Added in fix Q (coverage loop): repository checked with git ls-remote 2026-12-12; images recalled, not fetched. Packages npm-registry-checked 2026-12-12 (fix S).",
    "csaf": false
   },
   {
@@ -2529,7 +2596,10 @@
       "next"
      ],
      "purl": "pkg:npm/next",
-     "github_repo": "vercel/next.js"
+     "github_repo": "vercel/next.js",
+     "packages": [
+      "pkg:npm/next"
+     ]
     }
    ],
    "github_repo": "vercel/next.js",
@@ -2814,6 +2884,305 @@
    "notes": "Bundled library (fix Q): the collector emits it as a product row; repository checked with git ls-remote 2026-12-12.",
    "github_repo": "nghttp2/nghttp2",
    "csaf": false
+  },
+  {
+   "slug": "spring",
+   "name": "Spring",
+   "aliases": [
+    "Spring Framework",
+    "VMware Spring",
+    "Pivotal Spring",
+    "Spring Projects"
+   ],
+   "kind": "software",
+   "products": [
+    {
+     "slug": "spring-framework",
+     "name": "Spring Framework",
+     "aliases": [
+      "Spring Framework",
+      "Spring Core",
+      "spring-core"
+     ],
+     "github_repo": "spring-projects/spring-framework",
+     "packages": [
+      "pkg:maven/org.springframework/spring-core",
+      "pkg:maven/org.springframework/spring-beans",
+      "pkg:maven/org.springframework/spring-web",
+      "pkg:maven/org.springframework/spring-webmvc",
+      "pkg:maven/org.springframework/spring-webflux"
+     ]
+    },
+    {
+     "slug": "spring-boot",
+     "name": "Spring Boot",
+     "aliases": [
+      "Spring Boot"
+     ],
+     "github_repo": "spring-projects/spring-boot",
+     "packages": [
+      "pkg:maven/org.springframework.boot/spring-boot",
+      "pkg:maven/org.springframework.boot/spring-boot-starter-web"
+     ]
+    }
+   ],
+   "channels": [
+    {
+     "kind": "ghsa_repo",
+     "url": "https://api.github.com/repos/spring-projects/spring-framework/security-advisories",
+     "auth": "none",
+     "verified": false,
+     "repo_checked": "git ls-remote HEAD ok 2026-12-12",
+     "product": "spring-framework",
+     "notes": "GitHub repository advisories. Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it."
+    },
+    {
+     "kind": "ghsa_repo",
+     "url": "https://api.github.com/repos/spring-projects/spring-boot/security-advisories",
+     "auth": "none",
+     "verified": false,
+     "repo_checked": "git ls-remote HEAD ok 2026-12-12",
+     "product": "spring-boot",
+     "notes": "GitHub repository advisories. Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it."
+    }
+   ],
+   "notes": "Library catalogue row (fix S): lets product-level KEV entries and advisories reach the packages. Repository checked with git ls-remote 2026-12-12 (fix S). npm and PyPI package names checked on the registries 2026-12-12; Maven Central, RubyGems, Packagist and the Go proxy were not reachable from the build host, so those purls are written from the project's published coordinates and not registry-checked.",
+   "csaf": false
+  },
+  {
+   "slug": "rails",
+   "name": "Ruby on Rails",
+   "aliases": [
+    "Rubyonrails",
+    "Rails",
+    "Ruby on Rails"
+   ],
+   "kind": "software",
+   "products": [
+    {
+     "slug": "rails",
+     "name": "Ruby on Rails",
+     "aliases": [
+      "Ruby on Rails",
+      "Rails",
+      "rubyonrails"
+     ],
+     "github_repo": "rails/rails",
+     "packages": [
+      "pkg:gem/rails",
+      "pkg:gem/actionpack",
+      "pkg:gem/activerecord",
+      "pkg:gem/activesupport",
+      "pkg:gem/actionview"
+     ]
+    }
+   ],
+   "channels": [
+    {
+     "kind": "ghsa_repo",
+     "url": "https://api.github.com/repos/rails/rails/security-advisories",
+     "auth": "none",
+     "verified": false,
+     "repo_checked": "git ls-remote HEAD ok 2026-12-12",
+     "product": "rails",
+     "notes": "GitHub repository advisories. Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it."
+    }
+   ],
+   "notes": "Library catalogue row (fix S): lets product-level KEV entries and advisories reach the packages. Repository checked with git ls-remote 2026-12-12 (fix S). npm and PyPI package names checked on the registries 2026-12-12; Maven Central, RubyGems, Packagist and the Go proxy were not reachable from the build host, so those purls are written from the project's published coordinates and not registry-checked.",
+   "csaf": false,
+   "github_repo": "rails/rails"
+  },
+  {
+   "slug": "django",
+   "name": "Django",
+   "aliases": [
+    "Djangoproject",
+    "Django Software Foundation"
+   ],
+   "kind": "software",
+   "products": [
+    {
+     "slug": "django",
+     "name": "Django",
+     "aliases": [
+      "Django"
+     ],
+     "github_repo": "django/django",
+     "packages": [
+      "pkg:pypi/django"
+     ]
+    }
+   ],
+   "channels": [
+    {
+     "kind": "ghsa_repo",
+     "url": "https://api.github.com/repos/django/django/security-advisories",
+     "auth": "none",
+     "verified": false,
+     "repo_checked": "git ls-remote HEAD ok 2026-12-12",
+     "product": "django",
+     "notes": "GitHub repository advisories. Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it."
+    }
+   ],
+   "notes": "Library catalogue row (fix S): lets product-level KEV entries and advisories reach the packages. Repository checked with git ls-remote 2026-12-12 (fix S). npm and PyPI package names checked on the registries 2026-12-12; Maven Central, RubyGems, Packagist and the Go proxy were not reachable from the build host, so those purls are written from the project's published coordinates and not registry-checked.",
+   "csaf": false,
+   "github_repo": "django/django"
+  },
+  {
+   "slug": "laravel",
+   "name": "Laravel",
+   "aliases": [
+    "Laravel LLC"
+   ],
+   "kind": "software",
+   "products": [
+    {
+     "slug": "laravel",
+     "name": "Laravel Framework",
+     "aliases": [
+      "Laravel",
+      "Laravel Framework"
+     ],
+     "github_repo": "laravel/framework",
+     "packages": [
+      "pkg:composer/laravel/framework",
+      "pkg:composer/illuminate/support"
+     ]
+    }
+   ],
+   "channels": [
+    {
+     "kind": "ghsa_repo",
+     "url": "https://api.github.com/repos/laravel/framework/security-advisories",
+     "auth": "none",
+     "verified": false,
+     "repo_checked": "git ls-remote HEAD ok 2026-12-12",
+     "product": "laravel",
+     "notes": "GitHub repository advisories. Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it."
+    }
+   ],
+   "notes": "Library catalogue row (fix S): lets product-level KEV entries and advisories reach the packages. Repository checked with git ls-remote 2026-12-12 (fix S). npm and PyPI package names checked on the registries 2026-12-12; Maven Central, RubyGems, Packagist and the Go proxy were not reachable from the build host, so those purls are written from the project's published coordinates and not registry-checked.",
+   "csaf": false,
+   "github_repo": "laravel/framework"
+  },
+  {
+   "slug": "symfony",
+   "name": "Symfony",
+   "aliases": [
+    "SensioLabs",
+    "Symfony SAS"
+   ],
+   "kind": "software",
+   "products": [
+    {
+     "slug": "symfony",
+     "name": "Symfony",
+     "aliases": [
+      "Symfony",
+      "Symfony Framework"
+     ],
+     "github_repo": "symfony/symfony",
+     "packages": [
+      "pkg:composer/symfony/symfony",
+      "pkg:composer/symfony/http-kernel",
+      "pkg:composer/symfony/http-foundation",
+      "pkg:composer/symfony/security-http"
+     ]
+    }
+   ],
+   "channels": [
+    {
+     "kind": "ghsa_repo",
+     "url": "https://api.github.com/repos/symfony/symfony/security-advisories",
+     "auth": "none",
+     "verified": false,
+     "repo_checked": "git ls-remote HEAD ok 2026-12-12",
+     "product": "symfony",
+     "notes": "GitHub repository advisories. Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it."
+    }
+   ],
+   "notes": "Library catalogue row (fix S): lets product-level KEV entries and advisories reach the packages. Repository checked with git ls-remote 2026-12-12 (fix S). npm and PyPI package names checked on the registries 2026-12-12; Maven Central, RubyGems, Packagist and the Go proxy were not reachable from the build host, so those purls are written from the project's published coordinates and not registry-checked.",
+   "csaf": false,
+   "github_repo": "symfony/symfony"
+  },
+  {
+   "slug": "fasterxml",
+   "name": "FasterXML",
+   "aliases": [
+    "FasterXML LLC",
+    "Jackson"
+   ],
+   "kind": "software",
+   "products": [
+    {
+     "slug": "jackson-databind",
+     "name": "Jackson Databind",
+     "aliases": [
+      "jackson-databind",
+      "Jackson-databind",
+      "Jackson",
+      "FasterXML Jackson",
+      "Jackson Databind"
+     ],
+     "github_repo": "FasterXML/jackson-databind",
+     "packages": [
+      "pkg:maven/com.fasterxml.jackson.core/jackson-databind",
+      "pkg:maven/com.fasterxml.jackson.core/jackson-core"
+     ]
+    }
+   ],
+   "channels": [
+    {
+     "kind": "ghsa_repo",
+     "url": "https://api.github.com/repos/FasterXML/jackson-databind/security-advisories",
+     "auth": "none",
+     "verified": false,
+     "repo_checked": "git ls-remote HEAD ok 2026-12-12",
+     "product": "jackson-databind",
+     "notes": "GitHub repository advisories. Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it."
+    }
+   ],
+   "notes": "Library catalogue row (fix S): lets product-level KEV entries and advisories reach the packages. Repository checked with git ls-remote 2026-12-12 (fix S). npm and PyPI package names checked on the registries 2026-12-12; Maven Central, RubyGems, Packagist and the Go proxy were not reachable from the build host, so those purls are written from the project's published coordinates and not registry-checked.",
+   "csaf": false
+  },
+  {
+   "slug": "express",
+   "name": "Express",
+   "aliases": [
+    "ExpressJS",
+    "Express.js",
+    "OpenJS Express"
+   ],
+   "kind": "software",
+   "products": [
+    {
+     "slug": "express",
+     "name": "Express",
+     "aliases": [
+      "Express",
+      "Express.js",
+      "expressjs"
+     ],
+     "github_repo": "expressjs/express",
+     "packages": [
+      "pkg:npm/express"
+     ]
+    }
+   ],
+   "channels": [
+    {
+     "kind": "ghsa_repo",
+     "url": "https://api.github.com/repos/expressjs/express/security-advisories",
+     "auth": "none",
+     "verified": false,
+     "repo_checked": "git ls-remote HEAD ok 2026-12-12",
+     "product": "express",
+     "notes": "GitHub repository advisories. Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it."
+    }
+   ],
+   "notes": "Library catalogue row (fix S): lets product-level KEV entries and advisories reach the packages. Repository checked with git ls-remote 2026-12-12 (fix S). npm and PyPI package names checked on the registries 2026-12-12; Maven Central, RubyGems, Packagist and the Go proxy were not reachable from the build host, so those purls are written from the project's published coordinates and not registry-checked.",
+   "csaf": false,
+   "github_repo": "expressjs/express"
   }
  ],
  "kev_names": [
@@ -2887,6 +3256,46 @@
    "to": {
     "vendor": "nextjs",
     "product": "nextjs"
+   }
+  },
+  {
+   "vendor": "VMware",
+   "product": "Spring Framework",
+   "to": {
+    "vendor": "spring",
+    "product": "spring-framework"
+   }
+  },
+  {
+   "vendor": "VMware",
+   "product": "Spring Boot",
+   "to": {
+    "vendor": "spring",
+    "product": "spring-boot"
+   }
+  },
+  {
+   "vendor": "VMware",
+   "product": "Spring Data Commons",
+   "to": {
+    "vendor": "spring",
+    "product": "spring-framework"
+   }
+  },
+  {
+   "vendor": "VMware",
+   "product": "Spring Cloud Function",
+   "to": {
+    "vendor": "spring",
+    "product": "spring-framework"
+   }
+  },
+  {
+   "vendor": "Pivotal",
+   "product": "Spring Framework",
+   "to": {
+    "vendor": "spring",
+    "product": "spring-framework"
    }
   }
  ],

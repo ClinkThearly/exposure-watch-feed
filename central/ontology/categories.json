@@ -1,0 +1,2727 @@
+{
+ "schema": 1,
+ "generated_at": "2026-12-12",
+ "note": "Category tree for the Exposure Watch ontology v2. members_source entries select catalogue vendors by file + kind and/or slugs; `members` lists members the catalogue does not hold (formats, systems). Seeded from coverage-loop r1-r13 and t1-t8 gap lists; categories/ research files were empty when this was built.",
+ "categories": [
+  {
+   "id": "saas",
+   "name": "SaaS service",
+   "parent": null,
+   "description": "A hosted service a repository integrates with through an SDK, API host, credential or config file. Incidents are vendor-subject statements.",
+   "members_source": [
+    {
+     "file": "saas_vendors.json"
+    }
+   ],
+   "detected_by": [
+    "sdk_package",
+    "env_name",
+    "env_prefix",
+    "credential_name",
+    "host",
+    "action_org",
+    "oauth_package",
+    "config_file"
+   ],
+   "advisory_by": [
+    "statuspage",
+    "rss",
+    "atom",
+    "html",
+    "trust_portal",
+    "ghsa_repo",
+    "subprocessors_page"
+   ],
+   "seeded_from": [
+    "cycle-16 ONTOLOGY"
+   ]
+  },
+  {
+   "id": "saas/idp",
+   "name": "Identity provider / auth-as-a-service",
+   "parent": "saas",
+   "description": "SSO, workforce and customer identity, password managers.",
+   "members_source": [
+    {
+     "file": "saas_vendors.json",
+     "kind": [
+      "idp"
+     ]
+    }
+   ],
+   "detected_by": [
+    "sdk_package",
+    "env_name",
+    "env_prefix",
+    "credential_name",
+    "host",
+    "action_org",
+    "oauth_package",
+    "config_file",
+    "oauth_package"
+   ],
+   "advisory_by": [
+    "statuspage",
+    "rss",
+    "atom",
+    "html",
+    "trust_portal",
+    "ghsa_repo",
+    "subprocessors_page"
+   ],
+   "seeded_from": [
+    "r2:repo-held SaaS identity",
+    "r9:env-only IdP signals"
+   ]
+  },
+  {
+   "id": "saas/messaging",
+   "name": "Messaging and communications API",
+   "parent": "saas",
+   "description": "Email, SMS/voice, push, chat and realtime APIs.",
+   "members_source": [
+    {
+     "file": "saas_vendors.json",
+     "kind": [
+      "comms",
+      "platform"
+     ]
+    }
+   ],
+   "detected_by": [
+    "sdk_package",
+    "env_name",
+    "env_prefix",
+    "credential_name",
+    "host",
+    "action_org",
+    "oauth_package",
+    "config_file"
+   ],
+   "advisory_by": [
+    "statuspage",
+    "rss",
+    "atom",
+    "html",
+    "trust_portal",
+    "ghsa_repo",
+    "subprocessors_page"
+   ],
+   "seeded_from": [
+    "t4:G3"
+   ]
+  },
+  {
+   "id": "saas/messaging/email",
+   "name": "Email delivery API",
+   "parent": "saas/messaging",
+   "description": "Transactional and marketing email senders.",
+   "members_source": [
+    {
+     "file": "saas_vendors.json",
+     "kind": [
+      "email"
+     ]
+    },
+    {
+     "file": "saas_vendors.json",
+     "slugs": [
+      "sendgrid",
+      "mailchimp",
+      "mailgun",
+      "postmark",
+      "resend",
+      "mailchannels",
+      "brevo",
+      "loops",
+      "plunk",
+      "mailersend",
+      "sparkpost",
+      "customerio",
+      "klaviyo",
+      "mailtrap",
+      "mailjet"
+     ]
+    }
+   ],
+   "detected_by": [
+    "sdk_package",
+    "env_name",
+    "env_prefix",
+    "credential_name",
+    "host",
+    "action_org",
+    "oauth_package",
+    "config_file"
+   ],
+   "advisory_by": [
+    "statuspage",
+    "rss",
+    "atom",
+    "html",
+    "trust_portal",
+    "ghsa_repo",
+    "subprocessors_page"
+   ],
+   "seeded_from": [
+    "r1:G4 MailChannels",
+    "t8:G2 Postmark"
+   ]
+  },
+  {
+   "id": "saas/messaging/sms-voice",
+   "name": "SMS, voice and push API",
+   "parent": "saas/messaging",
+   "description": "Telephony and push providers.",
+   "members_source": [
+    {
+     "file": "saas_vendors.json",
+     "slugs": [
+      "twilio",
+      "vonage",
+      "bird",
+      "plivo",
+      "telnyx",
+      "bandwidth",
+      "infobip",
+      "ringcentral",
+      "onesignal",
+      "apple-push"
+     ]
+    }
+   ],
+   "detected_by": [
+    "sdk_package",
+    "env_name",
+    "env_prefix",
+    "credential_name",
+    "host",
+    "action_org",
+    "oauth_package",
+    "config_file"
+   ],
+   "advisory_by": [
+    "statuspage",
+    "rss",
+    "atom",
+    "html",
+    "trust_portal",
+    "ghsa_repo",
+    "subprocessors_page"
+   ],
+   "seeded_from": [
+    "t4:G3"
+   ]
+  },
+  {
+   "id": "saas/messaging/chat",
+   "name": "Chat and realtime",
+   "parent": "saas/messaging",
+   "description": "Team chat, bot platforms, realtime pub/sub.",
+   "members_source": [
+    {
+     "file": "saas_vendors.json",
+     "slugs": [
+      "slack",
+      "discord",
+      "telegram-bot",
+      "whatsapp-business",
+      "pusher",
+      "ably",
+      "pubnub",
+      "livekit",
+      "stream-io",
+      "knock",
+      "courier",
+      "novu"
+     ]
+    }
+   ],
+   "detected_by": [
+    "sdk_package",
+    "env_name",
+    "env_prefix",
+    "credential_name",
+    "host",
+    "action_org",
+    "oauth_package",
+    "config_file"
+   ],
+   "advisory_by": [
+    "statuspage",
+    "rss",
+    "atom",
+    "html",
+    "trust_portal",
+    "ghsa_repo",
+    "subprocessors_page"
+   ],
+   "seeded_from": [
+    "t5:G1 slack/discord html-only"
+   ]
+  },
+  {
+   "id": "saas/payments",
+   "name": "Payments and billing",
+   "parent": "saas",
+   "description": "Payment processors, billing and banking APIs.",
+   "members_source": [
+    {
+     "file": "saas_vendors.json",
+     "kind": [
+      "payments"
+     ]
+    }
+   ],
+   "detected_by": [
+    "sdk_package",
+    "env_name",
+    "env_prefix",
+    "credential_name",
+    "host",
+    "action_org",
+    "oauth_package",
+    "config_file"
+   ],
+   "advisory_by": [
+    "statuspage",
+    "rss",
+    "atom",
+    "html",
+    "trust_portal",
+    "ghsa_repo",
+    "subprocessors_page"
+   ],
+   "seeded_from": [
+    "r1:G3 stripe html"
+   ]
+  },
+  {
+   "id": "saas/ai-provider",
+   "name": "AI model and agent-infra provider",
+   "parent": "saas",
+   "description": "Model APIs, gateways, eval/observability for LLMs, agent sandboxes and search APIs.",
+   "members_source": [
+    {
+     "file": "saas_vendors.json",
+     "kind": [
+      "ai"
+     ]
+    },
+    {
+     "file": "saas_vendors.json",
+     "kind": [
+      "api"
+     ]
+    }
+   ],
+   "detected_by": [
+    "sdk_package",
+    "env_name",
+    "env_prefix",
+    "credential_name",
+    "host",
+    "action_org",
+    "oauth_package",
+    "config_file"
+   ],
+   "advisory_by": [
+    "statuspage",
+    "rss",
+    "atom",
+    "html",
+    "trust_portal",
+    "ghsa_repo",
+    "subprocessors_page"
+   ],
+   "seeded_from": [
+    "r4:null SDK signals for openai/anthropic/litellm"
+   ]
+  },
+  {
+   "id": "saas/data",
+   "name": "Data, analytics and databases as a service",
+   "parent": "saas",
+   "description": "Warehouses, managed databases, product analytics, vector DBs.",
+   "members_source": [
+    {
+     "file": "saas_vendors.json",
+     "kind": [
+      "data"
+     ]
+    }
+   ],
+   "detected_by": [
+    "sdk_package",
+    "env_name",
+    "env_prefix",
+    "credential_name",
+    "host",
+    "action_org",
+    "oauth_package",
+    "config_file"
+   ],
+   "advisory_by": [
+    "statuspage",
+    "rss",
+    "atom",
+    "html",
+    "trust_portal",
+    "ghsa_repo",
+    "subprocessors_page"
+   ],
+   "seeded_from": [
+    "r5:motherduck"
+   ]
+  },
+  {
+   "id": "saas/observability",
+   "name": "Observability, error tracking and on-call",
+   "parent": "saas",
+   "description": "APM, logging, error tracking, uptime and paging.",
+   "members_source": [
+    {
+     "file": "saas_vendors.json",
+     "slugs": [
+      "datadog",
+      "newrelic",
+      "sentry",
+      "pagerduty",
+      "grafana-cloud",
+      "splunk",
+      "betterstack",
+      "honeycomb",
+      "axiom",
+      "highlight",
+      "logrocket",
+      "checkly",
+      "rollbar",
+      "bugsnag",
+      "opsgenie",
+      "dynatrace"
+     ]
+    }
+   ],
+   "detected_by": [
+    "sdk_package",
+    "env_name",
+    "env_prefix",
+    "credential_name",
+    "host",
+    "action_org",
+    "oauth_package",
+    "config_file"
+   ],
+   "advisory_by": [
+    "statuspage",
+    "rss",
+    "atom",
+    "html",
+    "trust_portal",
+    "ghsa_repo",
+    "subprocessors_page"
+   ],
+   "seeded_from": [
+    "t1:G4 sentry-ruby/newrelic_rpm"
+   ]
+  },
+  {
+   "id": "saas/devtool",
+   "name": "Developer tool SaaS",
+   "parent": "saas",
+   "description": "Source hosting, feature flags, docs hosting and other developer services.",
+   "members_source": [
+    {
+     "file": "saas_vendors.json",
+     "kind": [
+      "devtool",
+      "devtools",
+      "developer-tool"
+     ]
+    }
+   ],
+   "detected_by": [
+    "sdk_package",
+    "env_name",
+    "env_prefix",
+    "credential_name",
+    "host",
+    "action_org",
+    "oauth_package",
+    "config_file"
+   ],
+   "advisory_by": [
+    "statuspage",
+    "rss",
+    "atom",
+    "html",
+    "trust_portal",
+    "ghsa_repo",
+    "subprocessors_page"
+   ],
+   "seeded_from": [
+    "r2:57 vendors absent"
+   ]
+  },
+  {
+   "id": "saas/hosting-paas",
+   "name": "Hosting / PaaS",
+   "parent": "saas",
+   "description": "Application hosting detected through deploy files and host config.",
+   "members_source": [
+    {
+     "file": "saas_vendors.json",
+     "slugs": [
+      "vercel",
+      "netlify",
+      "render",
+      "heroku",
+      "flyio",
+      "railway",
+      "koyeb",
+      "northflank",
+      "digitalocean",
+      "coolify",
+      "firebase"
+     ]
+    }
+   ],
+   "detected_by": [
+    "sdk_package",
+    "env_name",
+    "env_prefix",
+    "credential_name",
+    "host",
+    "action_org",
+    "oauth_package",
+    "config_file",
+    "deploy_file"
+   ],
+   "advisory_by": [
+    "statuspage",
+    "rss",
+    "atom",
+    "html",
+    "trust_portal",
+    "ghsa_repo",
+    "subprocessors_page"
+   ],
+   "seeded_from": [
+    "r1:G4 Railway",
+    "t5:G4 Heroku app.json",
+    "r2:REST-only integrations"
+   ]
+  },
+  {
+   "id": "saas/cloud",
+   "name": "Cloud provider",
+   "parent": "saas",
+   "description": "Hyperscalers and CDN/edge networks.",
+   "members_source": [
+    {
+     "file": "saas_vendors.json",
+     "kind": [
+      "cloud"
+     ]
+    }
+   ],
+   "detected_by": [
+    "sdk_package",
+    "env_name",
+    "env_prefix",
+    "credential_name",
+    "host",
+    "action_org",
+    "oauth_package",
+    "config_file"
+   ],
+   "advisory_by": [
+    "statuspage",
+    "rss",
+    "atom",
+    "html",
+    "trust_portal",
+    "ghsa_repo",
+    "subprocessors_page"
+   ],
+   "seeded_from": [
+    "r1:G2 aws/gcp/azure SDK lists",
+    "t1:G9 prefix fan-out"
+   ]
+  },
+  {
+   "id": "saas/security",
+   "name": "Security and device-management SaaS",
+   "parent": "saas",
+   "description": "Scanners, posture, MDM, network access.",
+   "members_source": [
+    {
+     "file": "saas_vendors.json",
+     "kind": [
+      "security"
+     ]
+    }
+   ],
+   "detected_by": [
+    "sdk_package",
+    "env_name",
+    "env_prefix",
+    "credential_name",
+    "host",
+    "action_org",
+    "oauth_package",
+    "config_file"
+   ],
+   "advisory_by": [
+    "statuspage",
+    "rss",
+    "atom",
+    "html",
+    "trust_portal",
+    "ghsa_repo",
+    "subprocessors_page"
+   ],
+   "seeded_from": [
+    "r10:INTUNE_DEPLOY_KEY"
+   ]
+  },
+  {
+   "id": "saas/business-apps",
+   "name": "Business applications",
+   "parent": "saas",
+   "description": "CRM, productivity, HR, finance, support and marketing suites.",
+   "members_source": [
+    {
+     "file": "saas_vendors.json",
+     "kind": [
+      "saas",
+      "marketing"
+     ]
+    }
+   ],
+   "detected_by": [
+    "sdk_package",
+    "env_name",
+    "env_prefix",
+    "credential_name",
+    "host",
+    "action_org",
+    "oauth_package",
+    "config_file"
+   ],
+   "advisory_by": [
+    "statuspage",
+    "rss",
+    "atom",
+    "html",
+    "trust_portal",
+    "ghsa_repo",
+    "subprocessors_page"
+   ],
+   "seeded_from": [
+    "r2:operational vendors"
+   ]
+  },
+  {
+   "id": "saas/translation-i18n",
+   "name": "Translation / i18n platform",
+   "parent": "saas",
+   "description": "Localisation SaaS found through tooling config (crowdin.yml, i18n.json).",
+   "members_source": [
+    {
+     "file": "saas_vendors.json",
+     "slugs": [
+      "crowdin",
+      "lokalise",
+      "phrase",
+      "transifex"
+     ]
+    }
+   ],
+   "detected_by": [
+    "sdk_package",
+    "env_name",
+    "env_prefix",
+    "credential_name",
+    "host",
+    "action_org",
+    "oauth_package",
+    "config_file"
+   ],
+   "advisory_by": [
+    "statuspage",
+    "rss",
+    "atom",
+    "html",
+    "trust_portal",
+    "ghsa_repo",
+    "subprocessors_page"
+   ],
+   "seeded_from": [
+    "r1:G4 Crowdin",
+    "r8:translation platform",
+    "r13:i18n.json"
+   ]
+  },
+  {
+   "id": "saas/test-browser",
+   "name": "Test and browser cloud",
+   "parent": "saas",
+   "description": "Hosted browsers, visual and E2E test services.",
+   "members_source": [
+    {
+     "file": "saas_vendors.json",
+     "slugs": [
+      "cypress",
+      "chromatic",
+      "percy",
+      "browserstack",
+      "saucelabs",
+      "currents",
+      "browserless",
+      "browserbase"
+     ]
+    }
+   ],
+   "detected_by": [
+    "sdk_package",
+    "env_name",
+    "env_prefix",
+    "credential_name",
+    "host",
+    "action_org",
+    "oauth_package",
+    "config_file"
+   ],
+   "advisory_by": [
+    "statuspage",
+    "rss",
+    "atom",
+    "html",
+    "trust_portal",
+    "ghsa_repo",
+    "subprocessors_page"
+   ],
+   "seeded_from": [
+    "r5:cypress/chromatic"
+   ]
+  },
+  {
+   "id": "saas/code-quality",
+   "name": "Code quality, coverage and dependency bots",
+   "parent": "saas",
+   "description": "Coverage, static analysis and update bots configured by file.",
+   "members_source": [
+    {
+     "file": "saas_vendors.json",
+     "slugs": [
+      "codecov",
+      "coveralls",
+      "sonarcloud",
+      "mend-renovate",
+      "snyk",
+      "socket",
+      "aikido",
+      "codspeed"
+     ]
+    }
+   ],
+   "detected_by": [
+    "sdk_package",
+    "env_name",
+    "env_prefix",
+    "credential_name",
+    "host",
+    "action_org",
+    "oauth_package",
+    "config_file"
+   ],
+   "advisory_by": [
+    "statuspage",
+    "rss",
+    "atom",
+    "html",
+    "trust_portal",
+    "ghsa_repo",
+    "subprocessors_page"
+   ],
+   "seeded_from": [
+    "r8:code-quality/coverage/dependency bots"
+   ]
+  },
+  {
+   "id": "saas/signing-distribution",
+   "name": "App signing, notarisation and store distribution",
+   "parent": "saas",
+   "description": "Platform developer accounts holding signing and notary credentials.",
+   "members_source": [
+    {
+     "file": "saas_vendors.json",
+     "slugs": [
+      "apple-developer",
+      "google-play",
+      "expo",
+      "tauri",
+      "electron-builder"
+     ]
+    }
+   ],
+   "detected_by": [
+    "sdk_package",
+    "env_name",
+    "env_prefix",
+    "credential_name",
+    "host",
+    "action_org",
+    "oauth_package",
+    "config_file"
+   ],
+   "advisory_by": [
+    "statuspage",
+    "rss",
+    "atom",
+    "html",
+    "trust_portal",
+    "ghsa_repo",
+    "subprocessors_page"
+   ],
+   "seeded_from": [
+    "r7:signing and notarization credentials",
+    "r10:IOS_API_KEY/CSC_LINK"
+   ]
+  },
+  {
+   "id": "ci-system",
+   "name": "CI/CD system",
+   "parent": null,
+   "description": "Where pipelines run: hosted CI services and self-run pipeline servers.",
+   "members_source": [
+    {
+     "file": "saas_vendors.json",
+     "slugs": [
+      "github",
+      "circleci",
+      "travisci",
+      "buildkite",
+      "gitlab",
+      "bitbucket",
+      "harness",
+      "semaphore",
+      "depot"
+     ]
+    },
+    {
+     "file": "oss_software.json",
+     "slugs": [
+      "jenkins",
+      "drone",
+      "woodpecker",
+      "gitlab-runner",
+      "gitea-act-runner",
+      "actions-runner",
+      "argo-workflows"
+     ]
+    }
+   ],
+   "detected_by": [
+    "config_file",
+    "action_org",
+    "image",
+    "credential_name"
+   ],
+   "advisory_by": [
+    "statuspage",
+    "rss",
+    "ghsa_repo",
+    "html"
+   ],
+   "seeded_from": [
+    "r12:non-GitHub CI/CD",
+    "t1:G6 CircleCI"
+   ],
+   "members": [
+    {
+     "id": "github-actions",
+     "detected_by": [
+      "config_file"
+     ],
+     "covered": "collector actions[]"
+    },
+    {
+     "id": "circleci",
+     "detected_by": [
+      "config_file"
+     ],
+     "covered": "gap"
+    },
+    {
+     "id": "gitlab-ci",
+     "detected_by": [
+      "config_file"
+     ],
+     "covered": "gap"
+    },
+    {
+     "id": "azure-pipelines",
+     "detected_by": [
+      "config_file"
+     ],
+     "covered": "gap"
+    },
+    {
+     "id": "cloud-build",
+     "detected_by": [
+      "config_file"
+     ],
+     "covered": "gap"
+    },
+    {
+     "id": "jenkins",
+     "detected_by": [
+      "config_file"
+     ],
+     "covered": "gap"
+    },
+    {
+     "id": "buildkite",
+     "detected_by": [
+      "config_file"
+     ],
+     "covered": "gap"
+    },
+    {
+     "id": "drone/woodpecker",
+     "detected_by": [
+      "config_file"
+     ],
+     "covered": "gap"
+    }
+   ]
+  },
+  {
+   "id": "ci-system/action",
+   "name": "CI action / orb / plugin",
+   "parent": "ci-system",
+   "description": "Reusable CI steps (GitHub Actions, CircleCI orbs, Buildkite plugins). Product kind `action`.",
+   "members_source": [],
+   "detected_by": [
+    "action_ref"
+   ],
+   "advisory_by": [
+    "ghsa_global",
+    "osv"
+   ],
+   "seeded_from": [
+    "r2:composite actions",
+    "t1:G8",
+    "t2:G10",
+    "t4:G5",
+    "t5:G3",
+    "t8:G6"
+   ],
+   "members": [
+    {
+     "id": "github-actions-marketplace",
+     "detected_by": [
+      "action_ref"
+     ],
+     "advisory_by": [
+      "ghsa_global"
+     ],
+     "covered": "collector actions[] + ghsa-actions"
+    },
+    {
+     "id": "circleci-orbs",
+     "detected_by": [
+      "config_file"
+     ],
+     "covered": "partial (installs)"
+    },
+    {
+     "id": "ci-runner-saas",
+     "detected_by": [
+      "action_org"
+     ],
+     "covered": "partial (github_orgs on 38 vendors)"
+    }
+   ]
+  },
+  {
+   "id": "container-registry",
+   "name": "Container registry",
+   "parent": null,
+   "description": "Registries that serve images; a registry compromise or poisoned tag reaches every image pulled from it.",
+   "members_source": [
+    {
+     "file": "saas_vendors.json",
+     "slugs": [
+      "docker-hub",
+      "ghcr",
+      "quay",
+      "aws-ecr",
+      "google-artifact-registry",
+      "azure-acr",
+      "digitalocean-registry",
+      "cloudsmith",
+      "jfrog",
+      "chainguard"
+     ]
+    },
+    {
+     "file": "oss_software.json",
+     "slugs": [
+      "harbor",
+      "distribution",
+      "nexus"
+     ]
+    }
+   ],
+   "detected_by": [
+    "image",
+    "credential_name",
+    "host"
+   ],
+   "advisory_by": [
+    "statuspage",
+    "rss",
+    "html"
+   ],
+   "seeded_from": [
+    "r4:container-registry malware",
+    "r12:hardened-image mirrors",
+    "r10:mcr.microsoft.com"
+   ]
+  },
+  {
+   "id": "container-image",
+   "name": "Container base and tooling image",
+   "parent": null,
+   "description": "Base OS, runtime and tooling images (including mirrors and hardened variants) that resolve to an upstream product.",
+   "members_source": [
+    {
+     "file": "oss_software.json",
+     "slugs": [
+      "busybox",
+      "distroless",
+      "chainguard-images",
+      "devcontainers",
+      "astral",
+      "redhat"
+     ]
+    },
+    {
+     "file": "edge_vendors.json",
+     "slugs": [
+      "alpine-linux",
+      "debian",
+      "ubuntu"
+     ]
+    }
+   ],
+   "detected_by": [
+    "image"
+   ],
+   "advisory_by": [
+    "rss",
+    "ghsa_repo",
+    "html",
+    "osv"
+   ],
+   "seeded_from": [
+    "r1:G1",
+    "r9:unresolvable images",
+    "r12:base images",
+    "r13:distroless/busybox",
+    "r6:placeholder images"
+   ]
+  },
+  {
+   "id": "ecosystem",
+   "name": "Software ecosystem",
+   "parent": null,
+   "description": "Package ecosystems and their registries.",
+   "members_source": [],
+   "detected_by": [
+    "lockfile"
+   ],
+   "advisory_by": [
+    "osv",
+    "ghsa_global"
+   ],
+   "seeded_from": [
+    "cycle-16"
+   ]
+  },
+  {
+   "id": "ecosystem/package-manager",
+   "name": "Package manager / lockfile format",
+   "parent": "ecosystem",
+   "description": "Each member is a purl type whose files the collector parses and whose advisories OSV/GHSA carry. Members without advisory_by have no vulnerability or malware source.",
+   "members_source": [],
+   "detected_by": [
+    "lockfile",
+    "install"
+   ],
+   "advisory_by": [
+    "osv",
+    "ghsa_global"
+   ],
+   "seeded_from": [
+    "r2:go/cargo/helm/flake",
+    "r5:clojure/bun",
+    "r8:composer/swift/cocoapods",
+    "r10:cocoapods",
+    "t3:G1",
+    "t8:G1 hex",
+    "t7:G3"
+   ],
+   "members": [
+    {
+     "id": "npm",
+     "detected_by": [
+      "lockfile"
+     ],
+     "advisory_by": [
+      "osv"
+     ]
+    },
+    {
+     "id": "pypi",
+     "detected_by": [
+      "lockfile"
+     ],
+     "advisory_by": [
+      "osv"
+     ]
+    },
+    {
+     "id": "cargo",
+     "detected_by": [
+      "lockfile"
+     ],
+     "advisory_by": [
+      "osv"
+     ]
+    },
+    {
+     "id": "golang",
+     "detected_by": [
+      "lockfile"
+     ],
+     "advisory_by": [
+      "osv"
+     ]
+    },
+    {
+     "id": "gem",
+     "detected_by": [
+      "lockfile"
+     ],
+     "advisory_by": [
+      "osv"
+     ]
+    },
+    {
+     "id": "nuget",
+     "detected_by": [
+      "lockfile"
+     ],
+     "advisory_by": [
+      "osv"
+     ]
+    },
+    {
+     "id": "maven",
+     "detected_by": [
+      "lockfile"
+     ],
+     "advisory_by": [
+      "osv"
+     ]
+    },
+    {
+     "id": "composer",
+     "detected_by": [
+      "lockfile"
+     ],
+     "advisory_by": [
+      "osv"
+     ]
+    },
+    {
+     "id": "hex",
+     "detected_by": [
+      "lockfile"
+     ],
+     "advisory_by": [
+      "osv"
+     ]
+    },
+    {
+     "id": "pub",
+     "detected_by": [
+      "lockfile"
+     ],
+     "advisory_by": [
+      "osv"
+     ]
+    },
+    {
+     "id": "swift",
+     "detected_by": [
+      "lockfile"
+     ],
+     "advisory_by": [
+      "osv"
+     ]
+    },
+    {
+     "id": "cocoapods",
+     "detected_by": [
+      "lockfile"
+     ],
+     "advisory_by": []
+    },
+    {
+     "id": "clojars",
+     "detected_by": [
+      "lockfile"
+     ],
+     "advisory_by": []
+    },
+    {
+     "id": "deno",
+     "detected_by": [
+      "lockfile"
+     ],
+     "advisory_by": [
+      "osv"
+     ]
+    },
+    {
+     "id": "conda",
+     "detected_by": [
+      "lockfile"
+     ],
+     "advisory_by": []
+    },
+    {
+     "id": "cran",
+     "detected_by": [
+      "lockfile"
+     ],
+     "advisory_by": [
+      "osv"
+     ]
+    },
+    {
+     "id": "conan",
+     "detected_by": [
+      "lockfile"
+     ],
+     "advisory_by": [
+      "osv"
+     ]
+    },
+    {
+     "id": "nix",
+     "detected_by": [
+      "lockfile"
+     ],
+     "advisory_by": []
+    },
+    {
+     "id": "helm",
+     "detected_by": [
+      "lockfile"
+     ],
+     "advisory_by": []
+    },
+    {
+     "id": "terraform-registry",
+     "detected_by": [
+      "lockfile"
+     ],
+     "advisory_by": []
+    },
+    {
+     "id": "os-package",
+     "detected_by": [
+      "install"
+     ],
+     "advisory_by": []
+    }
+   ]
+  },
+  {
+   "id": "ecosystem/registry-service",
+   "name": "Package registry service",
+   "parent": "ecosystem",
+   "description": "The hosted registry itself (account takeover, token leak, poisoned upload).",
+   "members_source": [
+    {
+     "file": "saas_vendors.json",
+     "slugs": [
+      "npm",
+      "pypi",
+      "crates-io",
+      "rubygems",
+      "nuget"
+     ]
+    }
+   ],
+   "detected_by": [
+    "lockfile",
+    "credential_name",
+    "host"
+   ],
+   "advisory_by": [
+    "statuspage",
+    "rss",
+    "html"
+   ],
+   "seeded_from": [
+    "t3:G4 crates.io/rubygems/nuget/Maven Central"
+   ]
+  },
+  {
+   "id": "status-platform",
+   "name": "Status-page platform",
+   "parent": null,
+   "description": "Hosted status-page products whose page format decides whether a vendor's status channel is parseable.",
+   "members_source": [
+    {
+     "file": "saas_vendors.json",
+     "slugs": [
+      "instatus",
+      "betterstack"
+     ]
+    }
+   ],
+   "detected_by": [
+    "host"
+   ],
+   "advisory_by": [
+    "statuspage",
+    "rss",
+    "html"
+   ],
+   "seeded_from": [
+    "r1:G10 OpenStatus no feed",
+    "r13:JS-rendered status pages"
+   ],
+   "members": [
+    {
+     "id": "atlassian-statuspage",
+     "advisory_by": [
+      "statuspage"
+     ],
+     "covered": "parsed"
+    },
+    {
+     "id": "instatus",
+     "advisory_by": [
+      "rss"
+     ],
+     "covered": "partial"
+    },
+    {
+     "id": "betterstack",
+     "advisory_by": [
+      "html"
+     ],
+     "covered": "pending"
+    },
+    {
+     "id": "openstatus",
+     "advisory_by": [],
+     "covered": "gap"
+    },
+    {
+     "id": "incident-io",
+     "advisory_by": [
+      "rss"
+     ],
+     "covered": "gap"
+    },
+    {
+     "id": "statuspal",
+     "advisory_by": [],
+     "covered": "gap"
+    },
+    {
+     "id": "statusgator",
+     "advisory_by": [],
+     "covered": "gap"
+    }
+   ]
+  },
+  {
+   "id": "advisory-source",
+   "name": "Advisory source",
+   "parent": null,
+   "description": "Machine-readable sources the central job reads; the Channel class covers per-vendor ones.",
+   "members_source": [],
+   "detected_by": [],
+   "advisory_by": [
+    "osv",
+    "ghsa_global",
+    "kev",
+    "csaf",
+    "cve5",
+    "rss",
+    "html"
+   ],
+   "seeded_from": [
+    "r7:html/unverified channels",
+    "r12:multi-version release pages"
+   ],
+   "members": [
+    {
+     "id": "osv",
+     "kind": "osv"
+    },
+    {
+     "id": "ghsa-global",
+     "kind": "ghsa_global"
+    },
+    {
+     "id": "cisa-kev",
+     "kind": "kev"
+    },
+    {
+     "id": "vendor-psirt-rss",
+     "kind": "rss"
+    },
+    {
+     "id": "csaf-provider",
+     "kind": "csaf"
+    },
+    {
+     "id": "cve5",
+     "kind": "cve5"
+    },
+    {
+     "id": "distro-trackers (DSA/USN/Alpine secdb)",
+     "kind": "html"
+    },
+    {
+     "id": "project-security-page",
+     "kind": "html"
+    },
+    {
+     "id": "vscode-marketplace-control",
+     "kind": "vscode_marketplace"
+    },
+    {
+     "id": "vulncheck-kev",
+     "kind": "kev",
+     "covered": "gap"
+    }
+   ]
+  },
+  {
+   "id": "runtime",
+   "name": "Language runtime",
+   "parent": null,
+   "description": "Language runtimes and standard libraries, read from toolchain pins and images.",
+   "members_source": [
+    {
+     "file": "edge_vendors.json",
+     "slugs": [
+      "nodejs",
+      "python",
+      "golang"
+     ]
+    },
+    {
+     "file": "oss_software.json",
+     "slugs": [
+      "ruby-lang",
+      "php",
+      "openjdk",
+      "bun",
+      "deno",
+      "rust",
+      "dotnet",
+      "erlang-otp",
+      "elixir"
+     ]
+    }
+   ],
+   "detected_by": [
+    "toolchain_pin",
+    "image",
+    "install"
+   ],
+   "advisory_by": [
+    "rss",
+    "ghsa_repo",
+    "html",
+    "osv"
+   ],
+   "seeded_from": [
+    "r10:Go stdlib",
+    "r11:Erlang/Elixir",
+    "r3:toolchain pins",
+    "t6:G2",
+    "t8:G3 EOL pins"
+   ]
+  },
+  {
+   "id": "runtime/browser-engine",
+   "name": "Browser engine",
+   "parent": "runtime",
+   "description": "Chromium/V8 and Gecko, reached through bundling frameworks (Electron, Playwright).",
+   "members_source": [
+    {
+     "file": "edge_vendors.json",
+     "kind": [
+      "browser"
+     ]
+    }
+   ],
+   "detected_by": [
+    "sdk_package",
+    "image"
+   ],
+   "advisory_by": [
+    "rss",
+    "html",
+    "kev"
+   ],
+   "seeded_from": [
+    "r10:Chromium KEV",
+    "r1:G6"
+   ]
+  },
+  {
+   "id": "library",
+   "name": "Library",
+   "parent": null,
+   "description": "Code libraries consumed through package managers.",
+   "members_source": [],
+   "detected_by": [
+    "sdk_package",
+    "lockfile"
+   ],
+   "advisory_by": [
+    "osv",
+    "ghsa_global"
+   ],
+   "seeded_from": [
+    "r9:framework libraries"
+   ]
+  },
+  {
+   "id": "library/framework",
+   "name": "Application framework",
+   "parent": "library",
+   "description": "Frameworks with product-level KEV/vendor advisories that must link to their purl.",
+   "members_source": [
+    {
+     "file": "edge_vendors.json",
+     "slugs": [
+      "react",
+      "nextjs",
+      "spring",
+      "rails",
+      "django",
+      "laravel",
+      "symfony",
+      "fasterxml",
+      "express"
+     ]
+    },
+    {
+     "file": "edge_vendors.json",
+     "slugs": [
+      "apache"
+     ]
+    }
+   ],
+   "detected_by": [
+    "sdk_package"
+   ],
+   "advisory_by": [
+    "osv",
+    "ghsa_repo",
+    "kev"
+   ],
+   "seeded_from": [
+    "r9:frameworks",
+    "r13:framework-component KEV names"
+   ]
+  },
+  {
+   "id": "library/native",
+   "name": "Native library",
+   "parent": "library",
+   "description": "C/C++ libraries bundled in images, -sys crates, vendored copies.",
+   "members_source": [
+    {
+     "file": "edge_vendors.json",
+     "slugs": [
+      "openssl",
+      "curl",
+      "libgit2",
+      "sqlite",
+      "zstd",
+      "librdkafka",
+      "zlib",
+      "xz",
+      "bzip2",
+      "nghttp2"
+     ]
+    }
+   ],
+   "detected_by": [
+    "image",
+    "install",
+    "sdk_package",
+    "vendored_file"
+   ],
+   "advisory_by": [
+    "html",
+    "ghsa_repo",
+    "rss"
+   ],
+   "seeded_from": [
+    "r12:native libs in -sys crates",
+    "t1:G3 libvips/ImageMagick",
+    "t7:G3"
+   ]
+  },
+  {
+   "id": "library/protocol-client",
+   "name": "Protocol client library",
+   "parent": "library",
+   "description": "Clients for open protocols (redis, S3, SMTP, LDAP, JDBC) that must not bind to one managed vendor.",
+   "members_source": [],
+   "detected_by": [
+    "sdk_package"
+   ],
+   "advisory_by": [
+    "osv"
+   ],
+   "seeded_from": [
+    "r3:protocol client mapping",
+    "t2:G7",
+    "t4:G7",
+    "r7:generic DB URL"
+   ],
+   "members": [
+    {
+     "id": "redis-client"
+    },
+    {
+     "id": "s3-client"
+    },
+    {
+     "id": "smtp-client"
+    },
+    {
+     "id": "jdbc-driver"
+    },
+    {
+     "id": "ldap-client"
+    },
+    {
+     "id": "oauth-strategy"
+    }
+   ]
+  },
+  {
+   "id": "iac-tool",
+   "name": "Infrastructure-as-code tool",
+   "parent": null,
+   "description": "IaC engines, their providers and modules.",
+   "members_source": [
+    {
+     "file": "oss_software.json",
+     "slugs": [
+      "terraform",
+      "opentofu",
+      "pulumi",
+      "crossplane",
+      "helm",
+      "packer"
+     ]
+    },
+    {
+     "file": "saas_vendors.json",
+     "slugs": [
+      "hashicorp"
+     ]
+    }
+   ],
+   "detected_by": [
+    "lockfile",
+    "config_file",
+    "install",
+    "toolchain_pin"
+   ],
+   "advisory_by": [
+    "ghsa_repo",
+    "rss",
+    "osv"
+   ],
+   "seeded_from": [
+    "r6:terraform providers",
+    "r2:CloudFormation",
+    "r7:nix inputs"
+   ]
+  },
+  {
+   "id": "cli-tool",
+   "name": "Developer CLI tool",
+   "parent": null,
+   "description": "Tools installed by curl, actions or package managers in CI (scanners, signers, linters).",
+   "members_source": [
+    {
+     "file": "oss_software.json",
+     "slugs": [
+      "trivy",
+      "cosign",
+      "syft",
+      "sops",
+      "pnpm",
+      "renovate",
+      "bazel",
+      "google-cloud-sdk",
+      "minio-client",
+      "rclone",
+      "restic"
+     ]
+    }
+   ],
+   "detected_by": [
+    "install",
+    "action_ref",
+    "toolchain_pin"
+   ],
+   "advisory_by": [
+    "ghsa_repo",
+    "osv"
+   ],
+   "seeded_from": [
+    "t6:G3 trivy/helm/cosign",
+    "r1:G8 install-time downloads",
+    "r5:curl-installed tools"
+   ]
+  },
+  {
+   "id": "agent-tool",
+   "name": "Agent tooling",
+   "parent": null,
+   "description": "MCP servers, IDE extensions, AI IDEs and repo-shipped agent skills/rules.",
+   "members_source": [
+    {
+     "file": "saas_vendors.json",
+     "slugs": [
+      "cursor",
+      "context7",
+      "cognition"
+     ]
+    }
+   ],
+   "detected_by": [
+    "mcp_server",
+    "extension_id",
+    "config_file",
+    "host"
+   ],
+   "advisory_by": [
+    "ghsa_global",
+    "vscode_marketplace",
+    "html"
+   ],
+   "seeded_from": [
+    "r6:agent tooling",
+    "t2:G1 remote MCP",
+    "t3:G6"
+   ]
+  },
+  {
+   "id": "agent-tool/mcp-server",
+   "name": "MCP server",
+   "parent": "agent-tool",
+   "description": "Local (package/image) and remote (URL) MCP servers in agent configs.",
+   "members_source": [
+    {
+     "file": "oss_software.json",
+     "slugs": [
+      "grafana-mcp"
+     ]
+    }
+   ],
+   "detected_by": [
+    "mcp_server",
+    "host"
+   ],
+   "advisory_by": [
+    "ghsa_global"
+   ],
+   "seeded_from": [
+    "r4:mcp_advisory no producer",
+    "t2:G1"
+   ]
+  },
+  {
+   "id": "agent-tool/ide-extension",
+   "name": "IDE extension",
+   "parent": "agent-tool",
+   "description": "VS Code / Open VSX / Cursor extensions declared in repos.",
+   "members_source": [],
+   "detected_by": [
+    "extension_id"
+   ],
+   "advisory_by": [
+    "vscode_marketplace"
+   ],
+   "seeded_from": [
+    "r1:G7",
+    "r3:extension recommendations",
+    "t1:G5"
+   ],
+   "members": [
+    {
+     "id": "vscode-marketplace",
+     "advisory_by": [
+      "vscode_marketplace"
+     ]
+    },
+    {
+     "id": "open-vsx",
+     "advisory_by": []
+    }
+   ]
+  },
+  {
+   "id": "agent-tool/skills-rules",
+   "name": "Agent skills, commands and rule files",
+   "parent": "agent-tool",
+   "description": "Repo-shipped .claude/skills, .cursor/rules, AGENTS.md: no advisory path exists.",
+   "members_source": [],
+   "detected_by": [
+    "config_file"
+   ],
+   "advisory_by": [],
+   "seeded_from": [
+    "t3:G6"
+   ],
+   "members": [
+    {
+     "id": "claude-skills"
+    },
+    {
+     "id": "cursor-rules"
+    },
+    {
+     "id": "agents-md"
+    }
+   ]
+  },
+  {
+   "id": "edge-appliance",
+   "name": "Edge and enterprise appliance",
+   "parent": null,
+   "description": "Network edge, VPN, file-transfer and enterprise software, matched against declared inventory and KEV.",
+   "members_source": [
+    {
+     "file": "edge_vendors.json",
+     "kind": [
+      "edge",
+      "enterprise",
+      "nas",
+      "iot"
+     ]
+    }
+   ],
+   "detected_by": [
+    "declared_inventory"
+   ],
+   "advisory_by": [
+    "rss",
+    "csaf",
+    "cve5",
+    "html",
+    "kev"
+   ],
+   "seeded_from": [
+    "cycle-16"
+   ],
+   "signal_free_reason": "installed outside the repository; matched through inventory/declared.* and KEV product names, not repository signals"
+  },
+  {
+   "id": "operating-system",
+   "name": "Operating system",
+   "parent": null,
+   "description": "Desktop/server OS vendors and Linux distributions.",
+   "members_source": [
+    {
+     "file": "edge_vendors.json",
+     "kind": [
+      "os"
+     ]
+    },
+    {
+     "file": "edge_vendors.json",
+     "slugs": [
+      "alpine-linux",
+      "debian",
+      "ubuntu"
+     ]
+    }
+   ],
+   "detected_by": [
+    "image",
+    "install",
+    "declared_inventory"
+   ],
+   "advisory_by": [
+    "rss",
+    "html",
+    "csaf",
+    "kev"
+   ],
+   "seeded_from": [
+    "t3:G7 apt rows",
+    "t6:G5 alpine"
+   ]
+  },
+  {
+   "id": "self-hosted-software",
+   "name": "Self-hosted software",
+   "parent": null,
+   "description": "Open-source or vendor software a repository deploys (image, chart, install), with its own advisory stream.",
+   "members_source": [
+    {
+     "file": "oss_software.json"
+    },
+    {
+     "file": "edge_vendors.json",
+     "kind": [
+      "software"
+     ]
+    }
+   ],
+   "detected_by": [
+    "image",
+    "sdk_package",
+    "install",
+    "source_repo"
+   ],
+   "advisory_by": [
+    "ghsa_repo",
+    "rss",
+    "html",
+    "osv"
+   ],
+   "seeded_from": [
+    "r4:vendor images",
+    "r8:third-party images",
+    "r11:own service images",
+    "r6:product family"
+   ]
+  },
+  {
+   "id": "self-hosted-software/database",
+   "name": "Database",
+   "parent": "self-hosted-software",
+   "description": "Self-hosted database.",
+   "members_source": [
+    {
+     "file": "oss_software.json",
+     "slugs": [
+      "mongodb",
+      "mysql",
+      "percona-server",
+      "clickhouse",
+      "cassandra",
+      "cockroachdb",
+      "neo4j",
+      "influxdb",
+      "timescaledb",
+      "pgvector",
+      "couchdb",
+      "arangodb",
+      "surrealdb",
+      "yugabytedb",
+      "tidb",
+      "vitess",
+      "questdb",
+      "scylladb",
+      "ferretdb",
+      "postgis",
+      "orioledb",
+      "mssql-server"
+     ]
+    },
+    {
+     "file": "edge_vendors.json",
+     "slugs": [
+      "postgresql",
+      "mariadb"
+     ]
+    }
+   ],
+   "detected_by": [
+    "image",
+    "install",
+    "sdk_package"
+   ],
+   "advisory_by": [
+    "ghsa_repo",
+    "rss",
+    "html"
+   ],
+   "seeded_from": [
+    "r10:13 repos same postgres image",
+    "t1:G2"
+   ]
+  },
+  {
+   "id": "self-hosted-software/vector-db",
+   "name": "Vector Db",
+   "parent": "self-hosted-software",
+   "description": "Self-hosted vector db.",
+   "members_source": [
+    {
+     "file": "oss_software.json",
+     "slugs": [
+      "milvus",
+      "weaviate",
+      "qdrant",
+      "chroma"
+     ]
+    }
+   ],
+   "detected_by": [
+    "image",
+    "install",
+    "sdk_package"
+   ],
+   "advisory_by": [
+    "ghsa_repo",
+    "rss",
+    "html"
+   ],
+   "seeded_from": []
+  },
+  {
+   "id": "self-hosted-software/cache-kv",
+   "name": "Cache Kv",
+   "parent": "self-hosted-software",
+   "description": "Self-hosted cache kv.",
+   "members_source": [
+    {
+     "file": "oss_software.json",
+     "slugs": [
+      "memcached",
+      "dragonfly",
+      "valkey",
+      "keydb",
+      "redis-stack",
+      "etcd"
+     ]
+    },
+    {
+     "file": "edge_vendors.json",
+     "slugs": [
+      "redis"
+     ]
+    }
+   ],
+   "detected_by": [
+    "image",
+    "install",
+    "sdk_package"
+   ],
+   "advisory_by": [
+    "ghsa_repo",
+    "rss",
+    "html"
+   ],
+   "seeded_from": []
+  },
+  {
+   "id": "self-hosted-software/message-broker",
+   "name": "Message Broker",
+   "parent": "self-hosted-software",
+   "description": "Self-hosted message broker.",
+   "members_source": [
+    {
+     "file": "oss_software.json",
+     "slugs": [
+      "rabbitmq",
+      "kafka",
+      "nats",
+      "redpanda",
+      "pulsar",
+      "activemq-artemis",
+      "mosquitto",
+      "emqx",
+      "zookeeper",
+      "nats-server",
+      "vernemq",
+      "strimzi"
+     ]
+    }
+   ],
+   "detected_by": [
+    "image",
+    "install",
+    "sdk_package"
+   ],
+   "advisory_by": [
+    "ghsa_repo",
+    "rss",
+    "html"
+   ],
+   "seeded_from": []
+  },
+  {
+   "id": "self-hosted-software/search-engine",
+   "name": "Search Engine",
+   "parent": "self-hosted-software",
+   "description": "Self-hosted search engine.",
+   "members_source": [
+    {
+     "file": "oss_software.json",
+     "slugs": [
+      "elasticsearch",
+      "opensearch",
+      "meilisearch",
+      "typesense",
+      "solr"
+     ]
+    }
+   ],
+   "detected_by": [
+    "image",
+    "install",
+    "sdk_package"
+   ],
+   "advisory_by": [
+    "ghsa_repo",
+    "rss",
+    "html"
+   ],
+   "seeded_from": []
+  },
+  {
+   "id": "self-hosted-software/web-server-proxy",
+   "name": "Web Server Proxy",
+   "parent": "self-hosted-software",
+   "description": "Self-hosted web server proxy.",
+   "members_source": [
+    {
+     "file": "oss_software.json",
+     "slugs": [
+      "traefik",
+      "caddy",
+      "haproxy",
+      "envoy",
+      "squid",
+      "apache-httpd",
+      "tomcat",
+      "openresty",
+      "varnish",
+      "kong",
+      "apisix",
+      "nginx-proxy-manager",
+      "ingress-nginx",
+      "nginx-unprivileged",
+      "imgproxy",
+      "cloudflared"
+     ]
+    },
+    {
+     "file": "edge_vendors.json",
+     "slugs": [
+      "nginx"
+     ]
+    }
+   ],
+   "detected_by": [
+    "image",
+    "install",
+    "sdk_package"
+   ],
+   "advisory_by": [
+    "ghsa_repo",
+    "rss",
+    "html"
+   ],
+   "seeded_from": [
+    "r11:image proxy"
+   ]
+  },
+  {
+   "id": "self-hosted-software/object-store",
+   "name": "Object Store",
+   "parent": "self-hosted-software",
+   "description": "Self-hosted object store.",
+   "members_source": [
+    {
+     "file": "oss_software.json",
+     "slugs": [
+      "minio",
+      "seaweedfs",
+      "ceph",
+      "garage",
+      "rustfs"
+     ]
+    }
+   ],
+   "detected_by": [
+    "image",
+    "install",
+    "sdk_package"
+   ],
+   "advisory_by": [
+    "ghsa_repo",
+    "rss",
+    "html"
+   ],
+   "seeded_from": [
+    "r11:S3-compatible store"
+   ]
+  },
+  {
+   "id": "self-hosted-software/observability",
+   "name": "Observability",
+   "parent": "self-hosted-software",
+   "description": "Self-hosted observability.",
+   "members_source": [
+    {
+     "file": "oss_software.json",
+     "slugs": [
+      "grafana",
+      "prometheus",
+      "alertmanager",
+      "loki",
+      "tempo",
+      "mimir",
+      "jaeger",
+      "opentelemetry-collector",
+      "sentry-self-hosted",
+      "victoriametrics",
+      "zabbix",
+      "netdata",
+      "uptime-kuma",
+      "signoz",
+      "fluentd",
+      "fluent-bit",
+      "vector",
+      "telegraf",
+      "graylog",
+      "thanos",
+      "cortex",
+      "zipkin"
+     ]
+    }
+   ],
+   "detected_by": [
+    "image",
+    "install",
+    "sdk_package"
+   ],
+   "advisory_by": [
+    "ghsa_repo",
+    "rss",
+    "html"
+   ],
+   "seeded_from": []
+  },
+  {
+   "id": "self-hosted-software/ci-server",
+   "name": "Ci Server",
+   "parent": "self-hosted-software",
+   "description": "Self-hosted ci server.",
+   "members_source": [
+    {
+     "file": "oss_software.json",
+     "slugs": [
+      "jenkins",
+      "drone",
+      "woodpecker",
+      "argo-cd",
+      "flux",
+      "gitlab-runner",
+      "actions-runner"
+     ]
+    }
+   ],
+   "detected_by": [
+    "image",
+    "install",
+    "sdk_package"
+   ],
+   "advisory_by": [
+    "ghsa_repo",
+    "rss",
+    "html"
+   ],
+   "seeded_from": [
+    "r12:self-run pipeline servers"
+   ]
+  },
+  {
+   "id": "self-hosted-software/scm-forge",
+   "name": "Scm Forge",
+   "parent": "self-hosted-software",
+   "description": "Self-hosted scm forge.",
+   "members_source": [
+    {
+     "file": "oss_software.json",
+     "slugs": [
+      "gitlab-ce",
+      "gitea",
+      "forgejo",
+      "atlassian-bitbucket-dc"
+     ]
+    }
+   ],
+   "detected_by": [
+    "image",
+    "install",
+    "sdk_package"
+   ],
+   "advisory_by": [
+    "ghsa_repo",
+    "rss",
+    "html"
+   ],
+   "seeded_from": [
+    "r10:GitLab CE alias",
+    "t7:G1"
+   ]
+  },
+  {
+   "id": "self-hosted-software/artifact-registry",
+   "name": "Artifact Registry",
+   "parent": "self-hosted-software",
+   "description": "Self-hosted artifact registry.",
+   "members_source": [
+    {
+     "file": "oss_software.json",
+     "slugs": [
+      "nexus",
+      "harbor",
+      "distribution",
+      "verdaccio"
+     ]
+    }
+   ],
+   "detected_by": [
+    "image",
+    "install",
+    "sdk_package"
+   ],
+   "advisory_by": [
+    "ghsa_repo",
+    "rss",
+    "html"
+   ],
+   "seeded_from": []
+  },
+  {
+   "id": "self-hosted-software/auth-server",
+   "name": "Auth Server",
+   "parent": "self-hosted-software",
+   "description": "Self-hosted auth server.",
+   "members_source": [
+    {
+     "file": "oss_software.json",
+     "slugs": [
+      "keycloak",
+      "authentik",
+      "authelia",
+      "ory-hydra",
+      "ory-kratos",
+      "zitadel",
+      "dex",
+      "oauth2-proxy",
+      "boxyhq-saml-jackson"
+     ]
+    }
+   ],
+   "detected_by": [
+    "image",
+    "install",
+    "sdk_package"
+   ],
+   "advisory_by": [
+    "ghsa_repo",
+    "rss",
+    "html"
+   ],
+   "seeded_from": [
+    "r13:SAML broker"
+   ]
+  },
+  {
+   "id": "self-hosted-software/authorization-engine",
+   "name": "Authorization Engine",
+   "parent": "self-hosted-software",
+   "description": "Self-hosted authorization engine.",
+   "members_source": [
+    {
+     "file": "oss_software.json",
+     "slugs": [
+      "ory-keto",
+      "spicedb"
+     ]
+    }
+   ],
+   "detected_by": [
+    "image",
+    "install",
+    "sdk_package"
+   ],
+   "advisory_by": [
+    "ghsa_repo",
+    "rss",
+    "html"
+   ],
+   "seeded_from": [
+    "r13:authorization engine"
+   ]
+  },
+  {
+   "id": "self-hosted-software/secrets-manager",
+   "name": "Secrets Manager",
+   "parent": "self-hosted-software",
+   "description": "Self-hosted secrets manager.",
+   "members_source": [
+    {
+     "file": "oss_software.json",
+     "slugs": [
+      "vault",
+      "vaultwarden",
+      "bitwarden-server",
+      "sealed-secrets",
+      "external-secrets",
+      "sops"
+     ]
+    }
+   ],
+   "detected_by": [
+    "image",
+    "install",
+    "sdk_package"
+   ],
+   "advisory_by": [
+    "ghsa_repo",
+    "rss",
+    "html"
+   ],
+   "seeded_from": []
+  },
+  {
+   "id": "self-hosted-software/workflow-engine",
+   "name": "Workflow Engine",
+   "parent": "self-hosted-software",
+   "description": "Self-hosted workflow engine.",
+   "members_source": [
+    {
+     "file": "oss_software.json",
+     "slugs": [
+      "airflow",
+      "n8n",
+      "temporal",
+      "prefect",
+      "dagster",
+      "argo-workflows"
+     ]
+    }
+   ],
+   "detected_by": [
+    "image",
+    "install",
+    "sdk_package"
+   ],
+   "advisory_by": [
+    "ghsa_repo",
+    "rss",
+    "html"
+   ],
+   "seeded_from": []
+  },
+  {
+   "id": "self-hosted-software/llm-serving",
+   "name": "Llm Serving",
+   "parent": "self-hosted-software",
+   "description": "Self-hosted llm serving.",
+   "members_source": [
+    {
+     "file": "oss_software.json",
+     "slugs": [
+      "ollama",
+      "vllm",
+      "litellm",
+      "open-webui",
+      "langfuse",
+      "dify",
+      "flowise",
+      "langflow",
+      "llama-cpp",
+      "text-generation-inference",
+      "localai",
+      "anythingllm",
+      "lobe-chat"
+     ]
+    }
+   ],
+   "detected_by": [
+    "image",
+    "install",
+    "sdk_package"
+   ],
+   "advisory_by": [
+    "ghsa_repo",
+    "rss",
+    "html"
+   ],
+   "seeded_from": []
+  },
+  {
+   "id": "self-hosted-software/analytics-bi",
+   "name": "Analytics Bi",
+   "parent": "self-hosted-software",
+   "description": "Self-hosted analytics bi.",
+   "members_source": [
+    {
+     "file": "oss_software.json",
+     "slugs": [
+      "metabase",
+      "superset",
+      "redash",
+      "matomo",
+      "umami",
+      "plausible",
+      "posthog",
+      "cube"
+     ]
+    }
+   ],
+   "detected_by": [
+    "image",
+    "install",
+    "sdk_package"
+   ],
+   "advisory_by": [
+    "ghsa_repo",
+    "rss",
+    "html"
+   ],
+   "seeded_from": [
+    "r13:semantic layer"
+   ]
+  },
+  {
+   "id": "self-hosted-software/cms-collab",
+   "name": "Cms Collab",
+   "parent": "self-hosted-software",
+   "description": "Self-hosted cms collab.",
+   "members_source": [
+    {
+     "file": "oss_software.json",
+     "slugs": [
+      "wordpress",
+      "ghost",
+      "strapi",
+      "directus",
+      "nextcloud",
+      "discourse",
+      "drupal",
+      "joomla",
+      "mediawiki",
+      "bookstack",
+      "outline",
+      "wikijs"
+     ]
+    }
+   ],
+   "detected_by": [
+    "image",
+    "install",
+    "sdk_package"
+   ],
+   "advisory_by": [
+    "ghsa_repo",
+    "rss",
+    "html"
+   ],
+   "seeded_from": []
+  },
+  {
+   "id": "self-hosted-software/document-server",
+   "name": "Document Server",
+   "parent": "self-hosted-software",
+   "description": "Self-hosted document server.",
+   "members_source": [
+    {
+     "file": "oss_software.json",
+     "slugs": [
+      "gotenberg",
+      "collabora-online",
+      "onlyoffice-documentserver"
+     ]
+    }
+   ],
+   "detected_by": [
+    "image",
+    "install",
+    "sdk_package"
+   ],
+   "advisory_by": [
+    "ghsa_repo",
+    "rss",
+    "html"
+   ],
+   "seeded_from": [
+    "r1:G4 Gotenberg",
+    "r8:document servers"
+   ]
+  },
+  {
+   "id": "self-hosted-software/mail-server",
+   "name": "Mail Server",
+   "parent": "self-hosted-software",
+   "description": "Self-hosted mail server.",
+   "members_source": [
+    {
+     "file": "oss_software.json",
+     "slugs": [
+      "dovecot",
+      "roundcube",
+      "mailpit",
+      "mailhog",
+      "inbucket",
+      "listmonk"
+     ]
+    }
+   ],
+   "detected_by": [
+    "image",
+    "install",
+    "sdk_package"
+   ],
+   "advisory_by": [
+    "ghsa_repo",
+    "rss",
+    "html"
+   ],
+   "seeded_from": [
+    "r8:mail servers"
+   ]
+  },
+  {
+   "id": "self-hosted-software/realtime-media",
+   "name": "Realtime Media",
+   "parent": "self-hosted-software",
+   "description": "Self-hosted realtime media.",
+   "members_source": [
+    {
+     "file": "oss_software.json",
+     "slugs": [
+      "coturn",
+      "eturnal",
+      "jitsi-meet",
+      "jicofo",
+      "jitsi-videobridge",
+      "livekit",
+      "synapse",
+      "mattermost",
+      "rocketchat"
+     ]
+    }
+   ],
+   "detected_by": [
+    "image",
+    "install",
+    "sdk_package"
+   ],
+   "advisory_by": [
+    "ghsa_repo",
+    "rss",
+    "html"
+   ],
+   "seeded_from": [
+    "r8:TURN/signalling"
+   ]
+  },
+  {
+   "id": "self-hosted-software/container-platform",
+   "name": "Container Platform",
+   "parent": "self-hosted-software",
+   "description": "Self-hosted container platform.",
+   "members_source": [
+    {
+     "file": "oss_software.json",
+     "slugs": [
+      "k3s",
+      "rancher",
+      "portainer",
+      "docker-engine",
+      "buildkit"
+     ]
+    },
+    {
+     "file": "edge_vendors.json",
+     "slugs": [
+      "docker",
+      "containerd",
+      "runc",
+      "kubernetes"
+     ]
+    }
+   ],
+   "detected_by": [
+    "image",
+    "install",
+    "sdk_package"
+   ],
+   "advisory_by": [
+    "ghsa_repo",
+    "rss",
+    "html"
+   ],
+   "seeded_from": []
+  },
+  {
+   "id": "self-hosted-software/security-tool",
+   "name": "Security Tool",
+   "parent": "self-hosted-software",
+   "description": "Self-hosted security tool.",
+   "members_source": [
+    {
+     "file": "oss_software.json",
+     "slugs": [
+      "wazuh",
+      "crowdsec",
+      "falco",
+      "clamav",
+      "suricata",
+      "trivy",
+      "dependency-track"
+     ]
+    }
+   ],
+   "detected_by": [
+    "image",
+    "install",
+    "sdk_package"
+   ],
+   "advisory_by": [
+    "ghsa_repo",
+    "rss",
+    "html"
+   ],
+   "seeded_from": []
+  }
+ ]
+}

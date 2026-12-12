@@ -11806,7 +11806,10 @@
       "gcr.io/distroless/python3",
       "gcr.io/distroless/static-debian12"
      ],
-     "github_repo": "GoogleContainerTools/distroless"
+     "github_repo": "GoogleContainerTools/distroless",
+     "image_prefixes": [
+      "gcr.io/distroless/"
+     ]
     }
    ],
    "github_repo": "GoogleContainerTools/distroless",
@@ -11835,7 +11838,8 @@
      "notes": "GitHub repository advisories for the project's repo. Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it.",
      "verified_by": "channel-report"
     }
-   ]
+   ],
+   "notes": "Fix S: image_prefixes covers every gcr.io/distroless/<variant>."
   },
   {
    "slug": "chainguard-images",
@@ -12642,6 +12646,9 @@
       "pkg:npm/playwright-core",
       "pkg:npm/%40playwright/test",
       "pkg:pypi/playwright"
+     ],
+     "image_prefixes": [
+      "mcr.microsoft.com/playwright/"
      ]
     }
    ],
@@ -14678,6 +14685,140 @@
     }
    ],
    "notes": "Added in fix Q (coverage loop): repository checked with git ls-remote 2026-12-12; images recalled, not fetched."
+  },
+  {
+   "slug": "spicedb",
+   "name": "SpiceDB",
+   "aliases": [
+    "authzed spicedb"
+   ],
+   "kind": "software",
+   "products": [
+    {
+     "slug": "spicedb",
+     "name": "SpiceDB",
+     "aliases": [
+      "authzed spicedb"
+     ],
+     "images": [
+      "authzed/spicedb",
+      "ghcr.io/authzed/spicedb",
+      "quay.io/authzed/spicedb"
+     ],
+     "github_repo": "authzed/spicedb",
+     "packages": [
+      "pkg:golang/github.com/authzed/spicedb"
+     ]
+    }
+   ],
+   "github_repo": "authzed/spicedb",
+   "images": [
+    "authzed/spicedb",
+    "ghcr.io/authzed/spicedb",
+    "quay.io/authzed/spicedb"
+   ],
+   "channels": [
+    {
+     "kind": "ghsa_repo",
+     "url": "https://api.github.com/repos/authzed/spicedb/security-advisories",
+     "auth": "none",
+     "verified": false,
+     "repo_checked": "git ls-remote HEAD ok 2026-12-12",
+     "product": "spicedb",
+     "notes": "GitHub repository advisories. Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it."
+    }
+   ],
+   "notes": "Added in fix S (coverage loop): repository checked with git ls-remote 2026-12-12; images recalled, not fetched. npm package names registry-checked 2026-12-12; Go module path from the repository's go.mod convention, not registry-checked."
+  },
+  {
+   "slug": "cube",
+   "name": "Cube",
+   "aliases": [
+    "Cube.js",
+    "cubejs"
+   ],
+   "kind": "software",
+   "products": [
+    {
+     "slug": "cube",
+     "name": "Cube",
+     "aliases": [
+      "Cube.js",
+      "cubejs"
+     ],
+     "images": [
+      "cubejs/cube",
+      "cubejs/cubestore"
+     ],
+     "github_repo": "cube-js/cube",
+     "packages": [
+      "pkg:npm/%40cubejs-backend/server-core",
+      "pkg:npm/%40cubejs-backend/server",
+      "pkg:npm/%40cubejs-client/core"
+     ]
+    }
+   ],
+   "github_repo": "cube-js/cube",
+   "images": [
+    "cubejs/cube",
+    "cubejs/cubestore"
+   ],
+   "channels": [
+    {
+     "kind": "ghsa_repo",
+     "url": "https://api.github.com/repos/cube-js/cube/security-advisories",
+     "auth": "none",
+     "verified": false,
+     "repo_checked": "git ls-remote HEAD ok 2026-12-12",
+     "product": "cube",
+     "notes": "GitHub repository advisories. Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it."
+    }
+   ],
+   "notes": "Added in fix S (coverage loop): repository checked with git ls-remote 2026-12-12; images recalled, not fetched. npm package names registry-checked 2026-12-12; Go module path from the repository's go.mod convention, not registry-checked."
+  },
+  {
+   "slug": "boxyhq-saml-jackson",
+   "name": "BoxyHQ SAML Jackson",
+   "aliases": [
+    "SAML Jackson",
+    "boxyhq jackson",
+    "Jackson SSO"
+   ],
+   "kind": "software",
+   "products": [
+    {
+     "slug": "saml-jackson",
+     "name": "BoxyHQ SAML Jackson",
+     "aliases": [
+      "SAML Jackson",
+      "boxyhq jackson",
+      "Jackson SSO"
+     ],
+     "images": [
+      "boxyhq/jackson"
+     ],
+     "github_repo": "boxyhq/jackson",
+     "packages": [
+      "pkg:npm/%40boxyhq/saml-jackson"
+     ]
+    }
+   ],
+   "github_repo": "boxyhq/jackson",
+   "images": [
+    "boxyhq/jackson"
+   ],
+   "channels": [
+    {
+     "kind": "ghsa_repo",
+     "url": "https://api.github.com/repos/boxyhq/jackson/security-advisories",
+     "auth": "none",
+     "verified": false,
+     "repo_checked": "git ls-remote HEAD ok 2026-12-12",
+     "product": "saml-jackson",
+     "notes": "GitHub repository advisories. Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it."
+    }
+   ],
+   "notes": "Added in fix S (coverage loop): repository checked with git ls-remote 2026-12-12; images recalled, not fetched. npm package names registry-checked 2026-12-12; Go module path from the repository's go.mod convention, not registry-checked."
   }
  ]
 }

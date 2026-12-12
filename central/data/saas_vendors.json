@@ -899,6 +899,13 @@
      "checked_at": null,
      "origin": "recalled-candidate",
      "note": "security bulletins / advisories page (candidate)"
+    },
+    {
+     "kind": "status_statuspage_json",
+     "url": "https://status.pingidentity.com/api/v2/summary.json",
+     "verified": false,
+     "origin": "host-pattern-candidate",
+     "note": "Machine-readable candidate for the vendor's html status page https://status.pingidentity.com/: Atlassian Statuspage (default for a status.<domain> host) path. Not fetched; unverified until verify-channels confirms it (fix S)."
     }
    ],
    "notes": "ForgeRock merged into Ping Identity (2023); ownership by Thoma Bravo recalled, not verified this run"
@@ -995,6 +1002,13 @@
      "repo_checked": "git ls-remote HEAD ok 2026-12-12",
      "notes": "GitHub repository advisories of the vendor's own open-source product (same-named repo of its org). Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it.",
      "verified_by": "channel-report"
+    },
+    {
+     "kind": "status_statuspage_json",
+     "url": "https://status.onelogin.com/api/v2/summary.json",
+     "verified": false,
+     "origin": "host-pattern-candidate",
+     "note": "Machine-readable candidate for the vendor's html status page https://status.onelogin.com/: Atlassian Statuspage (default for a status.<domain> host) path. Not fetched; unverified until verify-channels confirms it (fix S)."
     }
    ],
    "notes": null
@@ -1058,6 +1072,13 @@
      "origin": "recalled-candidate",
      "note": "status page",
      "verified_by": "channel-report"
+    },
+    {
+     "kind": "status_statuspage_json",
+     "url": "https://status.jumpcloud.com/api/v2/summary.json",
+     "verified": false,
+     "origin": "host-pattern-candidate",
+     "note": "Machine-readable candidate for the vendor's html status page https://status.jumpcloud.com/: Atlassian Statuspage (default for a status.<domain> host) path. Not fetched; unverified until verify-channels confirms it (fix S)."
     }
    ],
    "notes": null
@@ -1516,6 +1537,13 @@
      "checked_at": null,
      "origin": "recalled-candidate",
      "note": "status page"
+    },
+    {
+     "kind": "status_statuspage_json",
+     "url": "https://status.lastpass.com/api/v2/summary.json",
+     "verified": false,
+     "origin": "host-pattern-candidate",
+     "note": "Machine-readable candidate for the vendor's html status page https://status.lastpass.com/: Atlassian Statuspage (default for a status.<domain> host) path. Not fetched; unverified until verify-channels confirms it (fix S)."
     }
    ],
    "notes": "parent recalled (GoTo Group, formerly LogMeIn); not verified this run"
@@ -1615,6 +1643,13 @@
      "repo_checked": "git ls-remote HEAD ok 2026-12-12",
      "notes": "GitHub repository advisories of the vendor's own open-source product (same-named repo of its org). Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it.",
      "verified_by": "channel-report"
+    },
+    {
+     "kind": "status_statuspage_json",
+     "url": "https://status.bitwarden.com/api/v2/summary.json",
+     "verified": false,
+     "origin": "host-pattern-candidate",
+     "note": "Machine-readable candidate for the vendor's html status page https://status.bitwarden.com/: Atlassian Statuspage (default for a status.<domain> host) path. Not fetched; unverified until verify-channels confirms it (fix S)."
     }
    ],
    "notes": null
@@ -1710,6 +1745,14 @@
      "notes": "Vendor status page; URL taken from a WebSearch result 2026-12-12 (fix Q), not fetched. Platform unknown, so read as an html page until verify-channels probes it.",
      "checked_at": "2026-12-12T11:58:02Z",
      "verified_by": "channel-report"
+    },
+    {
+     "kind": "status_statuspage_json",
+     "url": "https://status.workos.com/api/v2/summary.json",
+     "verified": false,
+     "origin": "host-pattern-candidate",
+     "note": "Machine-readable candidate for the vendor's html status page https://status.workos.com/: Atlassian Statuspage (default for a status.<domain> host) path. Not fetched; unverified until verify-channels confirms it (fix S).",
+     "official": true
     }
    ],
    "notes": "merged from draft cycle-16 (see draft_import); coverage loop batch E 2026-12-11: sdk_packages extended (Maven/RubyGems/other from memory, registries unreachable: check=unverified)"
@@ -1806,6 +1849,13 @@
      "origin": "recalled-candidate",
      "note": "status page",
      "verified_by": "channel-report"
+    },
+    {
+     "kind": "status_statuspage_json",
+     "url": "https://status.clerk.com/api/v2/summary.json",
+     "verified": false,
+     "origin": "host-pattern-candidate",
+     "note": "Machine-readable candidate for the vendor's html status page https://status.clerk.com/: Atlassian Statuspage (default for a status.<domain> host) path. Not fetched; unverified until verify-channels confirms it (fix S)."
     }
    ],
    "notes": "sk_live_ shape is Clerk docs/recalled; collides with Stripe prefix; unverified this run"
@@ -2187,6 +2237,13 @@
      "origin": "recalled-candidate",
      "note": "status page",
      "verified_by": "channel-report"
+    },
+    {
+     "kind": "status_statuspage_json",
+     "url": "https://status.gainsight.com/api/v2/summary.json",
+     "verified": false,
+     "origin": "host-pattern-candidate",
+     "note": "Machine-readable candidate for the vendor's html status page https://status.gainsight.com/: Atlassian Statuspage (default for a status.<domain> host) path. Not fetched; unverified until verify-channels confirms it (fix S)."
     }
    ],
    "notes": null
@@ -2585,6 +2642,13 @@
      "origin": "recalled-candidate",
      "note": "status page",
      "verified_by": "channel-report"
+    },
+    {
+     "kind": "status_statuspage_json",
+     "url": "https://status.freshworks.com/api/v2/summary.json",
+     "verified": false,
+     "origin": "host-pattern-candidate",
+     "note": "Machine-readable candidate for the vendor's html status page https://status.freshworks.com/: Atlassian Statuspage (default for a status.<domain> host) path. Not fetched; unverified until verify-channels confirms it (fix S)."
     }
    ],
    "notes": null
@@ -2878,6 +2942,13 @@
      "origin": "recalled-candidate",
      "note": "status page",
      "verified_by": "channel-report"
+    },
+    {
+     "kind": "status_statuspage_json",
+     "url": "https://status.apollo.io/api/v2/summary.json",
+     "verified": false,
+     "origin": "host-pattern-candidate",
+     "note": "Machine-readable candidate for the vendor's html status page https://status.apollo.io/: Atlassian Statuspage (default for a status.<domain> host) path. Not fetched; unverified until verify-channels confirms it (fix S)."
     }
    ],
    "notes": null
@@ -3060,6 +3131,13 @@
      "origin": "recalled-candidate",
      "note": "status page",
      "verified_by": "channel-report"
+    },
+    {
+     "kind": "status_statuspage_json",
+     "url": "https://status.outreach.io/api/v2/summary.json",
+     "verified": false,
+     "origin": "host-pattern-candidate",
+     "note": "Machine-readable candidate for the vendor's html status page https://status.outreach.io/: Atlassian Statuspage (default for a status.<domain> host) path. Not fetched; unverified until verify-channels confirms it (fix S)."
     }
    ],
    "notes": null
@@ -3131,6 +3209,13 @@
      "origin": "recalled-candidate",
      "note": "status page",
      "verified_by": "channel-report"
+    },
+    {
+     "kind": "status_statuspage_json",
+     "url": "https://status.calendly.com/api/v2/summary.json",
+     "verified": false,
+     "origin": "host-pattern-candidate",
+     "note": "Machine-readable candidate for the vendor's html status page https://status.calendly.com/: Atlassian Statuspage (default for a status.<domain> host) path. Not fetched; unverified until verify-channels confirms it (fix S)."
     }
    ],
    "notes": null
@@ -4188,6 +4273,13 @@
      "origin": "recalled-candidate",
      "note": "status page",
      "verified_by": "channel-report"
+    },
+    {
+     "kind": "status_statuspage_json",
+     "url": "https://www.notion-status.com/api/v2/summary.json",
+     "verified": false,
+     "origin": "host-pattern-candidate",
+     "note": "Machine-readable candidate for the vendor's html status page https://www.notion-status.com/: Atlassian Statuspage (default for a status.<domain> host) path. Not fetched; unverified until verify-channels confirms it (fix S)."
     }
    ],
    "notes": null
@@ -5093,6 +5185,13 @@
      "origin": "recalled-candidate",
      "note": "status page",
      "verified_by": "channel-report"
+    },
+    {
+     "kind": "status_statuspage_json",
+     "url": "https://www.canvastatus.com/api/v2/summary.json",
+     "verified": false,
+     "origin": "host-pattern-candidate",
+     "note": "Machine-readable candidate for the vendor's html status page https://www.canvastatus.com/: Atlassian Statuspage (default for a status.<domain> host) path. Not fetched; unverified until verify-channels confirms it (fix S)."
     }
    ],
    "notes": null
@@ -5334,6 +5433,13 @@
      "origin": "recalled-candidate",
      "note": "status page",
      "verified_by": "channel-report"
+    },
+    {
+     "kind": "status_statuspage_json",
+     "url": "https://status.smartsheet.com/api/v2/summary.json",
+     "verified": false,
+     "origin": "host-pattern-candidate",
+     "note": "Machine-readable candidate for the vendor's html status page https://status.smartsheet.com/: Atlassian Statuspage (default for a status.<domain> host) path. Not fetched; unverified until verify-channels confirms it (fix S)."
     }
    ],
    "notes": null
@@ -5395,6 +5501,13 @@
      "origin": "recalled-candidate",
      "note": "status page",
      "verified_by": "channel-report"
+    },
+    {
+     "kind": "status_statuspage_json",
+     "url": "https://status.coda.io/api/v2/summary.json",
+     "verified": false,
+     "origin": "host-pattern-candidate",
+     "note": "Machine-readable candidate for the vendor's html status page https://status.coda.io/: Atlassian Statuspage (default for a status.<domain> host) path. Not fetched; unverified until verify-channels confirms it (fix S)."
     }
    ],
    "notes": "Coda owned by Grammarly/Superhuman (recalled 2024); unverified"
@@ -5533,6 +5646,13 @@
      "origin": "recalled-candidate",
      "note": "status page",
      "verified_by": "channel-report"
+    },
+    {
+     "kind": "status_statuspage_json",
+     "url": "https://status.bamboohr.com/api/v2/summary.json",
+     "verified": false,
+     "origin": "host-pattern-candidate",
+     "note": "Machine-readable candidate for the vendor's html status page https://status.bamboohr.com/: Atlassian Statuspage (default for a status.<domain> host) path. Not fetched; unverified until verify-channels confirms it (fix S)."
     }
    ],
    "notes": null
@@ -5598,6 +5718,13 @@
      "origin": "recalled-candidate",
      "note": "status page",
      "verified_by": "channel-report"
+    },
+    {
+     "kind": "status_statuspage_json",
+     "url": "https://status.rippling.com/api/v2/summary.json",
+     "verified": false,
+     "origin": "host-pattern-candidate",
+     "note": "Machine-readable candidate for the vendor's html status page https://status.rippling.com/: Atlassian Statuspage (default for a status.<domain> host) path. Not fetched; unverified until verify-channels confirms it (fix S)."
     }
    ],
    "notes": null
@@ -5663,6 +5790,13 @@
      "origin": "recalled-candidate",
      "note": "status page",
      "verified_by": "channel-report"
+    },
+    {
+     "kind": "status_statuspage_json",
+     "url": "https://status.gusto.com/api/v2/summary.json",
+     "verified": false,
+     "origin": "host-pattern-candidate",
+     "note": "Machine-readable candidate for the vendor's html status page https://status.gusto.com/: Atlassian Statuspage (default for a status.<domain> host) path. Not fetched; unverified until verify-channels confirms it (fix S)."
     }
    ],
    "notes": null
@@ -5763,6 +5897,13 @@
      "origin": "recalled-candidate",
      "note": "status page",
      "verified_by": "channel-report"
+    },
+    {
+     "kind": "status_statuspage_json",
+     "url": "https://status.deel.com/api/v2/summary.json",
+     "verified": false,
+     "origin": "host-pattern-candidate",
+     "note": "Machine-readable candidate for the vendor's html status page https://status.deel.com/: Atlassian Statuspage (default for a status.<domain> host) path. Not fetched; unverified until verify-channels confirms it (fix S)."
     }
    ],
    "notes": null
@@ -5923,6 +6064,13 @@
      "repo_checked": "git ls-remote HEAD ok 2026-12-12",
      "notes": "GitHub repository advisories of the vendor's own open-source product (same-named repo of its org). Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it.",
      "verified_by": "channel-report"
+    },
+    {
+     "kind": "status_statuspage_json",
+     "url": "https://status.stripe.com/api/v2/summary.json",
+     "verified": false,
+     "origin": "host-pattern-candidate",
+     "note": "Machine-readable candidate for the vendor's html status page https://status.stripe.com/: Atlassian Statuspage (default for a status.<domain> host) path. Not fetched; unverified until verify-channels confirms it (fix S)."
     }
    ],
    "notes": "prefixes on GitHub secret-scanning list (recalled); env names recalled from Stripe docs/CLI; unverified this run; coverage loop batch E 2026-12-11: sdk_packages extended (Maven/RubyGems/other from memory, registries unreachable: check=unverified)"
@@ -6240,6 +6388,13 @@
      "origin": "recalled-candidate",
      "note": "status page",
      "verified_by": "channel-report"
+    },
+    {
+     "kind": "status_statuspage_json",
+     "url": "https://status.brex.com/api/v2/summary.json",
+     "verified": false,
+     "origin": "host-pattern-candidate",
+     "note": "Machine-readable candidate for the vendor's html status page https://status.brex.com/: Atlassian Statuspage (default for a status.<domain> host) path. Not fetched; unverified until verify-channels confirms it (fix S)."
     }
    ],
    "notes": null
@@ -6297,6 +6452,13 @@
      "checked_at": null,
      "origin": "recalled-candidate",
      "note": "status page"
+    },
+    {
+     "kind": "status_statuspage_json",
+     "url": "https://status.ramp.com/api/v2/summary.json",
+     "verified": false,
+     "origin": "host-pattern-candidate",
+     "note": "Machine-readable candidate for the vendor's html status page https://status.ramp.com/: Atlassian Statuspage (default for a status.<domain> host) path. Not fetched; unverified until verify-channels confirms it (fix S)."
     }
    ],
    "notes": null
@@ -6594,6 +6756,13 @@
      "repo_checked": "git ls-remote HEAD ok 2026-12-12",
      "notes": "GitHub repository advisories of the vendor's own open-source product (same-named repo of its org). Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it.",
      "verified_by": "channel-report"
+    },
+    {
+     "kind": "status_statuspage_json",
+     "url": "https://status.xero.com/api/v2/summary.json",
+     "verified": false,
+     "origin": "host-pattern-candidate",
+     "note": "Machine-readable candidate for the vendor's html status page https://status.xero.com/: Atlassian Statuspage (default for a status.<domain> host) path. Not fetched; unverified until verify-channels confirms it (fix S)."
     }
    ],
    "notes": null
@@ -6707,6 +6876,13 @@
      "origin": "recalled-candidate",
      "note": "status page",
      "verified_by": "channel-report"
+    },
+    {
+     "kind": "status_statuspage_json",
+     "url": "https://status.plaid.com/api/v2/summary.json",
+     "verified": false,
+     "origin": "host-pattern-candidate",
+     "note": "Machine-readable candidate for the vendor's html status page https://status.plaid.com/: Atlassian Statuspage (default for a status.<domain> host) path. Not fetched; unverified until verify-channels confirms it (fix S)."
     }
    ],
    "notes": "coverage loop batch E 2026-12-11: sdk_packages extended (Maven/RubyGems/other from memory, registries unreachable: check=unverified)"
@@ -6805,6 +6981,14 @@
      "notes": "Vendor status page; URL taken from a WebSearch result 2026-12-12 (fix Q), not fetched. Platform unknown, so read as an html page until verify-channels probes it.",
      "checked_at": "2026-12-12T11:58:02Z",
      "verified_by": "channel-report"
+    },
+    {
+     "kind": "status_statuspage_json",
+     "url": "https://status.chargebee.com/api/v2/summary.json",
+     "verified": false,
+     "origin": "host-pattern-candidate",
+     "note": "Machine-readable candidate for the vendor's html status page https://status.chargebee.com: Atlassian Statuspage (default for a status.<domain> host) path. Not fetched; unverified until verify-channels confirms it (fix S).",
+     "official": true
     }
    ],
    "notes": null
@@ -7239,6 +7423,13 @@
      "origin": "recalled-candidate",
      "note": "security bulletins / advisories page (candidate)",
      "verified_by": "channel-report"
+    },
+    {
+     "kind": "status_statuspage_json",
+     "url": "https://status.databricks.com/api/v2/summary.json",
+     "verified": false,
+     "origin": "host-pattern-candidate",
+     "note": "Machine-readable candidate for the vendor's html status page https://status.databricks.com/: Atlassian Statuspage (default for a status.<domain> host) path. Not fetched; unverified until verify-channels confirms it (fix S)."
     }
    ],
    "notes": "DATABRICKS_HOST/TOKEN recalled from Databricks docs; unverified this run; coverage loop batch E 2026-12-11: sdk_packages extended (Maven/RubyGems/other from memory, registries unreachable: check=unverified)"
@@ -7667,6 +7858,13 @@
      "repo_checked": "git ls-remote HEAD ok 2026-12-12",
      "notes": "GitHub repository advisories of the vendor's own open-source product (same-named repo of its org). Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it.",
      "verified_by": "channel-report"
+    },
+    {
+     "kind": "status_statuspage_json",
+     "url": "https://status.supabase.com/api/v2/summary.json",
+     "verified": false,
+     "origin": "host-pattern-candidate",
+     "note": "Machine-readable candidate for the vendor's html status page https://status.supabase.com/: Atlassian Statuspage (default for a status.<domain> host) path. Not fetched; unverified until verify-channels confirms it (fix S)."
     }
    ],
    "notes": "sbp_ shape recalled from GitHub list; unverified",
@@ -7743,6 +7941,13 @@
      "origin": "recalled-candidate",
      "note": "status page",
      "verified_by": "channel-report"
+    },
+    {
+     "kind": "status_statuspage_json",
+     "url": "https://www.planetscalestatus.com/api/v2/summary.json",
+     "verified": false,
+     "origin": "host-pattern-candidate",
+     "note": "Machine-readable candidate for the vendor's html status page https://www.planetscalestatus.com/: Atlassian Statuspage (default for a status.<domain> host) path. Not fetched; unverified until verify-channels confirms it (fix S)."
     }
    ],
    "notes": null
@@ -7803,6 +8008,13 @@
      "origin": "recalled-candidate",
      "note": "status page",
      "verified_by": "channel-report"
+    },
+    {
+     "kind": "status_statuspage_json",
+     "url": "https://status.fivetran.com/api/v2/summary.json",
+     "verified": false,
+     "origin": "host-pattern-candidate",
+     "note": "Machine-readable candidate for the vendor's html status page https://status.fivetran.com/: Atlassian Statuspage (default for a status.<domain> host) path. Not fetched; unverified until verify-channels confirms it (fix S)."
     }
    ],
    "notes": "merger with dbt Labs reported 2025; unverified"
@@ -7869,6 +8081,13 @@
      "origin": "recalled-candidate",
      "note": "status page",
      "verified_by": "channel-report"
+    },
+    {
+     "kind": "status_statuspage_json",
+     "url": "https://status.getdbt.com/api/v2/summary.json",
+     "verified": false,
+     "origin": "host-pattern-candidate",
+     "note": "Machine-readable candidate for the vendor's html status page https://status.getdbt.com/: Atlassian Statuspage (default for a status.<domain> host) path. Not fetched; unverified until verify-channels confirms it (fix S)."
     }
    ],
    "notes": "dbtu_ recalled from GitHub list; unverified"
@@ -7932,6 +8151,13 @@
      "origin": "recalled-candidate",
      "note": "status page",
      "verified_by": "channel-report"
+    },
+    {
+     "kind": "status_statuspage_json",
+     "url": "https://status.airbyte.com/api/v2/summary.json",
+     "verified": false,
+     "origin": "host-pattern-candidate",
+     "note": "Machine-readable candidate for the vendor's html status page https://status.airbyte.com/: Atlassian Statuspage (default for a status.<domain> host) path. Not fetched; unverified until verify-channels confirms it (fix S)."
     }
    ],
    "notes": null
@@ -8093,6 +8319,13 @@
      "origin": "recalled-candidate",
      "note": "status page",
      "verified_by": "channel-report"
+    },
+    {
+     "kind": "status_statuspage_json",
+     "url": "https://status.sigmacomputing.com/api/v2/summary.json",
+     "verified": false,
+     "origin": "host-pattern-candidate",
+     "note": "Machine-readable candidate for the vendor's html status page https://status.sigmacomputing.com/: Atlassian Statuspage (default for a status.<domain> host) path. Not fetched; unverified until verify-channels confirms it (fix S)."
     }
    ],
    "notes": null
@@ -8147,6 +8380,13 @@
      "origin": "recalled-candidate",
      "note": "status page",
      "verified_by": "channel-report"
+    },
+    {
+     "kind": "status_statuspage_json",
+     "url": "https://status.retool.com/api/v2/summary.json",
+     "verified": false,
+     "origin": "host-pattern-candidate",
+     "note": "Machine-readable candidate for the vendor's html status page https://status.retool.com/: Atlassian Statuspage (default for a status.<domain> host) path. Not fetched; unverified until verify-channels confirms it (fix S)."
     }
    ],
    "notes": "retool token prefix not confirmed; leave null in practice"
@@ -8229,6 +8469,13 @@
      "origin": "recalled-candidate",
      "note": "status page",
      "verified_by": "channel-report"
+    },
+    {
+     "kind": "status_statuspage_json",
+     "url": "https://status.segment.com/api/v2/summary.json",
+     "verified": false,
+     "origin": "host-pattern-candidate",
+     "note": "Machine-readable candidate for the vendor's html status page https://status.segment.com/: Atlassian Statuspage (default for a status.<domain> host) path. Not fetched; unverified until verify-channels confirms it (fix S)."
     }
    ],
    "notes": "coverage loop batch E 2026-12-11: sdk_packages extended (Maven/RubyGems/other from memory, registries unreachable: check=unverified)"
@@ -8310,6 +8557,13 @@
      "origin": "recalled-candidate",
      "note": "status page",
      "verified_by": "channel-report"
+    },
+    {
+     "kind": "status_statuspage_json",
+     "url": "https://status.mixpanel.com/api/v2/summary.json",
+     "verified": false,
+     "origin": "host-pattern-candidate",
+     "note": "Machine-readable candidate for the vendor's html status page https://status.mixpanel.com/: Atlassian Statuspage (default for a status.<domain> host) path. Not fetched; unverified until verify-channels confirms it (fix S)."
     }
    ],
    "notes": "coverage loop batch E 2026-12-11: sdk_packages extended (Maven/RubyGems/other from memory, registries unreachable: check=unverified)"
@@ -8384,6 +8638,13 @@
      "origin": "recalled-candidate",
      "note": "status page",
      "verified_by": "channel-report"
+    },
+    {
+     "kind": "status_statuspage_json",
+     "url": "https://status.amplitude.com/api/v2/summary.json",
+     "verified": false,
+     "origin": "host-pattern-candidate",
+     "note": "Machine-readable candidate for the vendor's html status page https://status.amplitude.com/: Atlassian Statuspage (default for a status.<domain> host) path. Not fetched; unverified until verify-channels confirms it (fix S)."
     }
    ],
    "notes": "coverage loop batch E 2026-12-11: sdk_packages extended (Maven/RubyGems/other from memory, registries unreachable: check=unverified)"
@@ -8498,6 +8759,13 @@
      "repo_checked": "git ls-remote HEAD ok 2026-12-12",
      "notes": "GitHub repository advisories of the vendor's own open-source product (same-named repo of its org). Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it.",
      "verified_by": "channel-report"
+    },
+    {
+     "kind": "status_statuspage_json",
+     "url": "https://status.posthog.com/api/v2/summary.json",
+     "verified": false,
+     "origin": "host-pattern-candidate",
+     "note": "Machine-readable candidate for the vendor's html status page https://status.posthog.com/: Atlassian Statuspage (default for a status.<domain> host) path. Not fetched; unverified until verify-channels confirms it (fix S)."
     }
    ],
    "notes": "merged from draft cycle-16 (see draft_import); coverage loop batch E 2026-12-11: sdk_packages extended (Maven/RubyGems/other from memory, registries unreachable: check=unverified)"
@@ -8543,6 +8811,13 @@
      "origin": "recalled-candidate",
      "note": "status page",
      "verified_by": "channel-report"
+    },
+    {
+     "kind": "status_statuspage_json",
+     "url": "https://status.hotjar.com/api/v2/summary.json",
+     "verified": false,
+     "origin": "host-pattern-candidate",
+     "note": "Machine-readable candidate for the vendor's html status page https://status.hotjar.com/: Atlassian Statuspage (default for a status.<domain> host) path. Not fetched; unverified until verify-channels confirms it (fix S)."
     }
    ],
    "notes": null
@@ -8636,6 +8911,13 @@
      "origin": "recalled-candidate",
      "note": "status page",
      "verified_by": "channel-report"
+    },
+    {
+     "kind": "status_statuspage_json",
+     "url": "https://status.launchdarkly.com/api/v2/summary.json",
+     "verified": false,
+     "origin": "host-pattern-candidate",
+     "note": "Machine-readable candidate for the vendor's html status page https://status.launchdarkly.com/: Atlassian Statuspage (default for a status.<domain> host) path. Not fetched; unverified until verify-channels confirms it (fix S)."
     }
    ],
    "notes": "coverage loop batch E 2026-12-11: sdk_packages extended (Maven/RubyGems/other from memory, registries unreachable: check=unverified)"
@@ -8757,6 +9039,13 @@
      "repo_checked": "git ls-remote HEAD ok 2026-12-12",
      "notes": "GitHub repository advisories of the vendor's own open-source product (same-named repo of its org). Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it.",
      "verified_by": "channel-report"
+    },
+    {
+     "kind": "status_statuspage_json",
+     "url": "https://status.datadoghq.com/api/v2/summary.json",
+     "verified": false,
+     "origin": "host-pattern-candidate",
+     "note": "Machine-readable candidate for the vendor's html status page https://status.datadoghq.com/: Atlassian Statuspage (default for a status.<domain> host) path. Not fetched; unverified until verify-channels confirms it (fix S)."
     }
    ],
    "notes": "merged from draft cycle-16; env names recalled; coverage loop batch E 2026-12-11: sdk_packages extended (Maven/RubyGems/other from memory, registries unreachable: check=unverified)",
@@ -9170,6 +9459,13 @@
      "origin": "recalled-candidate",
      "note": "status page",
      "verified_by": "channel-report"
+    },
+    {
+     "kind": "status_statuspage_json",
+     "url": "https://status.grafana.com/api/v2/summary.json",
+     "verified": false,
+     "origin": "host-pattern-candidate",
+     "note": "Machine-readable candidate for the vendor's html status page https://status.grafana.com/: Atlassian Statuspage (default for a status.<domain> host) path. Not fetched; unverified until verify-channels confirms it (fix S)."
     }
    ],
    "notes": null
@@ -10398,6 +10694,13 @@
      "origin": "recalled-candidate",
      "note": "status page",
      "verified_by": "channel-report"
+    },
+    {
+     "kind": "status_statuspage_json",
+     "url": "https://www.akamaistatus.com/api/v2/summary.json",
+     "verified": false,
+     "origin": "host-pattern-candidate",
+     "note": "Machine-readable candidate for the vendor's html status page https://www.akamaistatus.com/: Atlassian Statuspage (default for a status.<domain> host) path. Not fetched; unverified until verify-channels confirms it (fix S)."
     }
    ],
    "notes": null
@@ -10701,6 +11004,14 @@
      "notes": "Vendor status page; URL taken from a WebSearch result 2026-12-12 (fix Q), not fetched. Platform unknown, so read as an html page until verify-channels probes it.",
      "checked_at": "2026-12-12T11:58:02Z",
      "verified_by": "channel-report"
+    },
+    {
+     "kind": "status_statuspage_json",
+     "url": "https://status.render.com/api/v2/summary.json",
+     "verified": false,
+     "origin": "host-pattern-candidate",
+     "note": "Machine-readable candidate for the vendor's html status page https://status.render.com: Atlassian Statuspage (default for a status.<domain> host) path. Not fetched; unverified until verify-channels confirms it (fix S).",
+     "official": true
     }
    ],
    "notes": "merged from draft cycle-16 (see draft_import); rnd_ recalled from GitHub list; unverified"
@@ -10786,6 +11097,13 @@
      "repo_checked": "git ls-remote HEAD ok 2026-12-12",
      "notes": "GitHub repository advisories of the vendor's own open-source product (same-named repo of its org). Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it.",
      "verified_by": "channel-report"
+    },
+    {
+     "kind": "status_statuspage_json",
+     "url": "https://status.heroku.com/api/v2/summary.json",
+     "verified": false,
+     "origin": "host-pattern-candidate",
+     "note": "Machine-readable candidate for the vendor's html status page https://status.heroku.com/: Atlassian Statuspage (default for a status.<domain> host) path. Not fetched; unverified until verify-channels confirms it (fix S)."
     }
    ],
    "notes": null
@@ -10943,6 +11261,13 @@
      "origin": "recalled-candidate",
      "note": "status page",
      "verified_by": "channel-report"
+    },
+    {
+     "kind": "status_statuspage_json",
+     "url": "https://status.flyio.net/api/v2/summary.json",
+     "verified": false,
+     "origin": "host-pattern-candidate",
+     "note": "Machine-readable candidate for the vendor's html status page https://status.flyio.net/: Atlassian Statuspage (default for a status.<domain> host) path. Not fetched; unverified until verify-channels confirms it (fix S)."
     }
    ],
    "notes": null,
@@ -11046,6 +11371,13 @@
      "origin": "recalled-candidate",
      "note": "security bulletins / advisories page (candidate)",
      "verified_by": "channel-report"
+    },
+    {
+     "kind": "status_statuspage_json",
+     "url": "https://status.hashicorp.com/api/v2/summary.json",
+     "verified": false,
+     "origin": "host-pattern-candidate",
+     "note": "Machine-readable candidate for the vendor's html status page https://status.hashicorp.com/: Atlassian Statuspage (default for a status.<domain> host) path. Not fetched; unverified until verify-channels confirms it (fix S)."
     }
    ],
    "notes": "IBM acquisition recalled (2025); unverified",
@@ -11420,6 +11752,13 @@
      "origin": "recalled-candidate",
      "note": "status page",
      "verified_by": "channel-report"
+    },
+    {
+     "kind": "status_statuspage_json",
+     "url": "https://status.mailgun.com/api/v2/summary.json",
+     "verified": false,
+     "origin": "host-pattern-candidate",
+     "note": "Machine-readable candidate for the vendor's html status page https://status.mailgun.com/: Atlassian Statuspage (default for a status.<domain> host) path. Not fetched; unverified until verify-channels confirms it (fix S)."
     }
    ],
    "notes": "coverage loop batch E 2026-12-11: sdk_packages extended (Maven/RubyGems/other from memory, registries unreachable: check=unverified)"
@@ -11486,6 +11825,13 @@
      "origin": "recalled-candidate",
      "note": "status page",
      "verified_by": "channel-report"
+    },
+    {
+     "kind": "status_statuspage_json",
+     "url": "https://status.postmarkapp.com/api/v2/summary.json",
+     "verified": false,
+     "origin": "host-pattern-candidate",
+     "note": "Machine-readable candidate for the vendor's html status page https://status.postmarkapp.com/: Atlassian Statuspage (default for a status.<domain> host) path. Not fetched; unverified until verify-channels confirms it (fix S)."
     }
    ],
    "notes": null
@@ -11604,6 +11950,13 @@
      "origin": "recalled-candidate",
      "note": "status page",
      "verified_by": "channel-report"
+    },
+    {
+     "kind": "status_statuspage_json",
+     "url": "https://status.klaviyo.com/api/v2/summary.json",
+     "verified": false,
+     "origin": "host-pattern-candidate",
+     "note": "Machine-readable candidate for the vendor's html status page https://status.klaviyo.com/: Atlassian Statuspage (default for a status.<domain> host) path. Not fetched; unverified until verify-channels confirms it (fix S)."
     }
    ],
    "notes": null
@@ -11996,6 +12349,13 @@
      "origin": "recalled-candidate",
      "note": "status page",
      "verified_by": "channel-report"
+    },
+    {
+     "kind": "status_statuspage_json",
+     "url": "https://status.huggingface.co/api/v2/summary.json",
+     "verified": false,
+     "origin": "host-pattern-candidate",
+     "note": "Machine-readable candidate for the vendor's html status page https://status.huggingface.co/: Atlassian Statuspage (default for a status.<domain> host) path. Not fetched; unverified until verify-channels confirms it (fix S)."
     }
    ],
    "notes": "merged from draft cycle-16 (see draft_import)"
@@ -12071,6 +12431,13 @@
      "origin": "recalled-candidate",
      "note": "status page",
      "verified_by": "channel-report"
+    },
+    {
+     "kind": "status_statuspage_json",
+     "url": "https://status.cohere.com/api/v2/summary.json",
+     "verified": false,
+     "origin": "host-pattern-candidate",
+     "note": "Machine-readable candidate for the vendor's html status page https://status.cohere.com/: Atlassian Statuspage (default for a status.<domain> host) path. Not fetched; unverified until verify-channels confirms it (fix S)."
     }
    ],
    "notes": null
@@ -12140,6 +12507,13 @@
      "checked_at": null,
      "origin": "recalled-candidate",
      "note": "status page"
+    },
+    {
+     "kind": "status_statuspage_json",
+     "url": "https://status.mistral.ai/api/v2/summary.json",
+     "verified": false,
+     "origin": "host-pattern-candidate",
+     "note": "Machine-readable candidate for the vendor's html status page https://status.mistral.ai/: Atlassian Statuspage (default for a status.<domain> host) path. Not fetched; unverified until verify-channels confirms it (fix S)."
     }
    ],
    "notes": null
@@ -12253,6 +12627,13 @@
      "origin": "draft-cycle-16",
      "note": "trust_portal",
      "verified_by": "channel-report"
+    },
+    {
+     "kind": "status_statuspage_json",
+     "url": "https://status.smith.langchain.com/api/v2/summary.json",
+     "verified": false,
+     "origin": "host-pattern-candidate",
+     "note": "Machine-readable candidate for the vendor's html status page https://status.smith.langchain.com/: Atlassian Statuspage (default for a status.<domain> host) path. Not fetched; unverified until verify-channels confirms it (fix S)."
     }
    ],
    "notes": "merged from draft cycle-16 (see draft_import); draft documents lsv2_tr_ tracing prefix"
@@ -12483,6 +12864,13 @@
      "origin": "recalled-candidate",
      "note": "status page",
      "verified_by": "channel-report"
+    },
+    {
+     "kind": "status_statuspage_json",
+     "url": "https://status.pinecone.io/api/v2/summary.json",
+     "verified": false,
+     "origin": "host-pattern-candidate",
+     "note": "Machine-readable candidate for the vendor's html status page https://status.pinecone.io/: Atlassian Statuspage (default for a status.<domain> host) path. Not fetched; unverified until verify-channels confirms it (fix S)."
     }
    ],
    "notes": "pcsk_ recalled from GitHub list; unverified; coverage loop batch E 2026-12-11: sdk_packages extended (Maven/RubyGems/other from memory, registries unreachable: check=unverified)"
@@ -12724,6 +13112,13 @@
      "origin": "recalled-candidate",
      "note": "status page",
      "verified_by": "channel-report"
+    },
+    {
+     "kind": "status_statuspage_json",
+     "url": "https://replicatestatus.com/api/v2/summary.json",
+     "verified": false,
+     "origin": "host-pattern-candidate",
+     "note": "Machine-readable candidate for the vendor's html status page https://replicatestatus.com/: Atlassian Statuspage (default for a status.<domain> host) path. Not fetched; unverified until verify-channels confirms it (fix S)."
     }
    ],
    "notes": null
@@ -12797,6 +13192,13 @@
      "repo_checked": "git ls-remote HEAD ok 2026-12-12",
      "notes": "GitHub repository advisories of the vendor's own open-source product (same-named repo of its org). Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it.",
      "verified_by": "channel-report"
+    },
+    {
+     "kind": "status_statuspage_json",
+     "url": "https://status.wandb.com/api/v2/summary.json",
+     "verified": false,
+     "origin": "host-pattern-candidate",
+     "note": "Machine-readable candidate for the vendor's html status page https://status.wandb.com/: Atlassian Statuspage (default for a status.<domain> host) path. Not fetched; unverified until verify-channels confirms it (fix S)."
     }
    ],
    "notes": null
@@ -12867,6 +13269,13 @@
      "origin": "draft-cycle-16",
      "note": "status_page",
      "verified_by": "channel-report"
+    },
+    {
+     "kind": "status_statuspage_json",
+     "url": "https://status.zapier.com/api/v2/summary.json",
+     "verified": false,
+     "origin": "host-pattern-candidate",
+     "note": "Machine-readable candidate for the vendor's html status page https://status.zapier.com/: Atlassian Statuspage (default for a status.<domain> host) path. Not fetched; unverified until verify-channels confirms it (fix S)."
     }
    ],
    "notes": "merged from draft cycle-16 (see draft_import)"
@@ -12928,6 +13337,13 @@
      "origin": "recalled-candidate",
      "note": "status page",
      "verified_by": "channel-report"
+    },
+    {
+     "kind": "status_statuspage_json",
+     "url": "https://status.make.com/api/v2/summary.json",
+     "verified": false,
+     "origin": "host-pattern-candidate",
+     "note": "Machine-readable candidate for the vendor's html status page https://status.make.com/: Atlassian Statuspage (default for a status.<domain> host) path. Not fetched; unverified until verify-channels confirms it (fix S)."
     }
    ],
    "notes": null
@@ -12998,6 +13414,13 @@
      "origin": "draft-cycle-16",
      "note": "status_page",
      "verified_by": "channel-report"
+    },
+    {
+     "kind": "status_statuspage_json",
+     "url": "https://status.apify.com/api/v2/summary.json",
+     "verified": false,
+     "origin": "host-pattern-candidate",
+     "note": "Machine-readable candidate for the vendor's html status page https://status.apify.com/: Atlassian Statuspage (default for a status.<domain> host) path. Not fetched; unverified until verify-channels confirms it (fix S)."
     }
    ],
    "notes": "merged from draft cycle-16 (see draft_import); apify_api_ recalled from GitHub list"
@@ -13182,6 +13605,13 @@
      "origin": "recalled-candidate",
      "note": "status page",
      "verified_by": "channel-report"
+    },
+    {
+     "kind": "status_statuspage_json",
+     "url": "https://www.traviscistatus.com/api/v2/summary.json",
+     "verified": false,
+     "origin": "host-pattern-candidate",
+     "note": "Machine-readable candidate for the vendor's html status page https://www.traviscistatus.com/: Atlassian Statuspage (default for a status.<domain> host) path. Not fetched; unverified until verify-channels confirms it (fix S)."
     }
    ],
    "notes": null
@@ -13245,6 +13675,13 @@
      "origin": "recalled-candidate",
      "note": "status page",
      "verified_by": "channel-report"
+    },
+    {
+     "kind": "status_statuspage_json",
+     "url": "https://www.buildkitestatus.com/api/v2/summary.json",
+     "verified": false,
+     "origin": "host-pattern-candidate",
+     "note": "Machine-readable candidate for the vendor's html status page https://www.buildkitestatus.com/: Atlassian Statuspage (default for a status.<domain> host) path. Not fetched; unverified until verify-channels confirms it (fix S)."
     }
    ],
    "notes": null
@@ -13321,6 +13758,13 @@
      "checked_at": null,
      "origin": "recalled-candidate",
      "note": "security bulletins / advisories page (candidate)"
+    },
+    {
+     "kind": "status_statuspage_json",
+     "url": "https://status.jfrog.com/api/v2/summary.json",
+     "verified": false,
+     "origin": "host-pattern-candidate",
+     "note": "Machine-readable candidate for the vendor's html status page https://status.jfrog.com/: Atlassian Statuspage (default for a status.<domain> host) path. Not fetched; unverified until verify-channels confirms it (fix S)."
     }
    ],
    "notes": "cmVmdGtu is base64 of reftkn; recalled from GitHub list; unverified",
@@ -13440,6 +13884,13 @@
      "origin": "recalled-candidate",
      "note": "security bulletins / advisories page (candidate)",
      "verified_by": "channel-report"
+    },
+    {
+     "kind": "status_statuspage_json",
+     "url": "https://www.dockerstatus.com/api/v2/summary.json",
+     "verified": false,
+     "origin": "host-pattern-candidate",
+     "note": "Machine-readable candidate for the vendor's html status page https://www.dockerstatus.com/: Atlassian Statuspage (default for a status.<domain> host) path. Not fetched; unverified until verify-channels confirms it (fix S)."
     }
    ],
    "notes": "dckr_pat_ recalled from GitHub list; unverified",
@@ -13514,6 +13965,13 @@
      "origin": "recalled-candidate",
      "note": "security bulletins / advisories page (candidate)",
      "verified_by": "channel-report"
+    },
+    {
+     "kind": "status_statuspage_json",
+     "url": "https://www.githubstatus.com/api/v2/summary.json",
+     "verified": false,
+     "origin": "host-pattern-candidate",
+     "note": "Machine-readable candidate for the vendor's html status page https://www.githubstatus.com/: Atlassian Statuspage (default for a status.<domain> host) path. Not fetched; unverified until verify-channels confirms it (fix S)."
     }
    ],
    "notes": "npm status is part of githubstatus.com; npm_ prefix recalled from GitHub list; unverified"
@@ -13800,6 +14258,13 @@
      "checked_at": null,
      "origin": "recalled-candidate",
      "note": "status page"
+    },
+    {
+     "kind": "status_statuspage_json",
+     "url": "https://status.crowdstrike.com/api/v2/summary.json",
+     "verified": false,
+     "origin": "host-pattern-candidate",
+     "note": "Machine-readable candidate for the vendor's html status page https://status.crowdstrike.com/: Atlassian Statuspage (default for a status.<domain> host) path. Not fetched; unverified until verify-channels confirms it (fix S)."
     }
    ],
    "notes": null
@@ -13904,6 +14369,13 @@
      "repo_checked": "git ls-remote HEAD ok 2026-12-12",
      "notes": "GitHub repository advisories of the vendor's own open-source product (same-named repo of its org). Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it.",
      "verified_by": "channel-report"
+    },
+    {
+     "kind": "status_statuspage_json",
+     "url": "https://status.jamf.com/api/v2/summary.json",
+     "verified": false,
+     "origin": "host-pattern-candidate",
+     "note": "Machine-readable candidate for the vendor's html status page https://status.jamf.com/: Atlassian Statuspage (default for a status.<domain> host) path. Not fetched; unverified until verify-channels confirms it (fix S)."
     }
    ],
    "notes": null
@@ -13953,6 +14425,13 @@
      "origin": "recalled-candidate",
      "note": "status page",
      "verified_by": "channel-report"
+    },
+    {
+     "kind": "status_statuspage_json",
+     "url": "https://status.kandji.io/api/v2/summary.json",
+     "verified": false,
+     "origin": "host-pattern-candidate",
+     "note": "Machine-readable candidate for the vendor's html status page https://status.kandji.io/: Atlassian Statuspage (default for a status.<domain> host) path. Not fetched; unverified until verify-channels confirms it (fix S)."
     }
    ],
    "notes": "rebrand to Iru reported 2025; unverified"
@@ -14060,6 +14539,13 @@
      "origin": "recalled-candidate",
      "note": "status page",
      "verified_by": "channel-report"
+    },
+    {
+     "kind": "status_statuspage_json",
+     "url": "https://status.vanta.com/api/v2/summary.json",
+     "verified": false,
+     "origin": "host-pattern-candidate",
+     "note": "Machine-readable candidate for the vendor's html status page https://status.vanta.com/: Atlassian Statuspage (default for a status.<domain> host) path. Not fetched; unverified until verify-channels confirms it (fix S)."
     }
    ],
    "notes": null
@@ -14117,6 +14603,13 @@
      "origin": "recalled-candidate",
      "note": "status page",
      "verified_by": "channel-report"
+    },
+    {
+     "kind": "status_statuspage_json",
+     "url": "https://status.drata.com/api/v2/summary.json",
+     "verified": false,
+     "origin": "host-pattern-candidate",
+     "note": "Machine-readable candidate for the vendor's html status page https://status.drata.com/: Atlassian Statuspage (default for a status.<domain> host) path. Not fetched; unverified until verify-channels confirms it (fix S)."
     }
    ],
    "notes": null
@@ -14176,6 +14669,13 @@
      "origin": "recalled-candidate",
      "note": "status page",
      "verified_by": "channel-report"
+    },
+    {
+     "kind": "status_statuspage_json",
+     "url": "https://status.webflow.com/api/v2/summary.json",
+     "verified": false,
+     "origin": "host-pattern-candidate",
+     "note": "Machine-readable candidate for the vendor's html status page https://status.webflow.com/: Atlassian Statuspage (default for a status.<domain> host) path. Not fetched; unverified until verify-channels confirms it (fix S)."
     }
    ],
    "notes": null
@@ -14229,6 +14729,13 @@
      "origin": "recalled-candidate",
      "note": "status page",
      "verified_by": "channel-report"
+    },
+    {
+     "kind": "status_statuspage_json",
+     "url": "https://automatticstatus.com/api/v2/summary.json",
+     "verified": false,
+     "origin": "host-pattern-candidate",
+     "note": "Machine-readable candidate for the vendor's html status page https://automatticstatus.com/: Atlassian Statuspage (default for a status.<domain> host) path. Not fetched; unverified until verify-channels confirms it (fix S)."
     }
    ],
    "notes": null
@@ -14505,6 +15012,13 @@
      "origin": "fetched-this-run (url from search result)",
      "note": "URL came from search results but the fetch returned an HTML Page-not-found page, so NOT a working Atom feed",
      "verified_by": "channel-report"
+    },
+    {
+     "kind": "status_statuspage_json",
+     "url": "https://status.railway.com/api/v2/summary.json",
+     "verified": false,
+     "origin": "host-pattern-candidate",
+     "note": "Machine-readable candidate for the vendor's html status page https://status.railway.com: Atlassian Statuspage (default for a status.<domain> host) path. Not fetched; unverified until verify-channels confirms it (fix S)."
     }
    ],
    "notes": "added by coverage loop 2026-12-11; sdk/env names recalled from memory, not fetched; status channel is a candidate unless verified=true",
@@ -15408,6 +15922,13 @@
      "origin": "recalled-candidate",
      "note": "status page (candidate)",
      "verified_by": "channel-report"
+    },
+    {
+     "kind": "status_statuspage_json",
+     "url": "https://status.redis.io/api/v2/summary.json",
+     "verified": false,
+     "origin": "host-pattern-candidate",
+     "note": "Machine-readable candidate for the vendor's html status page https://status.redis.io: Atlassian Statuspage (default for a status.<domain> host) path. Not fetched; unverified until verify-channels confirms it (fix S)."
     }
    ],
    "notes": "added by coverage loop 2026-12-11; sdk/env names recalled from memory, not fetched; status channel is a candidate unless verified=true"
@@ -15575,6 +16096,13 @@
      "origin": "recalled-candidate",
      "note": "status page (candidate)",
      "verified_by": "channel-report"
+    },
+    {
+     "kind": "status_statuspage_json",
+     "url": "https://status.clickhouse.com/api/v2/summary.json",
+     "verified": false,
+     "origin": "host-pattern-candidate",
+     "note": "Machine-readable candidate for the vendor's html status page https://status.clickhouse.com: Atlassian Statuspage (default for a status.<domain> host) path. Not fetched; unverified until verify-channels confirms it (fix S)."
     }
    ],
    "notes": "added by coverage loop 2026-12-11; sdk/env names recalled from memory, not fetched; status channel is a candidate unless verified=true; coverage loop batch E 2026-12-11: sdk_packages extended (Maven/RubyGems/other from memory, registries unreachable: check=unverified)"
@@ -15861,6 +16389,13 @@
      "repo_checked": "git ls-remote HEAD ok 2026-12-12",
      "notes": "GitHub repository advisories of the vendor's own open-source product (same-named repo of its org). Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it.",
      "verified_by": "channel-report"
+    },
+    {
+     "kind": "status_statuspage_json",
+     "url": "https://status.qdrant.io/api/v2/summary.json",
+     "verified": false,
+     "origin": "host-pattern-candidate",
+     "note": "Machine-readable candidate for the vendor's html status page https://status.qdrant.io: Atlassian Statuspage (default for a status.<domain> host) path. Not fetched; unverified until verify-channels confirms it (fix S)."
     }
    ],
    "notes": "added by coverage loop 2026-12-11; sdk/env names recalled from memory, not fetched; status channel is a candidate unless verified=true; coverage loop batch E 2026-12-11: sdk_packages extended (Maven/RubyGems/other from memory, registries unreachable: check=unverified)"
@@ -16071,6 +16606,13 @@
      "checked_at": null,
      "origin": "recalled-candidate",
      "note": "status page (candidate)"
+    },
+    {
+     "kind": "status_statuspage_json",
+     "url": "https://status.mailchannels.com/api/v2/summary.json",
+     "verified": false,
+     "origin": "host-pattern-candidate",
+     "note": "Machine-readable candidate for the vendor's html status page https://status.mailchannels.com: Atlassian Statuspage (default for a status.<domain> host) path. Not fetched; unverified until verify-channels confirms it (fix S)."
     }
    ],
    "notes": "added by coverage loop 2026-12-11; sdk/env names recalled from memory, not fetched; status channel is a candidate unless verified=true"
@@ -16160,6 +16702,13 @@
      "origin": "recalled-candidate",
      "note": "status page (candidate)",
      "verified_by": "channel-report"
+    },
+    {
+     "kind": "status_statuspage_json",
+     "url": "https://status.brevo.com/api/v2/summary.json",
+     "verified": false,
+     "origin": "host-pattern-candidate",
+     "note": "Machine-readable candidate for the vendor's html status page https://status.brevo.com: Atlassian Statuspage (default for a status.<domain> host) path. Not fetched; unverified until verify-channels confirms it (fix S)."
     }
    ],
    "notes": "added by coverage loop 2026-12-11; sdk/env names recalled from memory, not fetched; status channel is a candidate unless verified=true"
@@ -16231,6 +16780,13 @@
      "origin": "recalled-candidate",
      "note": "status page (candidate)",
      "verified_by": "channel-report"
+    },
+    {
+     "kind": "status_statuspage_json",
+     "url": "https://status.loops.so/api/v2/summary.json",
+     "verified": false,
+     "origin": "host-pattern-candidate",
+     "note": "Machine-readable candidate for the vendor's html status page https://status.loops.so: Atlassian Statuspage (default for a status.<domain> host) path. Not fetched; unverified until verify-channels confirms it (fix S)."
     }
    ],
    "notes": "added by coverage loop 2026-12-11; sdk/env names recalled from memory, not fetched; status channel is a candidate unless verified=true"
@@ -16677,6 +17233,13 @@
      "origin": "recalled-candidate",
      "note": "status page (candidate)",
      "verified_by": "channel-report"
+    },
+    {
+     "kind": "status_statuspage_json",
+     "url": "https://status.bird.com/api/v2/summary.json",
+     "verified": false,
+     "origin": "host-pattern-candidate",
+     "note": "Machine-readable candidate for the vendor's html status page https://status.bird.com: Atlassian Statuspage (default for a status.<domain> host) path. Not fetched; unverified until verify-channels confirms it (fix S)."
     }
    ],
    "notes": "added by coverage loop 2026-12-11; sdk/env names recalled from memory, not fetched; status channel is a candidate unless verified=true"
@@ -16991,6 +17554,13 @@
      "origin": "recalled-candidate",
      "note": "status page (candidate)",
      "verified_by": "channel-report"
+    },
+    {
+     "kind": "status_statuspage_json",
+     "url": "https://status.knock.app/api/v2/summary.json",
+     "verified": false,
+     "origin": "host-pattern-candidate",
+     "note": "Machine-readable candidate for the vendor's html status page https://status.knock.app: Atlassian Statuspage (default for a status.<domain> host) path. Not fetched; unverified until verify-channels confirms it (fix S)."
     }
    ],
    "notes": "added by coverage loop 2026-12-11; sdk/env names recalled from memory, not fetched; status channel is a candidate unless verified=true"
@@ -17640,6 +18210,13 @@
      "repo_checked": "git ls-remote HEAD ok 2026-12-12",
      "notes": "GitHub repository advisories of the vendor's own open-source product (same-named repo of its org). Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it.",
      "verified_by": "channel-report"
+    },
+    {
+     "kind": "status_statuspage_json",
+     "url": "https://status.inngest.com/api/v2/summary.json",
+     "verified": false,
+     "origin": "host-pattern-candidate",
+     "note": "Machine-readable candidate for the vendor's html status page https://status.inngest.com: Atlassian Statuspage (default for a status.<domain> host) path. Not fetched; unverified until verify-channels confirms it (fix S)."
     }
    ],
    "notes": "added by coverage loop 2026-12-11; sdk/env names recalled from memory, not fetched; status channel is a candidate unless verified=true"
@@ -17708,6 +18285,13 @@
      "origin": "recalled-candidate",
      "note": "status page (candidate)",
      "verified_by": "channel-report"
+    },
+    {
+     "kind": "status_statuspage_json",
+     "url": "https://status.trigger.dev/api/v2/summary.json",
+     "verified": false,
+     "origin": "host-pattern-candidate",
+     "note": "Machine-readable candidate for the vendor's html status page https://status.trigger.dev: Atlassian Statuspage (default for a status.<domain> host) path. Not fetched; unverified until verify-channels confirms it (fix S)."
     }
    ],
    "notes": "added by coverage loop 2026-12-11; sdk/env names recalled from memory, not fetched; status channel is a candidate unless verified=true"
@@ -17935,6 +18519,13 @@
      "origin": "recalled-candidate",
      "note": "status page (candidate)",
      "verified_by": "channel-report"
+    },
+    {
+     "kind": "status_statuspage_json",
+     "url": "https://status.plain.com/api/v2/summary.json",
+     "verified": false,
+     "origin": "host-pattern-candidate",
+     "note": "Machine-readable candidate for the vendor's html status page https://status.plain.com: Atlassian Statuspage (default for a status.<domain> host) path. Not fetched; unverified until verify-channels confirms it (fix S)."
     }
    ],
    "notes": "added by coverage loop 2026-12-11; sdk/env names recalled from memory, not fetched; status channel is a candidate unless verified=true"
@@ -18609,6 +19200,13 @@
      "repo_checked": "git ls-remote HEAD ok 2026-12-12",
      "notes": "GitHub repository advisories of the vendor's own open-source product (same-named repo of its org). Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it.",
      "verified_by": "channel-report"
+    },
+    {
+     "kind": "status_statuspage_json",
+     "url": "https://status.plausible.io/api/v2/summary.json",
+     "verified": false,
+     "origin": "host-pattern-candidate",
+     "note": "Machine-readable candidate for the vendor's html status page https://status.plausible.io: Atlassian Statuspage (default for a status.<domain> host) path. Not fetched; unverified until verify-channels confirms it (fix S)."
     }
    ],
    "notes": "added by coverage loop 2026-12-11; sdk/env names recalled from memory, not fetched; status channel is a candidate unless verified=true"
@@ -18880,6 +19478,13 @@
      "repo_checked": "git ls-remote HEAD ok 2026-12-12",
      "notes": "GitHub repository advisories of the vendor's own open-source product (same-named repo of its org). Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it.",
      "verified_by": "channel-report"
+    },
+    {
+     "kind": "status_statuspage_json",
+     "url": "https://status.growthbook.io/api/v2/summary.json",
+     "verified": false,
+     "origin": "host-pattern-candidate",
+     "note": "Machine-readable candidate for the vendor's html status page https://status.growthbook.io: Atlassian Statuspage (default for a status.<domain> host) path. Not fetched; unverified until verify-channels confirms it (fix S)."
     }
    ],
    "notes": "added by coverage loop 2026-12-11; sdk/env names recalled from memory, not fetched; status channel is a candidate unless verified=true"
@@ -18975,6 +19580,13 @@
      "repo_checked": "git ls-remote HEAD ok 2026-12-12",
      "notes": "GitHub repository advisories of the vendor's own open-source product (same-named repo of its org). Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it.",
      "verified_by": "channel-report"
+    },
+    {
+     "kind": "status_statuspage_json",
+     "url": "https://status.getunleash.io/api/v2/summary.json",
+     "verified": false,
+     "origin": "host-pattern-candidate",
+     "note": "Machine-readable candidate for the vendor's html status page https://status.getunleash.io: Atlassian Statuspage (default for a status.<domain> host) path. Not fetched; unverified until verify-channels confirms it (fix S)."
     }
    ],
    "notes": "added by coverage loop 2026-12-11; sdk/env names recalled from memory, not fetched; status channel is a candidate unless verified=true"
@@ -19157,6 +19769,13 @@
      "repo_checked": "git ls-remote HEAD ok 2026-12-12",
      "notes": "GitHub repository advisories of the vendor's own open-source product (same-named repo of its org). Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it.",
      "verified_by": "channel-report"
+    },
+    {
+     "kind": "status_statuspage_json",
+     "url": "https://status.flagsmith.com/api/v2/summary.json",
+     "verified": false,
+     "origin": "host-pattern-candidate",
+     "note": "Machine-readable candidate for the vendor's html status page https://status.flagsmith.com: Atlassian Statuspage (default for a status.<domain> host) path. Not fetched; unverified until verify-channels confirms it (fix S)."
     }
    ],
    "notes": "added by coverage loop 2026-12-11; sdk/env names recalled from memory, not fetched; status channel is a candidate unless verified=true"
@@ -19401,6 +20020,13 @@
      "checked_at": null,
      "origin": "recalled-candidate",
      "note": "status page (candidate)"
+    },
+    {
+     "kind": "status_statuspage_json",
+     "url": "https://status.supertokens.com/api/v2/summary.json",
+     "verified": false,
+     "origin": "host-pattern-candidate",
+     "note": "Machine-readable candidate for the vendor's html status page https://status.supertokens.com: Atlassian Statuspage (default for a status.<domain> host) path. Not fetched; unverified until verify-channels confirms it (fix S)."
     }
    ],
    "notes": "added by coverage loop 2026-12-11; sdk/env names recalled from memory, not fetched; status channel is a candidate unless verified=true"
@@ -19561,6 +20187,13 @@
      "origin": "recalled-candidate",
      "note": "status page (candidate)",
      "verified_by": "channel-report"
+    },
+    {
+     "kind": "status_statuspage_json",
+     "url": "https://status.kinde.com/api/v2/summary.json",
+     "verified": false,
+     "origin": "host-pattern-candidate",
+     "note": "Machine-readable candidate for the vendor's html status page https://status.kinde.com: Atlassian Statuspage (default for a status.<domain> host) path. Not fetched; unverified until verify-channels confirms it (fix S)."
     }
    ],
    "notes": "added by coverage loop 2026-12-11; sdk/env names recalled from memory, not fetched; status channel is a candidate unless verified=true"
@@ -19568,7 +20201,9 @@
   {
    "slug": "betterauth",
    "name": "Better Auth",
-   "aliases": [],
+   "aliases": [
+    "better-auth"
+   ],
    "domains": [
     "better-auth.com"
    ],
@@ -19613,8 +20248,18 @@
      "rotate_url": null
     }
    ],
-   "channels": [],
-   "notes": "added by coverage loop 2026-12-11; sdk/env names recalled from memory, not fetched; status channel is a candidate unless verified=true"
+   "channels": [
+    {
+     "kind": "ghsa_repo",
+     "url": "https://api.github.com/repos/better-auth/better-auth/security-advisories",
+     "verified": false,
+     "origin": "git ls-remote HEAD ok 2026-12-12",
+     "notes": "GitHub repository advisories of the open-source library; endpoint not fetched, unverified until verify-channels probes it (fix S). Package better-auth checked on registry.npmjs.org 2026-12-12.",
+     "repo_checked": "git ls-remote HEAD ok 2026-12-12"
+    }
+   ],
+   "notes": "added by coverage loop 2026-12-11; sdk/env names recalled from memory, not fetched; status channel is a candidate unless verified=true",
+   "github_repo": "better-auth/better-auth"
   },
   {
    "slug": "frontegg",
@@ -19997,6 +20642,13 @@
      "checked_at": null,
      "origin": "recalled-candidate",
      "note": "status page (candidate)"
+    },
+    {
+     "kind": "status_statuspage_json",
+     "url": "https://status.uploadthing.com/api/v2/summary.json",
+     "verified": false,
+     "origin": "host-pattern-candidate",
+     "note": "Machine-readable candidate for the vendor's html status page https://status.uploadthing.com: Atlassian Statuspage (default for a status.<domain> host) path. Not fetched; unverified until verify-channels confirms it (fix S)."
     }
    ],
    "notes": "added by coverage loop 2026-12-11; sdk/env names recalled from memory, not fetched; status channel is a candidate unless verified=true"
@@ -20918,6 +21570,13 @@
      "repo_checked": "git ls-remote HEAD ok 2026-12-12",
      "notes": "GitHub repository advisories of the vendor's own open-source product (same-named repo of its org). Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it.",
      "verified_by": "channel-report"
+    },
+    {
+     "kind": "status_statuspage_json",
+     "url": "https://status.typesense.org/api/v2/summary.json",
+     "verified": false,
+     "origin": "host-pattern-candidate",
+     "note": "Machine-readable candidate for the vendor's html status page https://status.typesense.org: Atlassian Statuspage (default for a status.<domain> host) path. Not fetched; unverified until verify-channels confirms it (fix S)."
     }
    ],
    "notes": "added by coverage loop 2026-12-11; sdk/env names recalled from memory, not fetched; status channel is a candidate unless verified=true"
@@ -21022,6 +21681,13 @@
      "repo_checked": "git ls-remote HEAD ok 2026-12-12",
      "notes": "GitHub repository advisories of the vendor's own open-source product (same-named repo of its org). Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it.",
      "verified_by": "channel-report"
+    },
+    {
+     "kind": "status_statuspage_json",
+     "url": "https://status.meilisearch.com/api/v2/summary.json",
+     "verified": false,
+     "origin": "host-pattern-candidate",
+     "note": "Machine-readable candidate for the vendor's html status page https://status.meilisearch.com: Atlassian Statuspage (default for a status.<domain> host) path. Not fetched; unverified until verify-channels confirms it (fix S)."
     }
    ],
    "notes": "added by coverage loop 2026-12-11; sdk/env names recalled from memory, not fetched; status channel is a candidate unless verified=true"
@@ -21495,6 +22161,13 @@
      "origin": "recalled-candidate",
      "note": "status page (candidate)",
      "verified_by": "channel-report"
+    },
+    {
+     "kind": "status_statuspage_json",
+     "url": "https://status.voyageai.com/api/v2/summary.json",
+     "verified": false,
+     "origin": "host-pattern-candidate",
+     "note": "Machine-readable candidate for the vendor's html status page https://status.voyageai.com: Atlassian Statuspage (default for a status.<domain> host) path. Not fetched; unverified until verify-channels confirms it (fix S)."
     }
    ],
    "notes": "added by coverage loop 2026-12-11; sdk/env names recalled from memory, not fetched; status channel is a candidate unless verified=true"
@@ -21563,6 +22236,13 @@
      "origin": "recalled-candidate",
      "note": "status page (candidate)",
      "verified_by": "channel-report"
+    },
+    {
+     "kind": "status_statuspage_json",
+     "url": "https://status.perplexity.com/api/v2/summary.json",
+     "verified": false,
+     "origin": "host-pattern-candidate",
+     "note": "Machine-readable candidate for the vendor's html status page https://status.perplexity.com: Atlassian Statuspage (default for a status.<domain> host) path. Not fetched; unverified until verify-channels confirms it (fix S)."
     }
    ],
    "notes": "added by coverage loop 2026-12-11; sdk/env names recalled from memory, not fetched; status channel is a candidate unless verified=true"
@@ -21786,6 +22466,13 @@
      "origin": "recalled-candidate",
      "note": "status page (candidate)",
      "verified_by": "channel-report"
+    },
+    {
+     "kind": "status_statuspage_json",
+     "url": "https://status.openrouter.ai/api/v2/summary.json",
+     "verified": false,
+     "origin": "host-pattern-candidate",
+     "note": "Machine-readable candidate for the vendor's html status page https://status.openrouter.ai: Atlassian Statuspage (default for a status.<domain> host) path. Not fetched; unverified until verify-channels confirms it (fix S)."
     }
    ],
    "notes": "added by coverage loop 2026-12-11; sdk/env names recalled from memory, not fetched; status channel is a candidate unless verified=true"
@@ -21851,6 +22538,13 @@
      "origin": "recalled-candidate",
      "note": "status page (candidate)",
      "verified_by": "channel-report"
+    },
+    {
+     "kind": "status_statuspage_json",
+     "url": "https://status.x.ai/api/v2/summary.json",
+     "verified": false,
+     "origin": "host-pattern-candidate",
+     "note": "Machine-readable candidate for the vendor's html status page https://status.x.ai: Atlassian Statuspage (default for a status.<domain> host) path. Not fetched; unverified until verify-channels confirms it (fix S)."
     }
    ],
    "notes": "added by coverage loop 2026-12-11; sdk/env names recalled from memory, not fetched; status channel is a candidate unless verified=true"
@@ -22165,6 +22859,13 @@
      "origin": "recalled-candidate",
      "note": "status page (candidate)",
      "verified_by": "channel-report"
+    },
+    {
+     "kind": "status_statuspage_json",
+     "url": "https://status.modal.com/api/v2/summary.json",
+     "verified": false,
+     "origin": "host-pattern-candidate",
+     "note": "Machine-readable candidate for the vendor's html status page https://status.modal.com: Atlassian Statuspage (default for a status.<domain> host) path. Not fetched; unverified until verify-channels confirms it (fix S)."
     }
    ],
    "notes": "added by coverage loop 2026-12-11; sdk/env names recalled from memory, not fetched; status channel is a candidate unless verified=true"
@@ -22306,6 +23007,13 @@
      "origin": "recalled-candidate",
      "note": "status page (candidate)",
      "verified_by": "channel-report"
+    },
+    {
+     "kind": "status_statuspage_json",
+     "url": "https://status.browserbase.com/api/v2/summary.json",
+     "verified": false,
+     "origin": "host-pattern-candidate",
+     "note": "Machine-readable candidate for the vendor's html status page https://status.browserbase.com: Atlassian Statuspage (default for a status.<domain> host) path. Not fetched; unverified until verify-channels confirms it (fix S)."
     }
    ],
    "notes": "added by coverage loop 2026-12-11; sdk/env names recalled from memory, not fetched; status channel is a candidate unless verified=true"
@@ -22375,6 +23083,13 @@
      "origin": "recalled-candidate",
      "note": "status page (candidate)",
      "verified_by": "channel-report"
+    },
+    {
+     "kind": "status_statuspage_json",
+     "url": "https://status.e2b.dev/api/v2/summary.json",
+     "verified": false,
+     "origin": "host-pattern-candidate",
+     "note": "Machine-readable candidate for the vendor's html status page https://status.e2b.dev: Atlassian Statuspage (default for a status.<domain> host) path. Not fetched; unverified until verify-channels confirms it (fix S)."
     }
    ],
    "notes": "added by coverage loop 2026-12-11; sdk/env names recalled from memory, not fetched; status channel is a candidate unless verified=true"
@@ -22465,6 +23180,13 @@
      "origin": "recalled-candidate",
      "note": "status page (candidate)",
      "verified_by": "channel-report"
+    },
+    {
+     "kind": "status_rss",
+     "url": "https://status.betterstack.com/feed",
+     "verified": false,
+     "origin": "host-pattern-candidate",
+     "note": "Machine-readable candidate for the vendor's html status page https://status.betterstack.com: betteruptime path. Not fetched; unverified until verify-channels confirms it (fix S)."
     }
    ],
    "notes": "added by coverage loop 2026-12-11; sdk/env names recalled from memory, not fetched; status channel is a candidate unless verified=true"
@@ -22766,6 +23488,13 @@
      "repo_checked": "git ls-remote HEAD ok 2026-12-12",
      "notes": "GitHub repository advisories of the vendor's own open-source product (same-named repo of its org). Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it.",
      "verified_by": "channel-report"
+    },
+    {
+     "kind": "status_statuspage_json",
+     "url": "https://status.highlight.io/api/v2/summary.json",
+     "verified": false,
+     "origin": "host-pattern-candidate",
+     "note": "Machine-readable candidate for the vendor's html status page https://status.highlight.io: Atlassian Statuspage (default for a status.<domain> host) path. Not fetched; unverified until verify-channels confirms it (fix S)."
     }
    ],
    "notes": "added by coverage loop 2026-12-11; sdk/env names recalled from memory, not fetched; status channel is a candidate unless verified=true"
@@ -23424,6 +24153,13 @@
      "repo_checked": "git ls-remote HEAD ok 2026-12-12",
      "notes": "GitHub repository advisories of the vendor's own open-source product (same-named repo of its org). Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it.",
      "verified_by": "channel-report"
+    },
+    {
+     "kind": "status_statuspage_json",
+     "url": "https://status.browserless.io/api/v2/summary.json",
+     "verified": false,
+     "origin": "host-pattern-candidate",
+     "note": "Machine-readable candidate for the vendor's html status page https://status.browserless.io: Atlassian Statuspage (default for a status.<domain> host) path. Not fetched; unverified until verify-channels confirms it (fix S)."
     }
    ],
    "notes": "added by coverage loop 2026-12-11; sdk/env names recalled from memory, not fetched; status channel is a candidate unless verified=true"
@@ -23588,6 +24324,13 @@
      "repo_checked": "git ls-remote HEAD ok 2026-12-12",
      "notes": "GitHub repository advisories of the vendor's own open-source product (same-named repo of its org). Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it.",
      "verified_by": "channel-report"
+    },
+    {
+     "kind": "status_statuspage_json",
+     "url": "https://status.polar.sh/api/v2/summary.json",
+     "verified": false,
+     "origin": "host-pattern-candidate",
+     "note": "Machine-readable candidate for the vendor's html status page https://status.polar.sh: Atlassian Statuspage (default for a status.<domain> host) path. Not fetched; unverified until verify-channels confirms it (fix S)."
     }
    ],
    "notes": "added by coverage loop 2026-12-11; sdk/env names recalled from memory, not fetched; status channel is a candidate unless verified=true"
@@ -23678,6 +24421,13 @@
      "origin": "recalled-candidate",
      "note": "status page (candidate)",
      "verified_by": "channel-report"
+    },
+    {
+     "kind": "status_statuspage_json",
+     "url": "https://status.adyen.com/api/v2/summary.json",
+     "verified": false,
+     "origin": "host-pattern-candidate",
+     "note": "Machine-readable candidate for the vendor's html status page https://status.adyen.com: Atlassian Statuspage (default for a status.<domain> host) path. Not fetched; unverified until verify-channels confirms it (fix S)."
     }
    ],
    "notes": "added by coverage loop 2026-12-11; sdk/env names recalled from memory, not fetched; status channel is a candidate unless verified=true"
@@ -24309,6 +25059,13 @@
      "origin": "recalled-candidate",
      "note": "status page (candidate)",
      "verified_by": "channel-report"
+    },
+    {
+     "kind": "status_statuspage_json",
+     "url": "https://status.blacksmith.sh/api/v2/summary.json",
+     "verified": false,
+     "origin": "host-pattern-candidate",
+     "note": "Machine-readable candidate for the vendor's html status page https://status.blacksmith.sh: Atlassian Statuspage (default for a status.<domain> host) path. Not fetched; unverified until verify-channels confirms it (fix S)."
     }
    ],
    "notes": "added by coverage loop 2026-12-11; sdk/env names recalled from memory, not fetched; status channel is a candidate unless verified=true",
@@ -25195,6 +25952,13 @@
      "origin": "recalled-candidate",
      "note": "status page (candidate)",
      "verified_by": "channel-report"
+    },
+    {
+     "kind": "status_statuspage_json",
+     "url": "https://status.motherduck.com/api/v2/summary.json",
+     "verified": false,
+     "origin": "host-pattern-candidate",
+     "note": "Machine-readable candidate for the vendor's html status page https://status.motherduck.com: Atlassian Statuspage (default for a status.<domain> host) path. Not fetched; unverified until verify-channels confirms it (fix S)."
     }
    ],
    "notes": "coverage loop batch E 2026-12-11: new vendor; sdk/env names recalled from memory; npm/pypi names marked registry_exists were fetched (existence only, owner not checked); status channel is a candidate"
@@ -25344,6 +26108,13 @@
      "origin": "recalled-candidate",
      "note": "status page (candidate)",
      "verified_by": "channel-report"
+    },
+    {
+     "kind": "status_statuspage_json",
+     "url": "https://status.cypress.io/api/v2/summary.json",
+     "verified": false,
+     "origin": "host-pattern-candidate",
+     "note": "Machine-readable candidate for the vendor's html status page https://status.cypress.io: Atlassian Statuspage (default for a status.<domain> host) path. Not fetched; unverified until verify-channels confirms it (fix S)."
     }
    ],
    "notes": "coverage loop batch E 2026-12-11: new vendor; sdk/env names recalled from memory; npm/pypi names marked registry_exists were fetched (existence only, owner not checked); status channel is a candidate"
@@ -25406,6 +26177,13 @@
      "origin": "recalled-candidate",
      "note": "status page (candidate)",
      "verified_by": "channel-report"
+    },
+    {
+     "kind": "status_statuspage_json",
+     "url": "https://status.chromatic.com/api/v2/summary.json",
+     "verified": false,
+     "origin": "host-pattern-candidate",
+     "note": "Machine-readable candidate for the vendor's html status page https://status.chromatic.com: Atlassian Statuspage (default for a status.<domain> host) path. Not fetched; unverified until verify-channels confirms it (fix S)."
     }
    ],
    "notes": "coverage loop batch E 2026-12-11: new vendor; sdk/env names recalled from memory; npm/pypi names marked registry_exists were fetched (existence only, owner not checked); status channel is a candidate",
@@ -25500,6 +26278,13 @@
      "repo_checked": "git ls-remote HEAD ok 2026-12-12",
      "notes": "GitHub repository advisories of the vendor's own open-source product (same-named repo of its org). Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it.",
      "verified_by": "channel-report"
+    },
+    {
+     "kind": "status_statuspage_json",
+     "url": "https://status.tailscale.com/api/v2/summary.json",
+     "verified": false,
+     "origin": "host-pattern-candidate",
+     "note": "Machine-readable candidate for the vendor's html status page https://status.tailscale.com: Atlassian Statuspage (default for a status.<domain> host) path. Not fetched; unverified until verify-channels confirms it (fix S)."
     }
    ],
    "notes": "coverage loop batch E 2026-12-11: new vendor; sdk/env names recalled from memory; npm/pypi names marked registry_exists were fetched (existence only, owner not checked); status channel is a candidate"
@@ -25639,6 +26424,13 @@
      "origin": "recalled-candidate",
      "note": "status page (candidate)",
      "verified_by": "channel-report"
+    },
+    {
+     "kind": "status_statuspage_json",
+     "url": "https://status.browserstack.com/api/v2/summary.json",
+     "verified": false,
+     "origin": "host-pattern-candidate",
+     "note": "Machine-readable candidate for the vendor's html status page https://status.browserstack.com: Atlassian Statuspage (default for a status.<domain> host) path. Not fetched; unverified until verify-channels confirms it (fix S)."
     }
    ],
    "notes": "coverage loop batch E 2026-12-11: new vendor; sdk/env names recalled from memory; npm/pypi names marked registry_exists were fetched (existence only, owner not checked); status channel is a candidate",
@@ -25720,6 +26512,13 @@
      "origin": "recalled-candidate",
      "note": "status page (candidate)",
      "verified_by": "channel-report"
+    },
+    {
+     "kind": "status_statuspage_json",
+     "url": "https://status.saucelabs.com/api/v2/summary.json",
+     "verified": false,
+     "origin": "host-pattern-candidate",
+     "note": "Machine-readable candidate for the vendor's html status page https://status.saucelabs.com: Atlassian Statuspage (default for a status.<domain> host) path. Not fetched; unverified until verify-channels confirms it (fix S)."
     }
    ],
    "notes": "coverage loop batch E 2026-12-11: new vendor; sdk/env names recalled from memory; npm/pypi names marked registry_exists were fetched (existence only, owner not checked); status channel is a candidate"
@@ -26193,6 +26992,13 @@
      "origin": "recalled-candidate",
      "note": "status page (candidate)",
      "verified_by": "channel-report"
+    },
+    {
+     "kind": "status_statuspage_json",
+     "url": "https://status.unkey.com/api/v2/summary.json",
+     "verified": false,
+     "origin": "host-pattern-candidate",
+     "note": "Machine-readable candidate for the vendor's html status page https://status.unkey.com: Atlassian Statuspage (default for a status.<domain> host) path. Not fetched; unverified until verify-channels confirms it (fix S)."
     }
    ],
    "notes": "added by coverage loop batch H 2026-12-11; sdk/env/prefix names recalled from memory, not fetched; status channel is a candidate unless verified=true"
@@ -26249,6 +27055,13 @@
      "origin": "recalled-candidate",
      "note": "status page (candidate)",
      "verified_by": "channel-report"
+    },
+    {
+     "kind": "status_statuspage_json",
+     "url": "https://status.attio.com/api/v2/summary.json",
+     "verified": false,
+     "origin": "host-pattern-candidate",
+     "note": "Machine-readable candidate for the vendor's html status page https://status.attio.com: Atlassian Statuspage (default for a status.<domain> host) path. Not fetched; unverified until verify-channels confirms it (fix S)."
     }
    ],
    "notes": "added by coverage loop batch H 2026-12-11; sdk/env/prefix names recalled from memory, not fetched; status channel is a candidate unless verified=true"
@@ -26303,6 +27116,13 @@
      "origin": "recalled-candidate",
      "note": "status page (candidate)",
      "verified_by": "channel-report"
+    },
+    {
+     "kind": "status_statuspage_json",
+     "url": "https://status.warpbuild.com/api/v2/summary.json",
+     "verified": false,
+     "origin": "host-pattern-candidate",
+     "note": "Machine-readable candidate for the vendor's html status page https://status.warpbuild.com: Atlassian Statuspage (default for a status.<domain> host) path. Not fetched; unverified until verify-channels confirms it (fix S)."
     }
    ],
    "notes": "added by coverage loop batch H 2026-12-11; sdk/env/prefix names recalled from memory, not fetched; status channel is a candidate unless verified=true",
@@ -26367,6 +27187,13 @@
      "origin": "recalled-candidate",
      "note": "status page (candidate)",
      "verified_by": "channel-report"
+    },
+    {
+     "kind": "status_statuspage_json",
+     "url": "https://status.mintlify.com/api/v2/summary.json",
+     "verified": false,
+     "origin": "host-pattern-candidate",
+     "note": "Machine-readable candidate for the vendor's html status page https://status.mintlify.com: Atlassian Statuspage (default for a status.<domain> host) path. Not fetched; unverified until verify-channels confirms it (fix S)."
     }
    ],
    "notes": "added by coverage loop batch H 2026-12-11; sdk/env/prefix names recalled from memory, not fetched; status channel is a candidate unless verified=true"
@@ -26441,6 +27268,13 @@
      "repo_checked": "git ls-remote HEAD ok 2026-12-12",
      "notes": "GitHub repository advisories of the vendor's own open-source product (same-named repo of its org). Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it.",
      "verified_by": "channel-report"
+    },
+    {
+     "kind": "status_statuspage_json",
+     "url": "https://status.firecrawl.dev/api/v2/summary.json",
+     "verified": false,
+     "origin": "host-pattern-candidate",
+     "note": "Machine-readable candidate for the vendor's html status page https://status.firecrawl.dev: Atlassian Statuspage (default for a status.<domain> host) path. Not fetched; unverified until verify-channels confirms it (fix S)."
     }
    ],
    "notes": "added by coverage loop batch H 2026-12-11; sdk/env/prefix names recalled from memory, not fetched; status channel is a candidate unless verified=true"
@@ -26500,6 +27334,13 @@
      "origin": "recalled-candidate",
      "note": "status page (candidate)",
      "verified_by": "channel-report"
+    },
+    {
+     "kind": "status_statuspage_json",
+     "url": "https://status.exa.ai/api/v2/summary.json",
+     "verified": false,
+     "origin": "host-pattern-candidate",
+     "note": "Machine-readable candidate for the vendor's html status page https://status.exa.ai: Atlassian Statuspage (default for a status.<domain> host) path. Not fetched; unverified until verify-channels confirms it (fix S)."
     }
    ],
    "notes": "added by coverage loop batch H 2026-12-11; sdk/env/prefix names recalled from memory, not fetched; status channel is a candidate unless verified=true"
@@ -26658,6 +27499,13 @@
      "origin": "recalled-candidate",
      "note": "status page (candidate)",
      "verified_by": "channel-report"
+    },
+    {
+     "kind": "status_statuspage_json",
+     "url": "https://status.cloudsmith.com/api/v2/summary.json",
+     "verified": false,
+     "origin": "host-pattern-candidate",
+     "note": "Machine-readable candidate for the vendor's html status page https://status.cloudsmith.com: Atlassian Statuspage (default for a status.<domain> host) path. Not fetched; unverified until verify-channels confirms it (fix S)."
     }
    ],
    "notes": "added by coverage loop batch H 2026-12-11; sdk/env/prefix names recalled from memory, not fetched; status channel is a candidate unless verified=true"
@@ -27292,6 +28140,13 @@
      "repo_checked": "git ls-remote HEAD ok 2026-12-12",
      "notes": "GitHub repository advisories of the vendor's own open-source product (same-named repo of its org). Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it.",
      "verified_by": "channel-report"
+    },
+    {
+     "kind": "status_statuspage_json",
+     "url": "https://status.expo.dev/api/v2/summary.json",
+     "verified": false,
+     "origin": "host-pattern-candidate",
+     "note": "Machine-readable candidate for the vendor's html status page https://status.expo.dev/: Atlassian Statuspage (default for a status.<domain> host) path. Not fetched; unverified until verify-channels confirms it (fix S)."
     }
    ],
    "notes": "added by coverage loop batch J 2026-12-12; sdk/env/prefix names recalled from memory, not fetched; channels are WebSearch result URLs, verified:false",
@@ -27517,6 +28372,13 @@
      "origin": "websearch-result",
      "note": "Discord security incident press release (search result)",
      "verified_by": "channel-report"
+    },
+    {
+     "kind": "status_statuspage_json",
+     "url": "https://discordstatus.com/api/v2/summary.json",
+     "verified": false,
+     "origin": "host-pattern-candidate",
+     "note": "Machine-readable candidate for the vendor's html status page https://discordstatus.com/: Atlassian Statuspage (default for a status.<domain> host) path. Not fetched; unverified until verify-channels confirms it (fix S)."
     }
    ],
    "notes": "added by coverage loop batch J 2026-12-12; sdk/env/prefix names recalled from memory, not fetched; channels are WebSearch result URLs, verified:false"
@@ -27686,6 +28548,13 @@
      "note": "vendor status or security page recalled, not fetched (host blocked in this session); verify-channels probes it weekly",
      "checked_at": "2026-12-12T06:48:39Z",
      "verified_by": "channel-report"
+    },
+    {
+     "kind": "status_statuspage_json",
+     "url": "https://status.bandwidth.com/api/v2/summary.json",
+     "verified": false,
+     "origin": "host-pattern-candidate",
+     "note": "Machine-readable candidate for the vendor's html status page https://status.bandwidth.com/: Atlassian Statuspage (default for a status.<domain> host) path. Not fetched; unverified until verify-channels confirms it (fix S)."
     }
    ],
    "notes": "batch K 2026-12-12: provider SDK vendor of notification/messaging stacks; npm/pypi names fetched from the registries (repository field read); other ecosystems recalled, unchecked."
@@ -27769,6 +28638,13 @@
      "verified": false,
      "origin": "recalled-candidate",
      "note": "vendor status or security page recalled, not fetched (host blocked in this session); verify-channels probes it weekly"
+    },
+    {
+     "kind": "status_statuspage_json",
+     "url": "https://status.infobip.com/api/v2/summary.json",
+     "verified": false,
+     "origin": "host-pattern-candidate",
+     "note": "Machine-readable candidate for the vendor's html status page https://status.infobip.com/: Atlassian Statuspage (default for a status.<domain> host) path. Not fetched; unverified until verify-channels confirms it (fix S)."
     }
    ],
    "notes": "batch K 2026-12-12: provider SDK vendor of notification/messaging stacks; npm/pypi names fetched from the registries (repository field read); other ecosystems recalled, unchecked."
@@ -27881,6 +28757,13 @@
      "repo_checked": "git ls-remote HEAD ok 2026-12-12",
      "notes": "GitHub repository advisories of the vendor's own open-source product (same-named repo of its org). Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it.",
      "verified_by": "channel-report"
+    },
+    {
+     "kind": "status_statuspage_json",
+     "url": "https://status.ringcentral.com/api/v2/summary.json",
+     "verified": false,
+     "origin": "host-pattern-candidate",
+     "note": "Machine-readable candidate for the vendor's html status page https://status.ringcentral.com/: Atlassian Statuspage (default for a status.<domain> host) path. Not fetched; unverified until verify-channels confirms it (fix S)."
     }
    ],
    "notes": "batch K 2026-12-12: provider SDK vendor of notification/messaging stacks; npm/pypi names fetched from the registries (repository field read); other ecosystems recalled, unchecked."
@@ -27978,6 +28861,13 @@
      "note": "vendor status or security page recalled, not fetched (host blocked in this session); verify-channels probes it weekly",
      "checked_at": "2026-12-12T06:48:39Z",
      "verified_by": "channel-report"
+    },
+    {
+     "kind": "status_statuspage_json",
+     "url": "https://status.plivo.com/api/v2/summary.json",
+     "verified": false,
+     "origin": "host-pattern-candidate",
+     "note": "Machine-readable candidate for the vendor's html status page https://status.plivo.com/: Atlassian Statuspage (default for a status.<domain> host) path. Not fetched; unverified until verify-channels confirms it (fix S)."
     }
    ],
    "notes": "batch K 2026-12-12: provider SDK vendor of notification/messaging stacks; npm/pypi names fetched from the registries (repository field read); other ecosystems recalled, unchecked."
@@ -28076,6 +28966,13 @@
      "note": "vendor status or security page recalled, not fetched (host blocked in this session); verify-channels probes it weekly",
      "checked_at": "2026-12-12T06:48:39Z",
      "verified_by": "channel-report"
+    },
+    {
+     "kind": "status_statuspage_json",
+     "url": "https://status.telnyx.com/api/v2/summary.json",
+     "verified": false,
+     "origin": "host-pattern-candidate",
+     "note": "Machine-readable candidate for the vendor's html status page https://status.telnyx.com/: Atlassian Statuspage (default for a status.<domain> host) path. Not fetched; unverified until verify-channels confirms it (fix S)."
     }
    ],
    "notes": "batch K 2026-12-12: provider SDK vendor of notification/messaging stacks; npm/pypi names fetched from the registries (repository field read); other ecosystems recalled, unchecked."
@@ -28176,6 +29073,13 @@
      "verified": false,
      "origin": "recalled-candidate",
      "note": "vendor status or security page recalled, not fetched (host blocked in this session); verify-channels probes it weekly"
+    },
+    {
+     "kind": "status_statuspage_json",
+     "url": "https://status.braze.com/api/v2/summary.json",
+     "verified": false,
+     "origin": "host-pattern-candidate",
+     "note": "Machine-readable candidate for the vendor's html status page https://status.braze.com/: Atlassian Statuspage (default for a status.<domain> host) path. Not fetched; unverified until verify-channels confirms it (fix S)."
     }
    ],
    "notes": "batch K 2026-12-12: provider SDK vendor of notification/messaging stacks; npm/pypi names fetched from the registries (repository field read); other ecosystems recalled, unchecked."
@@ -28265,6 +29169,13 @@
      "verified": false,
      "origin": "recalled-candidate",
      "note": "vendor status or security page recalled, not fetched (host blocked in this session); verify-channels probes it weekly"
+    },
+    {
+     "kind": "status_statuspage_json",
+     "url": "https://status.mailtrap.io/api/v2/summary.json",
+     "verified": false,
+     "origin": "host-pattern-candidate",
+     "note": "Machine-readable candidate for the vendor's html status page https://status.mailtrap.io/: Atlassian Statuspage (default for a status.<domain> host) path. Not fetched; unverified until verify-channels confirms it (fix S)."
     }
    ],
    "notes": "batch K 2026-12-12: provider SDK vendor of notification/messaging stacks; npm/pypi names fetched from the registries (repository field read); other ecosystems recalled, unchecked."
@@ -28361,6 +29272,13 @@
      "note": "vendor status or security page recalled, not fetched (host blocked in this session); verify-channels probes it weekly",
      "checked_at": "2026-12-12T06:48:39Z",
      "verified_by": "channel-report"
+    },
+    {
+     "kind": "status_statuspage_json",
+     "url": "https://status.mailjet.com/api/v2/summary.json",
+     "verified": false,
+     "origin": "host-pattern-candidate",
+     "note": "Machine-readable candidate for the vendor's html status page https://status.mailjet.com/: Atlassian Statuspage (default for a status.<domain> host) path. Not fetched; unverified until verify-channels confirms it (fix S)."
     }
    ],
    "notes": "batch K 2026-12-12: provider SDK vendor of notification/messaging stacks; npm/pypi names fetched from the registries (repository field read); other ecosystems recalled, unchecked."
@@ -28464,6 +29382,13 @@
      "note": "vendor status or security page recalled, not fetched (host blocked in this session); verify-channels probes it weekly",
      "checked_at": "2026-12-12T06:48:39Z",
      "verified_by": "channel-report"
+    },
+    {
+     "kind": "status_statuspage_json",
+     "url": "https://status.svix.com/api/v2/summary.json",
+     "verified": false,
+     "origin": "host-pattern-candidate",
+     "note": "Machine-readable candidate for the vendor's html status page https://status.svix.com/: Atlassian Statuspage (default for a status.<domain> host) path. Not fetched; unverified until verify-channels confirms it (fix S)."
     }
    ],
    "notes": "batch K 2026-12-12: provider SDK vendor of notification/messaging stacks; npm/pypi names fetched from the registries (repository field read); other ecosystems recalled, unchecked."
@@ -28872,6 +29797,13 @@
      "verified": false,
      "origin": "recalled-candidate",
      "note": "vendor status or security page recalled, not fetched (host blocked in this session); verify-channels probes it weekly"
+    },
+    {
+     "kind": "status_statuspage_json",
+     "url": "https://status.sonarsource.com/api/v2/summary.json",
+     "verified": false,
+     "origin": "host-pattern-candidate",
+     "note": "Machine-readable candidate for the vendor's html status page https://status.sonarsource.com/: Atlassian Statuspage (default for a status.<domain> host) path. Not fetched; unverified until verify-channels confirms it (fix S)."
     }
    ],
    "notes": "batch K 2026-12-12: provider SDK vendor of notification/messaging stacks; npm/pypi names fetched from the registries (repository field read); other ecosystems recalled, unchecked.",
@@ -28962,6 +29894,13 @@
      "verified": false,
      "origin": "recalled-candidate",
      "note": "vendor status or security page recalled, not fetched (host blocked in this session); verify-channels probes it weekly"
+    },
+    {
+     "kind": "status_statuspage_json",
+     "url": "https://status.mend.io/api/v2/summary.json",
+     "verified": false,
+     "origin": "host-pattern-candidate",
+     "note": "Machine-readable candidate for the vendor's html status page https://status.mend.io/: Atlassian Statuspage (default for a status.<domain> host) path. Not fetched; unverified until verify-channels confirms it (fix S)."
     }
    ],
    "notes": "batch K 2026-12-12: provider SDK vendor of notification/messaging stacks; npm/pypi names fetched from the registries (repository field read); other ecosystems recalled, unchecked."
@@ -29003,6 +29942,14 @@
      "notes": "Vendor status page; URL taken from a WebSearch result 2026-12-12 (fix Q), not fetched. Platform unknown, so read as an html page until verify-channels probes it.",
      "checked_at": "2026-12-12T11:58:02Z",
      "verified_by": "channel-report"
+    },
+    {
+     "kind": "status_statuspage_json",
+     "url": "https://status.cursor.com/api/v2/summary.json",
+     "verified": false,
+     "origin": "host-pattern-candidate",
+     "note": "Machine-readable candidate for the vendor's html status page https://status.cursor.com: Atlassian Statuspage (default for a status.<domain> host) path. Not fetched; unverified until verify-channels confirms it (fix S).",
+     "official": true
     }
    ],
    "notes": "Added from coverage-loop evidence: signals recalled, not fetched; no channels yet (no URL confirmed by search)."

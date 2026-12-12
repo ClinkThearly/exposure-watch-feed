@@ -46,6 +46,7 @@ import urllib.error
 import urllib.parse
 import urllib.request
 import xml.etree.ElementTree as ET
+from html.parser import HTMLParser
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
@@ -71,6 +72,8 @@ LIMITS = {
     "osv_first_days": 7,
     "vulncheck_pages": 3,
     "statuspage_items": 50,
+    "html_bytes": 1 << 20, "html_pages_per_run": 8, "html_items": 25, "html_first_items": 10, "html_seen": 3000,
+    "html_nodes": 6000, "ext_items": 10000,
     "line_bytes": 16 << 10,
     "shrink_guard": 0.5,          # a full-list source shrinking below half its last size withdraws nothing
     "bundle_days": 8,
@@ -116,7 +119,10 @@ USER_SPECIFIC_KEY = re.compile(r"(watched|observed|repo_count|_repos?$|^repos?$|
 USER_SPECIFIC_BASIS = re.compile(r"(watched|observed|collector snapshot|state repo|private repo)", re.I)
 PUBLIC_KEYS = {"github_repo"}        # an upstream project's own repository, never the user's
 UNPUBLISHED_KEYS = {"draft_import"}   # cycle-16 draft records, built partly from the user's own repositories
-PARSED_KINDS = {"rss", "atom", "csaf", "cve5", "statuspage", "jsonfeed", "ghsa_repo", "osv_list"}
+PARSED_KINDS = {"rss", "atom", "csaf", "cve5", "statuspage", "jsonfeed", "ghsa_repo", "osv_list", "html"}
+VSCODE_CONTROL_URL = "https://main.vscode-cdn.net/extensions/marketplace.json"
+ACTIONS_ID = "ghsa-actions"
+VSCODE_ID = "vscode-marketplace"
 CHANNEL_KINDS = {"status_rss": "rss", "security_bulletin_rss": "rss", "bulletin_rss": "rss",
                  "status_statuspage_json": "statuspage", "statuspage_json": "statuspage", "atlassian": "statuspage",
                  "atlassian_statuspage": "statuspage", "status_page": "statuspage", "json_api": "cve5",
@@ -288,6 +294,8 @@ def make_purl(ptype, name):
         name = re.sub(r"[-_.]+", "-", name).lower()
     if ptype == "maven":
         name = name.replace(":", "/")
+    if ptype == "githubactions":
+        name = name.lower()
     purl = f"pkg:{ptype}/{urllib.parse.quote(name, safe='/')}"
     return purl if PURL.match(purl) else None
 
@@ -681,7 +689,7 @@ def _channel_list(entry):
         if isinstance(url, str):
             out.append({"type": kind, "raw_kind": raw, "url": url.strip(), "official": extra.get("official"),
                         "full_list": bool(extra.get("full_list")), "domain": extra.get("domain"),
-                        "verified": extra.get("verified") is True,
+                        "verified": extra.get("verified") is True, "authoritative": extra.get("authoritative") is True,
                         "product": extra.get("product") if isinstance(extra.get("product"), str) else None})
 
     for key in ("feeds", "channels", "psirt", "advisory_feeds"):
@@ -1261,8 +1269,13 @@ def src_ghsa_malware(ctx, sst):
             refs = [ghsa] + [clean(i.get("value"), 60) for i in (adv.get("identifiers") or [])[:10] if isinstance(i, dict)]
             if adv.get("withdrawn_at"):
                 changed += withdraw_malware(ctx, idx, refs, html_url, "authoritative", "withdrawn by GitHub")
+                changed += withdraw_by_ref(ctx, ("extension_takedown",), "ghsa-malware", ghsa, html_url, "authoritative",
+                                           "withdrawn by GitHub")
             else:
                 text = item_text(adv)
+                for store, ext in extension_ids(clean(adv.get("summary")) + " " + clean(adv.get("description"), 3000)):
+                    changed += put_extension(ctx, "ghsa-malware", store, ext, refs, severity_of(adv.get("severity")) if adv.get("severity") else "high",
+                                             html_url, "authoritative", clean(adv.get("summary")), text)
                 for vul in (adv.get("vulnerabilities") or [])[:50]:
                     pkg = vul.get("package") if isinstance(vul, dict) else None
                     if not isinstance(pkg, dict):
@@ -1472,9 +1485,290 @@ def src_osv_malicious(ctx, sst, ecosystem):
 
 
 # ---- sources: vendor channels (edge / enterprise / SaaS) ------------------------------------------------------
+# ---- sources: GitHub Actions compromises, extension takedowns -------------------------------------------------------
+ACTIONS_COMPROMISE = re.compile(
+    r"compromis\w*|malicious (?:code|commits?|versions?|releases?|payloads?)|backdoor\w*|supply[- ]chain (?:attack|compromise)"
+    r"|embedded malicious|exfiltrat\w*|secrets? (?:were |was )?(?:leak|dump|expos|steal|stolen)\w*"
+    r"|(?:tags?|versions?|refs?) (?:were |was |had been )?(?:re-?pointed|re-?tagged|overwritten|force[- ]pushed|moved to)"
+    r"|unauthori[sz]ed (?:commits?|push\w*|code|changes?)", re.I)
+ACTIONS_MALWARE = re.compile(r"malicious|malware|backdoor\w*|embedded malicious|exfiltrat\w*", re.I)
+EXT_DENY = {"js", "json", "ts", "py", "md", "exe", "dll", "txt", "yml", "yaml", "sh", "html", "css", "vsix", "zip", "com", "net", "org", "io"}
+EXT_STORES = (
+    (re.compile(r"marketplace\.visualstudio\.com/items\?itemName=([A-Za-z0-9][\w-]{0,60}\.[A-Za-z0-9][\w-]{0,60})", re.I), "vscode"),
+    (re.compile(r"open-vsx\.org/extension/([A-Za-z0-9][\w-]{0,60})/([A-Za-z0-9][\w-]{0,60})", re.I), "openvsx"),
+    (re.compile(r"\bopen ?vsx(?: registry)? extensions?\s+[`'\"\u2018\u201c]?([a-z0-9][a-z0-9-]{0,60}\.[a-z0-9][a-z0-9-]{0,60})\b", re.I), "openvsx"),
+    (re.compile(r"\b(?:vs ?code|visual studio code)(?: marketplace)? extensions?\s+[`'\"\u2018\u201c]?([a-z0-9][a-z0-9-]{0,60}\.[a-z0-9][a-z0-9-]{0,60})\b", re.I), "vscode"),
+)
+
+
+def extension_ids(text):
+    """[(store, id)] of VS Code / Open VSX extensions a text names with an explicit publisher.name id (a marketplace
+    or Open VSX URL, or "VS Code extension publisher.name"). Prose without an id names nothing."""
+    out = []
+    for rx, store in EXT_STORES:
+        for m in rx.finditer(text or ""):
+            ext = ".".join(m.groups()).lower() if len(m.groups()) == 2 else m.group(1).lower()
+            if ext.rsplit(".", 1)[-1] in EXT_DENY or not REF.match(ext) or (store, ext) in out:
+                continue
+            out.append((store, ext))
+    return out[:5]
+
+
+def put_extension(ctx, source, store, ext, refs, severity, url, tier, quote, text, status="normal", reason=None):
+    st = statement(source=source, kind="extension_takedown", subject={"type": "extension", "store": store, "id": ext},
+                   refs=refs or [ext], primary=(refs or [ext])[0], exploited=None, severity=severity, status=status,
+                   reason=reason, method="structured", sources=[src(url, tier, ctx.stamp, quote, text)])
+    return ctx.put(st) if valid(st) else 0
+
+
+def withdraw_by_ref(ctx, kinds, source, ghsa, url, tier, reason):
+    n = 0
+    for sid, old in sorted(ctx.ledger.all().items()):
+        if old["kind"] in kinds and ghsa in old["refs"] and old["status"] not in ("withdrawn", "deprecated"):
+            n += ctx.ledger.withdraw(sid, source, reason, ctx.stamp, url, tier)
+    return n
+
+
+def src_ghsa_actions(ctx, sst):
+    """GitHub-reviewed advisories in the GitHub Actions ecosystem that describe a compromise (a malicious commit or
+    release, a re-pointed tag, leaked secrets). One statement per (advisory, action): malware when the text says
+    malicious code, else vendor_advisory with exploited=true. The purl is pkg:githubactions/<owner>/<repo>; the
+    affected refs are the advisory's version range (tags)."""
+    idx = _malware_index(ctx.ledger)
+    cursor = sst.get("cursor") or iso(ctx.now - timedelta(days=LIMITS["ghsa_first_days"]))
+    params = {"ecosystem": "actions", "type": "reviewed", "per_page": "100", "sort": "updated", "direction": "asc",
+              "updated": f">={cursor}"}
+    url = GHSA_URL + "?" + urllib.parse.urlencode(params)
+    items = changed = pages = 0
+    newest = cursor
+    status = "ok"
+    while url and pages < LIMITS["ghsa_pages"]:
+        r = ctx.get(url, limit=LIMITS["json_bytes"], accept="application/vnd.github+json", headers=ctx.github_headers(url))
+        pages += 1
+        if r.status == 304:
+            return {"status": "not_modified"}
+        rows = load_json(r.body)
+        if not isinstance(rows, list):
+            raise FetchError("bad_shape")
+        for adv in rows:
+            if not isinstance(adv, dict):
+                continue
+            upd = adv.get("updated_at")
+            if isinstance(upd, str) and ISO.match(upd) and upd > newest:
+                newest = upd
+            ghsa = clean(adv.get("ghsa_id"), 40)
+            if not re.fullmatch(r"GHSA(-[a-z0-9]{4}){3}", ghsa):
+                continue
+            html_url = safe_url(adv.get("html_url")) or f"https://github.com/advisories/{ghsa}"
+            cve = clean(adv.get("cve_id"), 30).upper()
+            refs = [ghsa] + ([cve] if re.fullmatch(r"CVE-\d{4}-\d{4,7}", cve) else [])
+            if adv.get("withdrawn_at"):
+                changed += withdraw_by_ref(ctx, ("malware", "vendor_advisory"), ACTIONS_ID, ghsa, html_url, "authoritative",
+                                           "withdrawn by GitHub")
+                continue
+            about = clean(adv.get("summary")) + " " + clean(adv.get("description"), 2000)
+            if not ACTIONS_COMPROMISE.search(about):
+                continue
+            is_malware = bool(ACTIONS_MALWARE.search(about))
+            text = item_text(adv)
+            groups = {}
+            for vul in (adv.get("vulnerabilities") or [])[:50]:
+                pkg = vul.get("package") if isinstance(vul, dict) else None
+                if not isinstance(pkg, dict) or str(pkg.get("ecosystem") or "").lower() != "actions":
+                    continue
+                purl = make_purl("githubactions", pkg.get("name"))
+                if not purl or purl.count("/") < 2:
+                    continue
+                ranges, versions = parse_ghsa_range(vul.get("vulnerable_version_range"))
+                g = groups.setdefault(purl, {"ranges": [], "versions": []})
+                g["ranges"] += ranges or []
+                g["versions"] += versions or []
+            for purl in sorted(groups):
+                g = groups[purl]
+                entry = src(html_url, "authoritative", ctx.stamp, clean(adv.get("summary")), text)
+                items += 1
+                if is_malware:
+                    changed += put_malware(ctx, idx, purl, refs, _union(g["ranges"], []), sorted(set(g["versions"])) or None,
+                                           severity_of(adv.get("severity")), entry)
+                else:
+                    subject = {"type": "purl", "purl": purl, "ranges": _union(g["ranges"], []) or None,
+                               "versions": sorted(set(g["versions"])) or None}
+                    st = statement(source=ACTIONS_ID, kind="vendor_advisory", subject=subject, refs=refs, primary=ghsa,
+                                   exploited=True, severity=severity_of(adv.get("severity")), status="normal",
+                                   method="rules", sources=[entry])
+                    if valid(st):
+                        changed += ctx.put(st)
+        nxt = _next_link(r.headers)
+        url = nxt if nxt and urllib.parse.urlsplit(nxt).hostname == "api.github.com" else None
+    if url:
+        status = "partial"
+    sst["cursor"] = newest
+    return {"status": status, "items": items, "changed": changed}
+
+
+def src_vscode_marketplace(ctx, sst):
+    """The VS Code Marketplace's own control manifest (the `malicious` list the editor checks installed extensions
+    against). A full-list source: an id that leaves the list is withdrawn (not below half its last size)."""
+    r = ctx.get(VSCODE_CONTROL_URL, limit=LIMITS["json_bytes"], accept="application/json")
+    if r.status == 304:
+        return {"status": "not_modified"}
+    data = load_json(r.body)
+    bad = data.get("malicious") if isinstance(data, dict) else None
+    if not isinstance(bad, list):
+        raise FetchError("bad_shape")
+    asserted, changed = [], 0
+    for raw in bad[:LIMITS["ext_items"]]:
+        ext = clean(raw, 100).lower() if isinstance(raw, str) else ""
+        if not re.fullmatch(r"[a-z0-9][a-z0-9-]{0,60}\.[a-z0-9][a-z0-9._-]{0,60}", ext) or not REF.match(ext):
+            continue
+        st = statement(source=VSCODE_ID, kind="extension_takedown", subject={"type": "extension", "store": "vscode", "id": ext},
+                       refs=[ext], primary=ext, exploited=None, severity="high", status="normal", method="structured",
+                       sources=[src(VSCODE_CONTROL_URL, "authoritative", ctx.stamp, ext, ext)])
+        if valid(st):
+            asserted.append(st["id"])
+            changed += ctx.put(st)
+    result = track_full_list(ctx, sst, VSCODE_ID, asserted, VSCODE_CONTROL_URL, "authoritative")
+    return {"status": "ok", "items": len(asserted), "changed": changed + result["withdrawn"] + result["deprecated"]}
+
+
+# ---- sources: HTML advisory pages (change detection) ---------------------------------------------------------------
+HTML_ADVISORY = re.compile(r"security (?:advisor(?:y|ies)|bulletins?|updates?|notices?|fix(?:es)?)|vulnerabilit", re.I)
+HTML_VERSION = re.compile(r"(?<![\w.])v?\d+\.\d+(?:\.\d+){1,2}(?![\w]|\.\d)")
+HTML_VERSION_WORDS = re.compile(r"security|patch|hotfix|fix(?:es|ed)?\b|vulnerab", re.I)
+HTML_GENERIC = re.compile(r"^(?:view |all |latest |recent |past |archived? )?(?:security )?(?:advisor(?:y|ies)|bulletins?|updates?|notices?)"
+                          r"(?: archive| index| list| overview| page)?$", re.I)
+_HTML_BLOCKS = {"a", "h1", "h2", "h3", "h4", "h5", "li", "td", "p"}
+
+
+class _AdvisoryPage(HTMLParser):
+    """Text of every link, heading, list item, table cell and paragraph of a page, with the nearest link. Bounded:
+    at most LIMITS["html_nodes"] elements, script/style ignored, no network, nothing executed."""
+
+    def __init__(self, base):
+        super().__init__(convert_charrefs=True)
+        self.base, self.stack, self.items, self.skip, self.nodes = base, [], [], 0, 0
+
+    def handle_starttag(self, tag, attrs):
+        if tag in ("script", "style", "noscript", "template"):
+            self.skip += 1
+        elif tag in _HTML_BLOCKS and self.nodes < LIMITS["html_nodes"]:
+            self.nodes += 1
+            href = dict(attrs).get("href") if tag == "a" else None
+            self.stack.append({"tag": tag, "parts": [], "href": href if isinstance(href, str) else None})
+
+    def handle_data(self, data):
+        if not self.skip:
+            for node in self.stack:
+                node["parts"].append(data)
+
+    def handle_endtag(self, tag):
+        if tag in ("script", "style", "noscript", "template"):
+            self.skip = max(0, self.skip - 1)
+            return
+        for i in range(len(self.stack) - 1, -1, -1):
+            if self.stack[i]["tag"] == tag:
+                node = self.stack.pop(i)
+                del self.stack[i:]                    # anything opened inside and never closed ends here too
+                title = clean(" ".join(node["parts"]))
+                if node["tag"] == "a" and node["href"]:
+                    for outer in self.stack:
+                        outer.setdefault("child_href", node["href"])
+                href = node["href"] or node.get("child_href")
+                if title:
+                    self.items.append((title, href))
+                return
+
+
+def html_candidates(body, base):
+    """[(title, link)] of advisory-like entries in an HTML page, in page order: a CVE or advisory id, "security
+    advisory / bulletin / update", or a version string next to a security word. Navigation labels are skipped."""
+    parser = _AdvisoryPage(base)
+    try:
+        parser.feed(body.decode("utf-8", "replace"))
+        parser.close()
+    except Exception:
+        raise FetchError("bad_html") from None
+    out, seen = [], set()
+    for title, href in parser.items:
+        title = title[:300]
+        link = None
+        if href and not href.lower().startswith(("javascript:", "mailto:", "#")):
+            link = safe_url(urllib.parse.urljoin(base, href))
+        if len(title) < 10 or HTML_GENERIC.match(title):
+            continue
+        ok = ID_SHAPES.search(title + " " + (link or "")) or HTML_ADVISORY.search(title) \
+            or (HTML_VERSION.search(title) and HTML_VERSION_WORDS.search(title))
+        key = sha256(f"{link or ''}\n{title}".encode())[:16]
+        if ok and key not in seen:
+            seen.add(key)
+            out.append((key, title, link))
+    return out
+
+
+def html_advisories(ctx, sst, vslug, kind, ch, url):
+    """An advisory listing that is only HTML: fetch it (size-capped, conditional), list its advisory-like entries and
+    state the ones not seen before as pending vendor statements. The quote is the entry's own text from the page.
+    Never normal: a page title proves an advisory exists, not what it affects. The first run states only the first
+    few entries (the rest become the baseline)."""
+    r = ctx.get(url, limit=LIMITS["html_bytes"], accept="text/html,application/xhtml+xml")
+    if r.status == 304:
+        return {"status": "not_modified"}
+    digest = sha256(r.body)
+    if sst.get("html_sha") == digest:
+        return {"status": "ok", "items": 0, "changed": 0}
+    cands = html_candidates(r.body, url)
+    first = "html_seen" not in sst
+    known = set(sst.get("html_seen") or [])
+    new = [c for c in cands if c[0] not in known]
+    limit = LIMITS["html_first_items"] if first else LIMITS["html_items"]
+    n = changed = 0
+    taken = []
+    for key, title, link in new[:limit]:
+        text = title
+        refs = refs_in(title + " " + (link or ""))
+        advisory = next((x for x in refs if not x.startswith("CVE-")), None)
+        primary = advisory or (refs[0] if refs else "link:" + sha256(f"{link or url}\n{title}".encode())[:16])
+        st = statement(source=f"edge:{vslug}:html", kind=kind, subject=_vendor_subject(ctx, vslug, ch, title), refs=refs,
+                       primary=primary, exploited=True if EXPLOITED.search(title) else None, severity="unknown",
+                       status="pending", reason="entry on an HTML advisory page, found by change detection; not confirmed",
+                       method="rules", sources=[src(link or url, "vendor", ctx.stamp, make_quote(title), text)])
+        taken.append(key)
+        if valid(st):
+            n += 1
+            changed += ctx.put(st)
+    baseline = [c[0] for c in new] if first else taken
+    sst["html_seen"] = list(dict.fromkeys([c[0] for c in cands if c[0] in known] + baseline + sorted(known)))[:LIMITS["html_seen"]]
+    sst["html_sha"] = digest
+    return {"status": "ok", "items": n, "changed": changed}
+
+
 def _kind_of_edge(entry):
     k = str(entry.get("kind") or entry.get("category") or entry.get("class") or "edge").lower()
     return "vendor_advisory" if k in ("enterprise", "software", "vendor", "saas", "cloud") else "edge_advisory"
+
+
+_VER = r"(?<![\w.])v?(\d+\.\d+(?:\.\d+){0,2})(?![\w]|\.\d)"
+_FIXED_RX = re.compile(r"\b(?:(?:fixed|patched|resolved|addressed|remediated|corrected)\s+in|(?:upgrad|updat)(?:e|ed|ing)\s+to"
+                       r"|(?:before|prior to|earlier than))\s+(?:versions?\s+|releases?\s+|builds?\s+)?" + _VER, re.I)
+_LAST_RX = re.compile(r"(?:" + _VER + r"\s+(?:and|or)\s+(?:earlier|below|prior|older)|\b(?:up to and including|through)\s+"
+                      r"(?:versions?\s+)?" + _VER + r")", re.I)
+
+
+def parse_fixed_version(text):
+    """(ranges, matched text) when a vendor's own advisory text states exactly one version: "fixed in / upgrade to /
+    before X" (affected < X) or "X and earlier" (affected <= X). Two or more different versions, or none, are not
+    parsed (a multi-train fix needs a person or a structured source)."""
+    fixed = [(m.group(1), m.group(0)) for m in _FIXED_RX.finditer(text or "")]
+    last = [(next(g for g in m.groups() if g), m.group(0)) for m in _LAST_RX.finditer(text or "")]
+    versions = {v for v, _ in fixed + last}
+    if len(versions) != 1 or not VERSION.match(next(iter(versions))):
+        return None
+    ver = next(iter(versions))
+    if fixed and last:
+        return None
+    if fixed:
+        return [{"introduced": "0", "fixed": ver}], fixed[0][1]
+    return [{"introduced": "0", "last_affected": ver}], last[0][1]
 
 
 def rss_advisories(ctx, sst, vslug, kind, ch, url):
@@ -1483,6 +1777,7 @@ def rss_advisories(ctx, sst, vslug, kind, ch, url):
         return {"status": "not_modified"}
     items = parse_feed(r.body)
     n = 0
+    own_feed = bool(ch.get("authoritative")) or (ch.get("raw_kind") == "security_bulletin_rss" and ctx.cat.is_official(vslug, url, None))
     for it in items:
         link = safe_url(it["link"]) or url
         text = clean(f"{it['title']} {it['text']}")
@@ -1496,6 +1791,19 @@ def rss_advisories(ctx, sst, vslug, kind, ch, url):
             subject = {"type": "vendor", "vendor": vslug}
         advisory = next((x for x in refs if not x.startswith("CVE-")), None)
         primary = advisory or (refs[0] if refs else "link:" + sha256(link.encode())[:16])
+        parsed = None
+        if own_feed and any(x.startswith("CVE-") for x in refs) and subject["type"] in ("purl", "product"):
+            parsed = parse_fixed_version(text)
+        if parsed:
+            ranges, snippet = parsed
+            st = statement(source=f"edge:{vslug}:{ch['type']}", kind=kind, subject=_with_versions(subject, ranges, None),
+                           refs=refs, primary=primary, exploited=True if EXPLOITED.search(text) else None, severity="unknown",
+                           status="normal", method="rules",
+                           sources=[src(link, "vendor", ctx.stamp, make_quote(text, around=re.compile(re.escape(snippet))), text)])
+            if valid(st):
+                ctx.put(st)
+                n += 1
+            continue
         st = statement(source=f"edge:{vslug}:{ch['type']}", kind=kind, subject=subject, refs=refs, primary=primary,
                        exploited=True if EXPLOITED.search(text) else None, severity="unknown", status="pending",
                        reason="rules extraction from an unstructured feed; not confirmed", method="rules",
@@ -2208,11 +2516,12 @@ def channel_gate(ch, report):
     return None, ("unreachable" if probe else "unverified")
 
 
-def source_plan(catalogue, report=None):
+def source_plan(catalogue, report=None, state=None):
     """Every source of a run, in a fixed order: (id, function, verified_by). Vendor channels of a kind the job has no
     parser for (html, trust portals, sub-processor pages) are not planned; they are only probed by verify-channels."""
     plan = [("cisa-kev", src_cisa_kev, None), ("vulncheck-kev", src_vulncheck_kev, None),
-            ("ghsa-malware", src_ghsa_malware, None), (MCP_ID, src_ghsa_mcp, None)]
+            ("ghsa-malware", src_ghsa_malware, None), (ACTIONS_ID, src_ghsa_actions, None),
+            (VSCODE_ID, src_vscode_marketplace, None), (MCP_ID, src_ghsa_mcp, None)]
     for eco in MALWARE_ECOSYSTEMS:
         plan.append((f"osv-malicious-{slugify(eco)}", lambda ctx, sst, eco=eco: src_osv_malicious(ctx, sst, eco), None))
     for group, entries in (("edge", catalogue.edge), ("saas", catalogue.saas), ("software", catalogue.software)):
@@ -2229,6 +2538,15 @@ def source_plan(catalogue, report=None):
                 else:
                     fn = lambda ctx, sst, v=vslug, k=kind, c=ch, e=(group != "saas"): vendor_channel(ctx, sst, v, k, c, edge=e)
                 plan.append((sid, fn, by))
+    htmls = [i for i, (sid, _, _) in enumerate(plan) if sid.split(":")[-1] == "html"]
+    cap = LIMITS["html_pages_per_run"]
+    if len(htmls) > cap:                      # round-robin: this run's window of pages, the next run takes the next
+        st = state if isinstance(state, dict) else {}
+        start = int(st.get("html_cursor") or 0) % len(htmls)
+        keep = {htmls[(start + k) % len(htmls)] for k in range(cap)}
+        plan = [p for i, p in enumerate(plan) if i not in htmls or i in keep]
+        if isinstance(state, dict):
+            state["html_cursor"] = (start + cap) % len(htmls)
     seen, out = {}, []
     for sid, fn, by in plan:
         n = seen.get(sid, 0)
@@ -2251,6 +2569,8 @@ def vendor_channel(ctx, sst, vslug, kind, ch, edge):
             return jsonfeed_advisories(ctx, sst, vslug, kind, ch, url)
         if t == "osv_list" and url:
             return osv_list_advisories(ctx, sst, vslug, kind, ch, url)
+        if t == "html" and url:
+            return html_advisories(ctx, sst, vslug, kind, ch, url)
         if t == "csaf":
             return csaf_advisories(ctx, sst, vslug, kind, ch, url)
     else:
@@ -2291,7 +2611,7 @@ def run(out_dir, state_dir, now=None, *, data_dir=None, opener=None, llm_opener=
     report, report_at = load_report(state_dir / REPORT_NAME)
     sources["channel-report"] = ({"status": "ok", "last_ok_at": report_at} if report is not None
                                  else {"status": "missing", "last_ok_at": None})
-    for sid, fn, by in source_plan(catalogue, report):
+    for sid, fn, by in source_plan(catalogue, report, state):
         sst = state["sources"].setdefault(sid, {})
         try:
             if fetcher.remaining() < 1.0:

@@ -1,7 +1,7 @@
 {
  "schema": 1,
  "generated_at": "2026-12-11T00:00:00Z",
- "method_note": "Widely self-hosted open-source software that ships container images. Built from recall; every github_repo was checked to exist with git ls-remote on 2026-12-11 (failures dropped). ghsa_repo channels are unverified until the weekly verify-channels probe; rss channels are recalled, not fetched. `images` are Docker image repositories (official, vendor and bitnami namespaces; registry host and tag are ignored when matching). `emitted_as` lists the vendor/product spelling the collector emits for the same product.",
+ "method_note": "Widely self-hosted open-source software that ships container images. Built from recall; every github_repo was checked to exist with git ls-remote on 2026-12-11 (failures dropped). ghsa_repo channels are unverified until the weekly verify-channels probe; rss channels are recalled, not fetched. `images` are Docker image repositories (official, vendor and bitnami namespaces; registry host and tag are ignored when matching). `emitted_as` lists the vendor/product spelling the collector emits for the same product. `packages` on a product (batch E 2026-12-11): version-less purls (`pkg:maven/group/artifact`, a trailing `*` is a prefix) of libraries that ARE the product (a server's own artifacts, a UI package versioned with it). Registry existence of npm and pypi names was checked on 2026-12-11; Maven, Go and crates names were not reachable and are from memory. The collector links a repository holding such a package to the product as a possible match, and drops it when the package's own advisory already covers the same id.",
  "vendors": [
   {
    "slug": "mongodb",
@@ -185,7 +185,10 @@
       "apache/cassandra",
       "bitnami/cassandra"
      ],
-     "github_repo": "apache/cassandra"
+     "github_repo": "apache/cassandra",
+     "packages": [
+      "pkg:maven/org.apache.cassandra/*"
+     ]
     }
    ],
    "github_repo": "apache/cassandra",
@@ -222,7 +225,10 @@
      "images": [
       "cockroachdb/cockroach"
      ],
-     "github_repo": "cockroachdb/cockroach"
+     "github_repo": "cockroachdb/cockroach",
+     "packages": [
+      "pkg:golang/github.com/cockroachdb/cockroach"
+     ]
     }
    ],
    "github_repo": "cockroachdb/cockroach",
@@ -258,7 +264,10 @@
       "neo4j",
       "bitnami/neo4j"
      ],
-     "github_repo": "neo4j/neo4j"
+     "github_repo": "neo4j/neo4j",
+     "packages": [
+      "pkg:maven/org.neo4j/*"
+     ]
     }
    ],
    "github_repo": "neo4j/neo4j",
@@ -439,7 +448,10 @@
       "semitechnologies/weaviate",
       "cr.weaviate.io/semitechnologies/weaviate"
      ],
-     "github_repo": "weaviate/weaviate"
+     "github_repo": "weaviate/weaviate",
+     "packages": [
+      "pkg:golang/github.com/weaviate/weaviate"
+     ]
     }
    ],
    "github_repo": "weaviate/weaviate",
@@ -511,7 +523,10 @@
       "chromadb/chroma",
       "ghcr.io/chroma-core/chroma"
      ],
-     "github_repo": "chroma-core/chroma"
+     "github_repo": "chroma-core/chroma",
+     "packages": [
+      "pkg:pypi/chromadb"
+     ]
     }
    ],
    "github_repo": "chroma-core/chroma",
@@ -755,7 +770,10 @@
      "images": [
       "dpage/pgadmin4"
      ],
-     "github_repo": "pgadmin-org/pgadmin4"
+     "github_repo": "pgadmin-org/pgadmin4",
+     "packages": [
+      "pkg:pypi/pgadmin4"
+     ]
     }
    ],
    "github_repo": "pgadmin-org/pgadmin4",
@@ -893,7 +911,10 @@
      "images": [
       "pingcap/tidb"
      ],
-     "github_repo": "pingcap/tidb"
+     "github_repo": "pingcap/tidb",
+     "packages": [
+      "pkg:golang/github.com/pingcap/tidb"
+     ]
     }
    ],
    "github_repo": "pingcap/tidb",
@@ -927,7 +948,10 @@
       "vitess/lite",
       "vitess/vtgate"
      ],
-     "github_repo": "vitessio/vitess"
+     "github_repo": "vitessio/vitess",
+     "packages": [
+      "pkg:golang/vitess.io/vitess"
+     ]
     }
    ],
    "github_repo": "vitessio/vitess",
@@ -961,7 +985,10 @@
      "images": [
       "trinodb/trino"
      ],
-     "github_repo": "trinodb/trino"
+     "github_repo": "trinodb/trino",
+     "packages": [
+      "pkg:maven/io.trino/*"
+     ]
     }
    ],
    "github_repo": "trinodb/trino",
@@ -996,7 +1023,10 @@
      "images": [
       "apache/druid"
      ],
-     "github_repo": "apache/druid"
+     "github_repo": "apache/druid",
+     "packages": [
+      "pkg:maven/org.apache.druid/*"
+     ]
     }
    ],
    "github_repo": "apache/druid",
@@ -1031,7 +1061,10 @@
      "images": [
       "apachepinot/pinot"
      ],
-     "github_repo": "apache/pinot"
+     "github_repo": "apache/pinot",
+     "packages": [
+      "pkg:maven/org.apache.pinot/*"
+     ]
     }
    ],
    "github_repo": "apache/pinot",
@@ -1134,7 +1167,10 @@
      "images": [
       "questdb/questdb"
      ],
-     "github_repo": "questdb/questdb"
+     "github_repo": "questdb/questdb",
+     "packages": [
+      "pkg:maven/org.questdb/*"
+     ]
     }
    ],
    "github_repo": "questdb/questdb",
@@ -1172,7 +1208,14 @@
       "docker.elastic.co/elasticsearch/elasticsearch",
       "bitnami/elasticsearch"
      ],
-     "github_repo": "elastic/elasticsearch"
+     "github_repo": "elastic/elasticsearch",
+     "packages": [
+      "pkg:maven/org.elasticsearch/*",
+      "pkg:maven/org.elasticsearch.client/*",
+      "pkg:maven/co.elastic.clients/*",
+      "pkg:npm/%40elastic/elasticsearch",
+      "pkg:pypi/elasticsearch"
+     ]
     }
    ],
    "github_repo": "elastic/elasticsearch",
@@ -1294,7 +1337,13 @@
       "opensearchproject/opensearch",
       "opensearchproject/opensearch-dashboards"
      ],
-     "github_repo": "opensearch-project/OpenSearch"
+     "github_repo": "opensearch-project/OpenSearch",
+     "packages": [
+      "pkg:maven/org.opensearch/*",
+      "pkg:maven/org.opensearch.client/*",
+      "pkg:npm/%40opensearch-project/opensearch",
+      "pkg:pypi/opensearch-py"
+     ]
     }
    ],
    "github_repo": "opensearch-project/OpenSearch",
@@ -1400,7 +1449,10 @@
       "apache/solr",
       "bitnami/solr"
      ],
-     "github_repo": "apache/solr"
+     "github_repo": "apache/solr",
+     "packages": [
+      "pkg:maven/org.apache.solr/*"
+     ]
     }
    ],
    "github_repo": "apache/solr",
@@ -1474,7 +1526,10 @@
       "bitnami/kafka",
       "confluentinc/cp-kafka"
      ],
-     "github_repo": "apache/kafka"
+     "github_repo": "apache/kafka",
+     "packages": [
+      "pkg:maven/org.apache.kafka/*"
+     ]
     }
    ],
    "github_repo": "apache/kafka",
@@ -1513,7 +1568,10 @@
       "nats",
       "nats-server"
      ],
-     "github_repo": "nats-io/nats-server"
+     "github_repo": "nats-io/nats-server",
+     "packages": [
+      "pkg:golang/github.com/nats-io/nats-server/*"
+     ]
     }
    ],
    "github_repo": "nats-io/nats-server",
@@ -1584,7 +1642,10 @@
      "images": [
       "apachepulsar/pulsar"
      ],
-     "github_repo": "apache/pulsar"
+     "github_repo": "apache/pulsar",
+     "packages": [
+      "pkg:maven/org.apache.pulsar/*"
+     ]
     }
    ],
    "github_repo": "apache/pulsar",
@@ -1620,7 +1681,10 @@
       "apache/activemq-artemis",
       "apache/activemq-classic"
      ],
-     "github_repo": "apache/activemq-artemis"
+     "github_repo": "apache/activemq-artemis",
+     "packages": [
+      "pkg:maven/org.apache.activemq/artemis-*"
+     ]
     }
    ],
    "github_repo": "apache/activemq-artemis",
@@ -1725,7 +1789,10 @@
       "zookeeper",
       "bitnami/zookeeper"
      ],
-     "github_repo": "apache/zookeeper"
+     "github_repo": "apache/zookeeper",
+     "packages": [
+      "pkg:maven/org.apache.zookeeper/*"
+     ]
     }
    ],
    "github_repo": "apache/zookeeper",
@@ -1761,7 +1828,10 @@
       "gcr.io/etcd-development/etcd",
       "bitnami/etcd"
      ],
-     "github_repo": "etcd-io/etcd"
+     "github_repo": "etcd-io/etcd",
+     "packages": [
+      "pkg:golang/go.etcd.io/etcd/*"
+     ]
     }
    ],
    "github_repo": "etcd-io/etcd",
@@ -1797,7 +1867,10 @@
       "minio/minio",
       "quay.io/minio/minio"
      ],
-     "github_repo": "minio/minio"
+     "github_repo": "minio/minio",
+     "packages": [
+      "pkg:golang/github.com/minio/minio"
+     ]
     }
    ],
    "github_repo": "minio/minio",
@@ -1832,7 +1905,10 @@
       "chrislusf/seaweedfs",
       "seaweedfs/seaweedfs"
      ],
-     "github_repo": "seaweedfs/seaweedfs"
+     "github_repo": "seaweedfs/seaweedfs",
+     "packages": [
+      "pkg:golang/github.com/seaweedfs/seaweedfs"
+     ]
     }
    ],
    "github_repo": "seaweedfs/seaweedfs",
@@ -1903,7 +1979,10 @@
      "images": [
       "traefik"
      ],
-     "github_repo": "traefik/traefik"
+     "github_repo": "traefik/traefik",
+     "packages": [
+      "pkg:golang/github.com/traefik/traefik/*"
+     ]
     }
    ],
    "github_repo": "traefik/traefik",
@@ -1938,7 +2017,10 @@
      "images": [
       "caddy"
      ],
-     "github_repo": "caddyserver/caddy"
+     "github_repo": "caddyserver/caddy",
+     "packages": [
+      "pkg:golang/github.com/caddyserver/caddy/*"
+     ]
     }
    ],
    "github_repo": "caddyserver/caddy",
@@ -2119,7 +2201,11 @@
       "tomcat",
       "bitnami/tomcat"
      ],
-     "github_repo": "apache/tomcat"
+     "github_repo": "apache/tomcat",
+     "packages": [
+      "pkg:maven/org.apache.tomcat/*",
+      "pkg:maven/org.apache.tomcat.embed/*"
+     ]
     }
    ],
    "github_repo": "apache/tomcat",
@@ -2330,7 +2416,10 @@
       "istio/pilot",
       "istio/proxyv2"
      ],
-     "github_repo": "istio/istio"
+     "github_repo": "istio/istio",
+     "packages": [
+      "pkg:golang/istio.io/istio"
+     ]
     }
    ],
    "github_repo": "istio/istio",
@@ -2401,7 +2490,10 @@
      "images": [
       "cloudflare/cloudflared"
      ],
-     "github_repo": "cloudflare/cloudflared"
+     "github_repo": "cloudflare/cloudflared",
+     "packages": [
+      "pkg:golang/github.com/cloudflare/cloudflared"
+     ]
     }
    ],
    "github_repo": "cloudflare/cloudflared",
@@ -2506,7 +2598,13 @@
       "grafana/grafana-enterprise",
       "bitnami/grafana"
      ],
-     "github_repo": "grafana/grafana"
+     "github_repo": "grafana/grafana",
+     "packages": [
+      "pkg:golang/github.com/grafana/grafana",
+      "pkg:npm/%40grafana/ui",
+      "pkg:npm/%40grafana/data",
+      "pkg:npm/%40grafana/runtime"
+     ]
     }
    ],
    "github_repo": "grafana/grafana",
@@ -2544,7 +2642,10 @@
       "quay.io/prometheus/prometheus",
       "bitnami/prometheus"
      ],
-     "github_repo": "prometheus/prometheus"
+     "github_repo": "prometheus/prometheus",
+     "packages": [
+      "pkg:golang/github.com/prometheus/prometheus"
+     ]
     }
    ],
    "github_repo": "prometheus/prometheus",
@@ -2582,7 +2683,10 @@
       "prom/alertmanager",
       "quay.io/prometheus/alertmanager"
      ],
-     "github_repo": "prometheus/alertmanager"
+     "github_repo": "prometheus/alertmanager",
+     "packages": [
+      "pkg:golang/github.com/prometheus/alertmanager"
+     ]
     }
    ],
    "github_repo": "prometheus/alertmanager",
@@ -2655,7 +2759,10 @@
      "images": [
       "grafana/loki"
      ],
-     "github_repo": "grafana/loki"
+     "github_repo": "grafana/loki",
+     "packages": [
+      "pkg:golang/github.com/grafana/loki/*"
+     ]
     }
    ],
    "github_repo": "grafana/loki",
@@ -2690,7 +2797,10 @@
      "images": [
       "grafana/tempo"
      ],
-     "github_repo": "grafana/tempo"
+     "github_repo": "grafana/tempo",
+     "packages": [
+      "pkg:golang/github.com/grafana/tempo"
+     ]
     }
    ],
    "github_repo": "grafana/tempo",
@@ -2725,7 +2835,10 @@
      "images": [
       "grafana/mimir"
      ],
-     "github_repo": "grafana/mimir"
+     "github_repo": "grafana/mimir",
+     "packages": [
+      "pkg:golang/github.com/grafana/mimir"
+     ]
     }
    ],
    "github_repo": "grafana/mimir",
@@ -2759,7 +2872,10 @@
       "jaegertracing/all-in-one",
       "jaegertracing/jaeger"
      ],
-     "github_repo": "jaegertracing/jaeger"
+     "github_repo": "jaegertracing/jaeger",
+     "packages": [
+      "pkg:golang/github.com/jaegertracing/jaeger"
+     ]
     }
    ],
    "github_repo": "jaegertracing/jaeger",
@@ -2797,7 +2913,10 @@
       "otel/opentelemetry-collector",
       "otel/opentelemetry-collector-contrib"
      ],
-     "github_repo": "open-telemetry/opentelemetry-collector"
+     "github_repo": "open-telemetry/opentelemetry-collector",
+     "packages": [
+      "pkg:golang/go.opentelemetry.io/collector/*"
+     ]
     }
    ],
    "github_repo": "open-telemetry/opentelemetry-collector",
@@ -2837,7 +2956,10 @@
       "ghcr.io/getsentry/snuba",
       "ghcr.io/getsentry/relay"
      ],
-     "github_repo": "getsentry/sentry"
+     "github_repo": "getsentry/sentry",
+     "packages": [
+      "pkg:pypi/sentry"
+     ]
     }
    ],
    "github_repo": "getsentry/sentry",
@@ -3145,7 +3267,10 @@
      "images": [
       "telegraf"
      ],
-     "github_repo": "influxdata/telegraf"
+     "github_repo": "influxdata/telegraf",
+     "packages": [
+      "pkg:golang/github.com/influxdata/telegraf"
+     ]
     }
    ],
    "github_repo": "influxdata/telegraf",
@@ -3247,7 +3372,10 @@
       "jenkins/jenkins",
       "jenkinsci/blueocean"
      ],
-     "github_repo": "jenkinsci/jenkins"
+     "github_repo": "jenkinsci/jenkins",
+     "packages": [
+      "pkg:maven/org.jenkins-ci.main/*"
+     ]
     }
    ],
    "github_repo": "jenkinsci/jenkins",
@@ -3341,7 +3469,10 @@
       "gitea/gitea",
       "docker.gitea.com/gitea"
      ],
-     "github_repo": "go-gitea/gitea"
+     "github_repo": "go-gitea/gitea",
+     "packages": [
+      "pkg:golang/code.gitea.io/gitea"
+     ]
     }
    ],
    "github_repo": "go-gitea/gitea",
@@ -3434,7 +3565,10 @@
       "goharbor/harbor-core",
       "goharbor/harbor-portal"
      ],
-     "github_repo": "goharbor/harbor"
+     "github_repo": "goharbor/harbor",
+     "packages": [
+      "pkg:golang/github.com/goharbor/harbor/*"
+     ]
     }
    ],
    "github_repo": "goharbor/harbor",
@@ -3575,7 +3709,10 @@
      "images": [
       "quay.io/argoproj/argocd"
      ],
-     "github_repo": "argoproj/argo-cd"
+     "github_repo": "argoproj/argo-cd",
+     "packages": [
+      "pkg:golang/github.com/argoproj/argo-cd/*"
+     ]
     }
    ],
    "github_repo": "argoproj/argo-cd",
@@ -3612,7 +3749,10 @@
       "ghcr.io/fluxcd/source-controller",
       "ghcr.io/fluxcd/flux-cli"
      ],
-     "github_repo": "fluxcd/flux2"
+     "github_repo": "fluxcd/flux2",
+     "packages": [
+      "pkg:golang/github.com/fluxcd/flux2/*"
+     ]
     }
    ],
    "github_repo": "fluxcd/flux2",
@@ -3719,7 +3859,10 @@
      "images": [
       "verdaccio/verdaccio"
      ],
-     "github_repo": "verdaccio/verdaccio"
+     "github_repo": "verdaccio/verdaccio",
+     "packages": [
+      "pkg:npm/verdaccio"
+     ]
     }
    ],
    "github_repo": "verdaccio/verdaccio",
@@ -3888,7 +4031,10 @@
      "images": [
       "hashicorp/terraform"
      ],
-     "github_repo": "hashicorp/terraform"
+     "github_repo": "hashicorp/terraform",
+     "packages": [
+      "pkg:golang/github.com/hashicorp/terraform"
+     ]
     }
    ],
    "github_repo": "hashicorp/terraform",
@@ -3924,7 +4070,10 @@
       "hashicorp/vault",
       "vault"
      ],
-     "github_repo": "hashicorp/vault"
+     "github_repo": "hashicorp/vault",
+     "packages": [
+      "pkg:golang/github.com/hashicorp/vault/*"
+     ]
     }
    ],
    "github_repo": "hashicorp/vault",
@@ -3961,7 +4110,10 @@
       "hashicorp/consul",
       "consul"
      ],
-     "github_repo": "hashicorp/consul"
+     "github_repo": "hashicorp/consul",
+     "packages": [
+      "pkg:golang/github.com/hashicorp/consul/*"
+     ]
     }
    ],
    "github_repo": "hashicorp/consul",
@@ -3997,7 +4149,10 @@
      "images": [
       "hashicorp/nomad"
      ],
-     "github_repo": "hashicorp/nomad"
+     "github_repo": "hashicorp/nomad",
+     "packages": [
+      "pkg:golang/github.com/hashicorp/nomad/*"
+     ]
     }
    ],
    "github_repo": "hashicorp/nomad",
@@ -4031,7 +4186,10 @@
       "aquasec/trivy",
       "ghcr.io/aquasecurity/trivy"
      ],
-     "github_repo": "aquasecurity/trivy"
+     "github_repo": "aquasecurity/trivy",
+     "packages": [
+      "pkg:golang/github.com/aquasecurity/trivy"
+     ]
     }
    ],
    "github_repo": "aquasecurity/trivy",
@@ -4067,7 +4225,12 @@
       "keycloak/keycloak",
       "bitnami/keycloak"
      ],
-     "github_repo": "keycloak/keycloak"
+     "github_repo": "keycloak/keycloak",
+     "packages": [
+      "pkg:maven/org.keycloak/*",
+      "pkg:npm/keycloak-js",
+      "pkg:npm/%40keycloak/keycloak-admin-client"
+     ]
     }
    ],
    "github_repo": "keycloak/keycloak",
@@ -4138,7 +4301,10 @@
       "authelia/authelia",
       "ghcr.io/authelia/authelia"
      ],
-     "github_repo": "authelia/authelia"
+     "github_repo": "authelia/authelia",
+     "packages": [
+      "pkg:golang/github.com/authelia/authelia/*"
+     ]
     }
    ],
    "github_repo": "authelia/authelia",
@@ -4176,7 +4342,10 @@
       "oryd/hydra",
       "oryd/hydra-login-consent-node"
      ],
-     "github_repo": "ory/hydra"
+     "github_repo": "ory/hydra",
+     "packages": [
+      "pkg:golang/github.com/ory/hydra/*"
+     ]
     }
    ],
    "github_repo": "ory/hydra",
@@ -4212,7 +4381,10 @@
      "images": [
       "oryd/kratos"
      ],
-     "github_repo": "ory/kratos"
+     "github_repo": "ory/kratos",
+     "packages": [
+      "pkg:golang/github.com/ory/kratos"
+     ]
     }
    ],
    "github_repo": "ory/kratos",
@@ -4247,7 +4419,10 @@
      "images": [
       "oryd/keto"
      ],
-     "github_repo": "ory/keto"
+     "github_repo": "ory/keto",
+     "packages": [
+      "pkg:golang/github.com/ory/keto"
+     ]
     }
    ],
    "github_repo": "ory/keto",
@@ -4315,7 +4490,10 @@
      "images": [
       "ghcr.io/zitadel/zitadel"
      ],
-     "github_repo": "zitadel/zitadel"
+     "github_repo": "zitadel/zitadel",
+     "packages": [
+      "pkg:golang/github.com/zitadel/zitadel"
+     ]
     }
    ],
    "github_repo": "zitadel/zitadel",
@@ -4458,7 +4636,10 @@
       "dexidp/dex",
       "ghcr.io/dexidp/dex"
      ],
-     "github_repo": "dexidp/dex"
+     "github_repo": "dexidp/dex",
+     "packages": [
+      "pkg:golang/github.com/dexidp/dex"
+     ]
     }
    ],
    "github_repo": "dexidp/dex",
@@ -4494,7 +4675,10 @@
      "images": [
       "quay.io/oauth2-proxy/oauth2-proxy"
      ],
-     "github_repo": "oauth2-proxy/oauth2-proxy"
+     "github_repo": "oauth2-proxy/oauth2-proxy",
+     "packages": [
+      "pkg:golang/github.com/oauth2-proxy/oauth2-proxy/*"
+     ]
     }
    ],
    "github_repo": "oauth2-proxy/oauth2-proxy",
@@ -4530,7 +4714,10 @@
       "apache/airflow",
       "bitnami/airflow"
      ],
-     "github_repo": "apache/airflow"
+     "github_repo": "apache/airflow",
+     "packages": [
+      "pkg:pypi/apache-airflow"
+     ]
     }
    ],
    "github_repo": "apache/airflow",
@@ -4565,7 +4752,10 @@
       "n8nio/n8n",
       "docker.n8n.io/n8nio/n8n"
      ],
-     "github_repo": "n8n-io/n8n"
+     "github_repo": "n8n-io/n8n",
+     "packages": [
+      "pkg:npm/n8n"
+     ]
     }
    ],
    "github_repo": "n8n-io/n8n",
@@ -4636,7 +4826,10 @@
      "images": [
       "ollama/ollama"
      ],
-     "github_repo": "ollama/ollama"
+     "github_repo": "ollama/ollama",
+     "packages": [
+      "pkg:golang/github.com/ollama/ollama"
+     ]
     }
    ],
    "github_repo": "ollama/ollama",
@@ -4669,7 +4862,10 @@
      "images": [
       "vllm/vllm-openai"
      ],
-     "github_repo": "vllm-project/vllm"
+     "github_repo": "vllm-project/vllm",
+     "packages": [
+      "pkg:pypi/vllm"
+     ]
     }
    ],
    "github_repo": "vllm-project/vllm",
@@ -4706,7 +4902,10 @@
       "ghcr.io/berriai/litellm",
       "litellm/litellm"
      ],
-     "github_repo": "BerriAI/litellm"
+     "github_repo": "BerriAI/litellm",
+     "packages": [
+      "pkg:pypi/litellm"
+     ]
     }
    ],
    "github_repo": "BerriAI/litellm",
@@ -4742,7 +4941,10 @@
      "images": [
       "ghcr.io/open-webui/open-webui"
      ],
-     "github_repo": "open-webui/open-webui"
+     "github_repo": "open-webui/open-webui",
+     "packages": [
+      "pkg:pypi/open-webui"
+     ]
     }
    ],
    "github_repo": "open-webui/open-webui",
@@ -4849,7 +5051,10 @@
      "images": [
       "flowiseai/flowise"
      ],
-     "github_repo": "FlowiseAI/Flowise"
+     "github_repo": "FlowiseAI/Flowise",
+     "packages": [
+      "pkg:npm/flowise"
+     ]
     }
    ],
    "github_repo": "FlowiseAI/Flowise",
@@ -4882,7 +5087,10 @@
      "images": [
       "langflowai/langflow"
      ],
-     "github_repo": "langflow-ai/langflow"
+     "github_repo": "langflow-ai/langflow",
+     "packages": [
+      "pkg:pypi/langflow"
+     ]
     }
    ],
    "github_repo": "langflow-ai/langflow",
@@ -4985,7 +5193,10 @@
      "images": [
       "rayproject/ray"
      ],
-     "github_repo": "ray-project/ray"
+     "github_repo": "ray-project/ray",
+     "packages": [
+      "pkg:pypi/ray"
+     ]
     }
    ],
    "github_repo": "ray-project/ray",
@@ -5018,7 +5229,10 @@
      "images": [
       "ghcr.io/mlflow/mlflow"
      ],
-     "github_repo": "mlflow/mlflow"
+     "github_repo": "mlflow/mlflow",
+     "packages": [
+      "pkg:pypi/mlflow"
+     ]
     }
    ],
    "github_repo": "mlflow/mlflow",
@@ -5051,7 +5265,10 @@
      "images": [
       "prefecthq/prefect"
      ],
-     "github_repo": "PrefectHQ/prefect"
+     "github_repo": "PrefectHQ/prefect",
+     "packages": [
+      "pkg:pypi/prefect"
+     ]
     }
    ],
    "github_repo": "PrefectHQ/prefect",
@@ -5084,7 +5301,10 @@
      "images": [
       "dagster/dagster-k8s"
      ],
-     "github_repo": "dagster-io/dagster"
+     "github_repo": "dagster-io/dagster",
+     "packages": [
+      "pkg:pypi/dagster"
+     ]
     }
    ],
    "github_repo": "dagster-io/dagster",
@@ -5121,7 +5341,12 @@
       "jupyter/base-notebook",
       "quay.io/jupyter/base-notebook"
      ],
-     "github_repo": "jupyter/notebook"
+     "github_repo": "jupyter/notebook",
+     "packages": [
+      "pkg:pypi/jupyterlab",
+      "pkg:pypi/notebook",
+      "pkg:pypi/jupyter-server"
+     ]
     }
    ],
    "github_repo": "jupyter/notebook",
@@ -5223,7 +5448,10 @@
      "images": [
       "apache/superset"
      ],
-     "github_repo": "apache/superset"
+     "github_repo": "apache/superset",
+     "packages": [
+      "pkg:pypi/apache-superset"
+     ]
     }
    ],
    "github_repo": "apache/superset",
@@ -5539,7 +5767,10 @@
       "ghost",
       "bitnami/ghost"
      ],
-     "github_repo": "TryGhost/Ghost"
+     "github_repo": "TryGhost/Ghost",
+     "packages": [
+      "pkg:npm/ghost"
+     ]
     }
    ],
    "github_repo": "TryGhost/Ghost",
@@ -5573,7 +5804,10 @@
      "images": [
       "strapi/strapi"
      ],
-     "github_repo": "strapi/strapi"
+     "github_repo": "strapi/strapi",
+     "packages": [
+      "pkg:npm/%40strapi/strapi"
+     ]
     }
    ],
    "github_repo": "strapi/strapi",
@@ -5606,7 +5840,11 @@
      "images": [
       "directus/directus"
      ],
-     "github_repo": "directus/directus"
+     "github_repo": "directus/directus",
+     "packages": [
+      "pkg:npm/directus",
+      "pkg:npm/%40directus/api"
+     ]
     }
    ],
    "github_repo": "directus/directus",
@@ -5680,7 +5918,10 @@
       "mattermost/mattermost-team-edition",
       "mattermost/mattermost-enterprise-edition"
      ],
-     "github_repo": "mattermost/mattermost"
+     "github_repo": "mattermost/mattermost",
+     "packages": [
+      "pkg:golang/github.com/mattermost/mattermost/*"
+     ]
     }
    ],
    "github_repo": "mattermost/mattermost",
@@ -6125,7 +6366,10 @@
       "matrixdotorg/synapse",
       "ghcr.io/element-hq/synapse"
      ],
-     "github_repo": "element-hq/synapse"
+     "github_repo": "element-hq/synapse",
+     "packages": [
+      "pkg:pypi/matrix-synapse"
+     ]
     }
    ],
    "github_repo": "element-hq/synapse",
@@ -6432,7 +6676,10 @@
       "ghcr.io/home-assistant/home-assistant",
       "homeassistant/home-assistant"
      ],
-     "github_repo": "home-assistant/core"
+     "github_repo": "home-assistant/core",
+     "packages": [
+      "pkg:pypi/homeassistant"
+     ]
     }
    ],
    "github_repo": "home-assistant/core",
@@ -7210,7 +7457,10 @@
      "images": [
       "alpine/helm"
      ],
-     "github_repo": "helm/helm"
+     "github_repo": "helm/helm",
+     "packages": [
+      "pkg:golang/helm.sh/helm/*"
+     ]
     }
    ],
    "github_repo": "helm/helm",
@@ -7243,7 +7493,10 @@
      "images": [
       "quay.io/jetstack/cert-manager-controller"
      ],
-     "github_repo": "cert-manager/cert-manager"
+     "github_repo": "cert-manager/cert-manager",
+     "packages": [
+      "pkg:golang/github.com/cert-manager/cert-manager"
+     ]
     }
    ],
    "github_repo": "cert-manager/cert-manager",
@@ -7310,7 +7563,10 @@
       "cilium/cilium",
       "quay.io/cilium/cilium"
      ],
-     "github_repo": "cilium/cilium"
+     "github_repo": "cilium/cilium",
+     "packages": [
+      "pkg:golang/github.com/cilium/cilium"
+     ]
     }
    ],
    "github_repo": "cilium/cilium",
@@ -7347,7 +7603,10 @@
       "calico/node",
       "calico/cni"
      ],
-     "github_repo": "projectcalico/calico"
+     "github_repo": "projectcalico/calico",
+     "packages": [
+      "pkg:golang/github.com/projectcalico/calico"
+     ]
     }
    ],
    "github_repo": "projectcalico/calico",
@@ -7381,7 +7640,10 @@
      "images": [
       "quay.io/metallb/controller"
      ],
-     "github_repo": "metallb/metallb"
+     "github_repo": "metallb/metallb",
+     "packages": [
+      "pkg:golang/go.universe.tf/metallb"
+     ]
     }
    ],
    "github_repo": "metallb/metallb",
@@ -7447,7 +7709,10 @@
      "images": [
       "velero/velero"
      ],
-     "github_repo": "vmware-tanzu/velero"
+     "github_repo": "vmware-tanzu/velero",
+     "packages": [
+      "pkg:golang/github.com/vmware-tanzu/velero"
+     ]
     }
    ],
    "github_repo": "vmware-tanzu/velero",
@@ -7480,7 +7745,10 @@
      "images": [
       "ghcr.io/kyverno/kyverno"
      ],
-     "github_repo": "kyverno/kyverno"
+     "github_repo": "kyverno/kyverno",
+     "packages": [
+      "pkg:golang/github.com/kyverno/kyverno"
+     ]
     }
    ],
    "github_repo": "kyverno/kyverno",
@@ -7513,7 +7781,10 @@
      "images": [
       "coredns/coredns"
      ],
-     "github_repo": "coredns/coredns"
+     "github_repo": "coredns/coredns",
+     "packages": [
+      "pkg:golang/github.com/coredns/coredns"
+     ]
     }
    ],
    "github_repo": "coredns/coredns",

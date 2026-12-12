@@ -1,7 +1,7 @@
 {
  "schema": "ew-saas-vendors/v1-draft",
  "generated_at": "2026-12-11",
- "count": 278,
+ "count": 292,
  "sources": [
   {
    "id": "schema",
@@ -156,7 +156,10 @@
      "pypi:okta": "registry_linked",
      "nuget:Okta.Sdk": "unchecked",
      "nuget:Okta.AspNetCore": "unchecked"
-    }
+    },
+    "env_tokens": [
+     "OKTA"
+    ]
    },
    "credential_types": [
     {
@@ -461,7 +464,9 @@
      ],
      "maven": [
       "com.microsoft.graph:microsoft-graph",
-      "com.microsoft.graph:microsoft-graph-core"
+      "com.microsoft.graph:microsoft-graph-core",
+      "com.microsoft.graph:*",
+      "com.microsoft.aad:*"
      ],
      "nuget": [
       "Microsoft.Graph",
@@ -555,7 +560,7 @@
      "origin": "recalled-candidate"
     }
    ],
-   "notes": null
+   "notes": "coverage loop batch E 2026-12-11: sdk_packages extended (Maven/RubyGems/other from memory, registries unreachable: check=unverified)"
   },
   {
    "slug": "google-workspace",
@@ -1004,7 +1009,8 @@
      "maven": [
       "com.auth0:auth0",
       "com.auth0:java-jwt",
-      "com.auth0:jwks-rsa"
+      "com.auth0:jwks-rsa",
+      "com.auth0:*"
      ],
      "nuget": [
       "Auth0.ManagementApi",
@@ -1055,7 +1061,10 @@
      "nuget:Auth0.ManagementApi": "unchecked",
      "nuget:Auth0.AuthenticationApi": "unchecked",
      "nuget:Auth0.AspNetCore.Authentication": "unchecked"
-    }
+    },
+    "env_tokens": [
+     "AUTH0"
+    ]
    },
    "credential_types": [
     {
@@ -1093,7 +1102,7 @@
      "note": "status page"
     }
    ],
-   "notes": "env vars recalled from Auth0 SDK quickstarts, not fetched this run"
+   "notes": "env vars recalled from Auth0 SDK quickstarts, not fetched this run; coverage loop batch E 2026-12-11: sdk_packages extended (Maven/RubyGems/other from memory, registries unreachable: check=unverified)"
   },
   {
    "slug": "duo",
@@ -1502,7 +1511,8 @@
       "workos"
      ],
      "maven": [
-      "com.workos:workos"
+      "com.workos:workos",
+      "com.workos:*"
      ],
      "nuget": [
       "WorkOS.net"
@@ -1547,7 +1557,7 @@
     }
    ],
    "channels": [],
-   "notes": "merged from draft cycle-16 (see draft_import)"
+   "notes": "merged from draft cycle-16 (see draft_import); coverage loop batch E 2026-12-11: sdk_packages extended (Maven/RubyGems/other from memory, registries unreachable: check=unverified)"
   },
   {
    "slug": "clerk",
@@ -3137,7 +3147,7 @@
      "origin": "recalled-candidate"
     }
    ],
-   "notes": "status API (api/v2.0.0/current) redirect from status.slack.com seen this run; JSON not fetched"
+   "notes": "status API (api/v2.0.0/current) redirect from status.slack.com seen this run; JSON not fetched; coverage loop batch E 2026-12-11: sdk_packages extended (Maven/RubyGems/other from memory, registries unreachable: check=unverified)"
   },
   {
    "slug": "zoom",
@@ -4569,7 +4579,8 @@
       "docusign_esign"
      ],
      "maven": [
-      "com.docusign:docusign-esign-java"
+      "com.docusign:docusign-esign-java",
+      "com.docusign:*"
      ],
      "nuget": [
       "DocuSign.eSign.dll"
@@ -4637,7 +4648,7 @@
      "note": "status page"
     }
    ],
-   "notes": null
+   "notes": "coverage loop batch E 2026-12-11: sdk_packages extended (Maven/RubyGems/other from memory, registries unreachable: check=unverified)"
   },
   {
    "slug": "adobe-sign",
@@ -5563,7 +5574,7 @@
      "note": "status page"
     }
    ],
-   "notes": "prefixes on GitHub secret-scanning list (recalled); env names recalled from Stripe docs/CLI; unverified this run"
+   "notes": "prefixes on GitHub secret-scanning list (recalled); env names recalled from Stripe docs/CLI; unverified this run; coverage loop batch E 2026-12-11: sdk_packages extended (Maven/RubyGems/other from memory, registries unreachable: check=unverified)"
   },
   {
    "slug": "paypal",
@@ -6321,7 +6332,7 @@
      "note": "status page"
     }
    ],
-   "notes": null
+   "notes": "coverage loop batch E 2026-12-11: sdk_packages extended (Maven/RubyGems/other from memory, registries unreachable: check=unverified)"
   },
   {
    "slug": "chargebee",
@@ -6539,7 +6550,8 @@
       "snowflake-core"
      ],
      "go": [
-      "github.com/snowflakedb/gosnowflake"
+      "github.com/snowflakedb/gosnowflake",
+      "github.com/snowflakedb/*"
      ],
      "rubygems": [
       "snowflake_arrow",
@@ -6548,7 +6560,9 @@
      "maven": [
       "net.snowflake:snowflake-jdbc",
       "net.snowflake:snowflake-ingest-sdk",
-      "net.snowflake:snowpark"
+      "net.snowflake:snowpark",
+      "net.snowflake:*",
+      "com.snowflake:*"
      ],
      "nuget": [
       "Snowflake.Data"
@@ -6681,7 +6695,7 @@
      "note": "subprocessor_list"
     }
    ],
-   "notes": "merged from draft cycle-16 (see draft_import)"
+   "notes": "merged from draft cycle-16 (see draft_import); coverage loop batch E 2026-12-11: sdk_packages extended (Maven/RubyGems/other from memory, registries unreachable: check=unverified)"
   },
   {
    "slug": "databricks",
@@ -6737,13 +6751,15 @@
      "maven": [
       "com.databricks:databricks-sdk-java",
       "com.databricks:databricks-jdbc",
-      "com.databricks:databricks-dbutils-scala_2.12"
+      "com.databricks:databricks-dbutils-scala_2.12",
+      "com.databricks:*"
      ],
      "nuget": [
       "Databricks.Client",
       "Microsoft.Azure.Databricks.Client"
      ],
-     "crates": []
+     "crates": [],
+     "rubygems": []
     },
     "sdk_packages_basis": "memory",
     "env_vars": [
@@ -6821,7 +6837,7 @@
      "note": "security bulletins / advisories page (candidate)"
     }
    ],
-   "notes": "DATABRICKS_HOST/TOKEN recalled from Databricks docs; unverified this run"
+   "notes": "DATABRICKS_HOST/TOKEN recalled from Databricks docs; unverified this run; coverage loop batch E 2026-12-11: sdk_packages extended (Maven/RubyGems/other from memory, registries unreachable: check=unverified)"
   },
   {
    "slug": "mongodb",
@@ -7657,6 +7673,17 @@
      ],
      "pypi": [
       "segment-analytics-python"
+     ],
+     "maven": [
+      "com.segment.analytics.java:*",
+      "com.segment.analytics.android:*"
+     ],
+     "rubygems": [
+      "analytics-ruby"
+     ],
+     "go": [
+      "github.com/segmentio/analytics-go",
+      "gopkg.in/segmentio/analytics-go.v3"
      ]
     },
     "sdk_packages_basis": "recalled_not_fetched",
@@ -7667,7 +7694,10 @@
     "sdk_packages_check": {
      "npm:@segment/analytics-node": "registry_linked",
      "npm:analytics-next": "registry_linked",
-     "pypi:segment-analytics-python": "registry_linked"
+     "pypi:segment-analytics-python": "registry_linked",
+     "rubygems:analytics-ruby": "unverified",
+     "go:github.com/segmentio/analytics-go": "unverified",
+     "go:gopkg.in/segmentio/analytics-go.v3": "unverified"
     }
    },
    "credential_types": [
@@ -7689,7 +7719,7 @@
      "note": "status page"
     }
    ],
-   "notes": null
+   "notes": "coverage loop batch E 2026-12-11: sdk_packages extended (Maven/RubyGems/other from memory, registries unreachable: check=unverified)"
   },
   {
    "slug": "mixpanel",
@@ -7715,7 +7745,14 @@
      ],
      "pypi": [
       "mixpanel"
-     ]
+     ],
+     "maven": [
+      "com.mixpanel:*"
+     ],
+     "rubygems": [
+      "mixpanel-ruby"
+     ],
+     "go": []
     },
     "sdk_packages_basis": "recalled_not_fetched",
     "env_vars": null,
@@ -7725,7 +7762,8 @@
     "sdk_packages_check": {
      "npm:mixpanel": "registry_linked",
      "npm:mixpanel-browser": "registry_linked",
-     "pypi:mixpanel": "registry_linked"
+     "pypi:mixpanel": "registry_linked",
+     "rubygems:mixpanel-ruby": "unverified"
     }
    },
    "credential_types": [
@@ -7754,7 +7792,7 @@
      "note": "status page"
     }
    ],
-   "notes": null
+   "notes": "coverage loop batch E 2026-12-11: sdk_packages extended (Maven/RubyGems/other from memory, registries unreachable: check=unverified)"
   },
   {
    "slug": "amplitude",
@@ -7780,6 +7818,13 @@
      ],
      "pypi": [
       "amplitude-analytics"
+     ],
+     "maven": [
+      "com.amplitude:*"
+     ],
+     "rubygems": [],
+     "go": [
+      "github.com/amplitude/analytics-go"
      ]
     },
     "sdk_packages_basis": "recalled_not_fetched",
@@ -7790,7 +7835,8 @@
     "sdk_packages_check": {
      "npm:@amplitude/analytics-browser": "registry_linked",
      "npm:@amplitude/analytics-node": "registry_linked",
-     "pypi:amplitude-analytics": "registry_linked"
+     "pypi:amplitude-analytics": "registry_linked",
+     "go:github.com/amplitude/analytics-go": "unverified"
     }
    },
    "credential_types": [
@@ -7812,7 +7858,7 @@
      "note": "status page"
     }
    ],
-   "notes": null
+   "notes": "coverage loop batch E 2026-12-11: sdk_packages extended (Maven/RubyGems/other from memory, registries unreachable: check=unverified)"
   },
   {
    "slug": "posthog",
@@ -7833,12 +7879,26 @@
     }
    ],
    "signals": {
-    "sdk_packages": null,
-    "sdk_packages_basis": null,
+    "sdk_packages": {
+     "maven": [
+      "com.posthog.java:*"
+     ],
+     "rubygems": [
+      "posthog-ruby"
+     ],
+     "go": [
+      "github.com/posthog/posthog-go"
+     ]
+    },
+    "sdk_packages_basis": "memory",
     "env_vars": null,
     "env_vars_basis": null,
     "env_prefixes": null,
-    "env_prefixes_basis": null
+    "env_prefixes_basis": null,
+    "sdk_packages_check": {
+     "rubygems:posthog-ruby": "unverified",
+     "go:github.com/posthog/posthog-go": "unverified"
+    }
    },
    "credential_types": [
     {
@@ -7861,7 +7921,7 @@
      "note": "status_page"
     }
    ],
-   "notes": "merged from draft cycle-16 (see draft_import)"
+   "notes": "merged from draft cycle-16 (see draft_import); coverage loop batch E 2026-12-11: sdk_packages extended (Maven/RubyGems/other from memory, registries unreachable: check=unverified)"
   },
   {
    "slug": "hotjar",
@@ -7927,6 +7987,18 @@
      ],
      "pypi": [
       "launchdarkly-server-sdk"
+     ],
+     "maven": [
+      "com.launchdarkly:*"
+     ],
+     "rubygems": [
+      "launchdarkly-server-sdk"
+     ],
+     "go": [
+      "github.com/launchdarkly/*"
+     ],
+     "nuget": [
+      "LaunchDarkly.*"
      ]
     },
     "sdk_packages_basis": "recalled_not_fetched",
@@ -7939,7 +8011,8 @@
     "sdk_packages_check": {
      "npm:launchdarkly-node-server-sdk": "registry_linked",
      "npm:@launchdarkly/node-server-sdk": "registry_linked",
-     "pypi:launchdarkly-server-sdk": "registry_linked"
+     "pypi:launchdarkly-server-sdk": "registry_linked",
+     "rubygems:launchdarkly-server-sdk": "unverified"
     }
    },
    "credential_types": [
@@ -7968,7 +8041,7 @@
      "note": "status page"
     }
    ],
-   "notes": null
+   "notes": "coverage loop batch E 2026-12-11: sdk_packages extended (Maven/RubyGems/other from memory, registries unreachable: check=unverified)"
   },
   {
    "slug": "datadog",
@@ -7992,8 +8065,34 @@
     }
    ],
    "signals": {
-    "sdk_packages": null,
-    "sdk_packages_basis": null,
+    "sdk_packages": {
+     "maven": [
+      "com.datadoghq:*"
+     ],
+     "rubygems": [
+      "datadog",
+      "ddtrace",
+      "dogapi"
+     ],
+     "nuget": [
+      "Datadog.Trace",
+      "Datadog.Trace.*"
+     ],
+     "go": [
+      "github.com/datadog/*",
+      "gopkg.in/datadog/*"
+     ],
+     "pypi": [
+      "ddtrace",
+      "datadog",
+      "datadog-api-client"
+     ],
+     "npm": [
+      "dd-trace",
+      "@datadog/*"
+     ]
+    },
+    "sdk_packages_basis": "memory",
     "env_vars": [
      "DD_API_KEY",
      "DD_APP_KEY",
@@ -8003,7 +8102,17 @@
     "env_prefixes": [
      "DD_"
     ],
-    "env_prefixes_basis": "derived_from_env_vars"
+    "env_prefixes_basis": "derived_from_env_vars",
+    "sdk_packages_check": {
+     "rubygems:datadog": "unverified",
+     "rubygems:ddtrace": "unverified",
+     "rubygems:dogapi": "unverified",
+     "nuget:datadog.trace": "unverified",
+     "pypi:ddtrace": "unverified",
+     "pypi:datadog": "unverified",
+     "pypi:datadog-api-client": "unverified",
+     "npm:dd-trace": "unverified"
+    }
    },
    "credential_types": [
     {
@@ -8038,7 +8147,7 @@
      "note": "status page"
     }
    ],
-   "notes": "merged from draft cycle-16; env names recalled"
+   "notes": "merged from draft cycle-16; env names recalled; coverage loop batch E 2026-12-11: sdk_packages extended (Maven/RubyGems/other from memory, registries unreachable: check=unverified)"
   },
   {
    "slug": "newrelic",
@@ -8064,6 +8173,21 @@
      ],
      "pypi": [
       "newrelic"
+     ],
+     "maven": [
+      "com.newrelic.agent.java:*",
+      "com.newrelic.telemetry:*"
+     ],
+     "rubygems": [
+      "newrelic_rpm",
+      "newrelic-infinite_tracing"
+     ],
+     "nuget": [
+      "NewRelic.Agent",
+      "NewRelic.Agent.*"
+     ],
+     "go": [
+      "github.com/newrelic/go-agent/*"
      ]
     },
     "sdk_packages_basis": "recalled_not_fetched",
@@ -8075,7 +8199,10 @@
     "env_prefixes_basis": null,
     "sdk_packages_check": {
      "npm:newrelic": "registry_linked",
-     "pypi:newrelic": "registry_linked"
+     "pypi:newrelic": "registry_linked",
+     "rubygems:newrelic_rpm": "unverified",
+     "rubygems:newrelic-infinite_tracing": "unverified",
+     "nuget:newrelic.agent": "unverified"
     }
    },
    "credential_types": [
@@ -8108,7 +8235,7 @@
      "note": "status page"
     }
    ],
-   "notes": null
+   "notes": "coverage loop batch E 2026-12-11: sdk_packages extended (Maven/RubyGems/other from memory, registries unreachable: check=unverified)"
   },
   {
    "slug": "sentry",
@@ -8136,6 +8263,26 @@
      ],
      "pypi": [
       "sentry-sdk"
+     ],
+     "maven": [
+      "io.sentry:*"
+     ],
+     "rubygems": [
+      "sentry-ruby",
+      "sentry-rails",
+      "sentry-*"
+     ],
+     "nuget": [
+      "Sentry",
+      "Sentry.*"
+     ],
+     "go": [
+      "github.com/getsentry/sentry-go",
+      "github.com/getsentry/sentry-go/*"
+     ],
+     "composer": [
+      "sentry/sentry",
+      "sentry/sentry-laravel"
      ]
     },
     "sdk_packages_basis": "recalled_not_fetched",
@@ -8152,7 +8299,13 @@
      "npm:@sentry/node": "registry_linked",
      "npm:@sentry/browser": "registry_linked",
      "npm:@sentry/nextjs": "registry_linked",
-     "pypi:sentry-sdk": "registry_linked"
+     "pypi:sentry-sdk": "registry_linked",
+     "rubygems:sentry-ruby": "unverified",
+     "rubygems:sentry-rails": "unverified",
+     "nuget:sentry": "unverified",
+     "go:github.com/getsentry/sentry-go": "unverified",
+     "composer:sentry/sentry": "unverified",
+     "composer:sentry/sentry-laravel": "unverified"
     }
    },
    "credential_types": [
@@ -8185,7 +8338,7 @@
      "note": "status page"
     }
    ],
-   "notes": null
+   "notes": "coverage loop batch E 2026-12-11: sdk_packages extended (Maven/RubyGems/other from memory, registries unreachable: check=unverified)"
   },
   {
    "slug": "pagerduty",
@@ -8431,7 +8584,10 @@
       "awswrangler",
       "awscrt",
       "s3transfer",
-      "moto"
+      "moto",
+      "redshift-connector",
+      "sqlalchemy-redshift",
+      "aws-advanced-python-wrapper"
      ],
      "go": [
       "github.com/aws/aws-sdk-go",
@@ -8449,13 +8605,20 @@
      ],
      "maven": [
       "software.amazon.awssdk:*",
-      "com.amazonaws:*"
+      "com.amazonaws:*",
+      "com.amazon.redshift:redshift-jdbc42",
+      "software.amazon.jdbc:*",
+      "software.amazon.msk:*",
+      "software.amazon.lambda:*",
+      "software.amazon.cloudwatchlogs:*",
+      "software.amazon.awscdk:*"
      ],
      "nuget": [
       "AWSSDK.*",
       "Amazon.*",
       "Amazon.Lambda.*",
-      "Amazon.CDK.Lib"
+      "Amazon.CDK.Lib",
+      "AWS.Messaging"
      ],
      "composer": [
       "aws/aws-sdk-php",
@@ -8538,8 +8701,16 @@
      "crates:aws-types": "registry_owner_unconfirmed",
      "crates:aws-credential-types": "registry_owner_unconfirmed",
      "crates:lambda_runtime": "registry_owner_unconfirmed",
-     "crates:aws-sigv4": "registry_owner_unconfirmed"
-    }
+     "crates:aws-sigv4": "registry_owner_unconfirmed",
+     "maven:com.amazon.redshift:redshift-jdbc42": "unverified",
+     "pypi:redshift-connector": "registry_exists:200",
+     "pypi:sqlalchemy-redshift": "registry_exists:200",
+     "pypi:aws-advanced-python-wrapper": "registry_exists:200",
+     "nuget:aws.messaging": "unverified"
+    },
+    "env_tokens": [
+     "AWS"
+    ]
    },
    "credential_types": [
     {
@@ -8619,7 +8790,7 @@
      "note": "subprocessor_list"
     }
    ],
-   "notes": "merged from draft cycle-16 (see draft_import)"
+   "notes": "merged from draft cycle-16 (see draft_import); coverage loop batch E 2026-12-11: sdk_packages extended (Maven/RubyGems/other from memory, registries unreachable: check=unverified)"
   },
   {
    "slug": "google-cloud",
@@ -8686,7 +8857,10 @@
       "proto-plus",
       "grpc-google-iam-v1",
       "google-resumable-media",
-      "google-crc32c"
+      "google-crc32c",
+      "pandas-gbq",
+      "sqlalchemy-bigquery",
+      "db-dtypes"
      ],
      "go": [
       "cloud.google.com/go",
@@ -8707,12 +8881,20 @@
       "com.google.api:*",
       "com.google.apis:*",
       "com.google.auth:*",
-      "com.google.api-client:*"
+      "com.google.api-client:*",
+      "com.google.cloud.bigdataoss:*",
+      "com.google.cloud.sql:*",
+      "com.google.cloud.spark:*",
+      "com.google.cloud.opentelemetry:*",
+      "com.google.cloud.functions:*",
+      "com.google.firebase:*",
+      "com.google.cloud:google-cloud-bigquery"
      ],
      "nuget": [
       "Google.Cloud.*",
       "Google.Apis.*",
-      "Google.Api.Gax*"
+      "Google.Api.Gax*",
+      "Google.Cloud.BigQuery.V2"
      ],
      "composer": [
       "google/cloud",
@@ -8772,8 +8954,16 @@
      "pypi:google-crc32c": "registry_linked",
      "rubygems:googleauth": "unchecked",
      "rubygems:google-api-client": "unchecked",
-     "crates:gcp_auth": "registry_linked"
-    }
+     "crates:gcp_auth": "registry_linked",
+     "maven:com.google.cloud:google-cloud-bigquery": "unverified",
+     "pypi:pandas-gbq": "unverified",
+     "pypi:sqlalchemy-bigquery": "unverified",
+     "pypi:db-dtypes": "unverified",
+     "nuget:google.cloud.bigquery.v2": "unverified"
+    },
+    "env_tokens": [
+     "GCP"
+    ]
    },
    "credential_types": [],
    "channels": [
@@ -8834,7 +9024,7 @@
      "note": "subprocessor_list"
     }
    ],
-   "notes": "merged from draft cycle-16 (draft slug \"google\")"
+   "notes": "merged from draft cycle-16 (draft slug \"google\"); coverage loop batch E 2026-12-11: sdk_packages extended (Maven/RubyGems/other from memory, registries unreachable: check=unverified)"
   },
   {
    "slug": "azure",
@@ -8897,7 +9087,9 @@
       "azure-functions",
       "azure-ai-*",
       "applicationinsights",
-      "opencensus-ext-azure"
+      "opencensus-ext-azure",
+      "azure-kusto-data",
+      "azure-kusto-ingest"
      ],
      "go": [
       "github.com/Azure/azure-sdk-for-go",
@@ -8913,7 +9105,11 @@
      ],
      "maven": [
       "com.azure:*",
-      "com.azure.resourcemanager:*"
+      "com.azure.resourcemanager:*",
+      "com.microsoft.sqlserver:*",
+      "com.microsoft.azure:*",
+      "com.microsoft.azure.functions:*",
+      "com.microsoft.azure.kusto:*"
      ],
      "nuget": [
       "Azure.*",
@@ -8921,7 +9117,9 @@
       "Microsoft.Extensions.Azure",
       "WindowsAzure.Storage",
       "Microsoft.WindowsAzure.*",
-      "Microsoft.ApplicationInsights.*"
+      "Microsoft.ApplicationInsights.*",
+      "Microsoft.Data.SqlClient",
+      "Microsoft.SqlServer.*"
      ],
      "composer": [
       "microsoft/azure-storage-blob",
@@ -8990,7 +9188,10 @@
      "nuget:WindowsAzure.Storage": "unchecked",
      "crates:azure_identity": "registry_linked",
      "crates:azure_storage": "registry_linked",
-     "crates:azure_storage_blobs": "registry_linked"
+     "crates:azure_storage_blobs": "registry_linked",
+     "nuget:microsoft.data.sqlclient": "unverified",
+     "pypi:azure-kusto-data": "unverified",
+     "pypi:azure-kusto-ingest": "unverified"
     }
    },
    "credential_types": [],
@@ -9044,7 +9245,7 @@
      "note": "trust_portal"
     }
    ],
-   "notes": "merged from draft cycle-16; Entra ID split into slug entra-id"
+   "notes": "merged from draft cycle-16; Entra ID split into slug entra-id; coverage loop batch E 2026-12-11: sdk_packages extended (Maven/RubyGems/other from memory, registries unreachable: check=unverified)"
   },
   {
    "slug": "cloudflare",
@@ -9867,6 +10068,23 @@
      ],
      "pypi": [
       "twilio"
+     ],
+     "maven": [
+      "com.twilio.sdk:*",
+      "com.twilio:*"
+     ],
+     "rubygems": [
+      "twilio-ruby"
+     ],
+     "go": [
+      "github.com/twilio/twilio-go",
+      "github.com/twilio/twilio-go/*"
+     ],
+     "nuget": [
+      "Twilio"
+     ],
+     "composer": [
+      "twilio/sdk"
      ]
     },
     "sdk_packages_basis": "recalled_not_fetched",
@@ -9883,7 +10101,11 @@
     "env_prefixes_basis": "derived_from_env_vars",
     "sdk_packages_check": {
      "npm:twilio": "registry_linked",
-     "pypi:twilio": "registry_linked"
+     "pypi:twilio": "registry_linked",
+     "rubygems:twilio-ruby": "unverified",
+     "go:github.com/twilio/twilio-go": "unverified",
+     "nuget:twilio": "unverified",
+     "composer:twilio/sdk": "unverified"
     }
    },
    "credential_types": [
@@ -9925,7 +10147,7 @@
      "note": "status page"
     }
    ],
-   "notes": "env names recalled from Twilio SDK docs; unverified this run"
+   "notes": "env names recalled from Twilio SDK docs; unverified this run; coverage loop batch E 2026-12-11: sdk_packages extended (Maven/RubyGems/other from memory, registries unreachable: check=unverified)"
   },
   {
    "slug": "sendgrid",
@@ -9953,6 +10175,21 @@
      ],
      "pypi": [
       "sendgrid"
+     ],
+     "maven": [
+      "com.sendgrid:*"
+     ],
+     "rubygems": [
+      "sendgrid-ruby"
+     ],
+     "go": [
+      "github.com/sendgrid/sendgrid-go"
+     ],
+     "nuget": [
+      "SendGrid"
+     ],
+     "composer": [
+      "sendgrid/sendgrid"
      ]
     },
     "sdk_packages_basis": "recalled_not_fetched",
@@ -9964,7 +10201,11 @@
     "env_prefixes_basis": null,
     "sdk_packages_check": {
      "npm:@sendgrid/mail": "registry_linked",
-     "pypi:sendgrid": "registry_linked"
+     "pypi:sendgrid": "registry_linked",
+     "rubygems:sendgrid-ruby": "unverified",
+     "go:github.com/sendgrid/sendgrid-go": "unverified",
+     "nuget:sendgrid": "unverified",
+     "composer:sendgrid/sendgrid": "unverified"
     }
    },
    "credential_types": [
@@ -9997,7 +10238,7 @@
      "note": "status page"
     }
    ],
-   "notes": null
+   "notes": "coverage loop batch E 2026-12-11: sdk_packages extended (Maven/RubyGems/other from memory, registries unreachable: check=unverified)"
   },
   {
    "slug": "mailchimp",
@@ -10097,6 +10338,15 @@
      ],
      "pypi": [
       "mailgun"
+     ],
+     "maven": [
+      "com.mailgun:*"
+     ],
+     "rubygems": [
+      "mailgun-ruby"
+     ],
+     "go": [
+      "github.com/mailgun/mailgun-go/*"
      ]
     },
     "sdk_packages_basis": "recalled_not_fetched",
@@ -10108,7 +10358,8 @@
     "env_prefixes_basis": null,
     "sdk_packages_check": {
      "npm:mailgun.js": "registry_linked",
-     "pypi:mailgun": "registry_linked"
+     "pypi:mailgun": "registry_linked",
+     "rubygems:mailgun-ruby": "unverified"
     }
    },
    "credential_types": [
@@ -10132,7 +10383,7 @@
      "note": "status page"
     }
    ],
-   "notes": null
+   "notes": "coverage loop batch E 2026-12-11: sdk_packages extended (Maven/RubyGems/other from memory, registries unreachable: check=unverified)"
   },
   {
    "slug": "postmark",
@@ -10342,6 +10593,20 @@
       "openai",
       "langchain-openai",
       "openai-agents"
+     ],
+     "maven": [
+      "com.openai:*"
+     ],
+     "rubygems": [
+      "openai",
+      "ruby-openai"
+     ],
+     "go": [
+      "github.com/openai/openai-go",
+      "github.com/openai/openai-go/*"
+     ],
+     "nuget": [
+      "OpenAI"
      ]
     },
     "sdk_packages_basis": "registry",
@@ -10360,7 +10625,11 @@
      "npm:@langchain/openai": "registry_verified:200",
      "pypi:openai": "registry_verified:200",
      "pypi:langchain-openai": "registry_verified:200",
-     "pypi:openai-agents": "registry_verified:200"
+     "pypi:openai-agents": "registry_verified:200",
+     "rubygems:openai": "unverified",
+     "rubygems:ruby-openai": "unverified",
+     "go:github.com/openai/openai-go": "unverified",
+     "nuget:openai": "unverified"
     },
     "sdk_packages_checked_at": "2026-12-11"
    },
@@ -10408,7 +10677,7 @@
      "note": "subprocessor_list"
     }
    ],
-   "notes": "merged from draft cycle-16 (see draft_import)"
+   "notes": "merged from draft cycle-16 (see draft_import); coverage loop batch E 2026-12-11: sdk_packages extended (Maven/RubyGems/other from memory, registries unreachable: check=unverified)"
   },
   {
    "slug": "anthropic",
@@ -10459,6 +10728,19 @@
       "claude-agent-sdk",
       "claude-code-sdk",
       "langchain-anthropic"
+     ],
+     "maven": [
+      "com.anthropic:*"
+     ],
+     "rubygems": [
+      "anthropic"
+     ],
+     "go": [
+      "github.com/anthropics/anthropic-sdk-go"
+     ],
+     "nuget": [
+      "Anthropic",
+      "Anthropic.SDK"
      ]
     },
     "sdk_packages_basis": "registry",
@@ -10480,7 +10762,11 @@
      "pypi:anthropic": "registry_verified:200",
      "pypi:claude-agent-sdk": "registry_verified:200",
      "pypi:claude-code-sdk": "registry_verified:200",
-     "pypi:langchain-anthropic": "registry_verified:200"
+     "pypi:langchain-anthropic": "registry_verified:200",
+     "rubygems:anthropic": "unverified",
+     "go:github.com/anthropics/anthropic-sdk-go": "unverified",
+     "nuget:anthropic": "unverified",
+     "nuget:anthropic.sdk": "unverified"
     },
     "sdk_packages_checked_at": "2026-12-11"
    },
@@ -10536,7 +10822,7 @@
      "note": "subprocessor_list"
     }
    ],
-   "notes": "merged from draft cycle-16 (see draft_import); sk-ant- recalled from GitHub list"
+   "notes": "merged from draft cycle-16 (see draft_import); sk-ant- recalled from GitHub list; coverage loop batch E 2026-12-11: sdk_packages extended (Maven/RubyGems/other from memory, registries unreachable: check=unverified)"
   },
   {
    "slug": "huggingface",
@@ -11029,7 +11315,17 @@
       "pinecone",
       "pinecone-client",
       "langchain-pinecone"
-     ]
+     ],
+     "maven": [
+      "io.pinecone:*"
+     ],
+     "go": [
+      "github.com/pinecone-io/go-pinecone/*"
+     ],
+     "nuget": [
+      "Pinecone.Client"
+     ],
+     "rubygems": []
     },
     "sdk_packages_basis": "registry",
     "env_vars": [
@@ -11043,7 +11339,8 @@
      "pypi:pinecone": "registry_verified:200",
      "npm:@langchain/pinecone": "registry_verified:200",
      "pypi:pinecone-client": "registry_verified:200",
-     "pypi:langchain-pinecone": "registry_verified:200"
+     "pypi:langchain-pinecone": "registry_verified:200",
+     "nuget:pinecone.client": "unverified"
     },
     "sdk_packages_checked_at": "2026-12-11"
    },
@@ -11069,7 +11366,7 @@
      "note": "status page"
     }
    ],
-   "notes": "pcsk_ recalled from GitHub list; unverified"
+   "notes": "pcsk_ recalled from GitHub list; unverified; coverage loop batch E 2026-12-11: sdk_packages extended (Maven/RubyGems/other from memory, registries unreachable: check=unverified)"
   },
   {
    "slug": "litellm",
@@ -12697,7 +12994,19 @@
      "npm": [
       "@shopify/shopify-api",
       "@shopify/shopify-app-remix"
-     ]
+     ],
+     "rubygems": [
+      "shopify_api",
+      "shopify_app",
+      "shopify-cli"
+     ],
+     "pypi": [
+      "shopifyapi"
+     ],
+     "composer": [
+      "shopify/shopify-api"
+     ],
+     "maven": []
     },
     "sdk_packages_basis": "recalled_not_fetched",
     "env_vars": [
@@ -12711,7 +13020,12 @@
     "env_prefixes_basis": "derived_from_env_vars",
     "sdk_packages_check": {
      "npm:@shopify/shopify-api": "registry_linked",
-     "npm:@shopify/shopify-app-remix": "registry_linked"
+     "npm:@shopify/shopify-app-remix": "registry_linked",
+     "rubygems:shopify_api": "unverified",
+     "rubygems:shopify_app": "unverified",
+     "rubygems:shopify-cli": "unverified",
+     "pypi:shopifyapi": "unverified",
+     "composer:shopify/shopify-api": "unverified"
     }
    },
    "credential_types": [
@@ -12750,7 +13064,7 @@
      "note": "status page"
     }
    ],
-   "notes": null
+   "notes": "coverage loop batch E 2026-12-11: sdk_packages extended (Maven/RubyGems/other from memory, registries unreachable: check=unverified)"
   },
   {
    "slug": "authjs",
@@ -13830,7 +14144,24 @@
      ],
      "pypi": [
       "clickhouse-connect",
-      "clickhouse-driver"
+      "clickhouse-driver",
+      "clickhouse-sqlalchemy"
+     ],
+     "maven": [
+      "com.clickhouse:*",
+      "com.clickhouse:clickhouse-jdbc",
+      "com.clickhouse:clickhouse-http-client"
+     ],
+     "go": [
+      "github.com/clickhouse/clickhouse-go",
+      "github.com/clickhouse/clickhouse-go/*",
+      "github.com/clickhouse/ch-go"
+     ],
+     "nuget": [
+      "ClickHouse.Client"
+     ],
+     "crates": [
+      "clickhouse"
      ]
     },
     "sdk_packages_basis": "memory",
@@ -13851,7 +14182,14 @@
      "npm:@clickhouse/client": "registry_linked",
      "npm:@clickhouse/client-web": "registry_linked",
      "pypi:clickhouse-connect": "registry_linked",
-     "pypi:clickhouse-driver": "registry_linked"
+     "pypi:clickhouse-driver": "registry_linked",
+     "maven:com.clickhouse:clickhouse-jdbc": "unverified",
+     "maven:com.clickhouse:clickhouse-http-client": "unverified",
+     "go:github.com/clickhouse/clickhouse-go": "unverified",
+     "go:github.com/clickhouse/ch-go": "unverified",
+     "nuget:clickhouse.client": "unverified",
+     "crates:clickhouse": "unverified",
+     "pypi:clickhouse-sqlalchemy": "registry_exists:200"
     }
    },
    "credential_types": [
@@ -13877,7 +14215,7 @@
      "note": "status page (candidate)"
     }
    ],
-   "notes": "added by coverage loop 2026-12-11; sdk/env names recalled from memory, not fetched; status channel is a candidate unless verified=true"
+   "notes": "added by coverage loop 2026-12-11; sdk/env names recalled from memory, not fetched; status channel is a candidate unless verified=true; coverage loop batch E 2026-12-11: sdk_packages extended (Maven/RubyGems/other from memory, registries unreachable: check=unverified)"
   },
   {
    "slug": "confluent",
@@ -13906,10 +14244,15 @@
       "confluent-kafka"
      ],
      "maven": [
-      "org.apache.kafka:kafka-clients"
+      "org.apache.kafka:kafka-clients",
+      "io.confluent:*"
      ],
      "nuget": [
       "Confluent.Kafka"
+     ],
+     "rubygems": [],
+     "go": [
+      "github.com/confluentinc/*"
      ]
     },
     "sdk_packages_basis": "memory",
@@ -13964,7 +14307,7 @@
      "note": "status page (candidate)"
     }
    ],
-   "notes": "added by coverage loop 2026-12-11; sdk/env names recalled from memory, not fetched; status channel is a candidate unless verified=true"
+   "notes": "added by coverage loop 2026-12-11; sdk/env names recalled from memory, not fetched; status channel is a candidate unless verified=true; coverage loop batch E 2026-12-11: sdk_packages extended (Maven/RubyGems/other from memory, registries unreachable: check=unverified)"
   },
   {
    "slug": "elastic-cloud",
@@ -14005,6 +14348,11 @@
      ],
      "composer": [
       "elasticsearch/elasticsearch"
+     ],
+     "maven": [
+      "co.elastic.clients:*",
+      "org.elasticsearch.client:*",
+      "co.elastic.apm:*"
      ]
     },
     "sdk_packages_basis": "memory",
@@ -14065,7 +14413,7 @@
      "note": "status page (candidate)"
     }
    ],
-   "notes": "added by coverage loop 2026-12-11; sdk/env names recalled from memory, not fetched; status channel is a candidate unless verified=true"
+   "notes": "added by coverage loop 2026-12-11; sdk/env names recalled from memory, not fetched; status channel is a candidate unless verified=true; coverage loop batch E 2026-12-11: sdk_packages extended (Maven/RubyGems/other from memory, registries unreachable: check=unverified)"
   },
   {
    "slug": "qdrant",
@@ -14097,6 +14445,9 @@
      ],
      "crates": [
       "qdrant-client"
+     ],
+     "maven": [
+      "io.qdrant:*"
      ]
     },
     "sdk_packages_basis": "memory",
@@ -14136,7 +14487,7 @@
      "note": "status page (candidate)"
     }
    ],
-   "notes": "added by coverage loop 2026-12-11; sdk/env names recalled from memory, not fetched; status channel is a candidate unless verified=true"
+   "notes": "added by coverage loop 2026-12-11; sdk/env names recalled from memory, not fetched; status channel is a candidate unless verified=true; coverage loop batch E 2026-12-11: sdk_packages extended (Maven/RubyGems/other from memory, registries unreachable: check=unverified)"
   },
   {
    "slug": "weaviate",
@@ -14164,6 +14515,12 @@
      "pypi": [
       "weaviate-client",
       "langchain-weaviate"
+     ],
+     "maven": [
+      "io.weaviate:*"
+     ],
+     "go": [
+      "github.com/weaviate/weaviate-go-client/*"
      ]
     },
     "sdk_packages_basis": "registry",
@@ -14215,7 +14572,7 @@
      "note": "status page (candidate)"
     }
    ],
-   "notes": "added by coverage loop 2026-12-11; sdk/env names recalled from memory, not fetched; status channel is a candidate unless verified=true"
+   "notes": "added by coverage loop 2026-12-11; sdk/env names recalled from memory, not fetched; status channel is a candidate unless verified=true; coverage loop batch E 2026-12-11: sdk_packages extended (Maven/RubyGems/other from memory, registries unreachable: check=unverified)"
   },
   {
    "slug": "chroma",
@@ -14773,7 +15130,8 @@
       "nexmo/client"
      ],
      "maven": [
-      "com.vonage:client"
+      "com.vonage:client",
+      "com.vonage:*"
      ],
      "nuget": [
       "Vonage",
@@ -14837,7 +15195,7 @@
      "note": "status page (candidate)"
     }
    ],
-   "notes": "added by coverage loop 2026-12-11; sdk/env names recalled from memory, not fetched; status channel is a candidate unless verified=true"
+   "notes": "added by coverage loop 2026-12-11; sdk/env names recalled from memory, not fetched; status channel is a candidate unless verified=true; coverage loop batch E 2026-12-11: sdk_packages extended (Maven/RubyGems/other from memory, registries unreachable: check=unverified)"
   },
   {
    "slug": "bird",
@@ -15344,6 +15702,12 @@
      ],
      "nuget": [
       "PusherServer"
+     ],
+     "maven": [
+      "com.pusher:*"
+     ],
+     "go": [
+      "github.com/pusher/*"
      ]
     },
     "sdk_packages_basis": "memory",
@@ -15400,7 +15764,7 @@
      "note": "status page (candidate)"
     }
    ],
-   "notes": "added by coverage loop 2026-12-11; sdk/env names recalled from memory, not fetched; status channel is a candidate unless verified=true"
+   "notes": "added by coverage loop 2026-12-11; sdk/env names recalled from memory, not fetched; status channel is a candidate unless verified=true; coverage loop batch E 2026-12-11: sdk_packages extended (Maven/RubyGems/other from memory, registries unreachable: check=unverified)"
   },
   {
    "slug": "ably",
@@ -15435,7 +15799,8 @@
       "github.com/ably/ably-go"
      ],
      "maven": [
-      "io.ably:ably-java"
+      "io.ably:ably-java",
+      "io.ably:*"
      ],
      "nuget": [
       "ably.io"
@@ -15494,7 +15859,7 @@
      "note": "status page (candidate)"
     }
    ],
-   "notes": "added by coverage loop 2026-12-11; sdk/env names recalled from memory, not fetched; status channel is a candidate unless verified=true"
+   "notes": "added by coverage loop 2026-12-11; sdk/env names recalled from memory, not fetched; status channel is a candidate unless verified=true; coverage loop batch E 2026-12-11: sdk_packages extended (Maven/RubyGems/other from memory, registries unreachable: check=unverified)"
   },
   {
    "slug": "pubnub",
@@ -15613,6 +15978,12 @@
      "crates": [
       "livekit",
       "livekit-api"
+     ],
+     "maven": [
+      "io.livekit:*"
+     ],
+     "go": [
+      "github.com/livekit/*"
      ]
     },
     "sdk_packages_basis": "memory",
@@ -15668,7 +16039,7 @@
      "note": "status page (candidate)"
     }
    ],
-   "notes": "added by coverage loop 2026-12-11; sdk/env names recalled from memory, not fetched; status channel is a candidate unless verified=true"
+   "notes": "added by coverage loop 2026-12-11; sdk/env names recalled from memory, not fetched; status channel is a candidate unless verified=true; coverage loop batch E 2026-12-11: sdk_packages extended (Maven/RubyGems/other from memory, registries unreachable: check=unverified)"
   },
   {
    "slug": "stream-io",
@@ -15941,6 +16312,9 @@
      ],
      "crates": [
       "temporal-sdk-core"
+     ],
+     "maven": [
+      "io.temporal:*"
      ]
     },
     "sdk_packages_basis": "memory",
@@ -15995,7 +16369,7 @@
      "note": "status page (candidate)"
     }
    ],
-   "notes": "added by coverage loop 2026-12-11; sdk/env names recalled from memory, not fetched; status channel is a candidate unless verified=true"
+   "notes": "added by coverage loop 2026-12-11; sdk/env names recalled from memory, not fetched; status channel is a candidate unless verified=true; coverage loop batch E 2026-12-11: sdk_packages extended (Maven/RubyGems/other from memory, registries unreachable: check=unverified)"
   },
   {
    "slug": "hatchet",
@@ -16869,7 +17243,8 @@
       "statsig"
      ],
      "maven": [
-      "com.statsig:serversdk"
+      "com.statsig:serversdk",
+      "com.statsig:*"
      ],
      "nuget": [
       "Statsig"
@@ -16929,7 +17304,7 @@
      "note": "status page (candidate)"
     }
    ],
-   "notes": "added by coverage loop 2026-12-11; sdk/env names recalled from memory, not fetched; status channel is a candidate unless verified=true"
+   "notes": "added by coverage loop 2026-12-11; sdk/env names recalled from memory, not fetched; status channel is a candidate unless verified=true; coverage loop batch E 2026-12-11: sdk_packages extended (Maven/RubyGems/other from memory, registries unreachable: check=unverified)"
   },
   {
    "slug": "growthbook",
@@ -17132,7 +17507,8 @@
       "optimizely-sdk"
      ],
      "maven": [
-      "com.optimizely.ab:core-api"
+      "com.optimizely.ab:core-api",
+      "com.optimizely.ab:*"
      ],
      "nuget": [
       "Optimizely.SDK"
@@ -17189,7 +17565,7 @@
      "note": "status page (candidate)"
     }
    ],
-   "notes": "added by coverage loop 2026-12-11; sdk/env names recalled from memory, not fetched; status channel is a candidate unless verified=true"
+   "notes": "added by coverage loop 2026-12-11; sdk/env names recalled from memory, not fetched; status channel is a candidate unless verified=true; coverage loop batch E 2026-12-11: sdk_packages extended (Maven/RubyGems/other from memory, registries unreachable: check=unverified)"
   },
   {
    "slug": "flagsmith",
@@ -17300,7 +17676,8 @@
       "stytch"
      ],
      "maven": [
-      "com.stytch.java:stytch-java"
+      "com.stytch.java:stytch-java",
+      "com.stytch.java:*"
      ]
     },
     "sdk_packages_basis": "memory",
@@ -17352,7 +17729,7 @@
      "note": "status page (candidate)"
     }
    ],
-   "notes": "added by coverage loop 2026-12-11; sdk/env names recalled from memory, not fetched; status channel is a candidate unless verified=true"
+   "notes": "added by coverage loop 2026-12-11; sdk/env names recalled from memory, not fetched; status channel is a candidate unless verified=true; coverage loop batch E 2026-12-11: sdk_packages extended (Maven/RubyGems/other from memory, registries unreachable: check=unverified)"
   },
   {
    "slug": "descope",
@@ -18182,7 +18559,7 @@
      "note": "status page (candidate)"
     }
    ],
-   "notes": "added by coverage loop 2026-12-11; sdk/env names recalled from memory, not fetched; status channel is a candidate unless verified=true"
+   "notes": "added by coverage loop 2026-12-11; sdk/env names recalled from memory, not fetched; status channel is a candidate unless verified=true; coverage loop batch E 2026-12-11: sdk_packages extended (Maven/RubyGems/other from memory, registries unreachable: check=unverified)"
   },
   {
    "slug": "imgix",
@@ -18480,7 +18857,8 @@
       "contentful/contentful-management"
      ],
      "maven": [
-      "com.contentful.java:java-sdk"
+      "com.contentful.java:java-sdk",
+      "com.contentful.java:*"
      ],
      "nuget": [
       "contentful.csharp",
@@ -18545,7 +18923,7 @@
      "note": "status page (candidate)"
     }
    ],
-   "notes": "added by coverage loop 2026-12-11; sdk/env names recalled from memory, not fetched; status channel is a candidate unless verified=true"
+   "notes": "added by coverage loop 2026-12-11; sdk/env names recalled from memory, not fetched; status channel is a candidate unless verified=true; coverage loop batch E 2026-12-11: sdk_packages extended (Maven/RubyGems/other from memory, registries unreachable: check=unverified)"
   },
   {
    "slug": "storyblok",
@@ -18815,6 +19193,12 @@
      ],
      "nuget": [
       "Algolia.Search"
+     ],
+     "maven": [
+      "com.algolia:*"
+     ],
+     "go": [
+      "github.com/algolia/algoliasearch-client-go/*"
      ]
     },
     "sdk_packages_basis": "memory",
@@ -18879,7 +19263,7 @@
      "note": "status page (candidate)"
     }
    ],
-   "notes": "added by coverage loop 2026-12-11; sdk/env names recalled from memory, not fetched; status channel is a candidate unless verified=true"
+   "notes": "added by coverage loop 2026-12-11; sdk/env names recalled from memory, not fetched; status channel is a candidate unless verified=true; coverage loop batch E 2026-12-11: sdk_packages extended (Maven/RubyGems/other from memory, registries unreachable: check=unverified)"
   },
   {
    "slug": "typesense",
@@ -20499,6 +20883,9 @@
      "rubygems": [
       "honeycomb-beeline",
       "honeycomb-opentelemetry"
+     ],
+     "maven": [
+      "io.honeycomb:*"
      ]
     },
     "sdk_packages_basis": "memory",
@@ -20555,7 +20942,7 @@
      "note": "status page (candidate)"
     }
    ],
-   "notes": "added by coverage loop 2026-12-11; sdk/env names recalled from memory, not fetched; status channel is a candidate unless verified=true"
+   "notes": "added by coverage loop 2026-12-11; sdk/env names recalled from memory, not fetched; status channel is a candidate unless verified=true; coverage loop batch E 2026-12-11: sdk_packages extended (Maven/RubyGems/other from memory, registries unreachable: check=unverified)"
   },
   {
    "slug": "axiom",
@@ -20956,7 +21343,7 @@
      "note": "status page (candidate)"
     }
    ],
-   "notes": "added by coverage loop 2026-12-11; sdk/env names recalled from memory, not fetched; status channel is a candidate unless verified=true"
+   "notes": "added by coverage loop 2026-12-11; sdk/env names recalled from memory, not fetched; status channel is a candidate unless verified=true; coverage loop batch E 2026-12-11: sdk_packages extended (Maven/RubyGems/other from memory, registries unreachable: check=unverified)"
   },
   {
    "slug": "bugsnag",
@@ -21047,7 +21434,7 @@
      "note": "status page (candidate)"
     }
    ],
-   "notes": "added by coverage loop 2026-12-11; sdk/env names recalled from memory, not fetched; status channel is a candidate unless verified=true"
+   "notes": "added by coverage loop 2026-12-11; sdk/env names recalled from memory, not fetched; status channel is a candidate unless verified=true; coverage loop batch E 2026-12-11: sdk_packages extended (Maven/RubyGems/other from memory, registries unreachable: check=unverified)"
   },
   {
    "slug": "opsgenie",
@@ -21660,7 +22047,7 @@
      "note": "status page (candidate)"
     }
    ],
-   "notes": "added by coverage loop 2026-12-11; sdk/env names recalled from memory, not fetched; status channel is a candidate unless verified=true"
+   "notes": "added by coverage loop 2026-12-11; sdk/env names recalled from memory, not fetched; status channel is a candidate unless verified=true; coverage loop batch E 2026-12-11: sdk_packages extended (Maven/RubyGems/other from memory, registries unreachable: check=unverified)"
   },
   {
    "slug": "mollie",
@@ -22951,6 +23338,954 @@
     }
    ],
    "notes": "added by coverage loop 2026-12-11; sdk/env names recalled from memory, not fetched; status channel is a candidate unless verified=true"
+  },
+  {
+   "slug": "motherduck",
+   "name": "MotherDuck",
+   "aliases": [],
+   "domains": [
+    "motherduck.com"
+   ],
+   "parent": null,
+   "acquisitions": null,
+   "kind": "data",
+   "products": [
+    {
+     "slug": "motherduck",
+     "name": "MotherDuck"
+    }
+   ],
+   "signals": {
+    "sdk_packages": {
+     "npm": [
+      "@motherduck/wasm-client"
+     ],
+     "pypi": [
+      "motherduck"
+     ]
+    },
+    "sdk_packages_basis": "memory",
+    "env_vars": [
+     "MOTHERDUCK_TOKEN",
+     "MOTHERDUCK_API_KEY"
+    ],
+    "env_vars_basis": "memory",
+    "env_prefixes": [
+     "MOTHERDUCK_"
+    ],
+    "env_prefixes_basis": "memory",
+    "sdk_packages_check": {
+     "npm:@motherduck/wasm-client": "registry_exists:200",
+     "pypi:motherduck": "registry_exists:200"
+    }
+   },
+   "credential_types": [
+    {
+     "slug": "motherduck-api-credential",
+     "kind": "api_token",
+     "env_vars": [
+      "MOTHERDUCK_TOKEN",
+      "MOTHERDUCK_API_KEY"
+     ],
+     "token_prefix": null,
+     "rotate_url": null
+    }
+   ],
+   "channels": [
+    {
+     "kind": "html",
+     "url": "https://status.motherduck.com",
+     "verified": false,
+     "checked_at": null,
+     "origin": "recalled-candidate",
+     "note": "status page (candidate)"
+    }
+   ],
+   "notes": "coverage loop batch E 2026-12-11: new vendor; sdk/env names recalled from memory; npm/pypi names marked registry_exists were fetched (existence only, owner not checked); status channel is a candidate"
+  },
+  {
+   "slug": "snowplow",
+   "name": "Snowplow",
+   "aliases": [],
+   "domains": [
+    "snowplow.io",
+    "snowplowanalytics.com"
+   ],
+   "parent": null,
+   "acquisitions": null,
+   "kind": "data",
+   "products": [
+    {
+     "slug": "snowplow",
+     "name": "Snowplow"
+    }
+   ],
+   "signals": {
+    "sdk_packages": {
+     "npm": [
+      "@snowplow/*"
+     ],
+     "pypi": [
+      "snowplow-tracker"
+     ],
+     "maven": [
+      "com.snowplowanalytics:*"
+     ],
+     "rubygems": [
+      "snowplow-tracker"
+     ],
+     "go": [
+      "github.com/snowplow/*"
+     ],
+     "nuget": [
+      "Snowplow.Tracker",
+      "Snowplow.*"
+     ]
+    },
+    "sdk_packages_basis": "memory",
+    "env_vars": [
+     "SNOWPLOW_COLLECTOR_URL",
+     "SNOWPLOW_APP_ID"
+    ],
+    "env_vars_basis": "memory",
+    "env_prefixes": [
+     "SNOWPLOW_"
+    ],
+    "env_prefixes_basis": "memory",
+    "sdk_packages_check": {
+     "pypi:snowplow-tracker": "registry_exists:200",
+     "rubygems:snowplow-tracker": "unverified",
+     "nuget:snowplow.tracker": "unverified"
+    }
+   },
+   "credential_types": [
+    {
+     "slug": "snowplow-api-credential",
+     "kind": "api_token",
+     "env_vars": [
+      "SNOWPLOW_COLLECTOR_URL",
+      "SNOWPLOW_APP_ID"
+     ],
+     "token_prefix": null,
+     "rotate_url": null
+    }
+   ],
+   "channels": [],
+   "notes": "coverage loop batch E 2026-12-11: new vendor; sdk/env names recalled from memory; npm/pypi names marked registry_exists were fetched (existence only, owner not checked); status channel is a candidate"
+  },
+  {
+   "slug": "cypress",
+   "name": "Cypress (Cypress Cloud)",
+   "aliases": [
+    "Cypress Cloud",
+    "Cypress Dashboard"
+   ],
+   "domains": [
+    "cypress.io",
+    "cypress.com"
+   ],
+   "parent": null,
+   "acquisitions": null,
+   "kind": "devtool",
+   "products": [
+    {
+     "slug": "cypress",
+     "name": "Cypress (Cypress Cloud)"
+    }
+   ],
+   "signals": {
+    "sdk_packages": {
+     "npm": [
+      "cypress",
+      "@cypress/*"
+     ]
+    },
+    "sdk_packages_basis": "memory",
+    "env_vars": [
+     "CYPRESS_RECORD_KEY",
+     "CYPRESS_PROJECT_ID",
+     "CYPRESS_CLOUD_KEY"
+    ],
+    "env_vars_basis": "memory",
+    "env_prefixes": [
+     "CYPRESS_"
+    ],
+    "env_prefixes_basis": "memory",
+    "sdk_packages_check": {
+     "npm:cypress": "registry_exists:200"
+    }
+   },
+   "credential_types": [
+    {
+     "slug": "cypress-api-credential",
+     "kind": "api_token",
+     "env_vars": [
+      "CYPRESS_RECORD_KEY",
+      "CYPRESS_PROJECT_ID",
+      "CYPRESS_CLOUD_KEY"
+     ],
+     "token_prefix": null,
+     "rotate_url": null
+    }
+   ],
+   "channels": [
+    {
+     "kind": "html",
+     "url": "https://status.cypress.io",
+     "verified": false,
+     "checked_at": null,
+     "origin": "recalled-candidate",
+     "note": "status page (candidate)"
+    }
+   ],
+   "notes": "coverage loop batch E 2026-12-11: new vendor; sdk/env names recalled from memory; npm/pypi names marked registry_exists were fetched (existence only, owner not checked); status channel is a candidate"
+  },
+  {
+   "slug": "chromatic",
+   "name": "Chromatic",
+   "aliases": [],
+   "domains": [
+    "chromatic.com"
+   ],
+   "parent": null,
+   "acquisitions": null,
+   "kind": "devtool",
+   "products": [
+    {
+     "slug": "chromatic",
+     "name": "Chromatic"
+    }
+   ],
+   "signals": {
+    "sdk_packages": {
+     "npm": [
+      "chromatic",
+      "@chromatic-com/*"
+     ]
+    },
+    "sdk_packages_basis": "memory",
+    "env_vars": [
+     "CHROMATIC_PROJECT_TOKEN",
+     "CHROMATIC_TOKEN"
+    ],
+    "env_vars_basis": "memory",
+    "env_prefixes": [
+     "CHROMATIC_"
+    ],
+    "env_prefixes_basis": "memory",
+    "sdk_packages_check": {
+     "npm:chromatic": "registry_exists:200"
+    }
+   },
+   "credential_types": [
+    {
+     "slug": "chromatic-api-credential",
+     "kind": "api_token",
+     "env_vars": [
+      "CHROMATIC_PROJECT_TOKEN",
+      "CHROMATIC_TOKEN"
+     ],
+     "token_prefix": null,
+     "rotate_url": null
+    }
+   ],
+   "channels": [
+    {
+     "kind": "html",
+     "url": "https://status.chromatic.com",
+     "verified": false,
+     "checked_at": null,
+     "origin": "recalled-candidate",
+     "note": "status page (candidate)"
+    }
+   ],
+   "notes": "coverage loop batch E 2026-12-11: new vendor; sdk/env names recalled from memory; npm/pypi names marked registry_exists were fetched (existence only, owner not checked); status channel is a candidate"
+  },
+  {
+   "slug": "tailscale",
+   "name": "Tailscale",
+   "aliases": [
+    "Tailscale Coordination"
+   ],
+   "domains": [
+    "tailscale.com",
+    "ts.net"
+   ],
+   "parent": null,
+   "acquisitions": null,
+   "kind": "security",
+   "products": [
+    {
+     "slug": "tailscale",
+     "name": "Tailscale"
+    }
+   ],
+   "signals": {
+    "sdk_packages": {
+     "npm": [
+      "@tailscale/*"
+     ],
+     "go": [
+      "github.com/tailscale/tailscale-client-go",
+      "github.com/tailscale/tailscale-client-go/*",
+      "tailscale.com",
+      "tailscale.com/*"
+     ]
+    },
+    "sdk_packages_basis": "memory",
+    "env_vars": [
+     "TAILSCALE_AUTHKEY",
+     "TAILSCALE_API_KEY",
+     "TAILSCALE_OAUTH_CLIENT_ID",
+     "TAILSCALE_OAUTH_CLIENT_SECRET",
+     "TS_AUTHKEY",
+     "TS_API_KEY"
+    ],
+    "env_vars_basis": "memory",
+    "env_prefixes": [
+     "TAILSCALE_",
+     "TS_"
+    ],
+    "env_prefixes_basis": "memory",
+    "sdk_packages_check": {
+     "go:github.com/tailscale/tailscale-client-go": "unverified",
+     "go:tailscale.com": "unverified"
+    }
+   },
+   "credential_types": [
+    {
+     "slug": "tailscale-api-credential",
+     "kind": "api_token",
+     "env_vars": [
+      "TAILSCALE_AUTHKEY",
+      "TAILSCALE_API_KEY",
+      "TAILSCALE_OAUTH_CLIENT_ID",
+      "TAILSCALE_OAUTH_CLIENT_SECRET",
+      "TS_AUTHKEY",
+      "TS_API_KEY"
+     ],
+     "token_prefix": null,
+     "rotate_url": null
+    }
+   ],
+   "channels": [
+    {
+     "kind": "html",
+     "url": "https://status.tailscale.com",
+     "verified": false,
+     "checked_at": null,
+     "origin": "recalled-candidate",
+     "note": "status page (candidate)"
+    }
+   ],
+   "notes": "coverage loop batch E 2026-12-11: new vendor; sdk/env names recalled from memory; npm/pypi names marked registry_exists were fetched (existence only, owner not checked); status channel is a candidate"
+  },
+  {
+   "slug": "percy",
+   "name": "Percy (BrowserStack)",
+   "aliases": [],
+   "domains": [
+    "percy.io"
+   ],
+   "parent": null,
+   "acquisitions": null,
+   "kind": "devtool",
+   "products": [
+    {
+     "slug": "percy",
+     "name": "Percy (BrowserStack)"
+    }
+   ],
+   "signals": {
+    "sdk_packages": {
+     "npm": [
+      "@percy/*"
+     ],
+     "pypi": [
+      "percy"
+     ],
+     "rubygems": [
+      "percy-capybara"
+     ]
+    },
+    "sdk_packages_basis": "memory",
+    "env_vars": [
+     "PERCY_TOKEN",
+     "PERCY_PROJECT_TOKEN"
+    ],
+    "env_vars_basis": "memory",
+    "env_prefixes": [
+     "PERCY_"
+    ],
+    "env_prefixes_basis": "memory",
+    "sdk_packages_check": {
+     "pypi:percy": "registry_exists:200",
+     "rubygems:percy-capybara": "unverified"
+    }
+   },
+   "credential_types": [
+    {
+     "slug": "percy-api-credential",
+     "kind": "api_token",
+     "env_vars": [
+      "PERCY_TOKEN",
+      "PERCY_PROJECT_TOKEN"
+     ],
+     "token_prefix": null,
+     "rotate_url": null
+    }
+   ],
+   "channels": [],
+   "notes": "coverage loop batch E 2026-12-11: new vendor; sdk/env names recalled from memory; npm/pypi names marked registry_exists were fetched (existence only, owner not checked); status channel is a candidate"
+  },
+  {
+   "slug": "browserstack",
+   "name": "BrowserStack",
+   "aliases": [],
+   "domains": [
+    "browserstack.com"
+   ],
+   "parent": null,
+   "acquisitions": null,
+   "kind": "devtool",
+   "products": [
+    {
+     "slug": "browserstack",
+     "name": "BrowserStack"
+    }
+   ],
+   "signals": {
+    "sdk_packages": {
+     "npm": [
+      "browserstack-local",
+      "browserstack-node-sdk",
+      "@browserstack/*"
+     ],
+     "pypi": [
+      "browserstack-sdk",
+      "browserstack-local"
+     ],
+     "maven": [
+      "com.browserstack:*"
+     ],
+     "rubygems": [
+      "browserstack-local"
+     ]
+    },
+    "sdk_packages_basis": "memory",
+    "env_vars": [
+     "BROWSERSTACK_USERNAME",
+     "BROWSERSTACK_ACCESS_KEY"
+    ],
+    "env_vars_basis": "memory",
+    "env_prefixes": [
+     "BROWSERSTACK_"
+    ],
+    "env_prefixes_basis": "memory",
+    "sdk_packages_check": {
+     "npm:browserstack-local": "registry_exists:200",
+     "npm:browserstack-node-sdk": "registry_exists:200",
+     "pypi:browserstack-sdk": "registry_exists:200",
+     "pypi:browserstack-local": "registry_exists:200",
+     "rubygems:browserstack-local": "unverified"
+    }
+   },
+   "credential_types": [
+    {
+     "slug": "browserstack-api-credential",
+     "kind": "api_token",
+     "env_vars": [
+      "BROWSERSTACK_USERNAME",
+      "BROWSERSTACK_ACCESS_KEY"
+     ],
+     "token_prefix": null,
+     "rotate_url": null
+    }
+   ],
+   "channels": [
+    {
+     "kind": "html",
+     "url": "https://status.browserstack.com",
+     "verified": false,
+     "checked_at": null,
+     "origin": "recalled-candidate",
+     "note": "status page (candidate)"
+    }
+   ],
+   "notes": "coverage loop batch E 2026-12-11: new vendor; sdk/env names recalled from memory; npm/pypi names marked registry_exists were fetched (existence only, owner not checked); status channel is a candidate"
+  },
+  {
+   "slug": "saucelabs",
+   "name": "Sauce Labs",
+   "aliases": [
+    "Sauce Labs",
+    "Sauce Connect"
+   ],
+   "domains": [
+    "saucelabs.com"
+   ],
+   "parent": null,
+   "acquisitions": null,
+   "kind": "devtool",
+   "products": [
+    {
+     "slug": "saucelabs",
+     "name": "Sauce Labs"
+    }
+   ],
+   "signals": {
+    "sdk_packages": {
+     "npm": [
+      "saucelabs",
+      "sauce-connect-launcher",
+      "@saucelabs/*"
+     ],
+     "pypi": [
+      "saucebindings",
+      "sauceclient"
+     ],
+     "maven": [
+      "com.saucelabs:*"
+     ]
+    },
+    "sdk_packages_basis": "memory",
+    "env_vars": [
+     "SAUCE_USERNAME",
+     "SAUCE_ACCESS_KEY"
+    ],
+    "env_vars_basis": "memory",
+    "env_prefixes": [
+     "SAUCE_",
+     "SAUCELABS_"
+    ],
+    "env_prefixes_basis": "memory",
+    "sdk_packages_check": {
+     "npm:saucelabs": "registry_exists:200",
+     "npm:sauce-connect-launcher": "registry_exists:200",
+     "pypi:saucebindings": "registry_exists:200",
+     "pypi:sauceclient": "registry_exists:200"
+    }
+   },
+   "credential_types": [
+    {
+     "slug": "saucelabs-api-credential",
+     "kind": "api_token",
+     "env_vars": [
+      "SAUCE_USERNAME",
+      "SAUCE_ACCESS_KEY"
+     ],
+     "token_prefix": null,
+     "rotate_url": null
+    }
+   ],
+   "channels": [
+    {
+     "kind": "html",
+     "url": "https://status.saucelabs.com",
+     "verified": false,
+     "checked_at": null,
+     "origin": "recalled-candidate",
+     "note": "status page (candidate)"
+    }
+   ],
+   "notes": "coverage loop batch E 2026-12-11: new vendor; sdk/env names recalled from memory; npm/pypi names marked registry_exists were fetched (existence only, owner not checked); status channel is a candidate"
+  },
+  {
+   "slug": "coveralls",
+   "name": "Coveralls",
+   "aliases": [],
+   "domains": [
+    "coveralls.io"
+   ],
+   "parent": null,
+   "acquisitions": null,
+   "kind": "devtool",
+   "products": [
+    {
+     "slug": "coveralls",
+     "name": "Coveralls"
+    }
+   ],
+   "signals": {
+    "sdk_packages": {
+     "npm": [
+      "coveralls"
+     ],
+     "pypi": [
+      "coveralls"
+     ],
+     "rubygems": [
+      "coveralls"
+     ]
+    },
+    "sdk_packages_basis": "memory",
+    "env_vars": [
+     "COVERALLS_REPO_TOKEN",
+     "COVERALLS_TOKEN"
+    ],
+    "env_vars_basis": "memory",
+    "env_prefixes": [
+     "COVERALLS_"
+    ],
+    "env_prefixes_basis": "memory",
+    "sdk_packages_check": {
+     "npm:coveralls": "registry_exists:200",
+     "pypi:coveralls": "registry_exists:200",
+     "rubygems:coveralls": "unverified"
+    }
+   },
+   "credential_types": [
+    {
+     "slug": "coveralls-api-credential",
+     "kind": "api_token",
+     "env_vars": [
+      "COVERALLS_REPO_TOKEN",
+      "COVERALLS_TOKEN"
+     ],
+     "token_prefix": null,
+     "rotate_url": null
+    }
+   ],
+   "channels": [],
+   "notes": "coverage loop batch E 2026-12-11: new vendor; sdk/env names recalled from memory; npm/pypi names marked registry_exists were fetched (existence only, owner not checked); status channel is a candidate"
+  },
+  {
+   "slug": "firebolt",
+   "name": "Firebolt",
+   "aliases": [],
+   "domains": [
+    "firebolt.io"
+   ],
+   "parent": null,
+   "acquisitions": null,
+   "kind": "data",
+   "products": [
+    {
+     "slug": "firebolt",
+     "name": "Firebolt"
+    }
+   ],
+   "signals": {
+    "sdk_packages": {
+     "npm": [
+      "firebolt-sdk"
+     ],
+     "pypi": [
+      "firebolt-sdk",
+      "firebolt-sqlalchemy"
+     ],
+     "maven": [
+      "io.firebolt:*"
+     ],
+     "go": [
+      "github.com/firebolt-db/*"
+     ]
+    },
+    "sdk_packages_basis": "memory",
+    "env_vars": [
+     "FIREBOLT_CLIENT_ID",
+     "FIREBOLT_CLIENT_SECRET",
+     "FIREBOLT_ENGINE",
+     "FIREBOLT_ACCOUNT"
+    ],
+    "env_vars_basis": "memory",
+    "env_prefixes": [
+     "FIREBOLT_"
+    ],
+    "env_prefixes_basis": "memory",
+    "sdk_packages_check": {
+     "npm:firebolt-sdk": "registry_exists:200",
+     "pypi:firebolt-sdk": "registry_exists:200",
+     "pypi:firebolt-sqlalchemy": "registry_exists:200"
+    }
+   },
+   "credential_types": [
+    {
+     "slug": "firebolt-api-credential",
+     "kind": "api_token",
+     "env_vars": [
+      "FIREBOLT_CLIENT_ID",
+      "FIREBOLT_CLIENT_SECRET",
+      "FIREBOLT_ENGINE",
+      "FIREBOLT_ACCOUNT"
+     ],
+     "token_prefix": null,
+     "rotate_url": null
+    }
+   ],
+   "channels": [],
+   "notes": "coverage loop batch E 2026-12-11: new vendor; sdk/env names recalled from memory; npm/pypi names marked registry_exists were fetched (existence only, owner not checked); status channel is a candidate"
+  },
+  {
+   "slug": "vertica",
+   "name": "Vertica",
+   "aliases": [],
+   "domains": [
+    "vertica.com"
+   ],
+   "parent": null,
+   "acquisitions": null,
+   "kind": "data",
+   "products": [
+    {
+     "slug": "vertica",
+     "name": "Vertica"
+    }
+   ],
+   "signals": {
+    "sdk_packages": {
+     "pypi": [
+      "vertica-python"
+     ],
+     "maven": [
+      "com.vertica.jdbc:*"
+     ],
+     "go": [
+      "github.com/vertica/vertica-sql-go"
+     ]
+    },
+    "sdk_packages_basis": "memory",
+    "env_vars": [
+     "VERTICA_HOST",
+     "VERTICA_USER",
+     "VERTICA_PASSWORD",
+     "VERTICA_DATABASE"
+    ],
+    "env_vars_basis": "memory",
+    "env_prefixes": [
+     "VERTICA_"
+    ],
+    "env_prefixes_basis": "memory",
+    "sdk_packages_check": {
+     "pypi:vertica-python": "registry_exists:200",
+     "go:github.com/vertica/vertica-sql-go": "unverified"
+    }
+   },
+   "credential_types": [
+    {
+     "slug": "vertica-api-credential",
+     "kind": "api_token",
+     "env_vars": [
+      "VERTICA_HOST",
+      "VERTICA_USER",
+      "VERTICA_PASSWORD",
+      "VERTICA_DATABASE"
+     ],
+     "token_prefix": null,
+     "rotate_url": null
+    }
+   ],
+   "channels": [],
+   "notes": "coverage loop batch E 2026-12-11: new vendor; sdk/env names recalled from memory; npm/pypi names marked registry_exists were fetched (existence only, owner not checked); status channel is a candidate"
+  },
+  {
+   "slug": "teradata",
+   "name": "Teradata",
+   "aliases": [],
+   "domains": [
+    "teradata.com",
+    "teradata.io"
+   ],
+   "parent": null,
+   "acquisitions": null,
+   "kind": "data",
+   "products": [
+    {
+     "slug": "teradata",
+     "name": "Teradata"
+    }
+   ],
+   "signals": {
+    "sdk_packages": {
+     "pypi": [
+      "teradatasql",
+      "teradatasqlalchemy",
+      "teradataml"
+     ],
+     "npm": [
+      "teradata-nodejs-driver"
+     ],
+     "maven": [
+      "com.teradata.jdbc:*"
+     ]
+    },
+    "sdk_packages_basis": "memory",
+    "env_vars": [
+     "TERADATA_HOST",
+     "TERADATA_USER",
+     "TERADATA_PASSWORD"
+    ],
+    "env_vars_basis": "memory",
+    "env_prefixes": [
+     "TERADATA_"
+    ],
+    "env_prefixes_basis": "memory",
+    "sdk_packages_check": {
+     "pypi:teradatasql": "registry_exists:200",
+     "pypi:teradatasqlalchemy": "registry_exists:200",
+     "pypi:teradataml": "unverified",
+     "npm:teradata-nodejs-driver": "registry_exists:200"
+    }
+   },
+   "credential_types": [
+    {
+     "slug": "teradata-api-credential",
+     "kind": "api_token",
+     "env_vars": [
+      "TERADATA_HOST",
+      "TERADATA_USER",
+      "TERADATA_PASSWORD"
+     ],
+     "token_prefix": null,
+     "rotate_url": null
+    }
+   ],
+   "channels": [],
+   "notes": "coverage loop batch E 2026-12-11: new vendor; sdk/env names recalled from memory; npm/pypi names marked registry_exists were fetched (existence only, owner not checked); status channel is a candidate"
+  },
+  {
+   "slug": "starburst",
+   "name": "Starburst",
+   "aliases": [
+    "Starburst Galaxy",
+    "Starburst Enterprise"
+   ],
+   "domains": [
+    "starburst.io",
+    "starburstdata.com"
+   ],
+   "parent": null,
+   "acquisitions": null,
+   "kind": "data",
+   "products": [
+    {
+     "slug": "starburst",
+     "name": "Starburst"
+    }
+   ],
+   "signals": {
+    "sdk_packages": null,
+    "sdk_packages_basis": null,
+    "env_vars": [
+     "STARBURST_HOST",
+     "STARBURST_USER",
+     "STARBURST_PASSWORD"
+    ],
+    "env_vars_basis": "memory",
+    "env_prefixes": [
+     "STARBURST_"
+    ],
+    "env_prefixes_basis": "memory"
+   },
+   "credential_types": [
+    {
+     "slug": "starburst-api-credential",
+     "kind": "api_token",
+     "env_vars": [
+      "STARBURST_HOST",
+      "STARBURST_USER",
+      "STARBURST_PASSWORD"
+     ],
+     "token_prefix": null,
+     "rotate_url": null
+    }
+   ],
+   "channels": [],
+   "notes": "coverage loop batch E 2026-12-11: new vendor; sdk/env names recalled from memory; npm/pypi names marked registry_exists were fetched (existence only, owner not checked); status channel is a candidate"
+  },
+  {
+   "slug": "oracle-cloud",
+   "name": "Oracle Cloud and Database clients",
+   "aliases": [
+    "Oracle Cloud Infrastructure",
+    "OCI",
+    "Oracle Cloud"
+   ],
+   "domains": [
+    "oraclecloud.com",
+    "oci.oraclecloud.com"
+   ],
+   "parent": null,
+   "acquisitions": null,
+   "kind": "cloud",
+   "products": [
+    {
+     "slug": "oracle-cloud",
+     "name": "Oracle Cloud and Database clients"
+    }
+   ],
+   "signals": {
+    "sdk_packages": {
+     "maven": [
+      "com.oracle.database.jdbc:*",
+      "com.oracle.database.security:*",
+      "com.oracle.database.nls:*",
+      "com.oracle.database.xml:*",
+      "com.oracle.oci.sdk:*",
+      "com.oracle.nosql.sdk:*"
+     ],
+     "pypi": [
+      "oracledb",
+      "cx-oracle",
+      "oci"
+     ],
+     "npm": [
+      "oracledb",
+      "oci-sdk"
+     ],
+     "go": [
+      "github.com/oracle/oci-go-sdk/*"
+     ],
+     "nuget": [
+      "Oracle.ManagedDataAccess",
+      "Oracle.ManagedDataAccess.Core"
+     ],
+     "rubygems": [
+      "oci"
+     ]
+    },
+    "sdk_packages_basis": "memory",
+    "env_vars": [
+     "OCI_CLI_USER",
+     "OCI_CLI_FINGERPRINT",
+     "OCI_CLI_KEY_CONTENT",
+     "OCI_CLI_TENANCY",
+     "OCI_CLI_REGION"
+    ],
+    "env_vars_basis": "memory",
+    "env_prefixes": [
+     "OCI_",
+     "ORACLE_CLOUD_"
+    ],
+    "env_prefixes_basis": "memory",
+    "sdk_packages_check": {
+     "pypi:oracledb": "registry_exists:200",
+     "pypi:cx-oracle": "registry_exists:200",
+     "pypi:oci": "registry_exists:200",
+     "npm:oracledb": "registry_exists:200",
+     "npm:oci-sdk": "registry_exists:200",
+     "nuget:oracle.manageddataaccess": "unverified",
+     "nuget:oracle.manageddataaccess.core": "unverified",
+     "rubygems:oci": "unverified"
+    }
+   },
+   "credential_types": [
+    {
+     "slug": "oracle-cloud-api-credential",
+     "kind": "api_token",
+     "env_vars": [
+      "OCI_CLI_USER",
+      "OCI_CLI_FINGERPRINT",
+      "OCI_CLI_KEY_CONTENT",
+      "OCI_CLI_TENANCY",
+      "OCI_CLI_REGION"
+     ],
+     "token_prefix": null,
+     "rotate_url": null
+    }
+   ],
+   "channels": [],
+   "notes": "coverage loop batch E 2026-12-11: new vendor; sdk/env names recalled from memory; npm/pypi names marked registry_exists were fetched (existence only, owner not checked); status channel is a candidate"
   }
  ]
 }

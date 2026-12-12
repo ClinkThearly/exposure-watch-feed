@@ -28,6 +28,23 @@ Clients verify every file's sha256 against the manifest. Clients always fetch ev
 
 A later statement with the same `id` supersedes the earlier one (latest `updated_at` wins); a `withdrawal` statement names the withdrawn `id` in `refs`.
 
+## CVE Program records (source `cve-program`)
+- Input: cvelistV5 records changed since the last run, all through api.github.com, one request at a time. Normal path: the commits
+  API (newest 30 commits on main; those after the cursor commit, oldest first, at most 12 a run; each commit's changed
+  `cves/<year>/<n>xxx/CVE-*.json` files), then each record from the contents API. `cves/deltaLog.json` (26 MB) only when there is no
+  cursor, the cursor is older than the commit window or a commit had more files than 3 pages list, and at most once a day. Ids queue
+  newest first; at most 150 records and 120 s a run (`LIMITS["cve_*"]`). The manifest's `sources["cve-program"]` carries `requests`,
+  `path` (commits | deltalog), `backlog`, `skipped` (first 20 ids left), `left_to_osv`, `unresolved_names` and `unresolved`.
+- A record with vendor n/a resolves only by a product name exactly one catalogue product carries (not a generic word, 4+ characters);
+  such statements are always `pending` and never `exploited`.
+- Each CNA `affected` entry resolves to a catalogue product by repository, then package (collectionURL ecosystem + packageName), then
+  vendor + product with the vendor (or its GitHub org) agreeing, then CPE vendor:product. One `vendor_advisory` / `edge_advisory`
+  product (or purl) statement per product, `ranges` from `version` + `lessThan` / `lessThanOrEqual` rows with status `affected`.
+  `normal` when the CNA is the vendor/project or the ranges are structured, else `pending`. Not written when another source (OSV/GHSA,
+  repository advisories, a vendor channel) already states the CVE for that product or its package; deprecated when one does later.
+- CISA ADP SSVC `Exploitation: active` adds an `exploited` statement with the id a CISA KEV statement for the same product would have;
+  when KEV states it, KEV's statement stands. A REJECTED record withdraws what the record stated.
+
 ## Matching rules (client side)
 - purl subjects: delegate to OSV-equivalent range logic already in the collector.
 - product subjects: match against the declared inventory (`inventory/declared.txt` or `.json`) by vendor + product slug (aliases from the catalogue), then version against ranges per train; no version declared → `possible`.

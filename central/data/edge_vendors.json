@@ -3465,7 +3465,39 @@
     "vendor": "nodejs",
     "product": "nodejs"
    }
+  },
+  {
+   "vendor": "Tigera",
+   "product": "Calico",
+   "to": {
+    "vendor": "calico",
+    "product": "calico"
+   }
+  },
+  {
+   "vendor": "Cisco",
+   "product": "ClamAV",
+   "to": {
+    "vendor": "clamav",
+    "product": "clamav"
+   }
+  },
+  {
+   "vendor": "FluentBit",
+   "product": "Fluent Bit",
+   "to": {
+    "vendor": "fluent-bit",
+    "product": "fluent-bit"
+   }
+  },
+  {
+   "vendor": "HAProxy",
+   "product": "HAProxy Kubernetes Ingress Controller",
+   "to": {
+    "vendor": "kubernetes-ingress-haproxy",
+    "product": "kubernetes-ingress-haproxy"
+   }
   }
  ],
- "kev_names_note": "Explicit KEV vendorProject/product spellings the resolver cannot derive (parent brands, renamed products). Public KEV names only."
+ "kev_names_note": "Explicit KEV vendorProject/product spellings the resolver cannot derive (parent brands, renamed products). Public KEV and CVE-record names only (the CVE Program source reads this table too)."
 }

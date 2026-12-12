@@ -5524,7 +5524,10 @@
   {
    "slug": "jupyter",
    "name": "Jupyter Notebook",
-   "aliases": [],
+   "aliases": [
+    "JupyterLab",
+    "Project Jupyter"
+   ],
    "kind": "software",
    "products": [
     {
@@ -5543,6 +5546,10 @@
       "pkg:pypi/jupyterlab",
       "pkg:pypi/notebook",
       "pkg:pypi/jupyter-server"
+     ],
+     "github_repos": [
+      "jupyter/notebook",
+      "jupyterlab/jupyterlab"
      ]
     }
    ],
@@ -11671,14 +11678,11 @@
      "name": "WireGuard",
      "aliases": [
       "wireguard-tools",
-      "wg-easy",
       "wireguard-go"
      ],
      "images": [
       "linuxserver/wireguard",
       "lscr.io/linuxserver/wireguard",
-      "ghcr.io/wg-easy/wg-easy",
-      "weejewel/wg-easy",
       "masipcat/wireguard-go"
      ],
      "github_repo": "WireGuard/wireguard-go",
@@ -11691,8 +11695,6 @@
    "images": [
     "linuxserver/wireguard",
     "lscr.io/linuxserver/wireguard",
-    "ghcr.io/wg-easy/wg-easy",
-    "weejewel/wg-easy",
     "masipcat/wireguard-go"
    ],
    "channels": [
@@ -11708,6 +11710,46 @@
      "verified_by": "channel-report"
     }
    ]
+  },
+  {
+   "slug": "wg-easy",
+   "name": "wg-easy",
+   "aliases": [
+    "WireGuard Easy"
+   ],
+   "kind": "software",
+   "products": [
+    {
+     "slug": "wg-easy",
+     "name": "wg-easy",
+     "aliases": [
+      "WireGuard Easy"
+     ],
+     "images": [
+      "ghcr.io/wg-easy/wg-easy",
+      "weejewel/wg-easy"
+     ],
+     "github_repo": "wg-easy/wg-easy"
+    }
+   ],
+   "github_repo": "wg-easy/wg-easy",
+   "images": [
+    "ghcr.io/wg-easy/wg-easy",
+    "weejewel/wg-easy"
+   ],
+   "channels": [
+    {
+     "kind": "ghsa_repo",
+     "url": "https://api.github.com/repos/wg-easy/wg-easy/security-advisories",
+     "auth": "none",
+     "verified": false,
+     "checked_at": "2026-12-12T14:00:00Z",
+     "repo_checked": "git ls-remote HEAD ok 2026-12-12",
+     "product": "wg-easy",
+     "notes": "GitHub repository advisories for the project's repo. Repo existence checked; endpoint not fetched, so unverified until verify-channels probes it."
+    }
+   ],
+   "notes": "Web UI that runs WireGuard in a container; a separate project from WireGuard (wg-easy/wg-easy). Split out of the wireguard entry 2026-12-12 so its CVEs do not land on WireGuard."
   },
   {
    "slug": "pnpm",

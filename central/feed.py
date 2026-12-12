@@ -48,6 +48,7 @@ import urllib.error
 import urllib.parse
 import urllib.request
 import xml.etree.ElementTree as ET
+from collections import Counter
 from concurrent.futures import FIRST_COMPLETED, ThreadPoolExecutor, wait as futures_wait
 from html.parser import HTMLParser
 from datetime import datetime, timedelta, timezone
@@ -88,6 +89,9 @@ LIMITS = {
     "news_feeds_per_run": 16, "named_org_items": 60,
     "workers": 6, "host_limit": 2, "nodejs_files_per_run": 40, "go_records_per_run": 30, "go_days": 540,
     "kev_osv_per_run": 40, "kev_osv_aliases": 2, "kev_osv_cache": 4000, "kev_osv_bytes": 2 << 20,
+    # CVE Program (cvelistV5): ~3,000 record changes a day, ~60 per 30-minute run; GitHub's API, one request at a time
+    "cve_delta_bytes": 48 << 20, "cve_record_bytes": 1 << 20, "cve_records_per_run": 150, "cve_budget_s": 120, "cve_queue": 3000,
+    "cve_first_hours": 6, "cve_ids_kept": 20000, "cve_commits_page": 30, "cve_commits_per_run": 12, "cve_commit_pages": 3,
 }
 SOURCE_TIMEOUT_S = 30
 RUN_DEADLINE_S = 540             # the job has 12 minutes; setup, cache and deploy need the rest
@@ -1109,15 +1113,28 @@ class Catalogue:
                 return True
         return any(key[0] == vk and to[0] == vslug for key, to in self.kev_names.items())
 
+    def _org_agrees(self, vendor_name, vslug):
+        """True when `vendor_name` is the GitHub organisation of a repository the catalogue lists for vendor `vslug` (a CVE record's
+        vendor is often the project's org: ggml-org / llama.cpp, grafana / Tempo, Apache Software Foundation / Apache Kafka)."""
+        if not hasattr(self, "_orgs"):
+            orgs = {}
+            for repo, (vs, _) in self.repo_images.items():
+                orgs.setdefault(re.sub(r"[^a-z0-9]", "", repo.split("/")[0]), set()).add(vs)
+            self._orgs = orgs
+        raw = str(vendor_name or "").lower()
+        forms = {raw, _KEV_SUFFIX.sub(" ", raw), re.sub(r"\bfoundation\b", " ", _KEV_SUFFIX.sub(" ", raw))}
+        return any(vslug in self._orgs.get(re.sub(r"[^a-z0-9]", "", f), ()) for f in forms if re.sub(r"[^a-z0-9]", "", f))
+
     def _is_saas(self, vslug):
         return self.groups.get(vslug, set()) == {"saas_vendors"}
 
-    def resolve_kev(self, vendor_name, product_name):
+    def resolve_kev(self, vendor_name, product_name, strict=False):
         """(vendor slug, product slug) of the catalogue product a KEV `vendorProject` / `product` pair names, else None. In order:
         the catalogue's `kev_names` table; the vendor and one of its products; a product that leads with another vendor's name
         (F5 "NGINX Plus", Meta "React Server Components"); a unique close spelling of one of the vendor's products. When the KEV
         product names an on-premises edition (CE/EE, Server, Data Center, self-managed), a self-managed product wins over a SaaS
-        entry of the same name."""
+        entry of the same name. `strict` (CVE records, where thousands of plug-ins and add-ons carry a catalogue vendor's name): only a
+        product the catalogue names resolves; no close spelling, no "the vendor's only or own-named product" fallback."""
         vk, pk = norm_name(vendor_name), norm_name(product_name)
         hit = self.kev_names.get((vk, pk)) or self.kev_names.get((vk, "*"))
         if hit:
@@ -1126,12 +1143,12 @@ class Catalogue:
         parts = [x for x in re.split(r"\s+and\s+|\s*[,/;]\s*", str(product_name or ""), flags=re.I) if norm_name(x)]
         if len(parts) > 1 and not re.search(r"\bce\s*/\s*ee\b", str(product_name or ""), re.I):
             for part in parts:                    # "NetScaler ADC and NetScaler Gateway": the first part the catalogue knows
-                found = self._resolve_one(vendor_name, part, onprem)
+                found = self._resolve_one(vendor_name, part, onprem, strict)
                 if found:
                     return found
-        return self._resolve_one(vendor_name, product_name, onprem)
+        return self._resolve_one(vendor_name, product_name, onprem, strict)
 
-    def _resolve_one(self, vendor_name, product_name, onprem):
+    def _resolve_one(self, vendor_name, product_name, onprem, strict=False):
         vk, pk = norm_name(vendor_name), norm_name(product_name)
         found = None
         vslug = self._vendor_of(vendor_name)
@@ -1144,17 +1161,17 @@ class Catalogue:
             for size in range(len(words), 0, -1):
                 lead = " ".join(words[:size])
                 other = self.alias.get(lead)
-                if not other or vslug and other != vslug and slugify(lead) != other:
+                if not other or vslug and other != vslug and slugify(lead) != other and not (strict and self._org_agrees(vendor_name, other)):
                     continue                              # under a known vendor only another vendor's own name leads (F5 "NGINX")
                 rest = " ".join(words[size:])
                 prod = self._product_named(other, pk) or (self._product_named(other, rest) if rest else None)
-                if not prod and self.vendors[other]["products"]:
+                if not prod and self.vendors[other]["products"] and not strict:
                     own = [p for p in self.vendors[other]["products"] if p == other]
                     prod = own[0] if own else (next(iter(self.vendors[other]["products"])) if len(self.vendors[other]["products"]) == 1 else None)
                 if prod:
                     found = (other, prod)
                     break
-        if not found and vslug:
+        if not found and vslug and not strict:
             prod = self._product_named(vslug, product_name, fuzzy=True)
             if not prod and len(self.vendors[vslug]["products"]) == 1:
                 only = next(iter(self.vendors[vslug]["products"].values()))
@@ -1162,7 +1179,7 @@ class Catalogue:
                     prod = only["slug"]                      # a one-product vendor: its product
             if prod:
                 found = (vslug, prod)
-        if found and not self._vendor_agrees(vendor_name, found[0]):
+        if found and not (self._vendor_agrees(vendor_name, found[0]) or strict and self._org_agrees(vendor_name, found[0])):
             return None                               # a product name alone is not enough: the KEV vendorProject must name that vendor too
         if onprem and found and not self._is_saas(found[0]):
             prods = self.vendors[found[0]]["products"]
@@ -1176,7 +1193,58 @@ class Catalogue:
             best = [x for x in pool if x[0] == pool[0][0]] if pool else []
             if len({(b[1], b[2]) for b in best}) == 1:
                 found = (best[0][1], best[0][2])   # GitLab "CE/EE": the self-managed product, not the SaaS entry
+        if strict and found and not (self._vendor_agrees(vendor_name, found[0]) or self._org_agrees(vendor_name, found[0])):
+            return None                               # "hekmon8 / Jenkins-server-mcp": an edition word does not make it Jenkins
         return found
+
+    def product_for_repo(self, url):
+        """(vendor slug, product slug) of the catalogue product whose GitHub repository `url` names (https://github.com/<org>/<repo>,
+        with or without .git or a path after it), else None."""
+        parts = urllib.parse.urlsplit(str(url or "").strip())
+        if (parts.hostname or "").lower() not in ("github.com", "www.github.com"):
+            return None
+        segs = [x for x in parts.path.split("/") if x][:2]
+        if len(segs) != 2:
+            return None
+        repo = f"{segs[0]}/{re.sub(r'[.]git$', '', segs[1])}".lower()
+        return self.repo_images.get(repo) if GH_REPO.match(repo) else None
+
+    def product_for_purl(self, purl):
+        """(vendor slug, product slug) of the catalogue product that is the package `purl` or ships it, else None."""
+        if not hasattr(self, "_purl_index"):
+            idx = {}
+            for vs in sorted(self.vendors):
+                for ps, prod in sorted(self.vendors[vs]["products"].items()):
+                    for pk in ([prod["purl"]] if prod.get("purl") else []) + list(prod.get("packages") or []):
+                        idx.setdefault(pk.lower(), (vs, ps))
+            self._purl_index = idx
+        return self._purl_index.get(str(purl or "").lower())
+
+    def product_by_unique_name(self, name):
+        """(vendor slug, product slug) of the one catalogue product whose name or alias is exactly `name` (normalised), else None:
+        None when two products (or another vendor's name) share it, or it is a generic word (CVE_GENERIC_NAMES) or shorter than 4."""
+        key = norm_name(name)
+        if len(key) < 4 or key in CVE_GENERIC_NAMES or key.isdigit():
+            return None
+        if not hasattr(self, "_name_index"):
+            idx = {}
+            for vs in sorted(self.vendors):
+                for ps, prod in self.vendors[vs]["products"].items():
+                    for n in prod["names"]:
+                        idx.setdefault(n, set()).add((vs, ps))
+            self._name_index = idx
+        owners = self._name_index.get(key) or set()
+        if len(owners) != 1:
+            return None
+        vs, ps = next(iter(owners))
+        if self.alias.get(key, vs) != vs:
+            return None                   # also another vendor's name
+        return vs, ps
+
+    def kind_of(self, vslug):
+        """The statement kind an advisory about vendor `vslug` gets: its edge entry's kind, else vendor_advisory."""
+        entry = next((e for e in self.edge if _slug_of(e) == vslug), None)
+        return _kind_of_edge(entry) if entry else "vendor_advisory"
 
     def product_in_text(self, vslug, text):
         """The vendor's product named in `text` (longest alias wins), else None."""
@@ -1620,6 +1688,416 @@ def src_vulncheck_kev(ctx, sst):
         if page == LIMITS["vulncheck_pages"]:
             status = "partial"
     return {"status": status, "items": items, "changed": changed}
+
+
+# ---- sources: CVE Program records (cvelistV5) ---------------------------------------------------------------------------
+CVE_ID = "cve-program"
+CVE_REPO_API = "https://api.github.com/repos/CVEProject/cvelistV5/contents/"
+CVE_DELTA_URL = CVE_REPO_API + "cves/deltaLog.json"
+CVE_RECORD_URL = "https://www.cve.org/CVERecord?id="
+CVE_RX = re.compile(r"^CVE-(\d{4})-(\d{4,7})$")
+# collectionURL host -> purl type, for a CNA `affected` entry that names a package
+CVE_COLLECTIONS = {"registry.npmjs.org": "npm", "npmjs.com": "npm", "www.npmjs.com": "npm", "pypi.org": "pypi", "pypi.python.org": "pypi",
+                   "repo.maven.apache.org": "maven", "repo1.maven.org": "maven", "central.sonatype.com": "maven", "search.maven.org": "maven",
+                   "rubygems.org": "gem", "crates.io": "cargo", "packagist.org": "composer", "www.nuget.org": "nuget", "nuget.org": "nuget",
+                   "api.nuget.org": "nuget", "pkg.go.dev": "golang", "proxy.golang.org": "golang", "hex.pm": "hex", "repo.hex.pm": "hex",
+                   "pub.dev": "pub"}
+CVE_NO_NAME = frozenset({"", "n a", "na", "unknown", "unspecified", "not applicable", "none", "various", "multiple", "multiple products"})
+CVE_REPO_CNAS = frozenset({"github m"})
+# words that never identify one product on their own (a record with vendor n/a naming only these stays unresolved)
+CVE_GENERIC_NAMES = frozenset("""server agent gateway portal dashboard editor chat router proxy api cms app application client core web
+mail email monitor monitoring manager console studio cloud platform desktop mobile browser plugin plugins extension library sdk cli tool
+tools toolkit framework engine database storage backup firewall vpn scanner operator controller ingress runner worker scheduler registry
+repository wiki forum blog shop store analytics search cache queue broker auth authentication identity sso ldap admin panel service
+services system software firmware kernel driver module package update updater installer launcher viewer player reader converter
+ghost vault outline tempo alloy nomad consul harbor flux prism beam pulse echo mirror bridge signal compass atlas beacon falcon phoenix
+nexus matrix element spark storm hive pinot solr airflow superset""".split())   # CNAs that publish a repository's own maintainers' advisories (GitHub Security Advisories)
+
+
+def cve_path(cve):
+    """cves/<year>/<n // 1000>xxx/<CVE>.json: where cvelistV5 keeps a record. Built from a checked id only, never from a link."""
+    m = CVE_RX.match(cve or "")
+    return f"cves/{m.group(1)}/{int(m.group(2)) // 1000}xxx/{cve}.json" if m else None
+
+
+def cve5_versions(aff):
+    """(ranges, versions) of one CVE JSON 5 `affected` entry: `affected` rows with lessThan / lessThanOrEqual become OSV-style ranges,
+    a plain affected version an exact version, a version written as a comparison ("< 2.3", ">= 1.0, < 1.4") a range. Rows with
+    status unaffected / unknown, wildcards in a bound and free text are left out (the statement is then unstructured)."""
+    ranges, versions = [], []
+    for v in (aff.get("versions") or [])[:100] if isinstance(aff.get("versions"), list) else []:
+        if not isinstance(v, dict) or v.get("status") != "affected":
+            continue
+        ver, lt, lte = (str(v.get(k)).strip() if isinstance(v.get(k), str) else None for k in ("version", "lessThan", "lessThanOrEqual"))
+        if ver and re.match(r"^(?:<=?|>=?)\s*\S", ver) and not lt and not lte:
+            rg, vs = parse_ghsa_range(ver)
+            ranges += rg or []
+            versions += vs or []
+            continue
+        start = ver if ver and VERSION.match(ver) else "0"
+        if lt or lte:
+            bound = lt or lte
+            if bound == "*":
+                if start != "0":
+                    ranges.append({"introduced": start})
+            elif VERSION.match(bound):
+                ranges.append({"introduced": start, ("fixed" if lt else "last_affected"): bound})
+        elif ver and VERSION.match(ver) and ver != "0":
+            versions.append(ver)
+    return ranges, versions
+
+
+def _cpe_pair(cpe):
+    """(vendor, product) of a CPE 2.3 name for an application or OS, else None."""
+    parts = re.split(r"(?<!\\):", str(cpe or ""))
+    if len(parts) < 5 or parts[0] != "cpe" or parts[1] != "2.3" or parts[2] not in ("a", "o", "h"):
+        return None
+    vendor, product = (parts[3].replace("\\", "").replace("_", " "), parts[4].replace("\\", "").replace("_", " "))
+    return (vendor, product) if norm_name(vendor) not in CVE_NO_NAME and norm_name(product) not in CVE_NO_NAME else None
+
+
+def cve_resolve(cat, aff):
+    """(vendor slug, product slug, how) of the catalogue product a CVE `affected` entry names, else (None, None, why). In order: its
+    repository (repo, or collectionURL github.com + packageName), its package (collectionURL ecosystem + packageName), vendor + product
+    with the vendor agreeing (the KEV rule, strict), then each CPE's vendor:product. why is "package" for a package no catalogue
+    product ships (the OSV source covers packages), else "unresolved"."""
+    coll = str(aff.get("collectionURL") or "").strip()
+    host = (urllib.parse.urlsplit(coll).hostname or "").lower()
+    pkg = aff.get("packageName") if isinstance(aff.get("packageName"), str) else ""
+    gh = host in ("github.com", "www.github.com")
+    org_only = gh and len([x for x in urllib.parse.urlsplit(coll).path.split("/") if x]) == 1
+    for url in (aff.get("repo"), f"{coll.rstrip('/')}/{pkg.strip()}" if org_only and pkg else None,
+                f"https://github.com/{pkg.strip()}" if gh and pkg and "/" in pkg else None):
+        pair = cat.product_for_repo(url) if isinstance(url, str) else None
+        if pair:
+            return pair[0], pair[1], "repo"
+    ptype = CVE_COLLECTIONS.get(host)
+    purl = make_purl(ptype, pkg.strip()) if ptype and pkg else None
+    if purl:
+        pair = cat.product_for_purl(purl)
+        if pair:
+            return pair[0], pair[1], "package"
+    vendor, product = clean(aff.get("vendor"), 120), clean(aff.get("product"), 120)
+    if norm_name(vendor) not in CVE_NO_NAME and norm_name(product) not in CVE_NO_NAME:
+        pair = cat.resolve_kev(vendor, product, strict=True)
+        if pair:
+            return pair[0], pair[1], "name"
+    elif not aff.get("cpes") and norm_name(product) not in CVE_NO_NAME:   # vendor n/a: only a unique, specific product name (pending)
+        pair = cat.product_by_unique_name(product)
+        if pair:
+            return pair[0], pair[1], "name-only"
+    for cpe in (aff.get("cpes") or [])[:20] if isinstance(aff.get("cpes"), list) else []:
+        names = _cpe_pair(cpe)
+        pair = cat.resolve_kev(*names, strict=True) if names else None
+        if pair:
+            return pair[0], pair[1], "cpe"
+    pair = cat.product_for_repo(coll) if gh else None   # a component of a catalogued repository (collectionURL is the repo): last
+    if pair:
+        return pair[0], pair[1], "repo"
+    return None, None, "package" if purl else "unresolved"
+
+
+def _cna_is_vendor(cat, cna_names, vslug, how):
+    """True when the CNA that wrote the record is the product's own vendor or project: its short name names the vendor (as the KEV
+    vendor rule reads names), or a repository-advisory CNA published it for the catalogued repository itself."""
+    for name in cna_names:
+        key = norm_name(str(name).replace("_", " "))
+        if not key:
+            continue
+        if cat._vendor_agrees(key, vslug) or slugify(key) == vslug:
+            return True
+        if how == "repo" and key in CVE_REPO_CNAS:
+            return True
+    return False
+
+
+def _cve_exploited_by_adp(rec):
+    """True when the CISA ADP container's SSVC decision points say Exploitation: active."""
+    for adp in ((rec.get("containers") or {}).get("adp") or [])[:10]:
+        if not isinstance(adp, dict) or (adp.get("providerMetadata") or {}).get("shortName") != "CISA-ADP":
+            continue
+        for m in (adp.get("metrics") or [])[:20]:
+            other = m.get("other") if isinstance(m, dict) else None
+            if not isinstance(other, dict) or str(other.get("type") or "").lower() != "ssvc":
+                continue
+            for opt in ((other.get("content") or {}).get("options") or [])[:20] if isinstance(other.get("content"), dict) else []:
+                if isinstance(opt, dict) and str(opt.get("Exploitation") or "").lower() == "active":
+                    return True
+    return False
+
+
+def _cve_covered_index(ledger):
+    """{CVE: {subject key}} of advisories other sources state (OSV/GHSA records, repository advisories, vendor channels), by every
+    ref they carry (their own id and its aliases): a CVE record those already cover adds nothing, and their ranges win."""
+    idx = {}
+    for st in ledger.all().values():
+        if st["kind"] not in ("vendor_advisory", "edge_advisory", "mcp_advisory") or st["status"] in ("withdrawn", "deprecated"):
+            continue
+        if any(e["url"].startswith(CVE_RECORD_URL) for e in st["sources"]):
+            continue
+        for ref in st["refs"]:
+            if ref.startswith("CVE-"):
+                idx.setdefault(ref, set()).add(subject_key(st["subject"]))
+    return idx
+
+
+def _cve_covered(cat, idx, cve, subject):
+    keys = idx.get(cve) or set()
+    if subject_key(subject) in keys:
+        return True
+    return any(f"purl:{pk}" in keys for pk in cat.packages_of(subject) + ([subject["purl"]] if subject.get("purl") else []))
+
+
+def cve_statements(ctx, rec, cve, covered):
+    """Statements one CVE record gives: one advisory per catalogue product its CNA (or, when the CNA names none, the CISA ADP)
+    lists, and an `exploited` statement per product when CISA's ADP says Exploitation: active. Returns (statements, unresolved
+    names, packages left to OSV)."""
+    containers = rec.get("containers") or {}
+    cna = containers.get("cna") if isinstance(containers.get("cna"), dict) else {}
+    meta = rec.get("cveMetadata") or {}
+    cna_names = [x for x in (meta.get("assignerShortName"), (cna.get("providerMetadata") or {}).get("shortName")) if isinstance(x, str)]
+    url = CVE_RECORD_URL + cve
+    text = item_text(cna)
+    desc = next((d.get("value") for d in cna.get("descriptions") or [] if isinstance(d, dict) and str(d.get("lang", "")).startswith("en")), "")
+    quote = clean(cna.get("title")) or clean(desc)
+    sev = [severity_of(m[key].get("baseSeverity")) for c in [cna] + [a for a in containers.get("adp") or [] if isinstance(a, dict)]
+           for m in (c.get("metrics") or [])[:10] if isinstance(m, dict)
+           for key in ("cvssV4_0", "cvssV3_1", "cvssV3_0") if isinstance(m.get(key), dict)]
+    groups, unresolved, left = {}, [], 0
+
+    def take(entries):
+        nonlocal left
+        for aff in entries[:50]:
+            if not isinstance(aff, dict):
+                continue
+            vslug, pslug, how = cve_resolve(ctx.cat, aff)
+            if not vslug:
+                if how == "package":
+                    left += 1
+                else:
+                    names = f"{clean(aff.get('vendor'), 60) or '?'} / {clean(aff.get('product'), 60) or '?'}"
+                    unresolved.append(names)
+                continue
+            subject = ctx.cat.subject_for(vslug, pslug)
+            ranges, versions = cve5_versions(aff)
+            g = groups.setdefault(subject_key(subject), {"subject": subject, "vendor": vslug, "ranges": [], "versions": [], "how": how,
+                                                         "name_only": True})
+            g["name_only"] = g["name_only"] and how == "name-only"
+            g["ranges"] += ranges
+            g["versions"] += versions
+
+    take(cna.get("affected") if isinstance(cna.get("affected"), list) else [])
+    if not groups:                       # the CNA named nothing the catalogue knows: CISA's ADP often adds CPE-ful affected rows
+        for adp in (containers.get("adp") or [])[:10]:
+            if isinstance(adp, dict) and isinstance(adp.get("affected"), list):
+                take(adp["affected"])
+    out = []
+    for key in sorted(groups):
+        g = groups[key]
+        subject = _with_versions(g["subject"], g["ranges"], g["versions"])
+        if _cve_covered(ctx.cat, covered, cve, subject):
+            continue                     # OSV / GHSA / the vendor's own channel already state it, with their ranges
+        structured = bool(subject.get("ranges") or subject.get("versions"))
+        own = _cna_is_vendor(ctx.cat, cna_names, g["vendor"], g["how"])
+        status = "normal" if (structured or own) and not g["name_only"] else "pending"
+        reason = "record names the product without a vendor" if g["name_only"] else "third-party CNA record without structured versions"
+        out.append(statement(source=CVE_ID, kind=ctx.cat.kind_of(g["vendor"]), subject=subject, refs=[cve], primary=cve,
+                             exploited=None, severity=worst(sev), status=status,
+                             reason=None if status == "normal" else reason,
+                             method="structured", sources=[src(url, "vendor" if own else "authoritative", ctx.stamp, quote, text)]))
+    if _cve_exploited_by_adp(rec):
+        for key in sorted(groups):
+            g = groups[key]
+            if g["name_only"]:
+                continue                 # a product named without a vendor is never stated as normal
+            st = statement(source="cisa-kev", kind="exploited", subject=dict(g["subject"], ranges=None, versions=None), refs=[cve],
+                           exploited=True, severity="unknown", status="normal", method="structured",
+                           sources=[src(url, "authoritative", ctx.stamp, clean(desc) or quote, item_text(rec))])
+            old = ctx.ledger.get(st["id"])   # the KEV statement's own id: when KEV lists the CVE, KEV's statement stands
+            if old and any(e["url"] == KEV_URL for e in old["sources"]):
+                continue
+            out.append(st)
+    return out, unresolved, left
+
+
+CVE_COMMITS_URL = "https://api.github.com/repos/CVEProject/cvelistV5/commits"
+CVE_FILE_RX = re.compile(r"^cves/\d{4}/\d{1,4}xxx/(CVE-\d{4}-\d{4,7})\.json$")
+SHA_RX = re.compile(r"^[0-9a-f]{40}$")
+
+
+def _cve_from_delta(ctx, sst, get, floor):
+    """CVE ids (newest first) that cves/deltaLog.json lists as changed after `floor` (an ISO time)."""
+    r = get(CVE_DELTA_URL, limit=LIMITS["cve_delta_bytes"], accept="application/vnd.github.raw+json", conditional=False)
+    log = load_json(r.body)
+    if not isinstance(log, list):
+        raise FetchError("bad_shape")
+    fresh = []
+    for entry in log[:20000]:
+        t = entry.get("fetchTime") if isinstance(entry, dict) else None
+        if not isinstance(t, str) or not ISO.match(t) or t <= floor:
+            continue
+        rows = (entry.get("new") or []) + (entry.get("updated") or []) if isinstance(entry.get("new") or [], list) \
+            and isinstance(entry.get("updated") or [], list) else []
+        for row in rows[:5000]:
+            cid = clean(row.get("cveId"), 30).upper() if isinstance(row, dict) else ""
+            if CVE_RX.match(cid):
+                fresh.append((t, str(row.get("dateUpdated") or ""), cid))
+    return list(dict.fromkeys(cid for _, _, cid in sorted(fresh, reverse=True)))
+
+
+def _cve_changes(ctx, sst, get):
+    """(CVE ids changed since the cursor, newest first; "commits" | "deltalog"; note or None). The commits API is the normal path: the
+    newest LIMITS['cve_commits_page'] commits on main, those after the cursor commit (`head`) read oldest first, at most
+    LIMITS['cve_commits_per_run'] a run, each commit's changed cves/**.json files (up to LIMITS['cve_commit_pages'] pages of 300). The
+    cursor moves past a commit only once its files are read. deltaLog.json (26 MB) is read only when there is no cursor, the cursor
+    is older than the commit window, or a commit was too large to list, and at most once a day."""
+    head = sst.get("head") if isinstance(sst.get("head"), str) and SHA_RX.match(sst["head"]) else None
+    url = f"{CVE_COMMITS_URL}?sha=main&per_page={LIMITS['cve_commits_page']}"
+    rows = load_json(get(url, limit=LIMITS["json_bytes"], accept="application/vnd.github+json", conditional=False).body)
+    if not isinstance(rows, list):
+        raise FetchError("bad_shape")
+    shas = []
+    for row in rows[:100]:
+        sha = row.get("sha") if isinstance(row, dict) else None
+        when = ((row.get("commit") or {}).get("committer") or {}).get("date") if isinstance(row, dict) and isinstance(row.get("commit"), dict) else None
+        if isinstance(sha, str) and SHA_RX.match(sha):
+            shas.append((sha, when if isinstance(when, str) and ISO.match(when) else ""))
+    if not shas:
+        raise FetchError("bad_shape")
+    idx = next((i for i, (sha, _) in enumerate(shas) if sha == head), None)
+    last = sst.get("delta_at") if isinstance(sst.get("delta_at"), str) else None
+    day_ok = last is None or (_age_h(last, ctx.now) or 0) >= 24
+    if (idx is None or sst.get("delta_due")) and day_ok:
+        floor = sst.get("head_at") if head and isinstance(sst.get("head_at"), str) else iso(ctx.now - timedelta(hours=LIMITS["cve_first_hours"]))
+        ids = _cve_from_delta(ctx, sst, get, floor)
+        sst.update(delta_at=ctx.stamp, head=shas[0][0], head_at=shas[0][1])
+        sst.pop("delta_due", None)
+        return ids, "deltalog", None
+    note = None
+    if idx is None:                     # no cursor in the window and deltaLog already read today: take the window we have
+        new, note = shas, "commits_window_gap"
+    else:
+        new = shas[:idx]
+    new = list(reversed(new))           # oldest first, so the cursor only ever moves forward
+    ids = []
+    for k, (sha, when) in enumerate(new):
+        if k >= LIMITS["cve_commits_per_run"]:
+            note = note or "commits_backlog"
+            break
+        files, whole = [], False
+        try:
+            for page in range(1, LIMITS["cve_commit_pages"] + 1):
+                c = load_json(get(f"{CVE_COMMITS_URL}/{sha}?per_page=300&page={page}", limit=LIMITS["json_bytes"],
+                                  accept="application/vnd.github+json", conditional=False).body)
+                fl = c.get("files") if isinstance(c, dict) and isinstance(c.get("files"), list) else None
+                if fl is None:
+                    raise FetchError("bad_shape")
+                files += fl
+                if len(fl) < 300:
+                    whole = True
+                    break
+        except (FetchError, Deadline):
+            note = "commit_fetch_failed"
+            break                       # the cursor stays before this commit: the next run reads it again
+        if not whole:
+            sst["delta_due"] = True     # more files than the pages read: the next allowed deltaLog read fills the gap
+            note = "commit_truncated"
+        for f in files:
+            m = CVE_FILE_RX.match(f.get("filename") or "") if isinstance(f, dict) and isinstance(f.get("filename"), str) else None
+            if m:
+                ids.append(m.group(1))
+        sst["head"], sst["head_at"] = sha, when
+    return list(dict.fromkeys(reversed(ids))), "commits", note
+
+
+def src_cve_program(ctx, sst):
+    """CVE Program records changed since the last run (see _cve_changes for how changes are found: GitHub's commits API on
+    CVEProject/cvelistV5, deltaLog.json as a daily-at-most fallback; every request to api.github.com, one at a time, token there only).
+    Changed ids join a bounded queue, newest first; each run fetches up to LIMITS['cve_records_per_run'] records within
+    LIMITS['cve_budget_s'] seconds. What is left waits for the next run and is named in the run's source status, with the number of
+    requests made. A REJECTED record, or an update that no longer names a product, withdraws what it stated."""
+    budget_end = ctx.fetcher.remaining() - LIMITS["cve_budget_s"]
+    queue = [c for c in (sst.get("queue") or []) if isinstance(c, str) and CVE_RX.match(c)]
+    sst.pop("cursor", None)                 # the deltaLog-only cursor of the first version
+    reqs = [0]
+
+    def get(url, **kw):
+        reqs[0] += 1
+        return ctx.get(url, headers=ctx.github_headers(url), **kw)
+
+    fresh_ids, path, note = _cve_changes(ctx, sst, get)
+    dropped = 0
+    queue = list(dict.fromkeys(fresh_ids + queue))
+    if len(queue) > LIMITS["cve_queue"]:
+        dropped = len(queue) - LIMITS["cve_queue"]
+        queue = queue[:LIMITS["cve_queue"]]
+    ids = sst.get("ids") if isinstance(sst.get("ids"), dict) else {}
+    covered = _cve_covered_index(ctx.ledger)
+    items = changed = done = failed = left_to_osv = 0
+    unresolved, rest, why = Counter(), [], None
+    for n, cve in enumerate(queue):
+        if done >= LIMITS["cve_records_per_run"] or ctx.fetcher.remaining() < budget_end or ctx.fetcher.remaining() < 30:
+            why = "per_run_cap" if done >= LIMITS["cve_records_per_run"] else "skipped_for_time"
+            rest += queue[n:]
+            break
+        url = CVE_REPO_API + cve_path(cve)
+        try:
+            r = get(url, limit=LIMITS["cve_record_bytes"], conditional=False, accept="application/vnd.github.raw+json")
+            rec = load_json(r.body)
+        except Deadline:
+            rest, why = rest + queue[n:], "skipped_for_time"
+            break
+        except FetchError as err:
+            if err.code in ("http_404", "bad_json", "too_large"):
+                done += 1
+                continue                     # not (or no longer) in the list, or not a readable record: nothing to state
+            failed += 1
+            rest.append(cve)
+            if failed >= 3:
+                rest, why = rest + queue[n + 1:], "github_unreachable"
+                break
+            continue
+        done += 1
+        meta = rec.get("cveMetadata") if isinstance(rec, dict) else None
+        if not isinstance(meta, dict) or clean(meta.get("cveId"), 30).upper() != cve or not isinstance(rec.get("containers"), dict):
+            continue                         # malformed, or a record that is not the one asked for
+        if meta.get("state") == "REJECTED":
+            sts, names, left = [], [], 0
+        else:
+            sts, names, left = cve_statements(ctx, rec, cve, covered)
+        unresolved.update(names)
+        left_to_osv += left
+        now_ids = []
+        for st in sts:
+            if valid(st):
+                now_ids.append(st["id"])
+                items += 1
+                changed += ctx.put(st)
+        for sid in set(ids.get(cve) or []) - set(now_ids):   # stated before, not any more
+            changed += ctx.ledger.withdraw(sid, CVE_ID, "rejected by the CVE Program" if meta.get("state") == "REJECTED"
+                                           else "no longer in the CVE record", ctx.stamp, CVE_RECORD_URL + cve, "authoritative")
+        ids.pop(cve, None)
+        if now_ids:
+            ids[cve] = now_ids
+    while len(ids) > LIMITS["cve_ids_kept"]:
+        ids.pop(next(iter(ids)))
+    sst["ids"] = ids
+    sst["queue"] = rest
+    for st in list(ctx.ledger.all().values()):   # an advisory another source now states (with its ranges) supersedes ours
+        if st["kind"] in ("vendor_advisory", "edge_advisory") and st["status"] in ("normal", "pending") and st["refs"] \
+                and any(e["url"].startswith(CVE_RECORD_URL) for e in st["sources"]) and _cve_covered(ctx.cat, covered, st["refs"][0], st["subject"]):
+            changed += ctx.ledger.deprecate(st["id"], "covered by another source", ctx.stamp)
+    out = {"status": "partial" if rest or dropped or note else "ok", "items": items, "changed": changed, "backlog": len(rest),
+           "unresolved_names": sum(unresolved.values()), "unresolved": [f"{k} ({v})" for k, v in unresolved.most_common(200)],
+           "left_to_osv": left_to_osv, "requests": reqs[0], "path": path}
+    if note:
+        out["error"] = note
+    if rest:
+        out["skipped"] = rest[:20]
+        out["error"] = why or "fetch_failed"
+    if dropped:
+        out["error"] = f"queue_overflow:{dropped}"
+    return out
 
 
 # ---- sources: malware (GHSA type=malware + OSV malicious packages) ----------------------------------------------
@@ -3753,6 +4231,8 @@ def source_rank(item):
     sid = item[0]
     if sid in ("cisa-kev", "vulncheck-kev", "kev-packages", "ghsa-malware") or sid.startswith("osv-malicious"):
         return 0
+    if sid == CVE_ID:
+        return 2                    # after the repository advisories and vendor channels that cover the same CVEs with their own ranges
     if sid in (NODEJS_ID, GO_ID):
         return 1
     kind = sid.split(":")[-1]
@@ -3771,12 +4251,13 @@ def source_plan(catalogue, report=None, state=None, news=None, deadline_s=None, 
     GH, OSVH = "api.github.com", "osv-vulnerabilities.storage.googleapis.com"
     for fn, names in ((src_cisa_kev, ("www.cisa.gov", "kev")), (src_vulncheck_kev, (VULNCHECK_HOST, "kev")), (src_kev_packages, ("api.osv.dev", "kev")),
                       (src_ghsa_malware, (GH, "malware")), (src_ghsa_actions, (GH,)), (src_vscode_marketplace, ("main.vscode-cdn.net",)),
-                      (src_ghsa_mcp, (GH,)), (src_nodejs_security_wg, (GH, "raw.githubusercontent.com")), (src_go_vulndb, ("vuln.go.dev",))):
+                      (src_ghsa_mcp, (GH,)), (src_nodejs_security_wg, (GH, "raw.githubusercontent.com")), (src_go_vulndb, ("vuln.go.dev",)),
+                      (src_cve_program, (GH,))):
         lanes(fn, *names)
     plan = [("cisa-kev", src_cisa_kev, None), ("vulncheck-kev", src_vulncheck_kev, None), ("kev-packages", src_kev_packages, None),
             ("ghsa-malware", src_ghsa_malware, None), (ACTIONS_ID, src_ghsa_actions, None),
             (VSCODE_ID, src_vscode_marketplace, None), (MCP_ID, src_ghsa_mcp, None),
-            (NODEJS_ID, src_nodejs_security_wg, None), (GO_ID, src_go_vulndb, None)]
+            (NODEJS_ID, src_nodejs_security_wg, None), (GO_ID, src_go_vulndb, None), (CVE_ID, src_cve_program, None)]
     for eco in MALWARE_ECOSYSTEMS:
         plan.append((f"osv-malicious-{slugify(eco)}", lanes(lambda ctx, sst, eco=eco: src_osv_malicious(ctx, sst, eco), OSVH, "malware"), None))
     info = {}
@@ -3873,7 +4354,10 @@ def run(out_dir, state_dir, now=None, *, data_dir=None, opener=None, llm_opener=
         for k in ("items", "changed", "error", "redirect"):
             if res.get(k) is not None:
                 entry[k] = res[k]
-        for k in ("unresolved_names", "unresolved"):   # KEV names with no catalogue product
+        for k in ("unresolved_names", "unresolved"):   # KEV (and CVE record) names with no catalogue product
+            if res.get(k) is not None:
+                entry[k] = res[k]
+        for k in ("backlog", "skipped", "left_to_osv", "requests", "path"):   # work a bounded source left for the next run, named
             if res.get(k) is not None:
                 entry[k] = res[k]
         sources[sid] = entry

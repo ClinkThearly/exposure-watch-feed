@@ -9038,10 +9038,8 @@
   {
    "vendor": "F5",
    "product": "NGINX Plus",
-   "to": {
-    "vendor": "nginx",
-    "product": "nginx"
-   }
+   "to": null,
+   "basis": "NGINX Plus is F5's commercial build with its own release numbers (R17, R33 P2). A row for it says nothing about which open-source nginx releases are affected; F5's records list NGINX Open Source on its own."
   },
   {
    "vendor": "F5",

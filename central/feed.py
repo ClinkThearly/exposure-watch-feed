@@ -90,7 +90,7 @@ LIMITS = {
     "workers": 6, "host_limit": 2, "nodejs_files_per_run": 40, "go_records_per_run": 30, "go_days": 540,
     "kev_osv_per_run": 40, "kev_osv_aliases": 2, "kev_osv_cache": 4000, "kev_osv_bytes": 2 << 20,
     # CVE Program (cvelistV5): ~3,000 record changes a day, ~60 per 30-minute run; GitHub's API, one request at a time
-    "cve_delta_bytes": 48 << 20, "cve_record_bytes": 1 << 20, "cve_records_per_run": 150, "cve_budget_s": 120, "cve_queue": 3000,
+    "cve_delta_bytes": 48 << 20, "cve_record_bytes": 1 << 20, "cve_records_per_run": 150, "cve_budget_s": 120, "cve_queue": 3000, "cve_pending_per_run": 40, "github_reserve": 250,
     "cve_first_hours": 6, "cve_ids_kept": 20000, "cve_commits_page": 30, "cve_commits_per_run": 12, "cve_commit_pages": 3,
 }
 SOURCE_TIMEOUT_S = 30
@@ -1563,6 +1563,15 @@ def track_full_list(ctx, sst, source, asserted, url, tier):
 
 
 # ---- sources: KEV --------------------------------------------------------------------------------------------------
+# KEV names products, not releases. A package statement made from it with no versions would read as "every version is exploited".
+KEV_NO_VERSIONS = "the exploited list names the product, not its versions"
+
+
+def on_kev(st):
+    """A live exploited statement: normal, or pending only because KEV gave a package no versions (the entry is on the list all the same)."""
+    return st["status"] == "normal" or st["status"] == "pending" and st.get("reason") == KEV_NO_VERSIONS
+
+
 def src_cisa_kev(ctx, sst):
     r = ctx.get(KEV_URL, limit=LIMITS["kev_bytes"], accept="application/json")
     if r.status == 304:
@@ -1587,8 +1596,9 @@ def src_cisa_kev(ctx, sst):
             unresolved.add(f"{vname} / {pname}")
         text = item_text(v)
         quote = v.get("shortDescription") or v.get("vulnerabilityName") or ""
+        bare = subject["type"] == "purl"        # a library the catalogue knows as a package: KEV gives no versions for it
         st = statement(source="cisa-kev", kind="exploited", subject=subject, refs=[cve], exploited=True,
-                       severity="unknown", status="normal", method="structured",
+                       severity="unknown", status="pending" if bare else "normal", reason=KEV_NO_VERSIONS if bare else None, method="structured",
                        sources=[src(KEV_URL, "authoritative", ctx.stamp, clean(quote), text)])
         if valid(st):
             asserted.append(st["id"])
@@ -1630,7 +1640,7 @@ def src_kev_packages(ctx, sst):
     statement with a purl subject, refs = the CVE and its aliases (so a client merges it with the OSV advisory it already
     holds). Lookups are bounded per run (newest KEV entries first) and cached in the source state; a CVE with no package
     record is cached as such. Only CVE ids go to OSV."""
-    kev = sorted((st for st in ctx.ledger.all().values() if st["kind"] == "exploited" and st["status"] == "normal"
+    kev = sorted((st for st in ctx.ledger.all().values() if st["kind"] == "exploited" and on_kev(st)
                   and st["refs"] and any(e["url"] == KEV_URL for e in st["sources"])),
                  key=lambda st: (st.get("first_seen_at") or ctx.stamp, st["refs"][0]), reverse=True)
     cves = list(dict.fromkeys(st["refs"][0] for st in kev if re.fullmatch(r"CVE-\d{4}-\d{4,7}", st["refs"][0])))
@@ -1682,7 +1692,7 @@ def src_kev_packages(ctx, sst):
             subject = {"type": "purl", "purl": purl, "ranges": ranges or None, "versions": versions or None}
             quote = quote_of.get(cve) or cve
             st = statement(source="kev-osv", kind="exploited", subject=subject, refs=[cve] + list(row.get("ids") or []),
-                           primary=cve, exploited=True, severity="unknown", status="normal", method="structured",
+                           primary=cve, exploited=True, severity="unknown", status="normal", method="structured",   # OSV's entry: always with versions (_osv_packages)
                            sources=[src(KEV_URL, "authoritative", ctx.stamp, quote, quote),
                                     src(OSV_API + cve, "authoritative", ctx.stamp, "", "")])
             if valid(st):
@@ -1697,7 +1707,8 @@ def src_kev_packages(ctx, sst):
             quote = quote_of.get(cve) or cve
             st = statement(source="kev-osv", kind="exploited", subject={"type": "purl", "purl": purl, "ranges": None, "versions": None},
                            refs=[cve] + list((cache.get(cve) or {}).get("ids") or []), primary=cve, exploited=True, severity="unknown",
-                           status="normal", method="structured", sources=[src(KEV_URL, "authoritative", ctx.stamp, quote, quote)])
+                           status="pending", reason=KEV_NO_VERSIONS, method="structured",
+                           sources=[src(KEV_URL, "authoritative", ctx.stamp, quote, quote)])
             if valid(st):
                 asserted.append(st["id"])
                 changed += ctx.put(st)
@@ -1720,7 +1731,7 @@ def src_vulncheck_kev(ctx, sst):
     if urllib.parse.urlsplit(VULNCHECK_URL).hostname != VULNCHECK_HOST:
         return {"status": "error", "error": "wrong_host"}
     cisa = {st["refs"][0] for st in ctx.ledger.all().values()
-            if st["kind"] == "exploited" and st["status"] == "normal" and st["refs"]
+            if st["kind"] == "exploited" and on_kev(st) and st["refs"]
             and st["sources"] and st["sources"][0]["tier"] == "authoritative"}
     items = changed = 0
     status = "ok"
@@ -1786,10 +1797,36 @@ def cve_path(cve):
     return f"cves/{m.group(1)}/{int(m.group(2)) // 1000}xxx/{cve}.json" if m else None
 
 
+def _nums(version):
+    return [int(x) for x in re.findall(r"\d+", str(version))[:6]]
+
+
+def cve5_change_ranges(row, start):
+    """Ranges of an open-ended row (lessThan "*") that says in `changes` where it stops: each `unaffected` point is where one release
+    line was fixed (F5: affected from 1.11.4, unaffected at 1.27.4 and at 1.26.3). One point is a plain range. Several are one range
+    per line (_train_ranges), cut at the row's start, plus the stretch from the start to the first fixed line. None when the points
+    do not read or cannot be told apart by line: the row then stays open-ended, as it was before `changes` was read at all."""
+    points = row.get("changes") if isinstance(row.get("changes"), list) else []
+    fixes = list(dict.fromkeys(c["at"].strip() for c in points[:20] if isinstance(c, dict) and c.get("status") == "unaffected"
+                               and isinstance(c.get("at"), str) and VERSION.match(c["at"].strip()) and c["at"].strip()[:1].isdigit()))
+    if len(fixes) == 1:
+        return [{"introduced": start, "fixed": fixes[0]}]
+    lines = _train_ranges(fixes) if len(fixes) > 1 else None
+    if not lines:
+        return None
+    floor = _nums(start) if start != "0" else []
+    lines = [dict(r, introduced=start) if _nums(r["introduced"]) < floor else r for r in lines if _nums(r["fixed"]) > floor]
+    if not lines:
+        return None
+    first = min(lines, key=lambda r: _nums(r["introduced"]))["introduced"]
+    return ([{"introduced": start, "fixed": first}] if floor < _nums(first) else []) + lines
+
+
 def cve5_versions(aff):
     """(ranges, versions) of one CVE JSON 5 `affected` entry: `affected` rows with lessThan / lessThanOrEqual become OSV-style ranges,
-    a plain affected version an exact version, a version written as a comparison ("< 2.3", ">= 1.0, < 1.4") a range. Rows with
-    status unaffected / unknown, wildcards in a bound and free text are left out (the statement is then unstructured)."""
+    a plain affected version an exact version, a version written as a comparison ("< 2.3", ">= 1.0, < 1.4") a range. An open-ended
+    row is closed by its `changes` when they read (cve5_change_ranges). Rows with status unaffected / unknown, wildcards in a bound
+    and free text are left out (the statement is then unstructured)."""
     ranges, versions = [], []
     for v in (aff.get("versions") or [])[:100] if isinstance(aff.get("versions"), list) else []:
         if not isinstance(v, dict) or v.get("status") != "affected":
@@ -1804,7 +1841,10 @@ def cve5_versions(aff):
         if lt or lte:
             bound = lt or lte
             if bound == "*":
-                if start != "0":
+                closed = cve5_change_ranges(v, start)
+                if closed:
+                    ranges += closed
+                elif start != "0":
                     ranges.append({"introduced": start})
             elif VERSION.match(bound):
                 ranges.append({"introduced": start, ("fixed" if lt else "last_affected"): bound})
@@ -1906,10 +1946,12 @@ def _cve_exploited_by_adp(rec):
 
 def _cve_covered_index(ledger):
     """{CVE: {subject key}} of advisories other sources state (OSV/GHSA records, repository advisories, vendor channels), by every
-    ref they carry (their own id and its aliases): a CVE record those already cover adds nothing, and their ranges win."""
+    ref they carry (their own id and its aliases): a CVE record those already cover adds nothing, and their ranges win. A pending
+    statement covers nothing: it is a feed title or a line on a page waiting to be confirmed, and the record is what confirms it
+    (it used to block the record, so a product whose only channel is unstructured never had a confirmed advisory)."""
     idx = {}
     for st in ledger.all().values():
-        if st["kind"] not in ("vendor_advisory", "edge_advisory", "mcp_advisory") or st["status"] in ("withdrawn", "deprecated"):
+        if st["kind"] not in ("vendor_advisory", "edge_advisory", "mcp_advisory") or st["status"] in ("withdrawn", "deprecated", "pending"):
             continue
         if any(e["url"].startswith(CVE_RECORD_URL) for e in st["sources"]):
             continue
@@ -2100,6 +2142,14 @@ def _cve_changes(ctx, sst, get):
     return list(dict.fromkeys(reversed(ids))), "commits", note
 
 
+def pending_cves(ledger, skip):
+    """CVE ids that pending advisories of other sources name, the newest statement's first: the records that can confirm them."""
+    rows = sorted((st for st in ledger.all().values() if st["kind"] in ("vendor_advisory", "edge_advisory", "mcp_advisory")
+                   and st["status"] == "pending" and not any(e["url"].startswith(CVE_RECORD_URL) for e in st["sources"])),
+                  key=lambda st: (st.get("first_seen_at") or "", st["id"]), reverse=True)
+    return [c for c in dict.fromkeys(ref for st in rows for ref in st["refs"] if CVE_RX.match(ref)) if c not in skip]
+
+
 def src_cve_program(ctx, sst):
     """CVE Program records changed since the last run (see _cve_changes for how changes are found: GitHub's commits API on
     CVEProject/cvelistV5, deltaLog.json as a daily-at-most fallback; every request to api.github.com, one at a time, token there only).
@@ -2111,21 +2161,33 @@ def src_cve_program(ctx, sst):
     sst.pop("cursor", None)                 # the deltaLog-only cursor of the first version
     reqs = [0]
 
+    allowance = [None]                      # GitHub's count of requests left this hour, as its last answer gave it
+
     def get(url, **kw):
         reqs[0] += 1
-        return ctx.get(url, headers=ctx.github_headers(url), **kw)
+        r = ctx.get(url, headers=ctx.github_headers(url), **kw)
+        left = str((getattr(r, "headers", None) or {}).get("x-ratelimit-remaining") or "")
+        allowance[0] = int(left) if left.isdigit() else allowance[0]
+        return r
 
     fresh_ids, path, note = _cve_changes(ctx, sst, get)
     dropped = 0
     queue = list(dict.fromkeys(fresh_ids + queue))
+    asked = [c for c in (sst.get("asked") or []) if isinstance(c, str)]
+    # Behind what changed, each asked for once, a few a run: every lookup is a GitHub request, and the job shares one hourly allowance.
+    queue += pending_cves(ctx.ledger, set(asked) | set(queue))[:LIMITS["cve_pending_per_run"]]
     if len(queue) > LIMITS["cve_queue"]:
         dropped = len(queue) - LIMITS["cve_queue"]
         queue = queue[:LIMITS["cve_queue"]]
+    sst["asked"] = list(dict.fromkeys(asked + queue))[-LIMITS["cve_ids_kept"]:]
     ids = sst.get("ids") if isinstance(sst.get("ids"), dict) else {}
     covered = _cve_covered_index(ctx.ledger)
     items = changed = done = failed = left_to_osv = 0
     unresolved, rest, why = Counter(), [], None
     for n, cve in enumerate(queue):
+        if allowance[0] is not None and allowance[0] < LIMITS["github_reserve"]:
+            rest, why = rest + queue[n:], "github_allowance"   # the hour's requests are shared with every GitHub source of the job: leave them theirs
+            break
         if done >= LIMITS["cve_records_per_run"] or ctx.fetcher.remaining() < budget_end or ctx.fetcher.remaining() < 30:
             why = "per_run_cap" if done >= LIMITS["cve_records_per_run"] else "skipped_for_time"
             rest += queue[n:]
@@ -2708,6 +2770,18 @@ HTML_VERSION_WORDS = re.compile(r"security|patch|hotfix|fix(?:es|ed)?\b|vulnerab
 HTML_GENERIC = re.compile(r"^(?:view |all |latest |recent |past |archived? )?(?:security )?(?:advisor(?:y|ies)|bulletins?|updates?|notices?)"
                           r"(?: archive| index| list| overview| page)?$", re.I)
 _HTML_BLOCKS = {"a", "h1", "h2", "h3", "h4", "h5", "li", "td", "p"}
+# An id of a vendor's own shape or a model number (HC-2026-001, DWR-M961, K000139404, MFSA 2026-138), and a date.
+HTML_ID_LIKE = re.compile(r"\b(?=[A-Za-z0-9-]*[A-Za-z])(?=[A-Za-z0-9-]*\d{2})[A-Za-z0-9]+(?:-[A-Za-z0-9]+)+\b|\b[A-Z]{1,6}\d{5,}\b|\b[A-Z]{2,8} \d{4}-\d{1,4}\b")
+HTML_DATE = re.compile(r"\b(?:jan|feb|mar|apr|may|jun|jul|aug|sep|sept|oct|nov|dec)[a-z]*\.? (?:\d{1,2},? )?(?:19|20)\d{2}\b|\b(?:19|20)\d{2}-\d{2}(?:-\d{2})?\b"
+                       r"|\b\d{1,2} (?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]* (?:19|20)\d{2}\b", re.I)
+
+
+def html_names_one(title):
+    """Whether a page entry with no advisory id this job knows still names one advisory: an id of the vendor's own shape or a model
+    number, a full version next to a security word, or a date. With none of these it is the page talking about itself (a heading,
+    a menu, a paragraph on how to report), and nothing could ever confirm it."""
+    return bool(HTML_ID_LIKE.search(title) or HTML_VERSION.search(title) and HTML_VERSION_WORDS.search(title) or HTML_DATE.search(title))
+
 
 
 class _AdvisoryPage(HTMLParser):
@@ -2782,7 +2856,8 @@ def html_candidates(body, base, accept=None):
 def html_advisories(ctx, sst, vslug, kind, ch, url):
     """An advisory listing that is only HTML: fetch it (size-capped, conditional), list its advisory-like entries and
     state the ones not seen before as pending vendor statements. The quote is the entry's own text from the page.
-    Never normal: a page title proves an advisory exists, not what it affects. The first run states only the first
+    Never normal: a page title proves an advisory exists, not what it affects. An entry that names no one advisory (no id, no
+    version, no date: html_names_one) is not stated: it is the page's own headings and prose. The first run states only the first
     few entries (the rest become the baseline)."""
     r = ctx.get(url, limit=LIMITS["html_bytes"], accept="text/html,application/xhtml+xml")
     if r.status == 304:
@@ -2810,6 +2885,9 @@ def html_advisories(ctx, sst, vslug, kind, ch, url):
                            primary=primary, exploited=True if EXPLOITED.search(title) else None, severity="unknown",
                            status="normal", method="rules",
                            sources=[src(link or url, "vendor", ctx.stamp, make_quote(title, around=re.compile(re.escape(snippet))), text)])
+        elif not refs and not html_names_one(title):
+            taken.append(key)        # a heading, a menu, a paragraph about the process: remembered so it is not read again, stated by nothing
+            continue
         else:
             st = statement(source=f"edge:{vslug}:html", kind=kind, subject=subject, refs=refs,
                            primary=primary, exploited=True if EXPLOITED.search(title) else None, severity="unknown",
@@ -4055,12 +4133,17 @@ def _promote(ctx, st, extra):
 
 
 def recheck_rules(ctx):
-    """SaaS statements the rules made from a vendor's own channel in an earlier run, read again by the rules as they are now. The
+    """Statements the rules made in an earlier run, read again by the rules as they are now: entries of HTML advisory pages that
+    name no advisory are withdrawn, and SaaS statements from a vendor's own channel are read again. The
     stored quote is the text the rule matched. A statement the rules no longer keep (the text denies a security incident, or uses
     the word for something else) is withdrawn; if its source still reports it and the full text does carry an incident, the next
     read states it again. Statements that were corroborated or read by the LLM stage, and news items, are left alone."""
     done = 0
     for sid, st in sorted(ctx.ledger.all().items()):
+        if st["status"] == "pending" and st.get("method") == "rules" and st["sources"] and not st["refs"] \
+                and str(st.get("reason") or "").startswith("entry on an HTML advisory page") and not html_names_one(st["sources"][0].get("quote") or ""):
+            done += bool(ctx.ledger.withdraw(sid, "edge:recheck", "page text that names no advisory", ctx.stamp, st["sources"][0]["url"], "vendor"))
+            continue                         # stated before an entry had to name an advisory: headings, menus and paragraphs of advisory pages
         if st["kind"] != "saas_incident" or st.get("method") != "rules" or st["status"] not in ("normal", "pending") or not st["sources"]:
             continue
         first = st["sources"][0]

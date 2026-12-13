@@ -42,6 +42,9 @@ A later statement with the same `id` supersedes the earlier one (latest `updated
   product (or purl) statement per product, `ranges` from `version` + `lessThan` / `lessThanOrEqual` rows with status `affected`.
   `normal` when the CNA is the vendor/project or the ranges are structured, else `pending`. Not written when another source (OSV/GHSA,
   repository advisories, a vendor channel) already states the CVE for that product or its package; deprecated when one does later.
+  A `pending` statement of another source does not count as stating the CVE: the record is what confirms it. The CVE ids that
+  pending advisories name are asked for once each, `LIMITS["cve_pending_per_run"]` a run (`sources["cve-program"]` state `asked`), behind the
+  records that changed.
 - CISA ADP SSVC `Exploitation: active` adds an `exploited` statement with the id a CISA KEV statement for the same product would have;
   when KEV states it, KEV's statement stands. A REJECTED record withdraws what the record stated.
 
@@ -52,3 +55,9 @@ A later statement with the same `id` supersedes the earlier one (latest `updated
   A vendor subject that carries `names`/`domains` and is not in the catalogue matches a repository only when one of its whole names or domain labels equals a token of a vendor-looking signal no catalogue vendor claims (npm scope, SDK-like package stem, Go org, Maven group, credential env-name stem, host, config hint); computed on the runner, never sent. `possible` while pending.
 - extension subjects: match against osquery/MDM extension exports by exact id.
 - `pending` statements never open an issue on their own; they show in the digest as unconfirmed.
+- A `pending` statement is left out by a client when a `normal` one with versions answers it: every CVE it names is stated, with
+  versions, for the same subject (for an advisory that names only a vendor: for a product of that vendor). An advisory answers an
+  advisory, an `exploited` statement answers an `exploited` statement.
+- `exploited` with a purl subject and no versions is `pending` (reason: the exploited list names the product, not its versions):
+  KEV never says which releases. The same CVE with OSV's ranges is a second, `normal` statement (source `kev-osv`).
+- An entry of an HTML advisory page is stated only when it names one advisory (an id, a version next to a security word, a date).

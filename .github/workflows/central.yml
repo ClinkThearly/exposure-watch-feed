@@ -2,8 +2,11 @@
 # that contains central/ and skills/exposure-setup/assets/collector/triage.py. Settings -> Pages -> Source: GitHub Actions.
 #
 # Every 30 minutes: restore state, run central/feed.py, deploy out/ to GitHub Pages, attest v1/manifest.json.
-# Weekly: probe every catalogue channel (feed.py verify-channels); the report is kept in state (the feed reads it to
+# Daily: probe every catalogue channel (feed.py verify-channels); the report is kept in state (the feed reads it to
 # decide which unverified channels to use) and uploaded as an artifact.
+# Weekly, and on request (job: history): a feed run that first checks out the two newest years of the public CVE list
+# (CVEProject/cvelistV5: git over HTTPS from github.com, anonymous, shallow, without history) and reads every record in it
+# (ADR-0011). It runs on a standard runner with a longer deadline; nothing else differs from a feed run.
 # Secrets: none required. Optional: VULNCHECK_TOKEN (sent only to api.vulncheck.com), ANTHROPIC_API_KEY (LLM quote stage).
 # Every action is GitHub's own and pinned by full commit SHA.
 name: exposure-watch-central
@@ -12,12 +15,13 @@ on:
   schedule:
     - cron: "*/30 * * * *"
     - cron: "17 4 * * *"            # daily channel verification (04:17 UTC)
+    - cron: "43 5 * * 0"            # weekly history run (Sunday 05:43 UTC)
   workflow_dispatch:
     inputs:
       job:
-        description: "feed or verify"
+        description: "feed, verify, or history (a feed run that also reads the CVE list's two newest years)"
         type: choice
-        options: [feed, verify]
+        options: [feed, verify, history]
         default: feed
 
 permissions:
@@ -30,12 +34,14 @@ concurrency:
 env:
   FEED_CONTACT: ${{ github.server_url }}/${{ github.repository }}
   FEED_BASE_URL: ${{ vars.FEED_BASE_URL || format('https://{0}.github.io/{1}', github.repository_owner, github.event.repository.name) }}
+  HISTORY: ${{ github.event.schedule == '43 5 * * 0' || (github.event_name == 'workflow_dispatch' && inputs.job == 'history') }}
 
 jobs:
   feed:
-    if: github.event.schedule != '17 4 * * *' && (github.event_name != 'workflow_dispatch' || inputs.job == 'feed')
-    runs-on: ubuntu-slim
-    timeout-minutes: 12
+    if: github.event.schedule != '17 4 * * *' && (github.event_name != 'workflow_dispatch' || inputs.job == 'feed' || inputs.job == 'history')
+    # a history run reads 150,000 files: a standard runner and more time (the same condition as env.HISTORY, which runs-on cannot read)
+    runs-on: ${{ (github.event.schedule == '43 5 * * 0' || (github.event_name == 'workflow_dispatch' && inputs.job == 'history')) && 'ubuntu-latest' || 'ubuntu-slim' }}
+    timeout-minutes: ${{ (github.event.schedule == '43 5 * * 0' || (github.event_name == 'workflow_dispatch' && inputs.job == 'history')) && 45 || 12 }}
     permissions:
       contents: read
       pages: write
@@ -56,12 +62,25 @@ jobs:
           restore-keys: central-state-
       - name: Fetch the published manifest (version floor if the state cache was evicted)
         run: curl -fsS --max-time 20 -o prev-manifest.json "$FEED_BASE_URL/v1/manifest.json" || echo '{}' > prev-manifest.json
+      - name: Check out the public CVE list, its two newest years (history runs only; anonymous, no token in this step)
+        if: env.HISTORY == 'true'
+        run: |
+          set -eu
+          export GIT_TERMINAL_PROMPT=0
+          year=$(date -u +%Y)
+          list="$RUNNER_TEMP/cvelist"
+          git -c credential.helper= -c core.symlinks=false clone --quiet --depth 1 --filter=blob:none --sparse https://github.com/CVEProject/cvelistV5 "$list"
+          git -C "$list" -c credential.helper= -c core.symlinks=false sparse-checkout set --no-cone "/cves/$year/" "/cves/$((year - 1))/"
+          echo "CVE_LIST_DIR=$list" >> "$GITHUB_ENV"
       - name: Run the feed
         env:
           VULNCHECK_TOKEN: ${{ secrets.VULNCHECK_TOKEN }}
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           GITHUB_TOKEN: ${{ github.token }}   # repo advisories; sent only to api.github.com
-        run: python3 -I central/feed.py --out out --state state --data central/data --previous-manifest prev-manifest.json --deadline 540
+        run: |
+          deadline=540
+          if [ "$HISTORY" = true ]; then deadline=1800; fi
+          python3 -I central/feed.py --out out --state state --data central/data --previous-manifest prev-manifest.json --deadline "$deadline" ${CVE_LIST_DIR:+--cve-list "$CVE_LIST_DIR"}
       - name: Save state
         if: always()
         uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0

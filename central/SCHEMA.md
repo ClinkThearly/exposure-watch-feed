@@ -3,7 +3,7 @@
 The central job publishes; every install downloads all files and matches locally. Nothing user-specific is ever published.
 
 ## Layout (served over HTTPS from one origin; GitHub Pages for the cheap version, R2 + Cloudflare later)
-- `v1/manifest.json` — small, re-fetched often (ETag). Fields: `schema: 1`, `version` (monotonic integer), `generated_at`, `expires_at` (generated_at + 24 h; clients refuse an expired or lower-version manifest), `files: [{path, sha256, bytes, kind}]`, `sources: {id: {status, last_ok_at}}`.
+- `v1/manifest.json` — small, re-fetched often (ETag). Fields: `schema: 1`, `version` (monotonic integer), `generated_at`, `expires_at` (generated_at + 24 h; clients refuse an expired or lower-version manifest), `files: [{path, sha256, bytes, kind}]`, `sources: {id: {status, last_ok_at}}` (a source may add what it left undone or, for `cve-program` on a history run, `history`).
 - `v1/events/<yyyy>/<mm>/<dd>/<sha256-prefix>.jsonl.gz` — immutable daily-or-finer bundles of statements, never rewritten; a new bundle per publish.
 - `v1/snapshot/current-<sha256-prefix>.jsonl.gz` — all statements whose status is not withdrawn/deprecated, for new installs; rebuilt daily.
 - `v1/vendors/vendors-<sha256-prefix>.json` — vendor/product catalogue (identity, aliases, signals, credential types, channels, sub-processors).
@@ -24,7 +24,10 @@ Clients verify every file's sha256 against the manifest. Clients always fetch ev
 - `status`: `pending` (single source / automated / LLM-extracted, not yet confirmed) | `normal` | `withdrawn` | `deprecated`; `reason` when not normal.
 - `sources`: `[{url, tier: "authoritative"|"vendor"|"research"|"news"|"social", fetched_at, quote}]` — `quote` ≤ 300 chars, verbatim from the source, checked by code to appear in it.
 - `method`: `structured` (parsed from a machine-readable feed) | `rules` | `rules:named-org` (an organisation named in a news headline; always `pending`) | `rules:corroborated` | `llm:<model>:<prompt-version>`.
-- `first_seen_at`, `updated_at`.
+- `first_seen_at`, `updated_at`: when the feed first recorded the statement and when it last changed it.
+- `published_at` (optional): when the statement's source says it published this. Statements from CVE records carry it (the
+  record's `datePublished`; a time in the future is left out). Where a rule compares times it goes by `published_at` when there
+  is one, else by `first_seen_at`: a record read years after it was published is first seen today and is not today's news.
 
 A later statement with the same `id` supersedes the earlier one (latest `updated_at` wins); a `withdrawal` statement names the withdrawn `id` in `refs`.
 
@@ -50,9 +53,19 @@ A later statement with the same `id` supersedes the earlier one (latest `updated
   names the fix. An open-ended row that starts elsewhere, at a dotted version, is closed by the fixes the entry's closed rows name
   (`open_rows_closed`, the reading of `close_open` below): "from 1.23.0, before *" beside "1.30.0 before 1.30.9" and "1.31.0 before
   1.31.11" is 1.23.0 before 1.30.9, and each maintained line to its own fix. A row from 0 or from a name (R36) is kept as written.
-  The re-check restates a statement published by the earlier reading.
+  The re-check restates a statement published by the earlier reading (last changed before 2026-12-13 09:00 UTC); what the
+  reader states since is left as stated, because its rows may come from several entries of one record.
 - CISA ADP SSVC `Exploitation: active` adds an `exploited` statement with the id a CISA KEV statement for the same product would have;
   when KEV states it, KEV's statement stands. A REJECTED record withdraws what the record stated.
+- History run (ADR-0011): once a week, and when the workflow is dispatched with `job: history`, the workflow makes a shallow,
+  sparse, anonymous git checkout of CVEProject/cvelistV5 holding the two newest years (`cves/<year>/`), and the run is given it
+  (`--cve-list`). After its usual work the source reads every record file there by the same rules: same statements, same ids,
+  same withdrawals. It reads regular files named like that year's records, at most `LIMITS["cve_record_bytes"]` each, never
+  through a link. `sources["cve-program"].history` is `{records, skipped}`, with `failed` when the reader could not take a
+  record (counted, the read goes on) and `stopped` when it ran short of time (the block it stopped before); with either the
+  status is `partial`. Every other run reads changes only.
+- A statement is the CVE source's own when its first source is the record. A repository advisory that a record closed names the
+  record second and still covers its CVE for its product.
 
 ## Repository advisories (sources `edge:<vendor>:ghsa_repo`, `software:<slug>:ghsa_repo`)
 
@@ -96,6 +109,10 @@ the next runs then read that directory's records again and restate them under th
   A vendor subject that carries `names`/`domains` and is not in the catalogue matches a repository only when one of its whole names or domain labels equals a token of a vendor-looking signal no catalogue vendor claims (npm scope, SDK-like package stem, Go org, Maven group, credential env-name stem, host, config hint); computed on the runner, never sent. `possible` while pending.
 - extension subjects: match against osquery/MDM extension exports by exact id.
 - `pending` statements never open an issue on their own; they show in the digest as unconfirmed.
+- A possible match (the version is not known, or the statement has none) is listed while the advisory is news: at most 14 days
+  after `published_at`, or after `first_seen_at` when the statement has no `published_at`. An older one is not listed and not
+  remembered as told; it is counted by asset (`old_possible` in the client's coverage). An exact match and an urgent one are
+  listed whatever the age, and a counted one is listed the run it becomes exact or urgent.
 - A `pending` statement is left out by a client when a `normal` one with versions answers it: every CVE it names is stated, with
   versions, for the same subject (for an advisory that names only a vendor: for a product of that vendor). An advisory answers an
   advisory, an `exploited` statement answers an `exploited` statement.

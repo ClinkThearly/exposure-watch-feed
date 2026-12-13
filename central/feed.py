@@ -92,7 +92,10 @@ LIMITS = {
     "kev_osv_per_run": 40, "kev_osv_aliases": 2, "kev_osv_cache": 4000, "kev_osv_bytes": 2 << 20,
     # CVE Program (cvelistV5): ~3,000 record changes a day, ~60 per 30-minute run; GitHub's API, one request at a time
     "cve_delta_bytes": 48 << 20, "cve_record_bytes": 1 << 20, "cve_records_per_run": 150, "cve_budget_s": 120, "cve_queue": 3000, "cve_pending_per_run": 40, "github_reserve": 250,
-    "cve_open_per_run": 20, "cve_fixes_kept": 3000,   # records asked for the fix of an open-ended range, a run; (CVE, subject) fixes remembered
+    "cve_open_per_run": 20, "cve_fixes_kept": 20000,  # records asked for the fix of an open-ended range, a run; (CVE, subject) fixes remembered
+    # A history run (ADR-0011): the newest years of the list read from a checkout; what each CVE stated is remembered so a later
+    # read can withdraw it (30,000 CVEs state something in two years); the read stops this many seconds before the run's deadline
+    "cve_history_years": 2, "cve_stated_kept": 200000, "cve_history_reserve_s": 120,
     "cve_first_hours": 6, "cve_ids_kept": 20000, "cve_commits_page": 30, "cve_commits_per_run": 12, "cve_commit_pages": 3,
 }
 SOURCE_TIMEOUT_S = 30
@@ -368,7 +371,7 @@ def make_id(source, subject, claim):
 
 
 def statement(*, source, kind, subject, refs, primary=None, exploited=None, severity="unknown", credential_types=(),
-              status="normal", reason=None, sources=(), method="structured"):
+              status="normal", reason=None, sources=(), method="structured", published_at=None):
     refs = [r for r in dict.fromkeys(refs or ()) if isinstance(r, str) and REF.match(r)]
     primary = primary if primary is not None else (refs[0] if refs else "")
     if primary in refs:
@@ -381,6 +384,8 @@ def statement(*, source, kind, subject, refs, primary=None, exploited=None, seve
     }
     if reason and status != "normal":
         st["reason"] = clean(reason, 200)
+    if published_at:    # when its source says it published this (optional): what a time window compares, where first_seen_at is our clock
+        st["published_at"] = published_at
     return st
 
 
@@ -457,7 +462,7 @@ def valid(st):
                 return False
             if not isinstance(e["quote"], str) or len(e["quote"]) > 300 or not ISO.match(e["fetched_at"]):
                 return False
-        for k in ("first_seen_at", "updated_at"):
+        for k in ("first_seen_at", "updated_at", "published_at"):
             if k in st and not ISO.match(st[k]):
                 return False
         return len(canon(st).encode()) <= LIMITS["line_bytes"]
@@ -1516,6 +1521,7 @@ class Ctx:
         self.fetcher, self.ledger, self.cat, self.now, self.env, self.state = fetcher, ledger, catalogue, now, env, state
         self.opener = opener
         self.stamp = iso(now)
+        self.cve_list = None         # a checkout of the CVE list, on a history run only (run() sets it; ADR-0011)
         self.unstructured = []       # (statement, source text) from rules, before the optional LLM stage
         self.lock = threading.RLock()
         self.budget = {"osv_records": LIMITS["osv_records_per_run"], "csaf_docs": LIMITS["csaf_docs_per_run"],
@@ -1999,6 +2005,13 @@ def _cve_exploited_by_adp(rec):
     return False
 
 
+def _from_cve_record(st):
+    """True for a statement the CVE source made: its first source is the record. A repository advisory that a record closed
+    (ADR-0010) cites the record second and is still its own source's statement: until 0.21.16 it counted as the record's, so it
+    covered nothing and the record's own statement came back beside it."""
+    return bool(st["sources"]) and st["sources"][0]["url"].startswith(CVE_RECORD_URL)
+
+
 def _cve_covered_index(ledger):
     """{CVE: {subject key}} of advisories other sources state (OSV/GHSA records, repository advisories, vendor channels), by every
     ref they carry (their own id and its aliases): a CVE record those already cover adds nothing, and their ranges win. A pending
@@ -2008,7 +2021,7 @@ def _cve_covered_index(ledger):
     for st in ledger.all().values():
         if st["kind"] not in ("vendor_advisory", "edge_advisory", "mcp_advisory") or st["status"] in ("withdrawn", "deprecated", "pending"):
             continue
-        if any(e["url"].startswith(CVE_RECORD_URL) for e in st["sources"]):
+        if _from_cve_record(st):
             continue
         for ref in st["refs"]:
             if ref.startswith("CVE-"):
@@ -2037,6 +2050,8 @@ def cve_statements(ctx, rec, cve, covered, closes=None):
     text = item_text(cna)
     desc = next((d.get("value") for d in cna.get("descriptions") or [] if isinstance(d, dict) and str(d.get("lang", "")).startswith("en")), "")
     quote = clean(cna.get("title")) or clean(desc)
+    born = parse_time(meta.get("datePublished"))
+    published = iso(born) if born and born <= ctx.now + timedelta(days=1) else None   # a date in the future is no date
     sev = [severity_of(m[key].get("baseSeverity")) for c in [cna] + [a for a in containers.get("adp") or [] if isinstance(a, dict)]
            for m in (c.get("metrics") or [])[:10] if isinstance(m, dict)
            for key in ("cvssV4_0", "cvssV3_1", "cvssV3_0") if isinstance(m.get(key), dict)]
@@ -2089,7 +2104,7 @@ def cve_statements(ctx, rec, cve, covered, closes=None):
             if not structured else "third-party CNA record that names the product; not confirmed by its vendor"
         out.append(statement(source=CVE_ID, kind=ctx.cat.kind_of(g["vendor"]), subject=subject, refs=[cve], primary=cve,
                              exploited=None, severity=worst(sev), status=status,
-                             reason=None if status == "normal" else reason,
+                             reason=None if status == "normal" else reason, published_at=published,
                              method="structured", sources=[src(url, "vendor" if own else "authoritative" if g["origin"] == "cisa-adp" else "research",
                                                                ctx.stamp, quote, text)]))
     if _cve_exploited_by_adp(rec):
@@ -2206,7 +2221,7 @@ def _cve_changes(ctx, sst, get):
 def pending_cves(ledger, skip):
     """CVE ids that pending advisories of other sources name, the newest statement's first: the records that can confirm them."""
     rows = sorted((st for st in ledger.all().values() if st["kind"] in ("vendor_advisory", "edge_advisory", "mcp_advisory")
-                   and st["status"] == "pending" and not any(e["url"].startswith(CVE_RECORD_URL) for e in st["sources"])),
+                   and st["status"] == "pending" and not _from_cve_record(st)),
                   key=lambda st: (st.get("first_seen_at") or "", st["id"]), reverse=True)
     return _cves_named(rows, skip)
 
@@ -2230,12 +2245,24 @@ def open_cves(ledger, skip):
     return _cves_named(rows, skip)
 
 
-def close_by_record(ctx, cve, closes):
+def _named_by_open(ledger):
+    """{CVE: [ids of the repository advisories that name it second and have an open-ended range]}: whom a record's fixes may
+    close, found once for a run that reads the whole list (close_by_record looks through every statement otherwise)."""
+    idx = {}
+    for st in ledger.all().values():
+        if _open_repo_advisory(st) and st["refs"][1:2] and st["refs"][1].startswith("CVE-"):
+            idx.setdefault(st["refs"][1], []).append(st["id"])
+    return idx
+
+
+def close_by_record(ctx, cve, closes, among=None):
     """Restate the repository advisories that name `cve` and have an open-ended range, closed by the fixes its record names for
     their subject, with the record as a second source: what the advisory's own reader states on its next full read (the same
-    statement, so the two never undo each other). Without this an advisory list that answers 304 would stay as it is."""
+    statement, so the two never undo each other). Without this an advisory list that answers 304 would stay as it is.
+    `among` (_named_by_open) names the advisories to look at; without it every statement is looked at."""
     done = 0
-    for st in sorted(ctx.ledger.all().values(), key=lambda st: st["id"]):
+    rows = ctx.ledger.all().values() if among is None else [st for st in map(ctx.ledger.get, among.get(cve, ())) if st]
+    for st in sorted(rows, key=lambda st: st["id"]):
         entry = closes.get(subject_key(st["subject"])) if cve in st["refs"][1:2] and _open_repo_advisory(st) else None
         again = close_open(st["subject"]["ranges"], entry["fixed"]) if entry else None
         if again and again != st["subject"]["ranges"]:
@@ -2245,12 +2272,54 @@ def close_by_record(ctx, cve, closes):
     return done
 
 
+CVE_NAME_RX = re.compile(r"(CVE-(\d{4})-\d{4,7})\.json")
+
+
+def cve_history(ctx, root, state_record):
+    """Every record of the list's newest LIMITS['cve_history_years'] years, read from a checkout of CVEProject/cvelistV5 at
+    `root` and handed to `state_record`, so by the rules of a record asked for by id: what the list said about catalogue
+    products before the feed began to follow its changes, and whatever a change log missed since. Nothing is fetched here: the
+    workflow puts the checkout there (ADR-0011). Files only: a link, a name that is not that year's record, a file larger than
+    a record may be, or one that is not JSON is counted and skipped. A record the reader fails on is counted (`failed`) and the
+    read goes on. The newest year first. It stops LIMITS['cve_history_reserve_s'] seconds before the run's deadline and names
+    where: the next history run reads the list again from the top, and a record that says what it said changes nothing."""
+    out = {"records": 0, "skipped": 0}
+    for year in range(ctx.now.year, ctx.now.year - LIMITS["cve_history_years"], -1):
+        try:
+            blocks = sorted((e for e in os.scandir(Path(root) / "cves" / str(year)) if e.is_dir(follow_symlinks=False)),
+                            key=lambda e: (len(e.name), e.name), reverse=True)
+        except OSError:
+            continue                         # a year the checkout does not hold
+        for block in blocks:
+            if ctx.fetcher.remaining() < LIMITS["cve_history_reserve_s"]:
+                out["stopped"] = f"{year}/{block.name}"
+                return out
+            for entry in sorted(os.scandir(block.path), key=lambda e: e.name):
+                m = CVE_NAME_RX.fullmatch(entry.name)
+                try:
+                    whole = bool(m) and m.group(2) == str(year) and entry.is_file(follow_symlinks=False) \
+                        and entry.stat(follow_symlinks=False).st_size <= LIMITS["cve_record_bytes"]
+                    rec = load_json(Path(entry.path).read_bytes()) if whole else None
+                except (OSError, FetchError):
+                    rec = None
+                if rec is None:
+                    out["skipped"] += 1
+                    continue
+                out["records"] += 1
+                try:
+                    state_record(m.group(1), rec)
+                except Exception:                # one record the reader cannot take never stops the list; it is counted
+                    out["failed"] = out.get("failed", 0) + 1
+    return out
+
+
 def src_cve_program(ctx, sst):
     """CVE Program records changed since the last run (see _cve_changes for how changes are found: GitHub's commits API on
     CVEProject/cvelistV5, deltaLog.json as a daily-at-most fallback; every request to api.github.com, one at a time, token there only).
     Changed ids join a bounded queue, newest first; each run fetches up to LIMITS['cve_records_per_run'] records within
     LIMITS['cve_budget_s'] seconds. What is left waits for the next run and is named in the run's source status, with the number of
-    requests made. A REJECTED record, or an update that no longer names a product, withdraws what it stated."""
+    requests made. A REJECTED record, or an update that no longer names a product, withdraws what it stated. On a history run
+    (ctx.cve_list: a checkout of the list) every record of the newest years is read after that, by the same rules (cve_history)."""
     budget_end = ctx.fetcher.remaining() - LIMITS["cve_budget_s"]
     queue = [c for c in (sst.get("queue") or []) if isinstance(c, str) and CVE_RX.match(c)]
     sst.pop("cursor", None)                 # the deltaLog-only cursor of the first version
@@ -2286,6 +2355,40 @@ def src_cve_program(ctx, sst):
     covered = _cve_covered_index(ctx.ledger)
     items = changed = done = failed = left_to_osv = 0
     unresolved, rest, why = Counter(), [], None
+    among = None                            # the history read sets it: which advisories a record's fixes may close, found once
+
+    def state_record(cve, rec):
+        """What one record says, stated: its statements put, what it stated before and no longer does withdrawn, the fixes it
+        names for an advisory another source states remembered. The same for a record asked for by id and one read from the list."""
+        nonlocal items, changed, left_to_osv
+        meta = rec.get("cveMetadata") if isinstance(rec, dict) else None
+        if not isinstance(meta, dict) or clean(meta.get("cveId"), 30).upper() != cve or not isinstance(rec.get("containers"), dict):
+            return                           # malformed, or a record that is not the one asked for
+        closes = {}
+        if meta.get("state") == "REJECTED":
+            sts, names, left = [], [], 0
+        else:
+            sts, names, left = cve_statements(ctx, rec, cve, covered, closes)
+        with ctx.lock:                       # readers of other sources look these up while this source runs
+            fixes.pop(cve, None)
+            if closes:
+                fixes[cve] = closes
+        changed += close_by_record(ctx, cve, closes, among) if closes else 0
+        unresolved.update(names)
+        left_to_osv += left
+        now_ids = []
+        for st in sts:
+            if valid(st):
+                now_ids.append(st["id"])
+                items += 1
+                changed += ctx.put(st)
+        for sid in set(ids.get(cve) or []) - set(now_ids):   # stated before, not any more
+            changed += ctx.ledger.withdraw(sid, CVE_ID, "rejected by the CVE Program" if meta.get("state") == "REJECTED"
+                                           else "no longer in the CVE record", ctx.stamp, CVE_RECORD_URL + cve, "authoritative")
+        ids.pop(cve, None)
+        if now_ids:
+            ids[cve] = now_ids
+
     for n, cve in enumerate(queue):
         if allowance[0] is not None and allowance[0] < LIMITS["github_reserve"]:
             rest, why = rest + queue[n:], "github_allowance"   # the hour's requests are shared with every GitHub source of the job: leave them theirs
@@ -2312,34 +2415,12 @@ def src_cve_program(ctx, sst):
                 break
             continue
         done += 1
-        meta = rec.get("cveMetadata") if isinstance(rec, dict) else None
-        if not isinstance(meta, dict) or clean(meta.get("cveId"), 30).upper() != cve or not isinstance(rec.get("containers"), dict):
-            continue                         # malformed, or a record that is not the one asked for
-        closes = {}
-        if meta.get("state") == "REJECTED":
-            sts, names, left = [], [], 0
-        else:
-            sts, names, left = cve_statements(ctx, rec, cve, covered, closes)
-        with ctx.lock:                       # readers of other sources look these up while this source runs
-            fixes.pop(cve, None)
-            if closes:
-                fixes[cve] = closes
-        changed += close_by_record(ctx, cve, closes) if closes else 0
-        unresolved.update(names)
-        left_to_osv += left
-        now_ids = []
-        for st in sts:
-            if valid(st):
-                now_ids.append(st["id"])
-                items += 1
-                changed += ctx.put(st)
-        for sid in set(ids.get(cve) or []) - set(now_ids):   # stated before, not any more
-            changed += ctx.ledger.withdraw(sid, CVE_ID, "rejected by the CVE Program" if meta.get("state") == "REJECTED"
-                                           else "no longer in the CVE record", ctx.stamp, CVE_RECORD_URL + cve, "authoritative")
-        ids.pop(cve, None)
-        if now_ids:
-            ids[cve] = now_ids
-    while len(ids) > LIMITS["cve_ids_kept"]:
+        state_record(cve, rec)
+    history = None
+    if ctx.cve_list is not None:            # a history run: the whole list is at hand, read by the same rules (ADR-0011)
+        among = _named_by_open(ctx.ledger)
+        history = cve_history(ctx, ctx.cve_list, state_record)
+    while len(ids) > LIMITS["cve_stated_kept"]:
         ids.pop(next(iter(ids)))
     sst["ids"] = ids
     sst["queue"] = rest
@@ -2349,11 +2430,14 @@ def src_cve_program(ctx, sst):
         sst["fixes"] = fixes
     for st in list(ctx.ledger.all().values()):   # an advisory another source now states (with its ranges) supersedes ours
         if st["kind"] in ("vendor_advisory", "edge_advisory") and st["status"] in ("normal", "pending") and st["refs"] \
-                and any(e["url"].startswith(CVE_RECORD_URL) for e in st["sources"]) and _cve_covered(ctx.cat, covered, st["refs"][0], st["subject"]):
+                and _from_cve_record(st) and _cve_covered(ctx.cat, covered, st["refs"][0], st["subject"]):
             changed += ctx.ledger.deprecate(st["id"], "covered by another source", ctx.stamp)
     out = {"status": "partial" if rest or dropped or note else "ok", "items": items, "changed": changed, "backlog": len(rest),
            "unresolved_names": sum(unresolved.values()), "unresolved": [f"{k} ({v})" for k, v in unresolved.most_common(200)],
            "left_to_osv": left_to_osv, "requests": reqs[0], "path": path}
+    if history is not None:
+        out["history"] = history
+        out["status"] = "partial" if history.get("stopped") or history.get("failed") else out["status"]
     if note:
         out["error"] = note
     if rest:
@@ -4392,6 +4476,13 @@ def _promote(ctx, st, extra):
     return ctx.put(new)
 
 
+# The CVE reader closes and drops open-ended rows itself since 0.21.14 (live on 2026-12-13, 08:53 UTC). The re-check below is for
+# what was published before that. It reads a statement's rows as one list, and the reader keeps the rows of each `affected`
+# entry apart: on what the reader states now, the re-check would close one entry's open row with the fix of another (6 of
+# 29,683 statements from two years of records, an Erlang application's row closed by an OTP release among them).
+CVE_ROWS_READ_SINCE = "2026-12-13T09:00:00Z"
+
+
 def recheck_rules(ctx):
     """Statements the rules made in an earlier run, read again by the rules as they are now: entries of HTML advisory pages that
     name no advisory are withdrawn, a CVE record's open-ended range that a closed one answers is dropped, a Node.js file that is
@@ -4408,7 +4499,7 @@ def recheck_rules(ctx):
             done += bool(ctx.ledger.withdraw(sid, "nodejs-security-wg:core", "a file of the directory that is not a record", ctx.stamp,
                                              st["sources"][0]["url"], "vendor"))
             continue
-        rows = st["subject"].get("ranges") if st["sources"] and st["sources"][0]["url"].startswith(CVE_RECORD_URL) else None
+        rows = st["subject"].get("ranges") if _from_cve_record(st) and (st.get("updated_at") or "") < CVE_ROWS_READ_SINCE else None
         again = open_rows_closed(open_rows_answered(rows)) if isinstance(rows, list) else rows
         if again != rows:   # a CVE record's open row that a closed row of the same entry answers, or whose fixes the closed rows name
             done += bool(ctx.put(dict(st, subject=_with_versions(st["subject"], again, st["subject"].get("versions")))))
@@ -4427,27 +4518,45 @@ def recheck_rules(ctx):
     return {"status": "ok", "items": done}
 
 
+def _by_cve(snapshot):
+    """{CVE: [the statements that name it]}, in the snapshot's order: the only ones that can corroborate an advisory about that
+    CVE. Every pending advisory used to be held against every statement; with a year of CVE records in the log that is minutes."""
+    idx = {}
+    for st in snapshot:
+        for ref in dict.fromkeys(st.get("refs") or ()):
+            if ref.startswith("CVE-"):
+                idx.setdefault(ref, []).append(st)
+    return idx
+
+
 def corroborate(ctx):
     """Promote pending saas_incident / vendor_advisory statements about a catalogue vendor V to normal, with method
     `rules:corroborated`, in two cases and no other: (a) a source on one of V's own domains whose quote carries an incident
     word (the vendor speaking about itself); (b) a statement from another host (a second channel of V) or a research/news item that
-    names V by catalogue name or alias, each with an incident word, first seen within 72 hours of this one; the corroborating
+    names V by catalogue name or alias, each with an incident word, within 72 hours of this one (by the time its source published
+    it when the statement carries one, else by when the feed first saw it: a record read years after it was published is not
+    this week's news); the corroborating
     sources are added to `sources`. A social source never promotes and never corroborates; a quote that opens like a promotion
     (introducing, announcing, how to, webinar) never counts. Judged on the statements as they stood before this pass, so
     one promotion never corroborates another."""
     allst = ctx.ledger.all()
     snapshot = sorted(allst.values(), key=lambda st: st["id"])
+    by_cve = _by_cve(snapshot)
     done = 0
+    moments = {}
 
     def moment(st):
-        return parse_time(st.get("first_seen_at") or ctx.stamp) or ctx.now
+        if st["id"] not in moments:
+            moments[st["id"]] = parse_time(st.get("published_at") or st.get("first_seen_at") or ctx.stamp) or ctx.now
+        return moments[st["id"]]
 
     def quotes(st, tiers=None):
         return [e for e in st["sources"] if e["tier"] != "social" and (tiers is None or e["tier"] in tiers)]
 
     for st in snapshot:
         if st["status"] == "pending" and st["kind"] in PRODUCT_CORROBORATED_KINDS and st["subject"].get("type") in ("product", "purl"):
-            done += _corroborate_product(ctx, st, snapshot)
+            others = {o["id"]: o for ref in st["refs"] for o in by_cve.get(ref, ())}
+            done += _corroborate_product(ctx, st, [others[k] for k in sorted(others)])
             continue
         if st["status"] != "pending" or st["kind"] not in CORROBORATED_KINDS or st["subject"].get("type") != "vendor":
             continue
@@ -4863,9 +4972,10 @@ def vendor_channel(ctx, sst, vslug, kind, ch, edge):
 
 
 def run(out_dir, state_dir, now=None, *, data_dir=None, opener=None, llm_opener=None, env=None, clock=time.monotonic,
-        deadline_s=RUN_DEADLINE_S, previous_manifest=None, news_sources=None, workers=None):
+        deadline_s=RUN_DEADLINE_S, previous_manifest=None, news_sources=None, workers=None, cve_list=None):
     """One run of the central job. Returns the manifest it published. `news_sources`: a news_sources.json whose news and
-    research feeds are read for named-organisation incidents (None: none)."""
+    research feeds are read for named-organisation incidents (None: none). `cve_list`: a checkout of CVEProject/cvelistV5; with
+    it this is a history run, and the CVE source also reads every record of the list's newest years (None: changes only)."""
     now = (now or datetime.now(timezone.utc)).astimezone(timezone.utc).replace(microsecond=0)
     env = os.environ if env is None else env
     state_dir = Path(state_dir)
@@ -4878,6 +4988,7 @@ def run(out_dir, state_dir, now=None, *, data_dir=None, opener=None, llm_opener=
     started = clock()
     fetcher = Fetcher(opener or default_opener, state["http"], clock, started + float(deadline_s), user_agent(env))
     ctx = Ctx(fetcher=fetcher, ledger=ledger, catalogue=catalogue, now=now, env=env, state=state, opener=opener)
+    ctx.cve_list = Path(cve_list) if cve_list else None
     sources = {}
 
     def record(sid, res, sst):
@@ -4891,7 +5002,7 @@ def run(out_dir, state_dir, now=None, *, data_dir=None, opener=None, llm_opener=
         for k in ("unresolved_names", "unresolved"):   # KEV (and CVE record) names with no catalogue product
             if res.get(k) is not None:
                 entry[k] = res[k]
-        for k in ("backlog", "skipped", "left_to_osv", "requests", "path"):   # work a bounded source left for the next run, named
+        for k in ("backlog", "skipped", "left_to_osv", "requests", "path", "history"):   # work a bounded source left for the next run, named
             if res.get(k) is not None:
                 entry[k] = res[k]
         sources[sid] = entry
@@ -5191,9 +5302,10 @@ def main(argv=None):
     ap.add_argument("--deadline", type=float, default=RUN_DEADLINE_S)
     ap.add_argument("--workers", type=int, default=None, help=f"sources fetched at once (default {LIMITS['workers']}; 1 = one after another)")
     ap.add_argument("--news", default=str(NEWS_SOURCES_PATH), help="news_sources.json for named-organisation incidents ('' = none)")
+    ap.add_argument("--cve-list", default=None, help="a checkout of CVEProject/cvelistV5: also read every record of its newest years (a history run)")
     args = ap.parse_args(argv)
     manifest = run(args.out, args.state, data_dir=args.data, previous_manifest=args.previous_manifest,
-                   deadline_s=args.deadline, news_sources=args.news or None, workers=args.workers)
+                   deadline_s=args.deadline, news_sources=args.news or None, workers=args.workers, cve_list=args.cve_list)
     bad = sorted(k for k, v in manifest["sources"].items() if v["status"] in ("error", "deadline", "skipped_for_time"))
     print(f"[central] version {manifest['version']}: {len(manifest['files'])} files; "
           f"sources not ok: {', '.join(bad) if bad else 'none'}", flush=True)

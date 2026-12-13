@@ -3399,6 +3399,73 @@ def semver_ranges(text):
     return out if out and all(VERSION.match(v) for r in out for v in r.values()) else None
 
 
+def _triple(text):
+    m = re.fullmatch(r"v?(\d{1,6})\.(\d{1,6})\.(\d{1,6})", str(text or "").strip())
+    return tuple(int(x) for x in m.groups()) if m else None
+
+
+def _patched_spans(text):
+    """[(first patched version, end or None)] of a `patched` semver string, as (major, minor, patch) triples: `^22.24.0` and a bare
+    `22.24.0` patch the rest of that major line (of that 0.x line below 1.0), `~22.24.0` the rest of 22.24, `>=24.1.0` everything
+    from there, `>=a <b` that span. None when an alternative is anything else: the caller then states no range at all."""
+    spans = []
+    for alt in str(text).split("||"):
+        toks = re.sub(r"(<=|>=|<|>|=|\^|~)\s+", r"\1", alt.strip()).split()
+        m = re.fullmatch(r"(\^|~|>=|=)?(.+)", toks[0]) if toks else None
+        lo = _triple(m.group(2)) if m else None
+        if lo is None or len(toks) > 2:
+            return None
+        op, hi = m.group(1) or "", None
+        if len(toks) == 2:
+            hi = _triple(toks[1][1:]) if toks[1].startswith("<") and not toks[1].startswith("<=") else None
+            if op != ">=" or hi is None:
+                return None
+        elif op in ("", "=", "^"):
+            hi = (lo[0] + 1, 0, 0) if lo[0] > 0 else (0, lo[1] + 1, 0)
+        elif op == "~":
+            hi = (lo[0], lo[1] + 1, 0)
+        spans.append((lo, hi))
+    return sorted(spans)
+
+
+def patched_cut(ranges, patched):
+    """What a record calls vulnerable (`ranges`, as semver_ranges gives them) without what it calls `patched`. Node.js records
+    name whole lines as vulnerable (22.x) and the first patched release of each line apart (^22.24.0): read alone, the
+    vulnerable field says every 22.x release is affected for ever. A range no patched release falls in is kept as it is (a
+    line that never got a fix). None when `patched` is there and cannot be read, or a bound is not a plain x.y.z."""
+    if not isinstance(patched, str) or not patched.strip():
+        return ranges
+    spans = _patched_spans(patched) if len(patched) <= 400 else None
+    if spans is None or ranges is None:
+        return None
+    out = []
+    for rng in ranges:
+        lo = (0, 0, 0) if rng.get("introduced") in (None, "0") else _triple(rng["introduced"])
+        last = _triple(rng.get("last_affected")) if rng.get("last_affected") else None
+        hi = _triple(rng["fixed"]) if rng.get("fixed") else (last[0], last[1], last[2] + 1) if last else None
+        if lo is None or (rng.get("fixed") or rng.get("last_affected")) and hi is None:
+            return None
+        pieces = [(lo, hi)]
+        for plo, phi in spans:
+            cut = []
+            for a, b in pieces:
+                if (phi is not None and phi <= a) or (b is not None and plo >= b):
+                    cut.append((a, b))          # the patched span lies outside this piece
+                    continue
+                if plo > a:
+                    cut.append((a, plo))
+                if phi is not None and (b is None or phi < b):
+                    cut.append((phi, b))
+            pieces = cut
+        if pieces == [(lo, hi)]:
+            out.append(rng)
+            continue
+        for a, b in pieces:
+            out.append({"introduced": "0" if a == (0, 0, 0) else _fmt(*a), **({"fixed": _fmt(*b)} if b else {})})
+    return out
+
+
+NODEJS_RULE = 2   # raise when a record is read differently: every core record is then read again, and its statement restated
 GH_CONTENTS = "https://api.github.com/repos/nodejs/security-wg/contents/vuln/"
 NODEJS_RAW_PREFIX = "/nodejs/security-wg/"
 _SWG_NAME = re.compile(r"^[A-Za-z0-9_.-]{1,80}\.json$")
@@ -3440,6 +3507,8 @@ def _swg_statement(ctx, kind, name, rec, url):
     refs = [c for c in cves if re.fullmatch(r"CVE-\d{4}-\d{4,7}", c)] + [ident]
     rng_text = rec.get("vulnerable") if kind == "core" else rec.get("vulnerable_versions")
     ranges = semver_ranges(rng_text)
+    if kind == "core":   # `vulnerable` names whole lines; `patched` says where each line's fix starts
+        ranges = patched_cut(ranges, rec.get("patched"))
     overview = clean(rec.get("overview") or rec.get("title") or rec.get("description"), 600)
     if kind == "core":
         subject = ctx.cat.subject_for("nodejs", "nodejs")
@@ -3465,6 +3534,10 @@ def src_nodejs_security_wg(ctx, sst):
     api.github.com only, conditional requests) gives a git sha per file; a file is fetched (from raw.githubusercontent.com) only
     when its sha is new, newest first, LIMITS['nodejs_files_per_run'] a run across both directories."""
     done = sst.setdefault("done", {})
+    if sst.get("rule") != NODEJS_RULE:   # read every core record again, by the rule as it is now (the kept listing still names them)
+        for k in [k for k in done if k.startswith("core/")]:
+            done.pop(k)
+        sst["rule"] = NODEJS_RULE
     budget = LIMITS["nodejs_files_per_run"]
     items = changed = left = 0
     not_modified = True       # no directory gave a usable listing

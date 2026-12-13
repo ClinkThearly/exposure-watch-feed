@@ -48,6 +48,14 @@ A later statement with the same `id` supersedes the earlier one (latest `updated
 - CISA ADP SSVC `Exploitation: active` adds an `exploited` statement with the id a CISA KEV statement for the same product would have;
   when KEV states it, KEV's statement stands. A REJECTED record withdraws what the record stated.
 
+## Node.js core records (source `nodejs-security-wg`)
+
+A record of `vuln/core/` names the lines it calls vulnerable (`22.x || 24.x`) and, in another field, the first patched
+release of each (`^22.24.0 || ^24.24.0`). A statement's ranges are the first field without the second: one range per
+line, from the line's first release to its first patched one. A line with no patched release stays whole. A `patched`
+field that cannot be read gives no range, and the statement is pending. `NODEJS_RULE` in `central/feed.py` is raised
+when this reading changes: the next runs then read every core record again and restate it under its own id.
+
 ## Matching rules (client side)
 - purl subjects: delegate to OSV-equivalent range logic already in the collector.
 - product subjects: match against the declared inventory (`inventory/declared.txt` or `.json`) by vendor + product slug (aliases from the catalogue), then version against ranges per train; no version declared → `possible`.

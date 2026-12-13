@@ -92,6 +92,7 @@ LIMITS = {
     "kev_osv_per_run": 40, "kev_osv_aliases": 2, "kev_osv_cache": 4000, "kev_osv_bytes": 2 << 20,
     # CVE Program (cvelistV5): ~3,000 record changes a day, ~60 per 30-minute run; GitHub's API, one request at a time
     "cve_delta_bytes": 48 << 20, "cve_record_bytes": 1 << 20, "cve_records_per_run": 150, "cve_budget_s": 120, "cve_queue": 3000, "cve_pending_per_run": 40, "github_reserve": 250,
+    "cve_open_per_run": 20, "cve_fixes_kept": 3000,   # records asked for the fix of an open-ended range, a run; (CVE, subject) fixes remembered
     "cve_first_hours": 6, "cve_ids_kept": 20000, "cve_commits_page": 30, "cve_commits_per_run": 12, "cve_commit_pages": 3,
 }
 SOURCE_TIMEOUT_S = 30
@@ -1523,6 +1524,16 @@ class Ctx:
     def get(self, url, **kw):
         return self.fetcher.get(url, **kw)
 
+    def fixes_for(self, cve, subject):
+        """(fixed versions, tier) a CVE record names for `subject`, kept by the CVE source for advisories other sources state
+        (cve_statements): where an open-ended range of theirs stops. ([], None) when the record was not read or names none."""
+        with self.lock:
+            kept = (((self.state.get("sources") or {}).get(CVE_ID) or {}).get("fixes") or {}).get(cve) or {}
+            entry = kept.get(subject_key(subject)) if isinstance(kept, dict) else None
+        if not isinstance(entry, dict) or not isinstance(entry.get("fixed"), list):
+            return [], None
+        return [v for v in entry["fixed"] if isinstance(v, str) and _DOTTED.fullmatch(v)][:20], "vendor" if entry.get("tier") == "vendor" else "research"
+
     def take_reread(self):
         """True while this run may still ask for a list again in full after a rule change; the rest wait for a later run."""
         with self.lock:
@@ -2012,10 +2023,12 @@ def _cve_covered(cat, idx, cve, subject):
     return any(f"purl:{pk}" in keys for pk in cat.packages_of(subject) + ([subject["purl"]] if subject.get("purl") else []))
 
 
-def cve_statements(ctx, rec, cve, covered):
+def cve_statements(ctx, rec, cve, covered, closes=None):
     """Statements one CVE record gives: one advisory per catalogue product its CNA (or, when the CNA names none, the CISA ADP)
     lists, and an `exploited` statement per product when CISA's ADP says Exploitation: active. Returns (statements, unresolved
-    names, packages left to OSV)."""
+    names, packages left to OSV). For a product another source already states, the record adds no statement; when its CNA is
+    the vendor or GitHub (a record numbered from the vendor's own repository advisory), `closes` gets the fixed versions it
+    names, by subject key: where an open-ended range of that other statement stops (ADR-0010)."""
     containers = rec.get("containers") or {}
     cna = containers.get("cna") if isinstance(containers.get("cna"), dict) else {}
     meta = rec.get("cveMetadata") or {}
@@ -2060,10 +2073,13 @@ def cve_statements(ctx, rec, cve, covered):
     for key in sorted(groups):
         g = groups[key]
         subject = _with_versions(g["subject"], g["ranges"], g["versions"])
+        own = g["origin"] == "cna" and (_cna_is_vendor(ctx.cat, cna_names, g["vendor"], g["how"]) or _cna_named(cna_names, g["named"] - {""}))
         if _cve_covered(ctx.cat, covered, cve, subject):
+            fixed = [r["fixed"] for r in subject.get("ranges") or [] if r.get("fixed") and _DOTTED.fullmatch(str(r["fixed"]))]
+            if closes is not None and fixed and (own or g["origin"] == "cna" and GITHUB_CNA in cna_names):
+                closes[key] = {"fixed": list(dict.fromkeys(fixed))[:20], "tier": "vendor" if own else "research"}
             continue                     # OSV / GHSA / the vendor's own channel already state it, with their ranges
         structured = bool(subject.get("ranges") or subject.get("versions"))
-        own = g["origin"] == "cna" and (_cna_is_vendor(ctx.cat, cna_names, g["vendor"], g["how"]) or _cna_named(cna_names, g["named"] - {""}))
         # Who says so decides. The vendor's own CNA is believed. Any other CNA only names the product: its record is normal when it
         # has versions AND identifies the product by something that resolves (its repository, its package) or the row is CISA's own
         # (ADP); a product reached by its name or a CPE the CNA wrote is a claim to corroborate, whatever versions it lists.
@@ -2097,6 +2113,7 @@ def cve_statements(ctx, rec, cve, covered):
 
 
 CVE_COMMITS_URL = "https://api.github.com/repos/CVEProject/cvelistV5/commits"
+GITHUB_CNA = "GitHub_M"   # GitHub numbers a CVE from a repository advisory at its maintainers' request: the record restates that advisory
 CVE_FILE_RX = re.compile(r"^cves/\d{4}/\d{1,4}xxx/(CVE-\d{4}-\d{4,7})\.json$")
 SHA_RX = re.compile(r"^[0-9a-f]{40}$")
 
@@ -2191,7 +2208,41 @@ def pending_cves(ledger, skip):
     rows = sorted((st for st in ledger.all().values() if st["kind"] in ("vendor_advisory", "edge_advisory", "mcp_advisory")
                    and st["status"] == "pending" and not any(e["url"].startswith(CVE_RECORD_URL) for e in st["sources"])),
                   key=lambda st: (st.get("first_seen_at") or "", st["id"]), reverse=True)
+    return _cves_named(rows, skip)
+
+
+def _cves_named(rows, skip):
+    """The CVE ids these statements name, in their order, each once, without those in `skip`."""
     return [c for c in dict.fromkeys(ref for st in rows for ref in st["refs"] if CVE_RX.match(ref)) if c not in skip]
+
+
+def _open_repo_advisory(st):
+    """A confirmed repository advisory with a range that has no end: the statement a CVE record's fixes may close."""
+    return st["kind"] in ("vendor_advisory", "edge_advisory", "mcp_advisory") and st["status"] == "normal" and bool(st["sources"]) \
+        and st["sources"][0]["url"].startswith("https://github.com/") and "/security/advisories/GHSA-" in st["sources"][0]["url"] \
+        and any(not (r.get("fixed") or r.get("last_affected")) for r in st["subject"].get("ranges") or [])
+
+
+def open_cves(ledger, skip):
+    """CVE ids that confirmed repository advisories name while one of their ranges has no end, the newest statement's first: the
+    record may name the fix the advisory's own fields leave out (24 open rows on 2026-12-13)."""
+    rows = sorted((st for st in ledger.all().values() if _open_repo_advisory(st)), key=lambda st: (st.get("first_seen_at") or "", st["id"]), reverse=True)
+    return _cves_named(rows, skip)
+
+
+def close_by_record(ctx, cve, closes):
+    """Restate the repository advisories that name `cve` and have an open-ended range, closed by the fixes its record names for
+    their subject, with the record as a second source: what the advisory's own reader states on its next full read (the same
+    statement, so the two never undo each other). Without this an advisory list that answers 304 would stay as it is."""
+    done = 0
+    for st in sorted(ctx.ledger.all().values(), key=lambda st: st["id"]):
+        entry = closes.get(subject_key(st["subject"])) if cve in st["refs"][1:2] and _open_repo_advisory(st) else None
+        again = close_open(st["subject"]["ranges"], entry["fixed"]) if entry else None
+        if again and again != st["subject"]["ranges"]:
+            url = CVE_RECORD_URL + cve
+            sources = st["sources"] + ([] if any(e["url"] == url for e in st["sources"]) else [src(url, entry["tier"], ctx.stamp, "", "")])
+            done += bool(ctx.put(dict(st, subject=_with_versions(st["subject"], again, st["subject"].get("versions")), sources=sources)))
+    return done
 
 
 def src_cve_program(ctx, sst):
@@ -2220,10 +2271,17 @@ def src_cve_program(ctx, sst):
     asked = [c for c in (sst.get("asked") or []) if isinstance(c, str)]
     # Behind what changed, each asked for once, a few a run: every lookup is a GitHub request, and the job shares one hourly allowance.
     queue += pending_cves(ctx.ledger, set(asked) | set(queue))[:LIMITS["cve_pending_per_run"]]
+    # And the records that may close an open-ended range of a confirmed advisory, each asked for once for that (its own memory:
+    # most were read before, when a record another source covers left nothing behind).
+    asked_open = [c for c in (sst.get("asked_open") or []) if isinstance(c, str)]
+    for_open = open_cves(ctx.ledger, set(asked_open) | set(queue))[:LIMITS["cve_open_per_run"]]
+    queue += for_open
     if len(queue) > LIMITS["cve_queue"]:
         dropped = len(queue) - LIMITS["cve_queue"]
         queue = queue[:LIMITS["cve_queue"]]
     sst["asked"] = list(dict.fromkeys(asked + queue))[-LIMITS["cve_ids_kept"]:]
+    sst["asked_open"] = list(dict.fromkeys(asked_open + [c for c in for_open if c in queue]))[-LIMITS["cve_ids_kept"]:]
+    fixes = sst["fixes"] if isinstance(sst.get("fixes"), dict) else {}
     ids = sst.get("ids") if isinstance(sst.get("ids"), dict) else {}
     covered = _cve_covered_index(ctx.ledger)
     items = changed = done = failed = left_to_osv = 0
@@ -2257,10 +2315,16 @@ def src_cve_program(ctx, sst):
         meta = rec.get("cveMetadata") if isinstance(rec, dict) else None
         if not isinstance(meta, dict) or clean(meta.get("cveId"), 30).upper() != cve or not isinstance(rec.get("containers"), dict):
             continue                         # malformed, or a record that is not the one asked for
+        closes = {}
         if meta.get("state") == "REJECTED":
             sts, names, left = [], [], 0
         else:
-            sts, names, left = cve_statements(ctx, rec, cve, covered)
+            sts, names, left = cve_statements(ctx, rec, cve, covered, closes)
+        with ctx.lock:                       # readers of other sources look these up while this source runs
+            fixes.pop(cve, None)
+            if closes:
+                fixes[cve] = closes
+        changed += close_by_record(ctx, cve, closes) if closes else 0
         unresolved.update(names)
         left_to_osv += left
         now_ids = []
@@ -2279,6 +2343,10 @@ def src_cve_program(ctx, sst):
         ids.pop(next(iter(ids)))
     sst["ids"] = ids
     sst["queue"] = rest
+    with ctx.lock:
+        while len(fixes) > LIMITS["cve_fixes_kept"]:
+            fixes.pop(next(iter(fixes)))
+        sst["fixes"] = fixes
     for st in list(ctx.ledger.all().values()):   # an advisory another source now states (with its ranges) supersedes ours
         if st["kind"] in ("vendor_advisory", "edge_advisory") and st["status"] in ("normal", "pending") and st["refs"] \
                 and any(e["url"].startswith(CVE_RECORD_URL) for e in st["sources"]) and _cve_covered(ctx.cat, covered, st["refs"][0], st["subject"]):
@@ -3345,12 +3413,17 @@ def ghsa_repo_advisories(ctx, sst, vslug, kind, ch, url):
         for key in sorted(groups):
             g = groups[key]
             structured = bool(g["ranges"] or g["versions"] or g["fixed"])
+            sources = [src(html_url, "vendor", ctx.stamp, clean(adv.get("summary")), text)]
+            fixed, tier = ctx.fixes_for(refs[1], g["subject"]) if len(refs) > 1 and g["ranges"] else ([], None)
+            closed = close_open(g["ranges"], fixed) if fixed else g["ranges"]
+            if closed != g["ranges"]:    # the advisory's own fields name no fix for a range; its CVE record does (ADR-0010)
+                g["ranges"] = closed
+                sources.append(src(CVE_RECORD_URL + refs[1], tier, ctx.stamp, "", ""))
             st = statement(source=f"edge:{vslug}:ghsa_repo", kind=kind, subject=_with_versions(g["subject"], g["ranges"], g["versions"]),
                            refs=refs, severity=severity_of(adv.get("severity")), exploited=None,
                            status="normal" if structured else "pending",
                            reason=None if structured else "repository advisory without a version range or patched version",
-                           method="structured",
-                           sources=[src(html_url, "vendor", ctx.stamp, clean(adv.get("summary")), text)])
+                           method="structured", sources=sources)
             if valid(st):
                 items += 1
                 changed += ctx.put(st)

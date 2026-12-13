@@ -42,6 +42,7 @@ A later statement with the same `id` supersedes the earlier one (latest `updated
   product (or purl) statement per product, `ranges` from `version` + `lessThan` / `lessThanOrEqual` rows with status `affected`.
   `normal` when the CNA is the vendor/project or the ranges are structured, else `pending`. Not written when another source (OSV/GHSA,
   repository advisories, a vendor channel) already states the CVE for that product or its package; deprecated when one does later.
+  For such a product the record still says where a repository advisory's open-ended range stops (see Repository advisories).
   A `pending` statement of another source does not count as stating the CVE: the record is what confirms it. The CVE ids that
   pending advisories name are asked for once each, `LIMITS["cve_pending_per_run"]` a run (`sources["cve-program"]` state `asked`), behind the
   records that changed.
@@ -66,6 +67,13 @@ start: nothing then says where it stops (`close_open`). `GHSA_REPO_RULE` in `cen
 list is then asked for once without its stored validator, at most `LIMITS["rule_rereads"]` lists a run, and its statements
 are restated under their own ids. A statement of an advisory that has left the newest 30 of its repository is not read
 again.
+
+A range the advisory's own fields leave open is closed by the fixed versions the CVE record of the same advisory names
+(ADR-0010), when that record was numbered by GitHub or by the vendor's own authority. The statement keeps its id and
+names the record as its second source (tier `research` for GitHub, `vendor` for the vendor's authority). The CVE source
+asks for the records such advisories name, `LIMITS["cve_open_per_run"]` a run and once each (state `asked_open`), keeps
+the fixes by CVE and subject (state `fixes`), and restates the advisory when the record is read; the advisory's reader
+states the same on its next read. A third party's record, and one that names no fix, close nothing.
 
 ## Node.js core records (source `nodejs-security-wg`)
 

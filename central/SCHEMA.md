@@ -46,17 +46,40 @@ A later statement with the same `id` supersedes the earlier one (latest `updated
   pending advisories name are asked for once each, `LIMITS["cve_pending_per_run"]` a run (`sources["cve-program"]` state `asked`), behind the
   records that changed.
 - An open-ended row (`lessThan: *`) that starts exactly where a closed row of the same entry starts is left out: the closed row
-  names the fix. The re-check restates a statement published with both.
+  names the fix. An open-ended row that starts elsewhere, at a dotted version, is closed by the fixes the entry's closed rows name
+  (`open_rows_closed`, the reading of `close_open` below): "from 1.23.0, before *" beside "1.30.0 before 1.30.9" and "1.31.0 before
+  1.31.11" is 1.23.0 before 1.30.9, and each maintained line to its own fix. A row from 0 or from a name (R36) is kept as written.
+  The re-check restates a statement published by the earlier reading.
 - CISA ADP SSVC `Exploitation: active` adds an `exploited` statement with the id a CISA KEV statement for the same product would have;
   when KEV states it, KEV's statement stands. A REJECTED record withdraws what the record stated.
+
+## Repository advisories (sources `edge:<vendor>:ghsa_repo`, `software:<slug>:ghsa_repo`)
+
+A row of an advisory gives the affected range and the patched versions in two fields (`>= 32.0.0` and `32.0.9`). A
+statement's ranges are the first closed by the second, row by row (`patched_close`): one patched version ends the range
+there, also across release lines (`>= 7.2` and `8.6.3`). Several (`16.10.17, 17.4.9, 17.10.3`) each close their own line:
+the range runs from its start to the first fix, then from the line after each fix's own line to the next fix, so a line
+between two fixes stays affected, as the range says, and a release at or after the last fix is not. Lines are minors when
+two patched versions share a major or the major is 0 or 1, else majors. A range that is already closed is kept as
+written. An open range stays open when the field is empty, is a sentence, or names only versions at or below the range's
+start: nothing then says where it stops (`close_open`). `GHSA_REPO_RULE` in `central/feed.py` is raised when this reading changes: each
+list is then asked for once without its stored validator, at most `LIMITS["rule_rereads"]` lists a run, and its statements
+are restated under their own ids. A statement of an advisory that has left the newest 30 of its repository is not read
+again.
 
 ## Node.js core records (source `nodejs-security-wg`)
 
 A record is a numbered file of `vuln/core/` (the directory's `index.json` is not one). It names the lines it calls vulnerable (`22.x || 24.x`) and, in another field, the first patched
 release of each (`^22.24.0 || ^24.24.0`). A statement's ranges are the first field without the second: one range per
 line, from the line's first release to its first patched one. A line with no patched release stays whole. A `patched`
-field that cannot be read gives no range, and the statement is pending. `NODEJS_RULE` in `central/feed.py` is raised
-when this reading changes: the next runs then read every core record again and restate it under its own id.
+field that cannot be read gives no range, and the statement is pending.
+
+A package record (`vuln/npm/`) gives `vulnerable_versions` and `patched_versions`. A closed range is kept as written. An
+open-ended one (`>=2.0.0`) stops at the patched version (`>=2.15.0`), as for repository advisories; `<0.0.0` there means
+no fix, and the range stays open.
+
+`NODEJS_RULE` in `central/feed.py` is raised when a reading changes, and `NODEJS_REREAD` names the directory it changed:
+the next runs then read that directory's records again and restate them under their own ids.
 
 ## Matching rules (client side)
 - purl subjects: delegate to OSV-equivalent range logic already in the collector.

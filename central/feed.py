@@ -76,6 +76,7 @@ LIMITS = {
     "csaf_doc_bytes": 4 << 20, "csaf_docs_per_vendor": 10, "csaf_docs_per_run": 60, "csaf_first_days": 14,
     "csaf_index_bytes": 4 << 20, "osv_list_items": 100,
     "ghsa_pages": 5, "ghsa_first_days": 30, "actions_first_days": 4000,
+    "rule_rereads": 200,           # repository advisory lists asked for again without If-None-Match in one run, after a rule change
     "osv_chunk": 256 << 10, "osv_csv_max": 4 << 20, "osv_records_per_run": 400, "osv_record_bytes": 1 << 20,
     "osv_first_days": 7,
     "vulncheck_pages": 3,
@@ -645,14 +646,15 @@ class Fetcher:
     def remaining(self):
         return self.deadline_at - self.clock()
 
-    def get(self, url, *, limit, timeout=SOURCE_TIMEOUT_S, headers=None, conditional=True, accept="*/*", follow=0):
+    def get(self, url, *, limit, timeout=SOURCE_TIMEOUT_S, headers=None, conditional=True, accept="*/*", follow=0, fresh=False):
+        """`fresh` asks without the stored validators (the answer is wanted even when unchanged) and stores the new ones."""
         if not safe_url(url):
             raise FetchError("insecure_url")
         if self.remaining() < 1.0:
             raise Deadline()
         hdrs = {"User-Agent": self.user_agent, "Accept": accept, "Accept-Encoding": "gzip"}
         hdrs.update(headers or {})
-        if conditional:
+        if conditional and not fresh:
             v = self.validators.get(url) or {}
             if v.get("etag"):
                 hdrs["If-None-Match"] = v["etag"]
@@ -1515,10 +1517,17 @@ class Ctx:
         self.stamp = iso(now)
         self.unstructured = []       # (statement, source text) from rules, before the optional LLM stage
         self.lock = threading.RLock()
-        self.budget = {"osv_records": LIMITS["osv_records_per_run"], "csaf_docs": LIMITS["csaf_docs_per_run"]}
+        self.budget = {"osv_records": LIMITS["osv_records_per_run"], "csaf_docs": LIMITS["csaf_docs_per_run"],
+                       "rule_rereads": LIMITS["rule_rereads"]}
 
     def get(self, url, **kw):
         return self.fetcher.get(url, **kw)
+
+    def take_reread(self):
+        """True while this run may still ask for a list again in full after a rule change; the rest wait for a later run."""
+        with self.lock:
+            self.budget["rule_rereads"] -= 1
+            return self.budget["rule_rereads"] >= 0
 
     def github_headers(self, url):
         """GitHub REST headers for `url`. A token (GITHUB_TOKEN or GH_TOKEN, optional) goes to api.github.com only."""
@@ -1801,6 +1810,17 @@ def _nums(version):
     return [int(x) for x in re.findall(r"\d+", str(version))[:6]]
 
 
+def _point(version):
+    """Where a version stands among the versions of one product: its dotted numbers without trailing zeros (7.2 and 7.2.0 are one
+    point), then a pre-release (18.1.0-rc-1) before its release."""
+    m = re.match(r"[vV]?(\d+(?:\.\d+)*)(.*)$", str(version))
+    core = [int(x) for x in m.group(1).split(".")[:8]] if m else []
+    while core and core[-1] == 0:
+        core.pop()
+    rest = m.group(2) if m else ""
+    return core, 0 if re.match(r"[-._~]?(?:a|b|rc|alpha|beta|pre|preview|dev|snapshot|m)(?![a-z])", rest, re.I) else 1, _nums(rest)
+
+
 def cve5_change_ranges(row, start):
     """Ranges of an open-ended row (lessThan "*") that says in `changes` where it stops: each `unaffected` point is where one release
     line was fixed (F5: affected from 1.11.4, unaffected at 1.27.4 and at 1.26.3). One point is a plain range. Several are one range
@@ -1850,7 +1870,23 @@ def cve5_versions(aff):
                 ranges.append({"introduced": start, ("fixed" if lt else "last_affected"): bound})
         elif ver and VERSION.match(ver) and ver != "0":
             versions.append(ver)
-    return open_rows_answered(ranges), versions
+    return open_rows_closed(open_rows_answered(ranges)), versions
+
+
+_DOTTED = re.compile(r"[0-9]+(?:\.[0-9]+)+(?:[.+_-][0-9A-Za-z.+_-]*)?")
+
+
+def open_rows_closed(ranges):
+    """An entry's open-ended rows closed by the fixes its closed rows name (close_open). F5 writes "from 1.23.0, before *" beside
+    "1.30.0 before 1.30.9" and "1.31.0 before 1.31.11": the open row is every line from 1.23 on, the closed rows say where the
+    two maintained lines were fixed. Read as written the open row reached only its own line, so 1.25 was not affected, and it
+    never stopped. Only a row that starts at a dotted version is closed: one from 0 or from a name (R36) is kept as written.
+    12 entries of 1,715 on 2026-12-13, all NGINX Open Source."""
+    fixes = [r["fixed"] for r in ranges if r.get("fixed") and _DOTTED.fullmatch(str(r["fixed"]))]
+    out = []
+    for rng in ranges:
+        out += close_open([rng], fixes) if _DOTTED.fullmatch(str(rng.get("introduced") or "")) else [rng]
+    return out
 
 
 def open_rows_answered(ranges):
@@ -2974,13 +3010,19 @@ _VLIST = re.compile(_VER + r"(?:" + _VSEP + _VNUM + r")+", re.I)   # "19.0.9, 18
 _RELEASE_WORDS = re.compile(r"\bsecurity\b|\bvulnerabilit(?:y|ies)\b|\bCVE-\d{4}-\d{4,7}\b", re.I)
 
 
+def _minor_lines(versions):
+    """Are the release lines of these versions minors (7.2, 7.4)? Yes when two of them share a major, or a major is 0 or 1;
+    else the lines are majors (32, 33)."""
+    majors = [v.split(".")[0] for v in versions]
+    return len(set(majors)) < len(majors) or any(m in ("0", "1") for m in majors)
+
+
 def _train_ranges(versions):
     """One range per release train for the versions a multi-train security release lists: the train is the major, or the
     major.minor when two listed versions share a major (or the major is 0/1, whose lines are minors); introduced is the
     train's first release. None when the versions cannot be told apart by train."""
     parts = [v.split(".") for v in versions]
-    majors = [p[0] for p in parts]
-    by_minor = len(set(majors)) < len(majors) or any(m in ("0", "1") for m in majors)
+    by_minor = _minor_lines(versions)
     out, seen = [], set()
     for v, p in zip(versions, parts):
         if by_minor:
@@ -3203,12 +3245,69 @@ def _with_versions(subject, ranges, versions):
     return s
 
 
+GHSA_REPO_RULE = 2   # raise when an advisory is read differently: every repository's list is then read again (LIMITS["rule_rereads"] a run)
+_PATCHED_OP = re.compile(r"(?:>=|=>|==?|\^|~>?)\s*|\s+(?:(?:and|or)\s+)?(?:later|newer|above|higher|greater)\b|(?<=[0-9A-Za-z])\+(?=[\s,;]|$)", re.I)
+_PATCHED_SPLIT = re.compile(r"\s*(?:,|;|\|\|)\s*|\s+(?:and|or)\s+|\s+")
+_PATCHED_VERSION = re.compile(r"[0-9]+(?:\.[0-9]+)+(?:[.+_-][0-9A-Za-z.+_-]*)?")
+
+
+def patched_points(text):
+    """The versions a repository advisory's patched_versions names: "32.0.9", "7.2.8, 7.4.3", ">= 3.1.0", "v1.4.2 and v1.5.0",
+    "2.4.1 or later", "2.4.1+". [] when the field is empty or holds anything else (a sentence, a commit, "none"): nothing then
+    says where a range stops."""
+    text = text.strip() if isinstance(text, str) else ""
+    if not text or len(text) > 400:
+        return []
+    points = []
+    for token in _PATCHED_SPLIT.split(_PATCHED_OP.sub("", text)):
+        token = token[1:] if token[:1] in "vV" and token[1:2].isdigit() else token
+        if not token:
+            continue
+        if not _PATCHED_VERSION.fullmatch(token) or not VERSION.match(token):
+            return []
+        points.append(token)
+    return list(dict.fromkeys(points))
+
+
+def close_open(ranges, points):
+    """Ranges with the open-ended ones closed by the fixed versions (`points`) their source names apart from them. With one
+    fix above its start the range stops there. With several (">= 15.10.6" and "16.10.17, 17.4.9, 17.10.3") each closes its own
+    release line and what lies between stays affected, as the range says: from the start to the first fix, then from the line
+    after each fix's own line to the next fix. A release at or after the last fix is not affected. Lines are minors when two
+    fixes share a major (or the major is 0 or 1), else majors, as in _train_ranges. A closed range, and an open one no fix above
+    its start closes, is kept as written."""
+    points = sorted(dict.fromkeys(points), key=_point)
+    by_minor = _minor_lines(points)
+    out = []
+    for rng in ranges or []:
+        low, pieces = rng.get("introduced") or "0", []
+        for fix in [] if rng.get("fixed") or rng.get("last_affected") else [p for p in points if _point(p) > _point(low)]:
+            if _point(fix) > _point(low):
+                pieces.append({"introduced": low, "fixed": fix})
+            parts = re.match(r"\d+(?:\.\d+)*", fix).group(0).split(".")
+            head = parts[:2] if by_minor else parts[:1]
+            low = ".".join(head[:-1] + [str(int(head[-1]) + 1)] + ["0"] * (max(len(parts), 3) - len(head)))
+        out += pieces or [rng]
+    return out or None
+
+
+def patched_close(ranges, patched):
+    """One advisory row's ranges, its open-ended ones closed by the row's own patched versions (close_open). A repository
+    advisory and a Node.js package record give the affected range and the fix in two fields (">= 32.0.0" and "32.0.9"): read
+    alone, the range says every later release is affected for ever. An open range stays open when the field is empty or is
+    not a list of versions: nothing then says where it stops."""
+    return close_open(ranges, patched_points(patched))
+
+
 def ghsa_repo_advisories(ctx, sst, vslug, kind, ch, url):
     """Published repository security advisories of one project (GET /repos/{owner}/{repo}/security-advisories).
-    Vendor-authored: a statement is normal when the advisory gives a version range or a patched version, else pending."""
+    Vendor-authored: a statement is normal when the advisory gives a version range or a patched version, else pending. Each
+    row's open-ended range is closed by the row's patched versions (patched_close). After a rule change (GHSA_REPO_RULE) the
+    list is asked for once without If-None-Match, so an unchanged list is read again by the rule as it is now."""
     if "?" not in url:
         url += "?per_page=30&sort=published&direction=desc&state=published"
-    r = ctx.get(url, limit=LIMITS["json_bytes"], accept="application/vnd.github+json",
+    reread = sst.get("rule") != GHSA_REPO_RULE and ctx.take_reread()
+    r = ctx.get(url, limit=LIMITS["json_bytes"], accept="application/vnd.github+json", fresh=reread,
                 headers=ctx.github_headers(url), follow=REDIRECT_HOPS)   # a renamed repository answers 301: followed on api.github.com only
     moved = {"redirect": r.url} if r.url != url else {}   # the repository's new home, in the run's source status
     if r.status == 304:
@@ -3238,6 +3337,7 @@ def ghsa_repo_advisories(ctx, sst, vslug, kind, ch, url):
             else:
                 subject = {"type": "purl", "purl": purl, "ranges": None, "versions": None}
             ranges, versions = parse_ghsa_range(vul.get("vulnerable_version_range"))
+            ranges = patched_close(ranges, vul.get("patched_versions"))
             g = groups.setdefault(subject_key(subject), {"subject": subject, "ranges": [], "versions": [], "fixed": False})
             g["ranges"] += ranges or []
             g["versions"] += versions or []
@@ -3254,6 +3354,7 @@ def ghsa_repo_advisories(ctx, sst, vslug, kind, ch, url):
             if valid(st):
                 items += 1
                 changed += ctx.put(st)
+    sst["rule"] = GHSA_REPO_RULE
     return {"status": "ok", "items": items, "changed": changed, **moved}
 
 
@@ -3473,7 +3574,8 @@ def patched_cut(ranges, patched):
     return out
 
 
-NODEJS_RULE = 2   # raise when a record is read differently: every core record is then read again, and its statement restated
+NODEJS_RULE = 3   # raise when a record is read differently, and name the directory in NODEJS_REREAD: its records are then read again
+NODEJS_REREAD = {2: "core/", 3: "npm/"}   # the rule number that changed how a directory's records are read
 GH_CONTENTS = "https://api.github.com/repos/nodejs/security-wg/contents/vuln/"
 NODEJS_RAW_PREFIX = "/nodejs/security-wg/"
 _SWG_NAME = re.compile(r"^[A-Za-z0-9_.-]{1,80}\.json$")
@@ -3517,6 +3619,8 @@ def _swg_statement(ctx, kind, name, rec, url):
     ranges = semver_ranges(rng_text)
     if kind == "core":   # `vulnerable` names whole lines; `patched` says where each line's fix starts
         ranges = patched_cut(ranges, rec.get("patched"))
+    else:                # a package record: ">=2.0.0" and, in patched_versions, ">=2.15.0" ("<0.0.0" there means no fix)
+        ranges = patched_close(ranges, rec.get("patched_versions"))
     overview = clean(rec.get("overview") or rec.get("title") or rec.get("description"), 600)
     if kind == "core":
         subject = ctx.cat.subject_for("nodejs", "nodejs")
@@ -3542,8 +3646,10 @@ def src_nodejs_security_wg(ctx, sst):
     api.github.com only, conditional requests) gives a git sha per file; a file is fetched (from raw.githubusercontent.com) only
     when its sha is new, newest first, LIMITS['nodejs_files_per_run'] a run across both directories."""
     done = sst.setdefault("done", {})
-    if sst.get("rule") != NODEJS_RULE:   # read every core record again, by the rule as it is now (the kept listing still names them)
-        for k in [k for k in done if k.startswith("core/")]:
+    if sst.get("rule") != NODEJS_RULE:   # read again, by the rule as it is now, the records of every directory a later rule changed
+        was = sst.get("rule") if isinstance(sst.get("rule"), int) else 0
+        stale = tuple(prefix for number, prefix in NODEJS_REREAD.items() if number > was)
+        for k in [k for k in done if k.startswith(stale)]:
             done.pop(k)
         sst["rule"] = NODEJS_RULE
     budget = LIMITS["nodejs_files_per_run"]
@@ -4230,8 +4336,9 @@ def recheck_rules(ctx):
                                              st["sources"][0]["url"], "vendor"))
             continue
         rows = st["subject"].get("ranges") if st["sources"] and st["sources"][0]["url"].startswith(CVE_RECORD_URL) else None
-        if isinstance(rows, list) and open_rows_answered(rows) != rows:   # a CVE record's open row beside the closed one that answers it
-            done += bool(ctx.put(dict(st, subject=dict(st["subject"], ranges=open_rows_answered(rows)))))
+        again = open_rows_closed(open_rows_answered(rows)) if isinstance(rows, list) else rows
+        if again != rows:   # a CVE record's open row that a closed row of the same entry answers, or whose fixes the closed rows name
+            done += bool(ctx.put(dict(st, subject=_with_versions(st["subject"], again, st["subject"].get("versions")))))
             continue
         if st["status"] == "pending" and st.get("method") == "rules" and st["sources"] and not st["refs"] \
                 and str(st.get("reason") or "").startswith("entry on an HTML advisory page") and not html_names_one(st["sources"][0].get("quote") or ""):

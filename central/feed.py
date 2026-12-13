@@ -1850,7 +1850,15 @@ def cve5_versions(aff):
                 ranges.append({"introduced": start, ("fixed" if lt else "last_affected"): bound})
         elif ver and VERSION.match(ver) and ver != "0":
             versions.append(ver)
-    return ranges, versions
+    return open_rows_answered(ranges), versions
+
+
+def open_rows_answered(ranges):
+    """Ranges without an open-ended one that starts exactly where a closed one starts. A record that says "from 1.31.0, before
+    1.31.9" and also "from 1.31.0, before *" has named the fix: the open row says nothing more, and read as written it calls
+    every later release affected for ever. One such record on 2026-12-13, in 1,240 product entries read and 8,835 statements."""
+    closed = {r.get("introduced") for r in ranges if r.get("fixed") or r.get("last_affected")}
+    return [r for r in ranges if r.get("fixed") or r.get("last_affected") or r.get("introduced") not in closed]
 
 
 def _cpe_pair(cpe):
@@ -3499,8 +3507,8 @@ def _swg_listing(ctx, sst, kind):
 
 def _swg_statement(ctx, kind, name, rec, url):
     stem = name[:-5]
-    if not isinstance(rec, dict) or not re.fullmatch(r"[A-Za-z0-9._-]{1,40}", stem):
-        return None
+    if not isinstance(rec, dict) or not re.fullmatch(r"[A-Za-z0-9._-]{1,40}", stem) or kind == "core" and not stem.isdigit():
+        return None   # vuln/core/index.json is the directory's index: read as a record it was a pending advisory for all of Node.js
     cves = rec.get("cve") if kind == "core" else rec.get("cves")
     cves = [clean(c, 30).upper() for c in ([cves] if isinstance(cves, str) else cves or [])[:10] if isinstance(c, str)]
     ident = ("NSWG-CORE-" if kind == "core" else "NSWG-ECO-") + stem
@@ -4207,12 +4215,24 @@ def _promote(ctx, st, extra):
 
 def recheck_rules(ctx):
     """Statements the rules made in an earlier run, read again by the rules as they are now: entries of HTML advisory pages that
-    name no advisory are withdrawn, and SaaS statements from a vendor's own channel are read again. The
+    name no advisory are withdrawn, a CVE record's open-ended range that a closed one answers is dropped, a Node.js file that is
+    no record is withdrawn, and SaaS statements from a vendor's own channel are read again. The
     stored quote is the text the rule matched. A statement the rules no longer keep (the text denies a security incident, or uses
     the word for something else) is withdrawn; if its source still reports it and the full text does carry an incident, the next
     read states it again. Statements that were corroborated or read by the LLM stage, and news items, are left alone."""
     done = 0
     for sid, st in sorted(ctx.ledger.all().items()):
+        if st["status"] == "withdrawn" or st["kind"] == "withdrawal":
+            continue
+        core = next((r[len("NSWG-CORE-"):] for r in st["refs"] if r.startswith("NSWG-CORE-")), None)
+        if core is not None and not core.isdigit() and st["sources"]:   # the directory's index.json, published as a record before 0.21.13
+            done += bool(ctx.ledger.withdraw(sid, "nodejs-security-wg:core", "a file of the directory that is not a record", ctx.stamp,
+                                             st["sources"][0]["url"], "vendor"))
+            continue
+        rows = st["subject"].get("ranges") if st["sources"] and st["sources"][0]["url"].startswith(CVE_RECORD_URL) else None
+        if isinstance(rows, list) and open_rows_answered(rows) != rows:   # a CVE record's open row beside the closed one that answers it
+            done += bool(ctx.put(dict(st, subject=dict(st["subject"], ranges=open_rows_answered(rows)))))
+            continue
         if st["status"] == "pending" and st.get("method") == "rules" and st["sources"] and not st["refs"] \
                 and str(st.get("reason") or "").startswith("entry on an HTML advisory page") and not html_names_one(st["sources"][0].get("quote") or ""):
             done += bool(ctx.ledger.withdraw(sid, "edge:recheck", "page text that names no advisory", ctx.stamp, st["sources"][0]["url"], "vendor"))

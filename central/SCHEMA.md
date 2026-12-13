@@ -45,12 +45,14 @@ A later statement with the same `id` supersedes the earlier one (latest `updated
   A `pending` statement of another source does not count as stating the CVE: the record is what confirms it. The CVE ids that
   pending advisories name are asked for once each, `LIMITS["cve_pending_per_run"]` a run (`sources["cve-program"]` state `asked`), behind the
   records that changed.
+- An open-ended row (`lessThan: *`) that starts exactly where a closed row of the same entry starts is left out: the closed row
+  names the fix. The re-check restates a statement published with both.
 - CISA ADP SSVC `Exploitation: active` adds an `exploited` statement with the id a CISA KEV statement for the same product would have;
   when KEV states it, KEV's statement stands. A REJECTED record withdraws what the record stated.
 
 ## Node.js core records (source `nodejs-security-wg`)
 
-A record of `vuln/core/` names the lines it calls vulnerable (`22.x || 24.x`) and, in another field, the first patched
+A record is a numbered file of `vuln/core/` (the directory's `index.json` is not one). It names the lines it calls vulnerable (`22.x || 24.x`) and, in another field, the first patched
 release of each (`^22.24.0 || ^24.24.0`). A statement's ranges are the first field without the second: one range per
 line, from the line's first release to its first patched one. A line with no patched release stays whole. A `patched`
 field that cannot be read gives no range, and the statement is pending. `NODEJS_RULE` in `central/feed.py` is raised
